@@ -1,0 +1,311 @@
+{
+ "slug": "paediatric",
+ "name": "Paediatric",
+ "group": "child",
+ "order": 1,
+ "seoTitle": "Paediatric Care in Raipur | Neotia Bhagirathi",
+ "seoDescription": "Paediatric care in Raipur at Neotia Bhagirathi Woman and Child Care Centre: newborn care, consultations, vaccination and childhood illnesses. Book online.",
+ "content": {
+  "version": 2,
+  "source": "Client sister site https://guwahati.neotiahospital.com/paediatric, copied word for word and localised for Raipur (Round 4, client meeting 25 Nov 2026). Copy fixes: docs/guwahati-content-notes.md.",
+  "sections": [
+   {
+    "kind": "intro",
+    "heading": "Dedicated Care for Children’s Health",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "At Neotia Bhagirathi Woman and Child Care Centre, Raipur, our paediatric department provides comprehensive healthcare for infants, children and adolescents. Our experienced paediatricians focus on early diagnosis, preventive care and specialised treatment to support healthy growth and development."
+     },
+     {
+      "type": "p",
+      "text": "With access to modern diagnostic facilities and advanced neonatal care infrastructure, we ensure every child receives safe, compassionate and evidence-based medical care."
+     },
+     {
+      "type": "cta",
+      "text": "Book a Paediatric Consultation"
+     }
+    ]
+   },
+   {
+    "kind": "services",
+    "heading": "Our Paediatric Services",
+    "blocks": [
+     {
+      "type": "cards",
+      "items": [
+       {
+        "title": "Neonatal Care",
+        "text": "Specialised care for newborns and premature babies.",
+        "icon": "/upload/service-icons/Neonatal-care.png"
+       },
+       {
+        "title": "Paediatric Care",
+        "text": "Ensuring health and wellbeing at every stage for infants, children and adolescents",
+        "icon": "/upload/service-icons/Paediatrics-care.png"
+       },
+       {
+        "title": "Low Birth Weight Management",
+        "text": "Specialised care ensuring growth, health, and early development support.",
+        "icon": "/upload/service-icons/low-birth.png"
+       },
+       {
+        "title": "General Paediatric",
+        "text": "Caring for your child’s health at every stage, guided by skilled paediatricians.",
+        "icon": "/upload/service-icons/general-paediatric.png"
+       },
+       {
+        "title": "Paediatric Surgery",
+        "text": "Specialised surgical care for infants, children and adolescents.",
+        "icon": "/img/surgery.png"
+       },
+       {
+        "title": "Neonatal Intensive Care Unit (NICU)",
+        "text": "Advanced care for critically ill and premature newborns.",
+        "icon": "/img/nicu.png"
+       },
+       {
+        "title": "Paediatric Orthopaedics",
+        "text": "Expert diagnosis and treatment of bone, joint, and musculoskeletal conditions in children.",
+        "icon": "/upload/service-icons/ortho.png"
+       },
+       {
+        "title": "Paediatric Rheumatology",
+        "text": "Expert care for children with joint, muscle, and autoimmune conditions.",
+        "icon": "/upload/service-icons/rheumatology.png"
+       },
+       {
+        "title": "Paediatric ENT",
+        "text": "Clear breathing, better hearing care that helps children thrive.",
+        "icon": ""
+       },
+       {
+        "title": "Paediatric Neurology",
+        "text": "Specialised care for children’s neurological health.",
+        "icon": "/upload/service-icons/neuro.png"
+       },
+       {
+        "title": "Pulmonology (Allergy and Asthma )",
+        "text": "Expert for care and respiratory & lung conditions, ensuring healthy breathing & lung development.",
+        "icon": "/upload/service-icons/pulmonology.png"
+       },
+       {
+        "title": "Immunisation / Vaccination",
+        "text": "Protecting infants, children, and adolescents from preventable diseases with safe and timely vaccines.",
+        "icon": "/img/vaccination.png"
+       },
+       {
+        "title": "Paediatric Physiotherapy",
+        "text": "Expert therapy to support children’s movement, development, and recovery from injuries.",
+        "icon": "/upload/service-icons/physiotherapy.png"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "symptoms",
+    "heading": "Symptoms That Require a Paediatric Consultation",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Parents should consult a paediatrician in Raipur if their child experiences:"
+     },
+     {
+      "type": "checklist",
+      "items": [
+       "Persistent fever",
+       "Difficulty breathing",
+       "Poor feeding in infants",
+       "Delayed growth or development",
+       "Frequent infections",
+       "Severe cough or vomiting",
+       "Unusual behaviour or lethargy"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Early medical consultation helps ensure accurate diagnosis and effective treatment."
+     },
+     {
+      "type": "cta",
+      "text": "Consult Our Paediatric Specialists"
+     }
+    ]
+   },
+   {
+    "kind": "details",
+    "heading": "Expert Paediatric Services",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Advanced paediatric services delivered by experienced specialists, combining safety, comfort, and compassionate care."
+     },
+     {
+      "type": "detail-cards",
+      "items": [
+       {
+        "title": "Newborn Emergency Care",
+        "text": "",
+        "list": [
+         "Prematurity",
+         "Birth Complications",
+         "Congenital Disorders",
+         "Neonatal Infections"
+        ]
+       },
+       {
+        "title": "Common Childhood Illnesses",
+        "text": "",
+        "list": [
+         "Respiratory Infections",
+         "Gastrointestinal Problems",
+         "Allergies and Asthma",
+         "Growth Issues",
+         "Immunisation/Vaccination"
+        ]
+       },
+       {
+        "title": "Chronic Conditions",
+        "text": "",
+        "list": [
+         "Childhood Diabetes",
+         "Epilepsy",
+         "Developmental Disorders",
+         "Genetic Conditions"
+        ]
+       },
+       {
+        "title": "Paediatric Emergencies",
+        "text": "",
+        "list": [
+         "Acute Infections",
+         "Trauma",
+         "Respiratory Distress",
+         "Critical Illnesses"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "urgent",
+    "heading": "When to Seek Immediate Child Medical Care",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Some symptoms may require urgent medical attention. Parents should seek immediate paediatric care if a child experiences:"
+     },
+     {
+      "type": "feature-cards",
+      "items": [
+       {
+        "title": "High Fever in Infants",
+        "text": "Fever in newborns or very young infants should always be evaluated by a doctor.",
+        "list": []
+       },
+       {
+        "title": "Breathing Difficulty",
+        "text": "Rapid breathing, wheezing or shortness of breath may indicate a serious condition.",
+        "list": []
+       },
+       {
+        "title": "Severe Dehydration",
+        "text": "Persistent vomiting, diarrhoea or reduced fluid intake can lead to dehydration.",
+        "list": []
+       },
+       {
+        "title": "Unusual Drowsiness or Weakness",
+        "text": "Extreme lethargy or difficulty waking a child requires immediate medical attention.",
+        "list": []
+       },
+       {
+        "title": "Convulsions or Seizures",
+        "text": "Any seizure activity should be assessed by a paediatric specialist without delay.",
+        "list": []
+       }
+      ]
+     },
+     {
+      "type": "cta",
+      "text": "Seek Paediatric Care Immediately"
+     }
+    ]
+   },
+   {
+    "kind": "closing",
+    "heading": "Your Child’s Health Deserves Expert Care",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Every child deserves attentive medical care and the right support for healthy growth and development. Whether your child requires routine health check-ups, vaccination support, specialised neonatal care or treatment for childhood illnesses, our team is here to guide you at every stage."
+     }
+    ]
+   },
+   {
+    "kind": "why",
+    "heading": "Why Choose Neotia Bhagirathi for Paediatric Care",
+    "blocks": [
+     {
+      "type": "detail-cards",
+      "items": [
+       {
+        "title": "Experienced Paediatricians",
+        "text": "Our specialists are highly trained in child healthcare and developmental medicine.",
+        "list": []
+       },
+       {
+        "title": "Advanced Neonatal Facilities",
+        "text": "Modern neonatal infrastructure ensures specialised care for newborns and premature babies.",
+        "list": []
+       },
+       {
+        "title": "Comprehensive Child Healthcare",
+        "text": "From preventive care and vaccination to specialised paediatric treatment, we provide complete healthcare support for children.",
+        "list": []
+       },
+       {
+        "title": "Family-Centred Care",
+        "text": "We work closely with parents to provide compassionate, supportive and personalised treatment for every child.",
+        "list": []
+       }
+      ]
+     },
+     {
+      "type": "p",
+      "text": "This commitment makes us a trusted destination for paediatric care in Raipur and Chhattisgarh."
+     },
+     {
+      "type": "cta",
+      "text": "Book Your Child’s Consultation Today"
+     }
+    ],
+    "placement": "after-doctors"
+   }
+  ]
+ },
+ "faqs": [
+  {
+   "question": "When should I take my child to a paediatrician?",
+   "answer": "You should consult a paediatrician for routine health check-ups, vaccinations, persistent fever, breathing problems or changes in your child’s behaviour."
+  },
+  {
+   "question": "What services are included in paediatric care?",
+   "answer": "Paediatric care includes newborn care, vaccination programmes, treatment of childhood illnesses, growth monitoring and developmental assessments."
+  },
+  {
+   "question": "How often should children have routine health check-ups?",
+   "answer": "Infants require regular visits during their first year, while older children should have periodic health check-ups as recommended by their paediatrician."
+  },
+  {
+   "question": "Do you provide specialised care for premature babies?",
+   "answer": "Yes. Our neonatal care services provide specialised monitoring and treatment for premature and low birth weight babies."
+  },
+  {
+   "question": "How can I book a paediatric appointment?",
+   "answer": "You can book an appointment online or contact the hospital to consult an experienced paediatrician in Raipur."
+  }
+ ],
+ "wordCount": 681
+}

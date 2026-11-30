@@ -79,12 +79,12 @@ async function testLanguages() {
     '/contact',
     '/find-a-doctor',
     '/experience',
-    '/specialised-services',
+    '/specialities',
     '/book-an-appointment',
     '/faq',
     '/blog',
-    '/obstetrics-gynaecology',
-    '/paediatric-surgery'
+    '/gynaecology',
+    '/paediatrics-and-neonatology'
   ];
   const langs = ['en', 'hi'];
   let passed = 0;

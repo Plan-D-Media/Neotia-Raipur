@@ -1,6 +1,6 @@
 <%- include('partials/header', { 
-    title: 'Paediatric Neurologist Doctors Kolkata | Neotia Bhagirathi',
-    description: 'Expert paediatric neurology care in New Town, Kolkata. Specialized diagnosis and treatment for childhood neurological disorders, epilepsy, and neurodevelopmental conditions.',
+    title: 'Paediatric Neurology | Neotia Bhagirathi',
+    description: 'Paediatric neurology care. Diagnosis and treatment for childhood neurological disorders, epilepsy, and neurodevelopmental conditions.',
     bodyClass: 'specalities'
 }) %>
 
@@ -166,7 +166,7 @@
             <div class="container">
                 <div class="row justify-content-center align-items-center">
                     <div class="col-md-5 col-lg-5">
-                        <h1 class="fadeInUp animatable">Paediatric Neurology in New Town, Kolkata | Expert Child Neurologists</h1>
+                        <h1 class="fadeInUp animatable">Paediatric Neurology | Child Neurologists</h1>
                         <p class="fadeInUp animatable">Our gentle care helps every child think, move, and grow freely, because every mind deserves a bright tomorrow.</p>
                         <a href="#book_sectio" class="book-app fadeInUp animatable">Book Appointment</a>
                     </div>
@@ -416,22 +416,7 @@ Sleep Disorders</div>
 </section>
 
 <!-- Case Studies Video Section -->
-<section class="doctors-sec section-padding">
-<div class="container">
-<div class="row">
-<div class="col-lg-12">
-<div class="workup-sec pb-3 fadeInUp animatable">
-<h4>Case Studies</h4>
-</div>
-<div class="doctors-area owl-carousel">
-<div class="doctors-item fadeInUp animatable"><a href="https://youtu.be/MKZ95-u9-Fk?si=f-_GII-qBmAi1rGw" data-fancybox="doctor1"> <img class="img-fluid" src="/upload/fileManager/thumbnail/deboppriya-indrasish-thumb.png" alt=""></a>
-<div class="right-plus"><img src="/img/plus.png" alt=""></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+
 
 <!-- 2-Step Appointment Booking Section -->
 <section class="app-sec p-bottom" id="book_sectio">
@@ -472,7 +457,7 @@ Sleep Disorders</div>
                         <div class="row mt-3">
                             <div class="col-12 text-end">
 
-                                <input type="hidden" name="hlink" value="https://newtown.neotiahospital.com/paediatric-neurology">
+                                <input type="hidden" name="hlink" value="/paediatric-neurology">
                                 <input type="hidden" name="ip" value="116.193.136.40">
                                 <input name="step" type="hidden" value="1">
                                 <input name="getanappointment" type="hidden" value="1">
@@ -511,7 +496,7 @@ Sleep Disorders</div>
                                     <span class="calendar-icon"><i class="fa-solid fa-calendar-days calendar-icon"></i></span>
                                 </div>
 
-                                <input type="hidden" name="hospital_center" class="form-control readonly-field" value="NBWCCC, New Town" readonly="">
+                                <input type="hidden" name="hospital_center" class="form-control readonly-field" value="<%= siteInfo.hospitalCentre %>" readonly="">
                             </div>
                         </div>
 
@@ -619,6 +604,8 @@ Sleep Disorders</div>
     </div>
 </div>
 
+<%- include('partials/speciality-extras') %>
+
 <%- include('partials/footer') %>
 
 <script>
@@ -721,7 +708,7 @@ $(document).ready(function() {
                 department: document.getElementById('department') ? document.getElementById('department').value : '3##Paediatric Neurology',
                 consultant: document.getElementById('consultant') ? document.getElementById('consultant').value : '',
                 preffered_date: document.getElementById('preffered_date') ? document.getElementById('preffered_date').value : '',
-                hospital_center: 'NBWCCC, New Town'
+                hospital_center: '<%= siteInfo.hospitalCentre %>'
             };
 
             if (loading) loading.style.display = 'block';

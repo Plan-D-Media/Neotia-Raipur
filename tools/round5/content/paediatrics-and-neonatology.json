@@ -1,0 +1,290 @@
+{
+ "slug": "paediatrics-and-neonatology",
+ "name": "Paediatrics & Neonatology",
+ "group": "child",
+ "order": 1,
+ "seoTitle": "Paediatrics & Neonatology in Raipur | Neotia Bhagirathi Woman and Child Care Centre",
+ "seoDescription": "Child specialists, newborn care and NICU at Neotia Bhagirathi, Mandi Gate, Devendra Nagar, Raipur. Vaccination, growth checks and care for sick children. Book on 0771 6515000.",
+ "seoDescriptionDraft": "Child specialists, newborn care and NICU at Neotia Bhagirathi, Mandi Gate, Devendra Nagar, Raipur. Vaccination, growth checks and care for sick children. Book on 0771 6515000.",
+ "hero": {
+  "line": "Care for every child, from the first breath onwards.",
+  "support": "Paediatricians, neonatologists and children's nurses in one place, close to the mother's care team."
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "heading": "Introduction",
+   "paras": [
+    "A child's health needs change fast — from the first hours of life to the first day of school and beyond. Our Paediatrics & Neonatology department looks after newborns, infants, children and adolescents under one roof, in the same building as the maternity team. That means a newborn who needs extra support can be seen by a neonatologist within the hospital, without the family having to move between hospitals.",
+    "We explain what we find in plain language, involve parents in every decision, and keep your child's records so each visit builds on the last."
+   ]
+  },
+  {
+   "kind": "services",
+   "heading": "What we look after",
+   "groups": [
+    {
+     "title": "Newborn care and NICU",
+     "items": [
+      {
+       "text": "Care of healthy newborns from birth, including the first examination and feeding support",
+       "icon": "/upload/service-icons/Neonatal-care.png"
+      },
+      {
+       "text": "Neonatal Intensive Care Unit (NICU) [TBC: level and number of beds] for premature and unwell newborns",
+       "icon": "/img/nicu.png"
+      },
+      {
+       "text": "Care for low birth weight babies and babies born before term",
+       "icon": "/upload/service-icons/low-birth.png"
+      },
+      {
+       "text": "Newborn jaundice assessment and phototherapy",
+       "icon": "/upload/service-icons/Neonatal-care.png"
+      },
+      {
+       "text": "Kangaroo mother care (skin-to-skin care) and breastfeeding support",
+       "icon": "/upload/service-icons/lactation.png"
+      },
+      {
+       "text": "Newborn screening [TBC: which screens — e.g. hearing, metabolic]",
+       "icon": "/upload/service-icons/Neonatal-care.png"
+      }
+     ]
+    },
+    {
+     "title": "Children and adolescents",
+     "items": [
+      {
+       "text": "Fever, cough, cold, stomach infections and other common childhood illnesses",
+       "icon": "/upload/service-icons/general-paediatric.png"
+      },
+      {
+       "text": "Vaccination as per the national immunisation schedule and Indian Academy of Paediatrics (IAP) recommendations",
+       "icon": "/img/vaccination.png"
+      },
+      {
+       "text": "Growth, nutrition and developmental check-ups",
+       "icon": "/upload/service-icons/Paediatrics-care.png"
+      },
+      {
+       "text": "Asthma and allergy care",
+       "icon": "/upload/service-icons/pulmonology.png"
+      },
+      {
+       "text": "Paediatric emergency care [TBC: 24x7 from which date]",
+       "icon": "/upload/service-icons/physiotherapy.png"
+      },
+      {
+       "text": "Specialist clinics [TBC: e.g. paediatric surgery, neurology — list only those with a doctor on the panel]",
+       "icon": "/img/surgery.png"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "highlight",
+   "heading": "What parents can expect",
+   "paras": [
+    "If your baby needs the NICU, you will not be handed a form and asked to wait outside. Someone from the team will tell you what is happening, why, and what comes next — and when your baby is stable, you will be encouraged to hold them. Older children get a waiting area that is meant for them, not an adult ward with a few toys in the corner. And because your child's records stay with us from birth, the doctor you see at age four already knows what happened at four days."
+   ]
+  },
+  {
+   "kind": "alert",
+   "heading": "When to see a paediatrician promptly",
+   "lead": "See a doctor without delay if your child:",
+   "items": [
+    "Is under 3 months old and has a fever",
+    "Has difficulty breathing, or is breathing very fast",
+    "Is not feeding, or is unusually drowsy or difficult to wake",
+    "Has a fit (convulsion)",
+    "Is a newborn whose skin or eyes turn yellow in the first day, or whose yellowness is spreading"
+   ],
+   "tail": "For any emergency, call [TBC: emergency number] or come to the hospital."
+  },
+  {
+   "kind": "faqs",
+   "heading": "Frequently asked questions"
+  },
+  {
+   "kind": "doctors",
+   "heading": "Our doctors",
+   "placeholder": "[Directory to be populated: Name · Qualification · Specialty · Registration No. · OPD days and timings]",
+   "note": ""
+  },
+  {
+   "kind": "book",
+   "heading": "Book a consultation",
+   "text": "Call 0771 6515000 · Book online [link] · Neotia Bhagirathi Woman and Child Care Centre, Mandi Gate, Devendra Nagar, Raipur"
+  },
+  {
+   "kind": "footer",
+   "heading": "",
+   "text": "Information on this page is general and does not replace a consultation with a doctor. Treatment is decided by the treating doctor after examination."
+  }
+ ],
+ "faqs": [
+  {
+   "question": "Which vaccination schedule do you follow?",
+   "answer": "We follow the national immunisation schedule and IAP recommendations. Your paediatrician will give you a vaccination card and tell you the date of the next dose."
+  },
+  {
+   "question": "Can parents be with their baby in the NICU?",
+   "answer": "Yes. We encourage parents to be part of their baby's care, including skin-to-skin care when the baby is stable. [TBC: visiting and stay arrangements.]"
+  },
+  {
+   "question": "Do I need an appointment for a routine check-up?",
+   "answer": "Appointments help us reduce your waiting time. Call 0771 6515000 or book online. Emergencies are seen without an appointment."
+  },
+  {
+   "question": "Can my child's paediatrician see the baby right after delivery here?",
+   "answer": "Newborns delivered at the hospital are examined by our paediatric team. [TBC: confirm process.]"
+  }
+ ],
+ "hi": {
+  "name": "शिशु एवं नवजात रोग विभाग",
+  "title": "शिशु एवं नवजात रोग विभाग (Paediatrics & Neonatology)",
+  "seoTitle": "रायपुर में शिशु रोग विशेषज्ञ और नवजात देखभाल | नेओटिया भागीरथी वुमन एंड चाइल्ड केयर सेंटर",
+  "seoDescription": "मंडी गेट, देवेंद्र नगर, रायपुर में बच्चों के डॉक्टर, नवजात देखभाल और NICU। टीकाकरण, ग्रोथ चेक-अप और बीमार बच्चों का इलाज। अपॉइंटमेंट: 0771 6515000",
+  "seoDescriptionDraft": "मंडी गेट, देवेंद्र नगर, रायपुर में बच्चों के डॉक्टर, नवजात देखभाल और NICU। टीकाकरण, ग्रोथ चेक-अप और बीमार बच्चों का इलाज। अपॉइंटमेंट: 0771 6515000",
+  "hero": {
+   "line": "पहली साँस से ही, हर बच्चे की देखभाल।",
+   "support": "शिशु रोग विशेषज्ञ, नवजात विशेषज्ञ और बच्चों की नर्सें — एक ही जगह, माँ की देखभाल करने वाली टीम के पास।"
+  },
+  "sections": [
+   {
+    "kind": "intro",
+    "heading": "परिचय",
+    "paras": [
+     "बच्चे की सेहत की ज़रूरतें बहुत जल्दी बदलती हैं — जन्म के पहले घंटों से लेकर स्कूल के पहले दिन और उसके बाद भी। हमारा शिशु एवं नवजात रोग विभाग नवजात शिशुओं, छोटे बच्चों, बड़े बच्चों और किशोरों की देखभाल एक ही छत के नीचे करता है, उसी भवन में जहाँ प्रसूति टीम है। इसका मतलब है कि अगर किसी नवजात को अतिरिक्त देखभाल की ज़रूरत हो, तो नवजात विशेषज्ञ अस्पताल में ही उसे देख सकते हैं — परिवार को एक अस्पताल से दूसरे अस्पताल नहीं भागना पड़ता।",
+     "हम जाँच में जो पाते हैं, उसे आसान भाषा में समझाते हैं, हर फ़ैसले में माता-पिता को साथ रखते हैं, और बच्चे का रिकॉर्ड संभालकर रखते हैं ताकि हर विज़िट पिछली विज़िट से जुड़ी रहे।"
+    ]
+   },
+   {
+    "kind": "services",
+    "heading": "हम किन बातों का ध्यान रखते हैं",
+    "groups": [
+     {
+      "title": "नवजात देखभाल और NICU",
+      "items": [
+       {
+        "text": "जन्म से ही स्वस्थ नवजात की देखभाल, पहली जाँच और दूध पिलाने में मदद",
+        "icon": "/upload/service-icons/Neonatal-care.png"
+       },
+       {
+        "text": "समय से पहले जन्मे और बीमार नवजात शिशुओं के लिए नवजात गहन चिकित्सा इकाई (NICU) [TBC: लेवल और बेड की संख्या]",
+        "icon": "/img/nicu.png"
+       },
+       {
+        "text": "कम वज़न वाले और समय से पहले जन्मे शिशुओं की देखभाल",
+        "icon": "/upload/service-icons/low-birth.png"
+       },
+       {
+        "text": "नवजात पीलिया की जाँच और फ़ोटोथेरेपी",
+        "icon": "/upload/service-icons/Neonatal-care.png"
+       },
+       {
+        "text": "कंगारू मदर केयर (माँ की त्वचा से त्वचा का स्पर्श) और स्तनपान में सहायता",
+        "icon": "/upload/service-icons/lactation.png"
+       },
+       {
+        "text": "नवजात स्क्रीनिंग [TBC: कौन-सी जाँचें — जैसे सुनने की जाँच, मेटाबॉलिक जाँच]",
+        "icon": "/upload/service-icons/Neonatal-care.png"
+       }
+      ]
+     },
+     {
+      "title": "बच्चे और किशोर",
+      "items": [
+       {
+        "text": "बुखार, खाँसी-ज़ुकाम, पेट का संक्रमण और बच्चों की अन्य आम बीमारियाँ",
+        "icon": "/upload/service-icons/general-paediatric.png"
+       },
+       {
+        "text": "राष्ट्रीय टीकाकरण कार्यक्रम और इंडियन एकेडमी ऑफ़ पीडियाट्रिक्स (IAP) की सिफ़ारिशों के अनुसार टीकाकरण",
+        "icon": "/img/vaccination.png"
+       },
+       {
+        "text": "ग्रोथ, पोषण और विकास (डेवलपमेंट) की जाँच",
+        "icon": "/upload/service-icons/Paediatrics-care.png"
+       },
+       {
+        "text": "अस्थमा और एलर्जी का इलाज",
+        "icon": "/upload/service-icons/pulmonology.png"
+       },
+       {
+        "text": "बच्चों की इमरजेंसी देखभाल [TBC: 24x7 किस तारीख़ से]",
+        "icon": "/upload/service-icons/physiotherapy.png"
+       },
+       {
+        "text": "विशेष क्लिनिक [TBC: जैसे बाल शल्य चिकित्सा, न्यूरोलॉजी — केवल वही जिनके डॉक्टर पैनल पर हों]",
+        "icon": "/img/surgery.png"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "highlight",
+    "heading": "माता-पिता क्या उम्मीद कर सकते हैं",
+    "paras": [
+     "अगर आपके बच्चे को NICU में रखना पड़े, तो आपको सिर्फ़ एक फ़ॉर्म थमाकर बाहर इंतज़ार करने को नहीं कहा जाएगा। टीम का कोई सदस्य आपको बताएगा कि क्या हो रहा है, क्यों हो रहा है और आगे क्या होगा — और बच्चे की हालत संभलते ही आपको उसे गोद में लेने के लिए कहा जाएगा। बड़े बच्चों के लिए ऐसी जगह है जो सच में उनके लिए बनी है, सिर्फ़ कोने में रखे कुछ खिलौने नहीं। और जन्म से ही बच्चे का रिकॉर्ड हमारे पास रहता है, इसलिए चार साल की उम्र में देखने वाले डॉक्टर को पता होता है कि चार दिन की उम्र में क्या हुआ था।"
+    ]
+   },
+   {
+    "kind": "alert",
+    "heading": "कब तुरंत डॉक्टर को दिखाएँ",
+    "lead": "अगर आपका बच्चा —",
+    "items": [
+     "3 महीने से छोटा है और उसे बुखार है",
+     "साँस लेने में तकलीफ़ है या बहुत तेज़ साँस ले रहा है",
+     "दूध नहीं पी रहा, या असामान्य रूप से सुस्त है और जगाने पर भी नहीं जाग रहा",
+     "उसे झटके (दौरे) आ रहे हैं",
+     "नवजात है और पहले ही दिन उसकी त्वचा या आँखें पीली हो गई हैं, या पीलापन बढ़ रहा है"
+    ],
+    "tail": "— तो बिना देर किए डॉक्टर को दिखाएँ। इमरजेंसी में [TBC: इमरजेंसी नंबर] पर कॉल करें या सीधे अस्पताल आएँ।"
+   },
+   {
+    "kind": "faqs",
+    "heading": "अक्सर पूछे जाने वाले सवाल"
+   },
+   {
+    "kind": "doctors",
+    "heading": "हमारे डॉक्टर",
+    "placeholder": "[डायरेक्टरी: नाम · योग्यता · विशेषज्ञता · रजिस्ट्रेशन नंबर · OPD दिन और समय]",
+    "note": ""
+   },
+   {
+    "kind": "book",
+    "heading": "अपॉइंटमेंट लें",
+    "text": "कॉल करें 0771 6515000 · ऑनलाइन बुक करें [लिंक] · नेओटिया भागीरथी वुमन एंड चाइल्ड केयर सेंटर, मंडी गेट, देवेंद्र नगर, रायपुर"
+   },
+   {
+    "kind": "footer",
+    "heading": "",
+    "text": "इस पेज की जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है। इलाज का निर्णय जाँच के बाद इलाज करने वाले डॉक्टर द्वारा लिया जाता है।"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "आप कौन-सा टीकाकरण शेड्यूल अपनाते हैं?",
+    "answer": "हम राष्ट्रीय टीकाकरण कार्यक्रम और IAP की सिफ़ारिशों का पालन करते हैं। आपके शिशु रोग विशेषज्ञ आपको टीकाकरण कार्ड देंगे और अगली खुराक की तारीख़ बताएँगे।"
+   },
+   {
+    "question": "क्या माता-पिता NICU में अपने शिशु के साथ रह सकते हैं?",
+    "answer": "हाँ। हम चाहते हैं कि माता-पिता शिशु की देखभाल का हिस्सा बनें — शिशु की हालत स्थिर होने पर कंगारू मदर केयर भी। [TBC: मिलने और रुकने की व्यवस्था]"
+   },
+   {
+    "question": "क्या सामान्य चेक-अप के लिए अपॉइंटमेंट ज़रूरी है?",
+    "answer": "अपॉइंटमेंट से आपका इंतज़ार कम होता है। 0771 6515000 पर कॉल करें या ऑनलाइन बुक करें। इमरजेंसी में बिना अपॉइंटमेंट देखा जाता है।"
+   },
+   {
+    "question": "क्या यहाँ डिलीवरी के तुरंत बाद शिशु रोग विशेषज्ञ बच्चे को देखते हैं?",
+    "answer": "अस्पताल में जन्मे हर नवजात की जाँच हमारी शिशु रोग टीम करती है। [TBC: प्रक्रिया की पुष्टि करें]"
+   }
+  ]
+ },
+ "pairing": [],
+ "wordCount": 587
+}

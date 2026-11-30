@@ -1,7 +1,8 @@
 <%- include('partials/header', { 
-    title: 'Thank You for Your Appointment Request | Neotia Bhagirathi Raipur',
-    description: 'Appointment request received at Neotia Bhagirathi Hospital.'
+    title: (typeof page !== 'undefined' && page && page.seoTitle) ? page.seoTitle : 'Thank You for Your Appointment Request | Neotia Bhagirathi Raipur',
+    description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Appointment request received at Neotia Bhagirathi Hospital.'
 }) %>
+<%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Appointment request received' }], ldOnly: true }) %>
 
 <section class="section-padding text-center" style="padding-top: 140px; padding-bottom: 90px; background: var(--grey-bg);">
     <div class="container">

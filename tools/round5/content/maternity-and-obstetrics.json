@@ -1,0 +1,334 @@
+{
+ "slug": "maternity-and-obstetrics",
+ "name": "Maternity & Obstetrics",
+ "group": "woman",
+ "order": 3,
+ "seoTitle": "Maternity Hospital & Pregnancy Care in Raipur | Neotia Bhagirathi Woman and Child Care Centre",
+ "seoDescription": "Pregnancy care, scans, high-risk pregnancy, normal and caesarean delivery, and newborn care in one hospital at Mandi Gate, Devendra Nagar, Raipur. Book on 0771 6515000.",
+ "seoDescriptionDraft": "Pregnancy care, scans, high-risk pregnancy, normal and caesarean delivery, and newborn care in one hospital at Mandi Gate, Devendra Nagar, Raipur. Book on 0771 6515000.",
+ "hero": {
+  "line": "Your khushkhabri deserves care that feels like good news.",
+  "support": "Obstetricians, labour-room nurses and newborn specialists — with you from the first visit to the first weeks at home."
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "heading": "Introduction",
+   "paras": [
+    "The moment a family hears khushkhabri, questions begin. Which scans, which tests, which foods, which hospital. Our maternity team answers them one visit at a time, in plain language, and plans the delivery with you rather than for you.",
+    "Mother and baby are cared for in the same building: obstetricians, anaesthetists, paediatricians and the NICU [TBC: level] work together, so if either of you needs extra care, it is close at hand."
+   ]
+  },
+  {
+   "kind": "services",
+   "heading": "What we look after",
+   "groups": [
+    {
+     "title": "Before and during pregnancy",
+     "items": [
+      {
+       "text": "Pre-pregnancy check-ups and advice",
+       "icon": "/upload/service-icons/about-icon-8.webp"
+      },
+      {
+       "text": "Regular antenatal check-ups with a planned visit schedule",
+       "icon": "/upload/service-icons/high-risk-service.webp"
+      },
+      {
+       "text": "Pregnancy scans, including dating and anomaly scans (we do not determine or disclose the sex of the baby)",
+       "icon": "/upload/service-icons/about-icon-10.webp"
+      },
+      {
+       "text": "Screening for diabetes in pregnancy, anaemia and high blood pressure",
+       "icon": "/upload/service-icons/about-icon-4.webp"
+      },
+      {
+       "text": "High-risk pregnancy care — for example high blood pressure, diabetes, twins, or a previous caesarean",
+       "icon": "/upload/service-icons/high-risk-service.webp"
+      },
+      {
+       "text": "Nutrition, exercise and birth-preparation sessions [TBC: format]",
+       "icon": "/upload/service-icons/Lamaze-Class.png"
+      }
+     ]
+    },
+    {
+     "title": "Delivery",
+     "items": [
+      {
+       "text": "Normal (vaginal) delivery",
+       "icon": "/upload/service-icons/nl-dl-service.webp"
+      },
+      {
+       "text": "Assisted delivery when needed",
+       "icon": "/upload/service-icons/Assisted-service.webp"
+      },
+      {
+       "text": "Caesarean delivery when it is medically necessary",
+       "icon": "/upload/service-icons/Cesarean-sevice.webp"
+      },
+      {
+       "text": "Labour pain relief, including epidural [TBC: 24x7 anaesthetist availability]",
+       "icon": "/upload/service-icons/about-icon-4.webp"
+      },
+      {
+       "text": "Birth companion — a family member of your choice with you in labour [TBC: policy]",
+       "icon": ""
+      }
+     ]
+    },
+    {
+     "title": "After delivery",
+     "items": [
+      {
+       "text": "Care for the mother after a normal or caesarean delivery",
+       "icon": "/upload/service-icons/Cesarean-sevice.webp"
+      },
+      {
+       "text": "Breastfeeding and lactation support",
+       "icon": "/upload/service-icons/lactation.png"
+      },
+      {
+       "text": "Newborn examination by our paediatric team, and NICU care if needed",
+       "icon": "/img/nicu.png"
+      },
+      {
+       "text": "Postnatal check-ups and family-planning advice",
+       "icon": "/upload/service-icons/about-icon-7.webp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "highlight",
+   "heading": "What will feel different",
+   "paras": [
+    "At every visit, someone will tell you where things stand and what happens next — not just hand you a report. The team that sees your first scan is the team that checks on you after delivery. And once your baby arrives, the same hospital's paediatricians take over from there, so you are not starting again with strangers in the most tired weeks of your life."
+   ]
+  },
+  {
+   "kind": "alert",
+   "heading": "When to come to hospital without waiting",
+   "lead": "Call us or come in straight away if you have:",
+   "items": [
+    "Bleeding from the vagina",
+    "Leaking of water",
+    "Your baby moving less than usual",
+    "Severe headache, blurred vision, or swelling of the face and hands",
+    "Fever, or pain while passing urine",
+    "Regular, painful contractions before 37 weeks"
+   ],
+   "tail": "Emergency: [TBC: number] · Hospital: 0771 6515000"
+  },
+  {
+   "kind": "faqs",
+   "heading": "Frequently asked questions"
+  },
+  {
+   "kind": "doctors",
+   "heading": "Our doctors",
+   "placeholder": "[Directory: Name · Qualification · Specialty · Registration No. · OPD days and timings]",
+   "note": ""
+  },
+  {
+   "kind": "book",
+   "heading": "Book a consultation",
+   "text": "Call 0771 6515000 · Book online [link] · Mandi Gate, Devendra Nagar, Raipur"
+  },
+  {
+   "kind": "footer",
+   "heading": "",
+   "text": "Sex determination of the foetus is not done at this hospital and is a punishable offence under the PC&PNDT Act, 1994. Information on this page is general and does not replace a consultation with a doctor."
+  }
+ ],
+ "faqs": [
+  {
+   "question": "When should I have my first pregnancy visit?",
+   "answer": "As soon as you know you are pregnant. The first visit includes a check-up, tests and a plan for the coming months."
+  },
+  {
+   "question": "How many check-ups will I need?",
+   "answer": "Your obstetrician will set a schedule for you. The World Health Organization recommends at least eight antenatal contacts during pregnancy; high-risk pregnancies may need more."
+  },
+  {
+   "question": "Can you tell us whether it is a boy or a girl?",
+   "answer": "No. Determining or disclosing the sex of the foetus is prohibited under the PC&PNDT Act and is not done at this hospital."
+  },
+  {
+   "question": "Will I have a normal delivery or a caesarean?",
+   "answer": "We support normal delivery wherever it is safe for mother and baby. A caesarean is advised only when your doctor finds it medically necessary, and the reason will be explained to you."
+  },
+  {
+   "question": "Can my husband or mother stay with me?",
+   "answer": "[TBC: birth companion and attendant policy.]"
+  }
+ ],
+ "hi": {
+  "name": "प्रसूति एवं गर्भावस्था देखभाल",
+  "title": "प्रसूति एवं गर्भावस्था देखभाल (Maternity & Obstetrics)",
+  "seoTitle": "रायपुर में मैटर्निटी हॉस्पिटल और गर्भावस्था की देखभाल | नेओटिया भागीरथी",
+  "seoDescription": "गर्भावस्था की जाँच, सोनोग्राफ़ी, हाई-रिस्क प्रेग्नेंसी, नॉर्मल और सिज़ेरियन डिलीवरी, और नवजात की देखभाल — एक ही अस्पताल में। मंडी गेट, देवेंद्र नगर, रायपुर। 0771 6515000",
+  "seoDescriptionDraft": "गर्भावस्था की जाँच, सोनोग्राफ़ी, हाई-रिस्क प्रेग्नेंसी, नॉर्मल और सिज़ेरियन डिलीवरी, और नवजात की देखभाल — एक ही अस्पताल में। मंडी गेट, देवेंद्र नगर, रायपुर। 0771 6515000",
+  "hero": {
+   "line": "ख़ुशख़बरी आपके घर आई है। अस्पताल में भी वैसा ही लगना चाहिए।",
+   "support": "पहली जाँच से लेकर घर लौटने के बाद के पहले हफ़्तों तक — डॉक्टर, लेबर रूम की नर्सें और बच्चों के डॉक्टर, सब आपके साथ।"
+  },
+  "sections": [
+   {
+    "kind": "intro",
+    "heading": "परिचय",
+    "paras": [
+     "जिस दिन घर में ख़ुशख़बरी आती है, उसी दिन से सवाल भी शुरू हो जाते हैं। कौन-सी जाँच कब होगी, क्या खाना है, कितना आराम करना है, डिलीवरी कहाँ होगी। घर में हर कोई कुछ न कुछ सलाह देता है। हमारी टीम इन सवालों का जवाब एक-एक विज़िट में, सीधी भाषा में देती है, और डिलीवरी की योजना आपके साथ बैठकर बनाती है।",
+     "माँ और बच्चे दोनों की देखभाल एक ही भवन में होती है। स्त्री रोग विशेषज्ञ, एनेस्थेटिस्ट, शिशु रोग विशेषज्ञ और NICU [TBC: लेवल] यहीं हैं — अगर किसी को अतिरिक्त देखभाल चाहिए, तो वह पास में ही है।"
+    ]
+   },
+   {
+    "kind": "services",
+    "heading": "हम किन बातों का ध्यान रखते हैं",
+    "groups": [
+     {
+      "title": "गर्भावस्था से पहले और दौरान",
+      "items": [
+       {
+        "text": "गर्भधारण से पहले की जाँच और सलाह",
+        "icon": "/upload/service-icons/about-icon-8.webp"
+       },
+       {
+        "text": "तय शेड्यूल के साथ नियमित एंटेनेटल चेक-अप",
+        "icon": "/upload/service-icons/high-risk-service.webp"
+       },
+       {
+        "text": "गर्भावस्था के स्कैन — डेटिंग और एनॉमली स्कैन सहित (यहाँ गर्भ में लिंग की जाँच या जानकारी नहीं दी जाती)",
+        "icon": "/upload/service-icons/about-icon-10.webp"
+       },
+       {
+        "text": "गर्भावस्था में डायबिटीज़, ख़ून की कमी और हाई ब्लड प्रेशर की जाँच",
+        "icon": "/upload/service-icons/about-icon-4.webp"
+       },
+       {
+        "text": "हाई-रिस्क प्रेग्नेंसी की देखभाल — जैसे बीपी, शुगर, जुड़वाँ बच्चे, या पहले हुआ सिज़ेरियन",
+        "icon": "/upload/service-icons/high-risk-service.webp"
+       },
+       {
+        "text": "खान-पान, व्यायाम और डिलीवरी की तैयारी पर बातचीत [TBC: फ़ॉर्मेट]",
+        "icon": "/upload/service-icons/Lamaze-Class.png"
+       }
+      ]
+     },
+     {
+      "title": "डिलीवरी",
+      "items": [
+       {
+        "text": "नॉर्मल डिलीवरी",
+        "icon": "/upload/service-icons/nl-dl-service.webp"
+       },
+       {
+        "text": "ज़रूरत होने पर असिस्टेड डिलीवरी",
+        "icon": "/upload/service-icons/Assisted-service.webp"
+       },
+       {
+        "text": "डॉक्टरी कारण होने पर सिज़ेरियन डिलीवरी",
+        "icon": "/upload/service-icons/Cesarean-sevice.webp"
+       },
+       {
+        "text": "प्रसव पीड़ा कम करने के विकल्प, एपिड्यूरल सहित [TBC: 24x7 एनेस्थेटिस्ट]",
+        "icon": "/upload/service-icons/about-icon-4.webp"
+       },
+       {
+        "text": "लेबर के दौरान परिवार की एक सदस्य आपके साथ [TBC: नीति]",
+        "icon": ""
+       }
+      ]
+     },
+     {
+      "title": "डिलीवरी के बाद",
+      "items": [
+       {
+        "text": "नॉर्मल या सिज़ेरियन के बाद माँ की देखभाल",
+        "icon": "/upload/service-icons/Cesarean-sevice.webp"
+       },
+       {
+        "text": "स्तनपान में मदद",
+        "icon": "/upload/service-icons/lactation.png"
+       },
+       {
+        "text": "शिशु रोग टीम द्वारा नवजात की जाँच, और ज़रूरत हो तो NICU",
+        "icon": "/img/nicu.png"
+       },
+       {
+        "text": "डिलीवरी के बाद की जाँच और परिवार नियोजन की सलाह",
+        "icon": "/upload/service-icons/about-icon-7.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "highlight",
+    "heading": "यहाँ क्या अलग लगेगा",
+    "paras": [
+     "हर विज़िट पर आपको बताया जाएगा कि अब तक क्या हुआ और आगे क्या होगा। जिस टीम ने पहला स्कैन देखा, वही डिलीवरी के बाद की जाँच भी करेगी। और बच्चे के आने के बाद उसकी देखभाल इसी अस्पताल के शिशु रोग विशेषज्ञ आगे बढ़ाएँगे।"
+    ]
+   },
+   {
+    "kind": "alert",
+    "heading": "इन हालात में इंतज़ार न करें",
+    "lead": "अगर इनमें से कुछ भी हो, तो तुरंत कॉल करें या अस्पताल आएँ:",
+    "items": [
+     "योनि से ख़ून आना",
+     "पानी रिसना",
+     "बच्चे की हलचल रोज़ से कम लगना",
+     "तेज़ सिरदर्द, धुंधला दिखना, या चेहरे और हाथों पर सूजन",
+     "बुखार, या पेशाब में जलन",
+     "37 हफ़्ते से पहले नियमित, दर्दनाक संकुचन (लेबर पेन)"
+    ],
+    "tail": "इमरजेंसी: [TBC: नंबर] · अस्पताल: 0771 6515000"
+   },
+   {
+    "kind": "faqs",
+    "heading": "अक्सर पूछे जाने वाले सवाल"
+   },
+   {
+    "kind": "doctors",
+    "heading": "हमारे डॉक्टर",
+    "placeholder": "[डायरेक्टरी: नाम · योग्यता · विशेषज्ञता · रजिस्ट्रेशन नंबर · OPD दिन और समय]",
+    "note": ""
+   },
+   {
+    "kind": "book",
+    "heading": "अपॉइंटमेंट लें",
+    "text": "कॉल करें 0771 6515000 · ऑनलाइन बुक करें [लिंक] · मंडी गेट, देवेंद्र नगर, रायपुर"
+   },
+   {
+    "kind": "footer",
+    "heading": "",
+    "text": "इस अस्पताल में भ्रूण के लिंग की जाँच नहीं की जाती। यह PC&PNDT अधिनियम, 1994 के तहत दंडनीय अपराध है। इस पेज की जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है।"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "पहली जाँच कब करवानी चाहिए?",
+    "answer": "जैसे ही पता चले कि आप गर्भवती हैं। पहली विज़िट में जाँच, टेस्ट और आने वाले महीनों की योजना बनती है।"
+   },
+   {
+    "question": "कितनी बार चेक-अप के लिए आना होगा?",
+    "answer": "आपकी डॉक्टर आपके लिए शेड्यूल तय करेंगी। विश्व स्वास्थ्य संगठन (WHO) गर्भावस्था में कम से कम आठ बार जाँच की सलाह देता है; हाई-रिस्क प्रेग्नेंसी में ज़्यादा बार आना पड़ सकता है।"
+   },
+   {
+    "question": "क्या आप बता सकते हैं कि लड़का है या लड़की?",
+    "answer": "नहीं। गर्भ में लिंग की जाँच या उसकी जानकारी देना PC&PNDT अधिनियम के तहत अपराध है, और यह इस अस्पताल में नहीं किया जाता।"
+   },
+   {
+    "question": "नॉर्मल होगी या ऑपरेशन से?",
+    "answer": "जहाँ माँ और बच्चे दोनों के लिए सुरक्षित हो, वहाँ हम नॉर्मल डिलीवरी का साथ देते हैं। सिज़ेरियन की सलाह तभी दी जाती है जब डॉक्टर इसे ज़रूरी समझें — और इसका कारण आपको साफ़-साफ़ बताया जाएगा।"
+   },
+   {
+    "question": "क्या पति या माँ साथ रह सकते हैं?",
+    "answer": "[TBC: बर्थ कम्पैनियन और अटेंडेंट की नीति]"
+   }
+  ]
+ },
+ "pairing": [],
+ "wordCount": 574
+}

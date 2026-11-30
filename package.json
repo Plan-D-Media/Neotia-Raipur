@@ -5,25 +5,33 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "npm run test:routes && npm run test:admin && npm run test:cms && npm run test:i18n && npm run test:booking && npm run test:leads",
+    "test": "npm run test:routes && npm run test:admin && npm run test:cms && npm run test:i18n && npm run test:booking && npm run test:leads && npm run test:search && npm run test:search:fuzzy && npm run test:seo && npm run test:tbc",
     "test:routes": "node tests/test_routes.js",
     "test:admin": "node tests/test_admin.js",
     "test:cms": "node tests/test_cms_pages.js",
     "test:i18n": "node tests/test_i18n.js",
     "test:booking": "node tests/test_booking_flow.js",
     "test:leads": "node tests/test_lead_flow.js",
-    "check:assets": "node tools/checks/verify_assets.js"
+    "check:assets": "node tools/checks/verify_assets.js",
+    "test:search": "node tests/test_search.js",
+    "test:search:fuzzy": "node tests/test_search_fuzzy.js",
+    "test:seo": "node tests/test_seo.js",
+    "test:tbc": "node tests/test_tbc.js",
+    "screenshots": "python tools/checks/screenshots.py"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
     "cookie-session": "^2.1.1",
     "dotenv": "^16.6.1",
+    "double-metaphone": "^1.0.5",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
-    "multer": "^2.4.0"
+    "multer": "^2.4.0",
+    "nodemailer": "^10.5.0"
   }
 }

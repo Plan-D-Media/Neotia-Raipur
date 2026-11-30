@@ -1,7 +1,8 @@
 <%- include('partials/header', { 
-    title: 'Hospital Blog & Health Insights | Neotia Bhagirathi Raipur',
-    description: 'Read the latest healthcare guides, paediatric articles, newborn care tips, and medical insights from our specialist doctors.'
+    title: (typeof page !== 'undefined' && page && page.seoTitle) ? page.seoTitle : 'Hospital Blog & Health Insights | Neotia Bhagirathi Raipur',
+    description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Read the latest healthcare guides, paediatric articles, newborn care tips, and medical insights from our specialist doctors.'
 }) %>
+<%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Health Articles' }], ldOnly: true }) %>
 
 <!-- Banner -->
 <section class="banner-sec position-relative" style="background: linear-gradient(135deg, var(--brand-blue-2) 0%, var(--brand-blue-2-tint-1) 100%); padding: 120px 0 60px; color: var(--white);">

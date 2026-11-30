@@ -1,14 +1,15 @@
 <%- include('partials/header', { 
-    title: 'Find a Doctor | Specialist Doctors & Surgeons | Neotia Bhagirathi Raipur',
-    description: 'Looking for top doctors in Raipur? Find expert Pediatricians, Gynecologists & more at Neotia Bhagirathi. View profiles & book',
+    title: (typeof page !== 'undefined' && page && page.seoTitle) ? page.seoTitle : 'Find a Doctor | Specialist Doctors & Surgeons | Neotia Bhagirathi Raipur',
+    description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Looking for top doctors in Raipur? Find expert Pediatricians, Gynecologists & more at Neotia Bhagirathi. View profiles & book',
     bodyClass: 'doctor-list-page'
 }) %>
+<%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Find a Doctor' }], ldOnly: true }) %>
 
 <link rel="stylesheet" href="/css/inner_style.css">
 
 <style>
 /* Transparent header sitting naturally over banner, matching live site */
-/* Full Screen Banner Section with New Bengali Female Doctor + Cute Girl */
+/* Full Screen Banner Section */
 #doctor-list-banner.banner-sec {
     background-color: var(--grey-bg);
     padding-top: 0 !important;
@@ -380,11 +381,11 @@
 <!-- Floating Request a CallBack Button -->
 <a href="javascript:void(0)" class="callback-btn open_modal_callback" data-bs-toggle="modal" data-bs-target="#requestcallback">Request a CallBack</a>
 
-<!-- Banner Section with New Bengali Female Doctor + Cute Girl -->
+<!-- Banner Section -->
 <section class="banner-sec" id="doctor-list-banner">
     <div class="banner-area">
-        <img src="/img/bengali_doctor_girl_banner_desk.png" alt="Find a doctor banner" class="img-fluid home-banner-img dask-view">
-        <img src="/img/bengali_doctor_girl_banner_mob.png" alt="Find a doctor banner" class="img-fluid home-banner-img mob-view">
+        <img src="/img/doctor_girl_banner_desk.png" alt="Find a doctor banner" class="img-fluid home-banner-img dask-view">
+        <img src="/img/doctor_girl_banner_mob.png" alt="Find a doctor banner" class="img-fluid home-banner-img mob-view">
         
         <div class="banner-overley">
             <div class="container">
@@ -394,9 +395,11 @@
                             <h1 class="fadeInUp animatable">Your Health, Your Choice</h1>
                             <p class="fadeInUp animatable">Find the right doctor near you.</p>
                             <div class="banner-main-form">
-                                <form class="banner-form" id="searchform" name="searchform" method="GET" action="/find-a-doctor">
-                                    <input type="text" id="searchInput" name="search_keyword" autocomplete="off" placeholder="Search For Doctor &amp; Specialties..." value="<%= typeof query !== 'undefined' && (query.search || query.search_keyword) ? (query.search || query.search_keyword) : '' %>">
+                                <form class="banner-form" id="searchform" name="searchform" method="GET" action="/find-a-doctor" role="search" data-site-search>
+                                    <label for="searchInput" class="visually-hidden">Search for a doctor or speciality</label>
+                                    <input type="search" id="searchInput" name="search_keyword" autocomplete="off" placeholder="Search For Doctor &amp; Specialties..." value="<%= typeof query !== 'undefined' && (query.search || query.search_keyword) ? (query.search || query.search_keyword) : '' %>" data-search-input aria-controls="suggestions">
                                     <input type="hidden" name="search_redir_doc" value="1">
+                                    <div class="search-suggestions" id="suggestions" data-search-suggestions></div>
                                     <button type="submit" class="srh-btn" aria-label="Search">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48">
                                             <g>
@@ -407,7 +410,6 @@
                                 </form>
                                 <!-- Trending Box -->
                                 <div class="trending-box" id="trendingBox">
-                                    <div class="tags" id="suggestions"></div>
                                     <div class="tags" id="initial_srch_div">
                                         <h4>Popular Specialties</h4>
                                         <div class="tag-details">
@@ -467,12 +469,9 @@
                                 <% if (doctor.regNo) { %>
                                     <p><%= doctor.regNo.startsWith('Reg') ? doctor.regNo : 'Reg. No. : ' + doctor.regNo %></p>
                                 <% } %>
-                                <% if (doctor.timing) { %>
-                                    <p><%= doctor.timing %></p>
-                                <% } %>
                                 <a href="/doctor/<%= doctor.slug %>" class="profile-link">View Profile</a>
                             </div>
-                            <a href="javascript:void(0)" class="book-app open_modal_enquiry" data-remote="/book-an-appointment-popup/<%= doctor.slug %>">Book Appointment</a>
+                            <a href="/book-an-appointment?doctor=<%= encodeURIComponent(doctor.slug) %>" class="book-app" aria-label="Quick Booking with <%= doctor.name %>">Quick Booking</a>
                         </div>
                     </div>
                     <% }); %>

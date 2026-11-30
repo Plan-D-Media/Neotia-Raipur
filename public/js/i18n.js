@@ -22,6 +22,193 @@
 
     // 2. Comprehensive Healthcare & Interface Dictionary
     const DICTIONARY = {
+        // Client feedback round 1
+        "Specialities": {
+            hi: "विशेषज्ञताएं",
+        },
+        "About Us": {
+            hi: "हमारे बारे में",
+        },
+        "Woman and Child Care Centre in Raipur": {
+            hi: "रायपुर में महिला एवं शिशु देखभाल केंद्र",
+        },
+        "Woman & Child Care": {
+            hi: "महिला एवं शिशु देखभाल",
+        },
+        "Your journey to motherhood and your child’s journey to a healthy future begin here.": {
+            hi: "मातृत्व की ओर आपकी यात्रा और आपके बच्चे के स्वस्थ भविष्य की यात्रा यहीं से शुरू होती है।",
+        },
+        "Your journey to motherhood and your child’s journey to a healthy future begin here. At Neotia Bhagirathi Woman and Child Care Centre, Raipur, we offer care for women and children, with treatment planned around the needs of every mother and child.": {
+            hi: "मातृत्व की ओर आपकी यात्रा और आपके बच्चे के स्वस्थ भविष्य की यात्रा यहीं से शुरू होती है। नियोटिया भागीरथी महिला एवं शिशु देखभाल केंद्र, रायपुर में हम महिलाओं और बच्चों की देखभाल करते हैं, और हर माँ और बच्चे की ज़रूरतों के अनुसार उपचार की योजना बनाते हैं।",
+        },
+        "From pregnancy and childbirth to your child’s growth and development, our doctors and care teams are here to listen, explain and support you at every stage.": {
+            hi: "गर्भावस्था और प्रसव से लेकर आपके बच्चे के विकास तक, हमारे डॉक्टर और देखभाल टीमें हर चरण में आपकी बात सुनने, समझाने और आपका साथ देने के लिए यहाँ हैं।",
+        },
+        "Care at": {
+            hi: "देखभाल:",
+        },
+        "Care for women and children": {
+            hi: "महिलाओं और बच्चों की देखभाल",
+        },
+        "Obstetrics, gynaecology and maternity services": {
+            hi: "प्रसूति, स्त्री रोग और मातृत्व सेवाएं",
+        },
+        "Paediatric and newborn care": {
+            hi: "बाल एवं नवजात देखभाल",
+        },
+        "Specialist paediatric services": {
+            hi: "बाल रोग विशेषज्ञ सेवाएं",
+        },
+        "Diagnostics and support services": {
+            hi: "जांच एवं सहायक सेवाएं",
+        },
+        "Warm, patient-centred care": {
+            hi: "स्नेहपूर्ण, रोगी-केंद्रित देखभाल",
+        },
+        "What’s New at Neotia Bhagirathi": {
+            hi: "नियोटिया भागीरथी में नया क्या है",
+        },
+        "The latest updates and health articles from Neotia Bhagirathi": {
+            hi: "नियोटिया भागीरथी से नवीनतम जानकारी और स्वास्थ्य लेख",
+        },
+        "Send us a message or request a callback and our team will get back to you.": {
+            hi: "हमें संदेश भेजें या कॉलबैक का अनुरोध करें, हमारी टीम आपसे संपर्क करेगी।",
+        },
+        "Our team is happy to help.": {
+            hi: "हमारी टीम आपकी मदद के लिए तत्पर है।",
+        },
+        "Emergency Line": {
+            hi: "आपातकालीन लाइन",
+        },
+        "please seek urgent medical help at the nearest emergency department.": {
+            hi: "कृपया निकटतम आपातकालीन विभाग में तुरंत चिकित्सा सहायता लें।",
+        },
+        "Your Care Experience": {
+            hi: "आपकी देखभाल का अनुभव",
+        },
+        "Care planned around children, mothers and their families.": {
+            hi: "बच्चों, माताओं और उनके परिवारों को ध्यान में रखकर बनाई गई देखभाल।",
+        },
+        "We understand that hospital visits can be daunting for children and stressful for parents. We plan each visit with this in mind.": {
+            hi: "हम समझते हैं कि अस्पताल आना बच्चों के लिए डरावना और माता-पिता के लिए तनावपूर्ण हो सकता है। हम हर मुलाकात की योजना इसी बात को ध्यान में रखकर बनाते हैं।",
+        },
+        "Neotia Bhagirathi Woman and Child Care Centre, Raipur, is part of Neotia Healthcare, from Ambuja Neotia.": {
+            hi: "नियोटिया भागीरथी महिला एवं शिशु देखभाल केंद्र, रायपुर, अंबुजा नियोटिया की नियोटिया हेल्थकेयर का हिस्सा है।",
+        },
+        "Our Vision": {
+            hi: "हमारा दृष्टिकोण",
+        },
+        "Our desire is to work towards offering best-in-class healthcare facilities across geographies and segments.": {
+            hi: "हमारी इच्छा है कि हम विभिन्न क्षेत्रों और वर्गों में सर्वोत्तम स्वास्थ्य सेवाएं उपलब्ध कराने की दिशा में काम करें।",
+        },
+        "Our Purpose": {
+            hi: "हमारा उद्देश्य",
+        },
+        "We took birth to honour the Neotia family name and to serve the larger community by restoring Hope, Health and Happiness.": {
+            hi: "हमारा जन्म नियोटिया परिवार के नाम का सम्मान करने और आशा, स्वास्थ्य एवं खुशी लौटाकर व्यापक समाज की सेवा करने के लिए हुआ।",
+        },
+        "Core Values": {
+            hi: "मूल मूल्य",
+        },
+        "CARE": {
+            hi: "देखभाल",
+        },
+        "Driven by warmth, thoughtfulness and attention to detail, making patients feel safe and looked after.": {
+            hi: "स्नेह, संवेदनशीलता और बारीकियों पर ध्यान से प्रेरित, ताकि मरीज़ सुरक्षित महसूस करें और उनकी अच्छी देखभाल हो।",
+        },
+        "COMPETENCE": {
+            hi: "दक्षता",
+        },
+        "Driven by responsible and capable actions, inspiring confidence and trust amongst our patients.": {
+            hi: "ज़िम्मेदार और सक्षम कार्यों से प्रेरित, जो हमारे मरीज़ों में आत्मविश्वास और भरोसा जगाते हैं।",
+        },
+        "Our Promise": {
+            hi: "हमारा वादा",
+        },
+        "Nurturing Hope, Health and Happiness.": {
+            hi: "आशा, स्वास्थ्य और खुशी का पोषण।",
+        },
+        "Neotia Healthcare family": {
+            hi: "नियोटिया हेल्थकेयर परिवार",
+        },
+        "Multispeciality Hospital": {
+            hi: "मल्टीस्पेशियलिटी अस्पताल",
+        },
+        "Woman and Child Care Centre": {
+            hi: "महिला एवं शिशु देखभाल केंद्र",
+        },
+        "OPD & Diagnostics Clinic": {
+            hi: "ओपीडी एवं डायग्नोस्टिक्स क्लिनिक",
+        },
+        "Nursing Training Institute": {
+            hi: "नर्सिंग प्रशिक्षण संस्थान",
+        },
+        "Support on your path to parenthood": {
+            hi: "माता-पिता बनने की राह पर आपका साथ",
+        },
+        "We listen, explain each step in plain words and plan your care around you.": {
+            hi: "हम आपकी बात सुनते हैं, हर चरण सरल शब्दों में समझाते हैं और आपकी देखभाल की योजना आपके अनुसार बनाते हैं।",
+        },
+        "Personalised care and clear guidance on your path to parenthood.": {
+            hi: "माता-पिता बनने की राह पर व्यक्तिगत देखभाल और स्पष्ट मार्गदर्शन।",
+        },
+        "How we support you": {
+            hi: "हम आपका साथ कैसे देते हैं",
+        },
+        "Fertility care can feel like a lot to take in. Our team explains your options and plans each step with you.": {
+            hi: "प्रजनन देखभाल के बारे में एक साथ बहुत कुछ समझना पड़ सकता है। हमारी टीम आपके विकल्प समझाती है और आपके साथ मिलकर हर कदम की योजना बनाती है।",
+        },
+        "Your care team": {
+            hi: "आपकी देखभाल टीम",
+        },
+        "Fertility specialists, reproductive endocrinologists, a genetic specialist, embryologists, nurses and counsellors.": {
+            hi: "प्रजनन विशेषज्ञ, रिप्रोडक्टिव एंडोक्रिनोलॉजिस्ट, आनुवंशिक विशेषज्ञ, एम्ब्रियोलॉजिस्ट, नर्स और परामर्शदाता।",
+        },
+        "Personalised treatment plans": {
+            hi: "व्यक्तिगत उपचार योजनाएं",
+        },
+        "Shaped around your medical history, lifestyle and emotional well-being.": {
+            hi: "आपके चिकित्सा इतिहास, जीवनशैली और भावनात्मक स्वास्थ्य के अनुसार तैयार।",
+        },
+        "Diagnostic services": {
+            hi: "जांच सेवाएं",
+        },
+        "Imaging and genetic testing to look for factors that may be affecting fertility.": {
+            hi: "प्रजनन क्षमता को प्रभावित करने वाले कारणों का पता लगाने के लिए इमेजिंग और आनुवंशिक जांच।",
+        },
+        "Clear communication": {
+            hi: "स्पष्ट संवाद",
+        },
+        "Treatment options and financial considerations explained at each step.": {
+            hi: "हर चरण पर उपचार के विकल्प और खर्च से जुड़ी बातें समझाई जाती हैं।",
+        },
+        "Counselling support": {
+            hi: "परामर्श सहायता",
+        },
+        "Psychological counselling for the emotional side of fertility care.": {
+            hi: "प्रजनन देखभाल के भावनात्मक पक्ष के लिए मनोवैज्ञानिक परामर्श।",
+        },
+        "To get started, book an appointment or request a callback.": {
+            hi: "शुरू करने के लिए अपॉइंटमेंट बुक करें या कॉलबैक का अनुरोध करें।",
+        },
+        "Testimonials": {
+            hi: "प्रशंसापत्र",
+        },
+        "Placeholder": {
+            hi: "नमूना",
+        },
+        "Patient name": {
+            hi: "मरीज़ का नाम",
+        },
+        "Patient testimonial — to be provided by the Neotia Bhagirathi team.": {
+            hi: "मरीज़ का प्रशंसापत्र — नियोटिया भागीरथी टीम द्वारा उपलब्ध कराया जाएगा।",
+        },
+        "For a medical emergency, seek urgent medical help straight away. For non-urgent concerns about your child, you can book an appointment with a paediatrician through our Book An Appointment page.": {
+            hi: "चिकित्सा आपात स्थिति में तुरंत चिकित्सा सहायता लें। बच्चे से जुड़ी गैर-आपातकालीन चिंताओं के लिए आप हमारे अपॉइंटमेंट बुक करें पेज से बाल रोग विशेषज्ञ के साथ अपॉइंटमेंट बुक कर सकते हैं।",
+        },
+        "You can book online through our Book An Appointment page, or choose Request a Callback and our team will call you.": {
+            hi: "आप हमारे अपॉइंटमेंट बुक करें पेज से ऑनलाइन बुक कर सकते हैं, या कॉलबैक का अनुरोध करें चुनें और हमारी टीम आपको कॉल करेगी।",
+        },
         // Navigation & Top Bar
         'Call Emergency': {
             hi: 'आपातकालीन कॉल',
@@ -37,9 +224,6 @@
         },
         'Book An Appointment': {
             hi: 'अपॉइंटमेंट बुक करें',
-        },
-        'Specialised Services': {
-            hi: 'विशेषज्ञ चिकित्सा सेवाएं',
         },
         // Raipur speciality list (sitemap order) and its group tabs
         'Obstetrics & Gynaecology': {
@@ -83,9 +267,6 @@
         },
         'Details for this speciality will be added soon.': {
             hi: 'इस विशेषज्ञता का विवरण जल्द ही जोड़ा जाएगा।',
-        },
-        'Find Doctor': {
-            hi: 'डॉक्टर खोजें',
         },
         'Find a Doctor': {
             hi: 'डॉक्टर खोजें',
@@ -181,12 +362,6 @@
         },
 
         // Homepage & Section Headings
-        'Eastern India’s Trusted Name in Child Care': {
-            hi: 'पूर्वी भारत में बाल एवं मातृ चिकित्सा का सबसे विश्वसनीय नाम',
-        },
-        'Leading Paediatric & Woman Super-Speciality Hospital in Kolkata': {
-            hi: 'कोलकाता में अग्रणी बाल एवं महिला सुपर-स्पेशियलिटी अस्पताल',
-        },
         'Paediatric Care': {
             hi: 'बाल चिकित्सा देखभाल',
         },
@@ -389,10 +564,334 @@
         },
         'Special Interests & Expertise': {
             hi: 'विशेषज्ञता एवं रुचि के क्षेत्र',
-        }
+        },
+        // Round 4: four speciality pages, doctor hero, cards
+        "Paediatric": { hi: "बाल रोग" },
+        "Gynaecology": { hi: "स्त्री रोग" },
+        "Maternity and Obstetrics": { hi: "मातृत्व एवं प्रसूति" },
+        "IVF and Reproductive Medicine": { hi: "आईवीएफ एवं प्रजनन चिकित्सा" },
+        "OPD timings": { hi: "ओपीडी समय" },
+        "Days": { hi: "दिन" },
+        "Timings": { hi: "समय" },
+        "OPD type": { hi: "ओपीडी प्रकार" },
+        "Book": { hi: "बुक करें" },
+        "Doctor timings and days may vary as per hospital policy.": { hi: "डॉक्टर का समय और दिन अस्पताल की नीति के अनुसार बदल सकते हैं।" },
+        "View Profile": { hi: "प्रोफ़ाइल देखें" },
+        "Quick Booking": { hi: "त्वरित बुकिंग" },
+        "Why Choose": { hi: "क्यों चुनें" },
+        "Frequently Asked Questions": { hi: "अक्सर पूछे जाने वाले प्रश्न" },
+        // Round 5: speciality pages from the client's Raipur draft (the content is the client's Hindi; these are the UI bits)
+        "To be confirmed": { hi: "पुष्टि होना बाकी" },
+        "Photo slot": { hi: "फ़ोटो के लिए जगह" },
+        "Legal note": { hi: "कानूनी सूचना" },
+        "Paediatrics & Neonatology": { hi: "शिशु एवं नवजात रोग विभाग" },
+        "Maternity & Obstetrics": { hi: "प्रसूति एवं गर्भावस्था देखभाल" },
+        "IVF & Reproductive Medicine": { hi: "IVF एवं प्रजनन चिकित्सा" },
+        // Site search (autocomplete + /search page)
+        "Did you mean": { hi: "क्या आपका मतलब था" },
+        "Doctors in": { hi: "इस विभाग के डॉक्टर:" },
+        "Show all": { hi: "सभी दिखाएं" },
+        "Showing results for": { hi: "इसके लिए परिणाम दिखाए जा रहे हैं:" },
+        "Search instead for": { hi: "इसके बजाय खोजें:" },
+        "See all results for": { hi: "सभी परिणाम देखें:" },
+        "No matches for": { hi: "कोई मेल नहीं मिला:" },
+        "Try a speciality, a doctor’s name or a word like pregnancy, vaccine or scan.": { hi: "कोई विशेषज्ञता, डॉक्टर का नाम या गर्भावस्था, टीका या स्कैन जैसा शब्द आज़माएं।" },
+        "Specialities": { hi: "विशेषज्ञताएं" },
+        "Doctors": { hi: "डॉक्टर" },
+        "Events": { hi: "कार्यक्रम" },
+        "Pages": { hi: "पेज" },
+        "Search results": { hi: "खोज परिणाम" },
+        "Search suggestions": { hi: "खोज सुझाव" },
+        "results": { hi: "परिणाम" },
+        "result": { hi: "परिणाम" },
+        "for": { hi: "के लिए" },
+        "or": { hi: "या" },
+        "matches": { hi: "मेल खाता है" },
+        "as the closest match for": { hi: "निकटतम मेल के रूप में:" },
+        "Showing": { hi: "दिखाया जा रहा है" },
+        "No results found": { hi: "कोई परिणाम नहीं मिला" },
+        "Browse all specialities": { hi: "सभी विशेषज्ञताएं देखें" },
+        "Try a doctor’s name, a speciality or a common word such as pregnancy, vaccine or scan.": { hi: "डॉक्टर का नाम, विशेषज्ञता या गर्भावस्था, टीका या स्कैन जैसा सामान्य शब्द आज़माएं।" },
+        "Search for a doctor or speciality": { hi: "डॉक्टर या विशेषज्ञता खोजें" },
+        // Round 3 (doctor profile, Rainbow Bridge / events slider)
+        "Quick Appointment": {
+            hi: "त्वरित अपॉइंटमेंट",
+        },
+        "Doctor Overview": {
+            hi: "डॉक्टर का परिचय",
+        },
+        "Other Specialists in this Department": {
+            hi: "इस विभाग के अन्य विशेषज्ञ",
+        },
+        "Registration": {
+            hi: "पंजीकरण",
+        },
+        "OPD Direct Line": {
+            hi: "ओपीडी सीधी लाइन",
+        },
+        "Education": {
+            hi: "शिक्षा",
+        },
+        "Key Skills & Expertise": {
+            hi: "प्रमुख कौशल और विशेषज्ञता",
+        },
+        "Procedural Skills": {
+            hi: "प्रक्रियात्मक कौशल",
+        },
+        "Memberships": {
+            hi: "सदस्यताएं",
+        },
+        "Professional Philosophy": {
+            hi: "पेशेवर दृष्टिकोण",
+        },
+        "Skills & Certifications": {
+            hi: "कौशल और प्रमाणपत्र",
+        },
+        "Areas of Clinical Expertise": {
+            hi: "नैदानिक विशेषज्ञता के क्षेत्र",
+        },
+        "Rainbow Bridge": {
+            hi: "रेनबो ब्रिज",
+        },
+        "Social Welfare Initiative": {
+            hi: "सामाजिक कल्याण पहल",
+        },
+        "Upcoming event – details to be provided": {
+            hi: "आगामी कार्यक्रम – विवरण दिया जाना है",
+        },
+        "Upcoming event": {
+            hi: "आगामी कार्यक्रम",
+        },
+        "Current event": {
+            hi: "वर्तमान कार्यक्रम",
+        },
+        // Round 3 (homepage care slider, restored speciality content layout)
+        "Care for Mothers, at Every Stage": {
+            hi: "माताओं की देखभाल, हर चरण में",
+        },
+        "Support through pregnancy, childbirth and beyond.": {
+            hi: "गर्भावस्था, प्रसव और उसके बाद भी सहयोग।",
+        },
+        "Explore Woman Care": {
+            hi: "महिला देखभाल देखें",
+        },
+        "Caring for Your Child’s Health": {
+            hi: "आपके बच्चे के स्वास्थ्य की देखभाल",
+        },
+        "Care for newborns, children and teenagers.": {
+            hi: "नवजातों, बच्चों और किशोरों की देखभाल।",
+        },
+        "Explore Child Care": {
+            hi: "शिशु देखभाल देखें",
+        },
+        "Mother Care": {
+            hi: "मातृ देखभाल",
+        },
+        "Advice / Case Studies": {
+            hi: "सलाह / केस स्टडी",
+        },
+        "Case Studies": {
+            hi: "केस स्टडी",
+        },
+        "We have dedicated clinic for": {
+            hi: "हमारे पास इनके लिए समर्पित क्लिनिक हैं",
+        },
+        "Our Specialised Services include:": {
+            hi: "हमारी विशेष सेवाओं में शामिल हैं:",
+        },
+        "Our Specialised Services Include:": {
+            hi: "हमारी विशेष सेवाओं में शामिल हैं:",
+        },
+        "Show section": {
+            hi: "अनुभाग दिखाएं",
+        },
+        // Round 2 (speciality template, booking form, doctor profile, homepage slider, events, search)
+        "Care for women at every stage of life: pregnancy and birth, routine check-ups and screening, fertility and the changes of midlife. Our gynaecologists and obstetricians listen first and plan care around you.": {
+            hi: "जीवन के हर चरण में महिलाओं की देखभाल: गर्भावस्था और प्रसव, नियमित जांच और स्क्रीनिंग, प्रजनन और मध्य आयु के बदलाव। हमारे स्त्री रोग और प्रसूति विशेषज्ञ पहले आपकी बात सुनते हैं और आपके अनुसार देखभाल की योजना बनाते हैं।",
+        },
+        "Care for children from birth to adolescence, from everyday illnesses to newborn and intensive care. Our paediatricians and paediatric specialists take time to listen to you and your child.": {
+            hi: "जन्म से किशोरावस्था तक बच्चों की देखभाल, रोज़मर्रा की बीमारियों से लेकर नवजात और गहन देखभाल तक। हमारे बाल रोग विशेषज्ञ आपकी और आपके बच्चे की बात सुनने के लिए समय निकालते हैं।",
+        },
+        "Infection control protocols for the NICU, operating theatres and wards, with regular cleaning and air handling.": {
+            hi: "NICU, ऑपरेशन थिएटर और वार्डों के लिए संक्रमण नियंत्रण प्रोटोकॉल, नियमित सफाई और वायु प्रबंधन के साथ।",
+        },
+        "Choose the speciality, find the doctor, book an appointment.": {
+            hi: "विशेषज्ञता चुनें, डॉक्टर खोजें, अपॉइंटमेंट बुक करें।",
+        },
+        "Booking with": {
+            hi: "बुकिंग:",
+        },
+        "You can change the doctor in step 2.": {
+            hi: "आप चरण 2 में डॉक्टर बदल सकते हैं।",
+        },
+        "Speciality pre-selected:": {
+            hi: "विशेषज्ञता पहले से चुनी गई:",
+        },
+        "You can change it in step 2.": {
+            hi: "आप इसे चरण 2 में बदल सकते हैं।",
+        },
+        "Health camps, awareness classes and community outreach from Neotia Bhagirathi, Raipur.": {
+            hi: "नियोटिया भागीरथी, रायपुर की ओर से स्वास्थ्य शिविर, जागरूकता कक्षाएं और सामुदायिक आउटरीच।",
+        },
+        "Explore Rainbow Bridge": {
+            hi: "रेनबो ब्रिज के बारे में जानें",
+        },
+        "Overview": {
+            hi: "परिचय",
+        },
+        "What we care for": {
+            hi: "हम किन बातों की देखभाल करते हैं",
+        },
+        "Your care journey": {
+            hi: "आपकी देखभाल की यात्रा",
+        },
+        "Our doctors": {
+            hi: "हमारे डॉक्टर",
+        },
+        "Experience our facility": {
+            hi: "हमारी सुविधा देखें",
+        },
+        "Ready to book?": {
+            hi: "बुक करने के लिए तैयार?",
+        },
+        "Choose a date online, or ask us to call you back.": {
+            hi: "ऑनलाइन तारीख चुनें, या हमें कॉलबैक के लिए कहें।",
+        },
+        "Quick Booking": {
+            hi: "त्वरित बुकिंग",
+        },
+        "Book an appointment": {
+            hi: "अपॉइंटमेंट बुक करें",
+        },
+        "Placeholder – content to be provided": {
+            hi: "प्लेसहोल्डर – सामग्री दी जानी है",
+        },
+        "Facility photos and video will appear here once the hospital shares them.": {
+            hi: "अस्पताल द्वारा साझा किए जाने पर यहां सुविधा की तस्वीरें और वीडियो दिखाई देंगे।",
+        },
+        "View all doctors": {
+            hi: "सभी डॉक्टर देखें",
+        },
+        "Home": {
+            hi: "होम",
+        },
+        "Events & Outreach": {
+            hi: "कार्यक्रम और आउटरीच",
+        },
+        "Find care by speciality": {
+            hi: "विशेषज्ञता के अनुसार देखभाल खोजें",
+        },
+        "Availability": {
+            hi: "उपलब्धता",
+        },
+        "Doctor timings and days may vary as per hospital policy.": {
+            hi: "अस्पताल की नीति के अनुसार डॉक्टर के समय और दिन बदल सकते हैं।",
+        },
+        "Languages": {
+            hi: "भाषाएं",
+        },
+        "Qualifications": {
+            hi: "योग्यताएं",
+        },
+        "Clinical expertise": {
+            hi: "नैदानिक विशेषज्ञता",
+        },
+        "Education and experience": {
+            hi: "शिक्षा और अनुभव",
+        },
+        "Education": {
+            hi: "शिक्षा",
+        },
+        "Awards & Accolades": {
+            hi: "पुरस्कार और सम्मान",
+        },
+        "Awards and accolades will appear here once the hospital shares them.": {
+            hi: "अस्पताल द्वारा साझा किए जाने पर यहां पुरस्कार और सम्मान दिखाई देंगे।",
+        },
+        "About the doctor": {
+            hi: "डॉक्टर के बारे में",
+        },
+        "Other doctors in this speciality": {
+            hi: "इस विशेषज्ञता के अन्य डॉक्टर",
+        },
+        "Awards": {
+            hi: "पुरस्कार",
+        },
+        "Upcoming events": {
+            hi: "आगामी कार्यक्रम",
+        },
+        "Past events": {
+            hi: "पिछले कार्यक्रम",
+        },
+        "There are no events announced at the moment. Please check back soon.": {
+            hi: "फिलहाल कोई कार्यक्रम घोषित नहीं है। कृपया जल्द ही दोबारा देखें।",
+        },
+        "Learn more": {
+            hi: "और जानें",
+        },
+        "Details to be confirmed": {
+            hi: "विवरण की पुष्टि की जानी है",
+        },
+        "Search results": {
+            hi: "खोज परिणाम",
+        },
+        "Search for a doctor or speciality": {
+            hi: "डॉक्टर या विशेषज्ञता खोजें",
+        },
+        "Did you mean": {
+            hi: "क्या आपका मतलब था",
+        },
+        "No results found.": {
+            hi: "कोई परिणाम नहीं मिला।",
+        },
+        "Try a doctor’s name, a speciality or a common word such as pregnancy, vaccine or scan.": {
+            hi: "किसी डॉक्टर का नाम, विशेषज्ञता या गर्भावस्था, टीका या स्कैन जैसा सामान्य शब्द आज़माएं।",
+        },
+        "Browse all specialities": {
+            hi: "सभी विशेषज्ञताएं देखें",
+        },
+        "Doctors": {
+            hi: "डॉक्टर",
+        },
+        "Previous slide": {
+            hi: "पिछली स्लाइड",
+        },
+        "Next slide": {
+            hi: "अगली स्लाइड",
+        },
+        "Pause": {
+            hi: "रोकें",
+        },
+        "Play": {
+            hi: "चलाएं",
+        },
+        "Hero image – woman receiving care – to be supplied by the hospital": {
+            hi: "हीरो छवि – देखभाल प्राप्त करती महिला – अस्पताल द्वारा दी जानी है",
+        },
+        "PCOS awareness class – details to be confirmed": {
+            hi: "PCOS जागरूकता कक्षा – विवरण की पुष्टि की जानी है",
+        },
+        "Children’s Day vaccination drive – details to be confirmed": {
+            hi: "बाल दिवस टीकाकरण अभियान – विवरण की पुष्टि की जानी है",
+        },
+        "Campaign": {
+            hi: "अभियान",
+        },
+        "Award title – to be provided": {
+            hi: "पुरस्कार का नाम – दिया जाना है",
+        },
+        "Book an Appointment": {
+            hi: "अपॉइंटमेंट बुक करें",
+        },
+        "Choose the speciality, pick a doctor and a date. Our team will call to confirm.": {
+            hi: "विशेषज्ञता चुनें, डॉक्टर और तारीख चुनें। हमारी टीम पुष्टि के लिए कॉल करेगी।",
+        },
     };
 
     // 3. State & Persistence Management
+    // Extra strings for this page (speciality FAQs: public/js/i18n-faqs.js)
+    Object.assign(DICTIONARY, window.NEOTIA_I18N_EXTRA || {});
+
     function getStoredLang() {
         // 1. Check URL param ?lang=XX
         const urlParams = new URLSearchParams(window.location.search);
@@ -611,6 +1110,8 @@
     }
 
     function triggerGoogleTranslateChange(targetLang) {
+        // The bridge script (about 200 KB) is loaded on demand, only once a language other than English is active
+        loadGoogleTranslateScript();
         const select = document.querySelector('.goog-te-combo');
         if (select) {
             select.value = targetLang;
@@ -625,7 +1126,7 @@
                     combo.value = targetLang;
                     combo.dispatchEvent(new Event('change'));
                     clearInterval(interval);
-                } else if (attempts > 20) {
+                } else if (attempts > 40) {
                     clearInterval(interval);
                 }
             }, 200);
@@ -786,9 +1287,10 @@
         resetUnsupportedLang();
         protectProperNouns();
         initLanguageSelectorEvents();
-        loadGoogleTranslateScript();
 
         const activeLang = getStoredLang();
+        // English pages never download the Google Translate bridge (Part I5); it loads when Hindi is chosen
+        if (activeLang !== 'en') loadGoogleTranslateScript();
         if (activeLang === 'hi') ensureHindiFont();
         document.documentElement.setAttribute('lang', activeLang);
         document.body.classList.add('lang-' + activeLang);

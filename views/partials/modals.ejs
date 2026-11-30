@@ -47,17 +47,10 @@
                   <% }); %>
                 </select>
               </div>
+              <%# Phase one shows no time slots (client minutes, 4 Nov): preferred date only %>
               <div class="col-md-6 mb-3">
                 <label class="form-label font-weight-bold" style="color: var(--grey-800); font-weight: 400;">Preferred Date <span class="text-danger">*</span></label>
-                <input type="date" name="appointment_date" class="form-control" required style="border-radius: 8px; padding: 10px 14px;">
-              </div>
-              <div class="col-md-6 mb-3">
-                <label class="form-label font-weight-bold" style="color: var(--grey-800); font-weight: 400;">Preferred Time Slot</label>
-                <select name="appointment_time" class="form-select" style="border-radius: 8px; padding: 10px 14px;">
-                  <option value="Morning (9:00 AM - 1:00 PM)">Morning (9:00 AM - 1:00 PM)</option>
-                  <option value="Afternoon (1:00 PM - 5:00 PM)">Afternoon (1:00 PM - 5:00 PM)</option>
-                  <option value="Evening (5:00 PM - 8:00 PM)">Evening (5:00 PM - 8:00 PM)</option>
-                </select>
+                <input type="date" name="appointment_date" class="form-control" required min="<%= new Date().toISOString().split('T')[0] %>" style="border-radius: 8px; padding: 10px 14px;">
               </div>
             </div>
             <div class="text-end mt-4">

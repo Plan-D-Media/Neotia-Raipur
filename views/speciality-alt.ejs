@@ -1,0 +1,165 @@
+<%#
+  Alternative speciality layout for the client to compare (Part D5). Obstetrics only: /obstetrics-gynaecology?layout=alt.
+  Same content and brand as views/speciality.ejs; differences:
+  - the hero is image + H1 + tagline only (no card), and the booking form is a compact horizontal bar directly
+    under the hero that stays in view (sticky under the header on desktop);
+  - Overview / What we care for / Care journey / FAQs sit in a tabbed area instead of stacked sections;
+  - doctors, facility media and the closing CTA are unchanged.
+  Described side by side in docs/speciality-layouts.md. Not linked anywhere.
+%>
+<%- include('partials/header', {
+    title: department.seoTitle || (department.name + ' in Raipur | Neotia Bhagirathi'),
+    description: department.seoDescription || department.metaDescription || '',
+    bodyClass: 'speciality-page speciality-page--alt'
+}) %>
+<script src="/js/i18n-content.js?v=1.0"></script>
+<%
+  const side = department.heroImageSide === 'left' ? 'left' : 'right';
+  const heroImg = department.heroImage || department.banner || '';
+  const hasImg = !!heroImg;
+  const overviewParas = String(department.overview || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  const careItems = (department.careFor || []).filter(i => i && i.name);
+  const steps = (typeof journey !== 'undefined' && Array.isArray(journey)) ? journey : [];
+  const faqs = (department.faqs || []).filter(f => f && f.question && f.answer);
+  const mediaItems = (department.media || []).filter(m => m && m.src);
+  const showMediaPlaceholder = !mediaItems.length && previewMode;
+  const docs = specialityDoctors || [];
+  const tabs = [
+      { id: 'overview', label: 'Overview', show: overviewParas.length },
+      { id: 'conditions', label: 'Conditions', show: careItems.length },
+      { id: 'journey', label: 'Care journey', show: steps.length },
+      { id: 'faqs', label: 'FAQs', show: faqs.length }
+  ].filter(t => t.show);
+%>
+
+<section class="sp-hero sp-hero--alt <%= hasImg ? 'sp-hero--image' : 'sp-hero--brand' %> sp-hero--img-<%= side %>" id="specialityHero">
+    <div class="sp-hero__device" aria-hidden="true"><%- include('partials/plus-mnemonic') %></div>
+    <div class="container">
+        <div class="sp-hero__grid">
+            <div class="sp-hero__content">
+                <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Specialities', url: '/specialities' }, { name: department.name }], light: !hasImg }) %>
+                <h1 class="sp-hero__title"><%= department.name %></h1>
+                <% if (department.tagline) { %><p class="sp-hero__tagline"><%= department.tagline %></p><% } %>
+            </div>
+            <% if (hasImg) { %>
+            <div class="sp-hero__visual" aria-hidden="true">
+                <img src="<%= heroImg %>" alt="" width="<%= department.heroImageWidth || 420 %>" height="<%= department.heroImageHeight || 480 %>" fetchpriority="high" decoding="async">
+            </div>
+            <% } %>
+        </div>
+    </div>
+</section>
+
+<%# Compact horizontal booking bar under the hero %>
+<div class="bk-bar">
+    <div class="container">
+        <%- include('partials/booking-form', { formVariant: 'bar', formHlink: '/' + department.slug + '?layout=alt', showEmail: false, formHeading: '' }) %>
+    </div>
+</div>
+
+<main id="main">
+<% if (department.content && department.content.sections) { %>
+<%- include('partials/speciality/content') %>
+<% } else { %>
+<section class="sp-section sp-section--white" aria-label="<%= department.name %> information">
+    <div class="container sp-narrow">
+        <div class="sp-tabs" data-sp-tabs>
+            <div class="sp-tabs__list" role="tablist" aria-label="<%= department.name %> sections">
+                <% tabs.forEach((t, i) => { %>
+                <button class="sp-tabs__tab" role="tab" id="tab-<%= t.id %>" aria-controls="panel-<%= t.id %>" aria-selected="<%= i === 0 ? 'true' : 'false' %>" tabindex="<%= i === 0 ? '0' : '-1' %>" type="button"><%= t.label %></button>
+                <% }); %>
+            </div>
+
+            <% if (overviewParas.length) { %>
+            <div class="sp-tabs__panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+                <h2 class="sp-h2">Overview</h2>
+                <div class="sp-overview"><% overviewParas.forEach(p => { %><p><%= p %></p><% }); %></div>
+            </div>
+            <% } %>
+            <% if (careItems.length) { %>
+            <div class="sp-tabs__panel" role="tabpanel" id="panel-conditions" aria-labelledby="tab-conditions" hidden>
+                <h2 class="sp-h2">What we care for</h2>
+                <ul class="care-grid care-grid--compact" role="list">
+                    <% careItems.forEach(item => { const pending = /to be confirmed/i.test(item.name); %>
+                    <li class="care-card<%= pending ? ' care-card--pending' : '' %>">
+                        <span class="care-card__icon" aria-hidden="true"><%- include('partials/plus-mnemonic') %></span>
+                        <div><h3 class="care-card__name"><%= item.name %></h3><% if (item.line) { %><p class="care-card__line"><%= item.line %></p><% } %></div>
+                    </li>
+                    <% }); %>
+                </ul>
+            </div>
+            <% } %>
+            <% if (steps.length) { %>
+            <div class="sp-tabs__panel" role="tabpanel" id="panel-journey" aria-labelledby="tab-journey" hidden>
+                <h2 class="sp-h2">Your care journey</h2>
+                <ol class="journey" role="list">
+                    <% steps.forEach(s => { %>
+                    <li class="journey__step">
+                        <span class="journey__icon" aria-hidden="true"><i class="fa-solid <%= s.icon || 'fa-circle-check' %>"></i></span>
+                        <h3 class="journey__title"><%= s.title %></h3>
+                        <p class="journey__text"><%= s.text %></p>
+                    </li>
+                    <% }); %>
+                </ol>
+            </div>
+            <% } %>
+            <% if (faqs.length) { %>
+            <div class="sp-tabs__panel speciality-faqs" role="tabpanel" id="panel-faqs" aria-labelledby="tab-faqs" hidden>
+                <h2 class="sp-h2" id="specialityFaqsTitle">Frequently Asked Questions</h2>
+                <div class="faq-accordion" data-faq-accordion>
+                    <% faqs.forEach((faq, i) => { %>
+                    <div class="faq-accordion-item">
+                        <h3 class="faq-accordion-heading">
+                            <button type="button" class="faq-accordion-button" id="faqButton<%= i %>" aria-expanded="false" aria-controls="faqPanel<%= i %>">
+                                <span><%= faq.question %></span><i class="fas fa-chevron-down" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-accordion-panel" id="faqPanel<%= i %>" role="region" aria-labelledby="faqButton<%= i %>" hidden><p><%= faq.answer %></p></div>
+                    </div>
+                    <% }); %>
+                </div>
+            </div>
+            <script type="application/ld+json"><%- ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }) %></script>
+            <script src="/js/i18n-faqs.js?v=1.1" defer></script>
+            <% } %>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<% if (docs.length) { %>
+<section class="sp-section sp-section--grey" id="doctors" aria-labelledby="doctorsTitle">
+    <div class="container">
+        <div class="sp-section__head"><h2 class="sp-h2" id="doctorsTitle">Our doctors</h2><a href="/find-a-doctor/<%= department.slug %>" class="sp-link">View all doctors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="dc-carousel owl-carousel" data-doctor-carousel aria-roledescription="carousel" aria-label="Doctors in <%= department.name %>">
+            <% docs.forEach(doc => { %><%- include('partials/doctor-card', { doc, quickDept: department }) %><% }); %>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<% if (mediaItems.length || showMediaPlaceholder) { %>
+<section class="sp-section sp-section--white" id="facility" aria-labelledby="facilityTitle">
+    <div class="container">
+        <h2 class="sp-h2 text-center" id="facilityTitle">Experience our facility</h2>
+        <% if (mediaItems.length) { %>
+        <div class="media-grid"><% mediaItems.forEach(m => { %><a class="media-tile<%= m.type === 'video' ? ' media-tile--video' : '' %>" href="<%= m.src %>" data-fancybox="facility"><img src="<%= m.thumb || m.src %>" alt="<%= m.caption || '' %>" width="640" height="400" loading="lazy"><% if (m.type === 'video') { %><span class="media-tile__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><% } %></a><% }); %></div>
+        <% } else { %>
+        <div class="placeholder-frame" role="note"><span class="placeholder-frame__flag">Placeholder – content to be provided</span><i class="fa-regular fa-images placeholder-frame__icon" aria-hidden="true"></i><p>Facility photos and video will appear here once the hospital shares them.</p></div>
+        <% } %>
+    </div>
+</section>
+<% } %>
+
+<section class="cta-band" aria-labelledby="ctaTitle">
+    <div class="cta-band__device" aria-hidden="true"><%- include('partials/plus-mnemonic') %></div>
+    <div class="container cta-band__inner">
+        <div><h2 class="cta-band__title" id="ctaTitle">Ready to book?</h2><p class="cta-band__text">Choose a date online, or ask us to call you back.</p></div>
+        <div class="cta-band__actions"><a href="#book_sectio" class="btn btn-brand-primary" data-booking-link>Book An Appointment</a><button type="button" class="btn btn-brand-secondary" data-callback-trigger>Request a Callback</button></div>
+    </div>
+</section>
+</main>
+
+<script type="application/ld+json"><%- ld({ '@context': 'https://schema.org', '@type': 'MedicalWebPage', name: department.name, url: (typeof origin !== 'undefined' ? origin : '') + '/' + department.slug, about: { '@type': 'MedicalSpecialty', name: department.name }, specialty: department.name, provider: { '@type': 'MedicalOrganization', name: siteInfo.hospitalName } }) %></script>
+<%- include('partials/modals') %>
+<%- include('partials/footer') %>

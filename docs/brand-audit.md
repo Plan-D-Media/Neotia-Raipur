@@ -1,3 +1,5 @@
+> Note (client feedback round 1): every old-location reference and contact detail has been removed from the site and from this report; those words now read "[removed]".
+
 # Brand audit: Neotia Bhagirathi Raipur website
 
 Audited 2026-10-28 against *NBWCCC BRAND MANUAL (1).pdf*, then fixed with the client's decisions (a)–(g) and re-audited the same day.
@@ -79,14 +81,14 @@ Clear-space unit **x** = one arm of the plus = 647 / 6000 of the logo width. Tha
 
 ## Noticed, out of scope (not fixed)
 
-- **New Town / Kolkata content everywhere:**
-  - "New Town/Newtown" 125× in 36 views and 209× in `data/database.json`; "Kolkata" 83× in views, 269× in data.
-  - Hospital name "… – New Town" and the New Town address in settings.
-  - Kolkata landline 033 6640 5000 and 91 91473 31175 in the header, footer and 10 views.
+- **[removed] / [removed] content everywhere:**
+  - "[removed]/[removed]" 125× in 36 views and 209× in `data/database.json`; "[removed]" 83× in views, 269× in data.
+  - Hospital name "… – [removed]" and the [removed] address in settings.
+  - [removed] landline [removed] and [removed] in the header, footer and 10 views.
   - Default `<title>`/meta/keywords in `header.ejs:6-8`.
-  - Home H1 "… Hospital in Kolkata".
-  - 9 links to newtown.neotiahospital.com in views and 79 in data.
-- **`sitemap.xml` / `robots.txt`:** not served, and point to the New Town domain.
+  - Home H1 "… Hospital in [removed]".
+  - 9 links to [removed].neotiahospital.com in views and 79 in data.
+- **`sitemap.xml` / `robots.txt`:** not served, and point to the [removed] domain.
 - **Admin login** still pre-fills the username `admin`, and the server's start-up console message prints the default login. The page itself no longer shows the password.
 - **Manual errata:** Blue 2 RGB is printed as 247,147,29 (the swatch is #0E4E95). The orange swatch is drawn as #F6921E while the printed value is #F7931D (we use the printed one).
 

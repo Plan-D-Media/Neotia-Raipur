@@ -2,6 +2,7 @@
     title: (typeof page !== 'undefined' && page && page.seoTitle) ? page.seoTitle : 'Contact Us | Location & Emergency Numbers | Neotia Bhagirathi Raipur',
     description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Get in touch with Neotia Bhagirathi Woman and Child Care Centre, Raipur. Emergency numbers, OPD enquiries, and address.'
 }) %>
+<%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Contact Us' }], ldOnly: true }) %>
 
 <!-- Banner -->
 <section class="banner-sec position-relative overflow-hidden" style="background: var(--grey-bg); padding: 60px 0 0; color: var(--brand-blue-2-tint-3);">
@@ -34,53 +35,72 @@
 <!-- Contact Cards Section -->
 <section class="section-padding" style="background: var(--grey-bg);">
     <div class="container">
-        <div class="row g-4 mb-5">
-            <div class="col-lg-4 col-md-6">
+        <%# Each card shows only when siteInfo holds its Raipur contact details (see /admin/settings) %>
+        <% const contactCards = [contact.emergency.length, contact.appointment || contact.opd, contact.email || contact.whatsapp].filter(Boolean).length; %>
+        <% if (contactCards) { const contactCol = 'col-lg-' + (12 / contactCards) + ' col-md-6'; %>
+        <div class="row g-4 mb-5 justify-content-center">
+            <% if (contact.emergency.length) { %>
+            <div class="<%= contactCol %>">
                 <div class="card h-100 border-0 shadow-sm p-4 text-center" style="border-radius: 16px; background: var(--white);">
                     <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px; border-radius: 50%; background: var(--grey-bg); color: var(--brand-orange); font-size: 24px;">
                         <i class="fas fa-ambulance"></i>
                     </div>
-                    <h5 style="color: var(--brand-blue-2-tint-3); font-weight: 700;">24x7 Emergency Line</h5>
-                    <p class="text-muted small mb-3">Paediatric Emergency &amp; Ambulance dispatch</p>
-                    <a href="tel:<%= siteInfo.emergencyNumbers[0].replace(/\s+/g, '') %>" class="btn btn-outline-primary fw-bold mb-2" style="border-radius: 20px;">
-                        <%= siteInfo.emergencyNumbers[0] %>
+                    <h5 style="color: var(--brand-blue-2-tint-3); font-weight: 700;">Emergency Line</h5>
+                    <a href="tel:<%= tel(contact.emergency[0]) %>" class="btn btn-outline-primary fw-bold mb-2" style="border-radius: 20px;">
+                        <%= contact.emergency[0] %>
                     </a>
-                    <a href="tel:<%= siteInfo.emergencyNumbers[1] %>" class="text-primary fw-bold d-block" style="text-decoration: none;">
-                        <%= siteInfo.emergencyNumbers[1] %>
+                    <% if (contact.emergency[1]) { %>
+                    <a href="tel:<%= tel(contact.emergency[1]) %>" class="text-primary fw-bold d-block" style="text-decoration: none;">
+                        <%= contact.emergency[1] %>
                     </a>
+                    <% } %>
                 </div>
             </div>
+            <% } %>
 
-            <div class="col-lg-4 col-md-6">
+            <% if (contact.appointment || contact.opd) { %>
+            <div class="<%= contactCol %>">
                 <div class="card h-100 border-0 shadow-sm p-4 text-center" style="border-radius: 16px; background: var(--white);">
                     <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px; border-radius: 50%; background: var(--grey-bg); color: var(--brand-blue-1); font-size: 24px;">
                         <i class="fas fa-calendar-alt"></i>
                     </div>
                     <h5 style="color: var(--brand-blue-2-tint-3); font-weight: 700;">OPD &amp; Appointments</h5>
                     <p class="text-muted small mb-3">Schedule specialist doctor consultations</p>
-                    <a href="tel:<%= siteInfo.appointmentNumber %>" class="btn btn-outline-primary fw-bold mb-2" style="border-radius: 20px;">
-                        <%= siteInfo.appointmentNumber %>
+                    <% if (contact.appointment) { %>
+                    <a href="tel:<%= tel(contact.appointment) %>" class="btn btn-outline-primary fw-bold mb-2" style="border-radius: 20px;">
+                        <%= contact.appointment %>
                     </a>
-                    <div class="small text-muted">OPD Desk: <a href="tel:<%= siteInfo.opdEnquiriesNumber %>" class="text-primary fw-bold"><%= siteInfo.opdEnquiriesNumber %></a></div>
+                    <% } %>
+                    <% if (contact.opd) { %>
+                    <div class="small text-muted">OPD Desk: <a href="tel:<%= tel(contact.opd) %>" class="text-primary fw-bold"><%= contact.opd %></a></div>
+                    <% } %>
                 </div>
             </div>
+            <% } %>
 
-            <div class="col-lg-4 col-md-6">
+            <% if (contact.email || contact.whatsapp) { %>
+            <div class="<%= contactCol %>">
                 <div class="card h-100 border-0 shadow-sm p-4 text-center" style="border-radius: 16px; background: var(--white);">
                     <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px; border-radius: 50%; background: var(--grey-bg); color: var(--brand-orange); font-size: 24px;">
                         <i class="fas fa-envelope-open-text"></i>
                     </div>
                     <h5 style="color: var(--brand-blue-2-tint-3); font-weight: 700;">Email &amp; Connect</h5>
                     <p class="text-muted small mb-3">Patient feedback &amp; general enquiries</p>
-                    <a href="mailto:<%= siteInfo.email %>" class="text-dark fw-bold d-block mb-2" style="text-decoration: none; word-break: break-all;">
-                        <%= siteInfo.email %>
+                    <% if (contact.email) { %>
+                    <a href="mailto:<%= contact.email %>" class="text-dark fw-bold d-block mb-2" style="text-decoration: none; word-break: break-all;">
+                        <%= contact.email %>
                     </a>
-                    <a href="https://api.whatsapp.com/send?phone=<%= siteInfo.whatsappNumber %>" class="text-success fw-bold small" target="_blank" rel="noopener">
-                        <i class="fab fa-whatsapp me-1"></i> WhatsApp: <%= siteInfo.whatsappNumber %>
+                    <% } %>
+                    <% if (contact.whatsapp) { %>
+                    <a href="https://api.whatsapp.com/send?phone=<%= contact.whatsapp %>" class="text-success fw-bold small" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp me-1"></i> WhatsApp: <%= contact.whatsapp %>
                     </a>
+                    <% } %>
                 </div>
             </div>
+            <% } %>
         </div>
+        <% } %>
 
         <!-- Form & Map Row -->
         <div class="row g-4 align-items-stretch">

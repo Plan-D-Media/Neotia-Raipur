@@ -1,0 +1,215 @@
+{
+ "slug": "neonatal-intensive-care",
+ "lead": "For every fragile heartbeat, we stand by with expert hands and endless care, because miracles deserve the best start.",
+ "sideImage": "/upload/fileManager/specialise_banner/NeonatalIntensiveCareUnit.png",
+ "sections": [
+  {
+   "heading": "",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "Our Neonatal Intensive Care Unit (NICU) provides the highest level of comprehensive care for newborns requiring immediate and intensive support. Staffed by expert neonatologists, neonatal nurses and a multidisciplinary team, we are equipped with cutting-edge technology to manage the most complex conditions in premature infants and full-term babies with critical illnesses."
+    },
+    {
+     "type": "p",
+     "html": "Our Specialised Services include:"
+    }
+   ]
+  },
+  {
+   "heading": "Advanced Respiratory and Life Support",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Mechanical Ventilation and High-Frequency Ventilation (HFV)",
+       "paras": [
+        "Providing precise, tailored breathing support for infants with immature lungs or severe respiratory distress (e.g., Respiratory Distress Syndrome - RDS).",
+        "<strong>Non-Invasive Ventilation:</strong>Utilising Continuous Positive Airway Pressure (CPAP) or Nasal Intermittent Positive Pressure Ventilation (NIPPV) to support breathing without an invasive tube."
+       ]
+      },
+      {
+       "title": "Inhaled Nitric Oxide (iNO) Therapy",
+       "paras": [
+        "Administering a gas that helps relax blood vessels in the lungs, used primarily to treat Persistent Pulmonary Hypertension of the Newborn (PPHN)."
+       ]
+      },
+      {
+       "title": "Extracorporeal Membrane Oxygenation (ECMO)",
+       "paras": [
+        "A life-saving technology that temporarily acts as the baby's heart and lungs, used for severe cardiac or respiratory failure that doesn't respond to conventional ventilation."
+       ]
+      },
+      {
+       "title": "Surfactant Administration",
+       "paras": [
+        "Targeted delivery of lung-coating substance to infants with RDS to help keep the tiny air sacs (alveoli) open."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Neuro-Critical and Developmental Care",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Therapeutic Hypothermia (Cooling Therapy)",
+       "paras": [
+        "Controlled cooling of a newborn's body temperature for 72 hours to reduce the risk of brain damage following a lack of oxygen at birth (Hypoxic-Ischaemic Encephalopathy - HIE)."
+       ]
+      },
+      {
+       "title": "Continuous EEG Monitoring",
+       "paras": [
+        "Monitoring the brain’s electrical activity to detect and treat subtle seizures in critically ill newborns."
+       ]
+      },
+      {
+       "title": "Neurodevelopmental Follow-Up Programme",
+       "paras": [
+        "Long-term assessment and intervention by developmental paediatricians, physiotherapists and occupational therapists for all NICU graduates, especially those born extremely prematurely."
+       ]
+      },
+      {
+       "title": "Kangaroo Care and Developmental Support",
+       "paras": [
+        "Encouraging skin-to-skin contact and a quiet, dark environment to promote bonding, temperature regulation and optimal brain development."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Medical and Surgical Care",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Neonatal Cardiology",
+       "paras": [
+        "Advanced monitoring, medication and, in collaboration with paediatric cardiology, interventions for congenital heart defects, including pre-operative and post-operative care."
+       ]
+      },
+      {
+       "title": "Neonatal Surgery Support",
+       "paras": [
+        "Immediate, integrated care for babies requiring surgery for congenital anomalies such as Oesophageal Atresia, Congenital Diaphragmatic Hernia (CDH), Gastroschisis and Necrotising Enterocolitis (NEC).",
+        "Post-operative intensive monitoring and pain management."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/upload/fileManager/specialise_banner/NeonatalIntensiveCareUnit.png",
+     "alt": "Neonatal Intensive Care Unit (NICU)"
+    },
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Nutrition and Growth Support",
+       "paras": [
+        "<strong>Total Parenteral Nutrition (TPN):</strong>Delivering all necessary nutrients directly into the bloodstream for infants who cannot tolerate gut feeding.",
+        "<strong>Human Milk Fortification:</strong>Specialised preparation of breast milk to meet the high caloric and protein needs of premature infants."
+       ]
+      },
+      {
+       "title": "Infection Management",
+       "paras": [
+        "Rapid diagnosis and targeted antibiotic therapy for Neonatal Sepsis and other infections."
+       ]
+      },
+      {
+       "title": "Jaundice and Phototherapy",
+       "paras": [
+        "Intensive monitoring and treatment for severe jaundice (hyperbilirubinemia), including specialised phototherapy and, when necessary, exchange transfusions."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Family-Centred Care",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Parental Education and Support",
+       "paras": [
+        "Providing continuous updates, training on infant care procedures (like tube feeding or monitoring) and emotional support to families navigating the critical care environment."
+       ]
+      },
+      {
+       "title": "Lactation and Breastfeeding Support",
+       "paras": [
+        "Dedicated lactation consultants to assist mothers in establishing and maintaining milk supply while their baby is in the NICU."
+       ]
+      },
+      {
+       "title": "Coordinated Discharge Planning",
+       "paras": [
+        "Seamless transition of care from the intensive setting to the home environment, including arranging necessary home equipment, follow-up appointments and community resources."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "We have dedicated clinic for",
+   "blocks": [
+    {
+     "type": "chips",
+     "items": [
+      "Neonatal Cardiology",
+      "Neonatal Surgery Support",
+      "Nutrition and Growth Support",
+      "Infection Management",
+      "Jaundice and Phototherapy"
+     ]
+    }
+   ]
+  }
+ ],
+ "mediaHeading": "Case Studies",
+ "media": [
+  {
+   "type": "video",
+   "src": "https://www.youtube.com/watch?v=2IhjPKjd4k8",
+   "thumb": "/upload/fileManager/thumbnail/sumantra_thumb2.jpg"
+  },
+  {
+   "type": "video",
+   "src": "https://www.youtube.com/watch?v=cqzBaVzwJM4",
+   "thumb": "/upload/fileManager/thumbnail/gorain_thumb3.jpg"
+  },
+  {
+   "type": "video",
+   "src": "https://www.youtube.com/watch?v=tIhQTCEjNLg",
+   "thumb": "/upload/fileManager/thumbnail/bikramjit_thumb1.png"
+  },
+  {
+   "type": "video",
+   "src": "https://www.youtube.com/watch?v=Wqca9wdXBto",
+   "thumb": "/upload/fileManager/thumbnail/bikramjit_thumb2.jpg"
+  },
+  {
+   "type": "video",
+   "src": "https://www.youtube.com/watch?v=COO0sWVBYeY",
+   "thumb": "/upload/fileManager/thumbnail/bikramjit_thumb3.jpg"
+  }
+ ],
+ "excluded": [
+  "videos removed in round 1: grJ22GlYCpI"
+ ]
+}

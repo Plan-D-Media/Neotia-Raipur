@@ -1,6 +1,6 @@
 <%- include('partials/header', { 
-    title: "Paediatric Orthopaedic Doctor in Kolkata | Neotia Bhagirathi",
-    description: "Neotia Bhagirathi provides best paediatric orthopaedic care in New Town, Kolkata including fractures, clubfoot, hip dysplasia, scoliosis & limb deformities.",
+    title: "Paediatric Orthopaedics | Neotia Bhagirathi",
+    description: "Neotia Bhagirathi provides paediatric orthopaedic care including fractures, clubfoot, hip dysplasia, scoliosis & limb deformities.",
     bodyClass: 'specalities'
 }) %>
 
@@ -169,7 +169,7 @@
             <div class="container">
                 <div class="row justify-content-center align-items-center">
                     <div class="col-md-5 col-lg-5">
-                        <h1 class="fadeInUp animatable">Paediatric Orthopaedic Care in New Town, Kolkata by Expert Specialists</h1>
+                        <h1 class="fadeInUp animatable">Paediatric Orthopaedic Care</h1>
                         <p class="fadeInUp animatable">From the first steps to endless runs, we ensure every move is strong, confident and pain-free.</p>
                         <a href="/book-an-appointment/paediatric-orthopaedics" class="book-app fadeInUp animatable">Book Appointment</a>
                     </div>
@@ -461,7 +461,7 @@ Skeletal Dysplasias and Syndromic Conditions</div>
                                     <span class="calendar-icon"><i class="fa-solid fa-calendar-days calendar-icon"></i></span>
                                 </div>
 
-                                <input type="hidden" name="hospital_center" class="form-control readonly-field" value="NBWCCC, New Town" readonly="">
+                                <input type="hidden" name="hospital_center" class="form-control readonly-field" value="<%= siteInfo.hospitalCentre %>" readonly="">
                             </div>
                         </div>
 
@@ -537,6 +537,8 @@ Skeletal Dysplasias and Syndromic Conditions</div>
         </div>
     </div>
 </div>
+
+<%- include('partials/speciality-extras') %>
 
 <%- include('partials/footer') %>
 

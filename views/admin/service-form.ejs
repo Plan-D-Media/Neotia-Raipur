@@ -35,6 +35,57 @@
                     <textarea name="overview" class="form-control" rows="6" placeholder="Detailed department overview and clinical capabilities..."><%= department.overview || '' %></textarea>
                 </div>
 
+                <%# FAQs and testimonials: rows are renumbered on submit so their order here is the order saved %>
+                <% const rowFaqs = department.faqs || []; const rowTestimonials = department.testimonials || []; %>
+                <div class="mb-4" data-rows="faqs">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label class="form-label font-weight-bold small mb-0">FAQs</label>
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-row-add><i class="fas fa-plus me-1"></i> Add FAQ</button>
+                    </div>
+                    <div data-row-list>
+                        <% rowFaqs.forEach(f => { %>
+                        <div class="border rounded p-3 mb-2" data-row>
+                            <input type="text" data-field="question" class="form-control mb-2" placeholder="Question" value="<%= f.question %>">
+                            <textarea data-field="answer" class="form-control mb-2" rows="2" placeholder="Answer"><%= f.answer %></textarea>
+                            <%- include('service-form-row-buttons') %>
+                        </div>
+                        <% }); %>
+                    </div>
+                    <template data-row-template>
+                        <div class="border rounded p-3 mb-2" data-row>
+                            <input type="text" data-field="question" class="form-control mb-2" placeholder="Question">
+                            <textarea data-field="answer" class="form-control mb-2" rows="2" placeholder="Answer"></textarea>
+                            <%- include('service-form-row-buttons') %>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="mb-4" data-rows="testimonials">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label class="form-label font-weight-bold small mb-0">Testimonials</label>
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-row-add><i class="fas fa-plus me-1"></i> Add testimonial</button>
+                    </div>
+                    <p class="small text-muted mb-2">Only real patient testimonials, with consent. Only those marked Approved appear on the site.</p>
+                    <div data-row-list>
+                        <% rowTestimonials.forEach(t => { %>
+                        <div class="border rounded p-3 mb-2" data-row>
+                            <input type="text" data-field="name" class="form-control mb-2" placeholder="Patient name" value="<%= t.name %>">
+                            <textarea data-field="text" class="form-control mb-2" rows="2" placeholder="Testimonial"><%= t.text %></textarea>
+                            <div class="form-check mb-2"><input type="checkbox" data-field="approved" value="1" class="form-check-input" <%= t.approved ? 'checked' : '' %>><label class="form-check-label small">Approved</label></div>
+                            <%- include('service-form-row-buttons') %>
+                        </div>
+                        <% }); %>
+                    </div>
+                    <template data-row-template>
+                        <div class="border rounded p-3 mb-2" data-row>
+                            <input type="text" data-field="name" class="form-control mb-2" placeholder="Patient name">
+                            <textarea data-field="text" class="form-control mb-2" rows="2" placeholder="Testimonial"></textarea>
+                            <div class="form-check mb-2"><input type="checkbox" data-field="approved" value="1" class="form-check-input"><label class="form-check-label small">Approved</label></div>
+                            <%- include('service-form-row-buttons') %>
+                        </div>
+                    </template>
+                </div>
+
                 <div class="d-flex justify-content-end gap-2">
                     <a href="/admin/services" class="btn btn-secondary">Cancel</a>
                     <button type="submit" class="btn btn-primary font-weight-bold px-4">
@@ -45,3 +96,31 @@
         </div>
     </div>
 </div>
+
+<script>
+document.querySelectorAll('[data-rows]').forEach(function (group) {
+    var list = group.querySelector('[data-row-list]');
+    group.querySelector('[data-row-add]').addEventListener('click', function () {
+        list.appendChild(group.querySelector('[data-row-template]').content.cloneNode(true));
+    });
+    list.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-row-action]');
+        if (!button) return;
+        var row = button.closest('[data-row]');
+        var action = button.getAttribute('data-row-action');
+        if (action === 'remove') row.remove();
+        if (action === 'up' && row.previousElementSibling) list.insertBefore(row, row.previousElementSibling);
+        if (action === 'down' && row.nextElementSibling) list.insertBefore(row.nextElementSibling, row);
+    });
+});
+document.querySelector('form[method="POST"]').addEventListener('submit', function () {
+    document.querySelectorAll('[data-rows]').forEach(function (group) {
+        var base = group.getAttribute('data-rows');
+        group.querySelectorAll('[data-row-list] [data-row]').forEach(function (row, i) {
+            row.querySelectorAll('[data-field]').forEach(function (field) {
+                field.name = base + '[' + i + '][' + field.getAttribute('data-field') + ']';
+            });
+        });
+    });
+});
+</script>

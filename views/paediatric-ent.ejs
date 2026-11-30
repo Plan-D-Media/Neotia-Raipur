@@ -1,6 +1,6 @@
 <%- include('partials/header', { 
-    title: "Best Pediatric ENT in New Town, Kolkata | Neotia Bhagirathi",
-    description: "Neotia Bhagirathi offers compassionate pediatric ENT care. Expert treatment for children’s ear, nose & throat health with advanced care in New Town, Kolkata.",
+    title: "Paediatric ENT | Neotia Bhagirathi",
+    description: "Neotia Bhagirathi offers compassionate paediatric ENT care for children’s ear, nose & throat health.",
     bodyClass: 'specalities'
 }) %>
 
@@ -169,7 +169,7 @@
             <div class="container">
                 <div class="row justify-content-center align-items-center">
                     <div class="col-md-5 col-lg-5">
-                        <h1 class="fadeInUp animatable">Expert Paediatric ENT in Kolkata | Gentle &amp; Advanced Care for Your Child</h1>
+                        <h1 class="fadeInUp animatable">Paediatric ENT | Gentle Care for Your Child</h1>
                         <p class="fadeInUp animatable">From minor infections to chronic conditions, our ENT experts offer precise diagnosis, personalised treatment and compassionate care.</p>
                         <a href="/book-an-appointment" class="book-app fadeInUp animatable">Book Appointment</a>
                     </div>
@@ -460,7 +460,7 @@ Intestinal Failure and Nutritional Support</div>
                                     <span class="calendar-icon"><i class="fa-solid fa-calendar-days calendar-icon"></i></span>
                                 </div>
 
-                                <input type="hidden" name="hospital_center" class="form-control readonly-field" value="NBWCCC, New Town" readonly="">
+                                <input type="hidden" name="hospital_center" class="form-control readonly-field" value="<%= siteInfo.hospitalCentre %>" readonly="">
                             </div>
                         </div>
 
@@ -498,6 +498,8 @@ Intestinal Failure and Nutritional Support</div>
         </div>
     </div>
 </div>
+
+<%- include('partials/speciality-extras') %>
 
 <%- include('partials/footer') %>
 

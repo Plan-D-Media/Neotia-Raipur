@@ -1,0 +1,200 @@
+{
+ "slug": "paediatrics",
+ "lead": "Dedicated paediatric medicine ensuring children feel safe, cared for and understood.",
+ "sideImage": "/upload/fileManager/specialise_banner/PaediatricMedicine.png",
+ "sections": [
+  {
+   "heading": "",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "At our Paediatric Medicine Department, we provide comprehensive, evidence-based care for infants, children, and adolescents across the full spectrum of general and complex medical conditions. With a dedicated team of paediatricians, nurses, and allied specialists, we offer accurate diagnosis, compassionate treatment, and coordinated follow-up, ensuring every child receives holistic care in a safe and supportive environment."
+    },
+    {
+     "type": "p",
+     "html": "Our Specialised Services Include:"
+    }
+   ]
+  },
+  {
+   "heading": "Diagnostic Work Up",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Comprehensive Clinical Evaluation",
+       "paras": [
+        "Detailed history-taking, physical examination, developmental assessment, and growth monitoring to identify acute illnesses or underlying chronic conditions."
+       ]
+      },
+      {
+       "title": "Laboratory Investigations",
+       "paras": [
+        "Complete blood counts, infection markers, metabolic panels, liver and renal function tests, allergy screening, and other targeted investigations based on clinical needs."
+       ]
+      },
+      {
+       "title": "Imaging and Radiological Assessment",
+       "paras": [
+        "Access to child-friendly diagnostic services, including X-rays, ultrasound, CT and MRI, enabling timely and accurate evaluation of medical concerns."
+       ]
+      },
+      {
+       "title": "Developmental and Nutritional Assessment",
+       "paras": [
+        "Evaluation of growth patterns, nutritional deficiencies, developmental milestones, and early warning signs of childhood disorders."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Interventional and Advanced Management",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Management of Acute Paediatric Illnesses",
+       "paras": [
+        "Immediate assessment and treatment of common and complex acute conditions including respiratory infections, gastroenteritis, dehydration, febrile illnesses, asthma exacerbations, and allergic reactions."
+       ]
+      },
+      {
+       "title": "Chronic Disease Management",
+       "paras": [
+        "Long-term care for conditions such as asthma, epilepsy (in liaison with neurology), allergies, anaemia, recurrent infections, and nutritional or gastrointestinal disorders."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/upload/fileManager/specialise_banner/PaediatricMedicine.png",
+     "alt": ""
+    },
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Immunisation Services",
+       "paras": [
+        "Comprehensive vaccinations as per national and international schedules, along with catch-up programmes, travel immunisations, and parental counselling."
+       ]
+      },
+      {
+       "title": "Neonatal and Infant Care",
+       "paras": [
+        "Specialised care for newborns and young infants, including feeding support, management of jaundice, newborn screening interpretation, and early developmental monitoring."
+       ]
+      },
+      {
+       "title": "Emergency Paediatric Care",
+       "paras": [
+        "Rapid stabilisation and treatment of critical conditions such as severe infections, respiratory distress, seizures, trauma, and acute allergic reactions."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Medical Management and Specialised Clinics",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Paediatric Allergy and Asthma Clinic",
+       "paras": [
+        "Diagnosis and management of asthma, allergic rhinitis, eczema, food allergies, and environmental allergies, with long-term treatment plans."
+       ]
+      },
+      {
+       "title": "Nutrition, Growth and Anaemia Clinic",
+       "paras": [
+        "Evaluation of failure to thrive, childhood obesity, anaemia, micronutrient deficiencies, and feeding difficulties, supported by paediatric dieticians."
+       ]
+      },
+      {
+       "title": "Infectious Diseases Clinic",
+       "paras": [
+        "Management of recurrent infections, prolonged fever, tropical infections, and post-infection complications, with guidance on prevention and immunity."
+       ]
+      },
+      {
+       "title": "Adolescent Medicine Clinic",
+       "paras": [
+        "Specialised care tailored for teenagers, focusing on growth concerns, menstrual issues, acne, mental health, stress, sleep disorders, and lifestyle counselling."
+       ]
+      },
+      {
+       "title": "Developmental and Behavioural Clinic",
+       "paras": [
+        "Assessment and support for developmental delays, behavioural challenges, school difficulties, learning issues, and early recognition of neurodevelopmental disorders."
+       ]
+      },
+      {
+       "title": "Gastroenterology and Hepatology Support",
+       "paras": [
+        "Evaluation of chronic abdominal pain, constipation, reflux, coeliac disease, liver disorders, and other gastrointestinal concerns."
+       ]
+      },
+      {
+       "title": "Immunology and Rheumatology Support",
+       "paras": [
+        "Care for children with autoimmune conditions, recurrent fevers, joint pains, and suspected immunodeficiency disorders."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Preventive Care, Follow-Up and Family Support",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "We believe in the power of preventive paediatrics. Our team provides:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Regular growth and health check-ups",
+      "Developmental milestone monitoring",
+      "Nutritional guidance",
+      "School readiness and behavioural support",
+      "Counselling for parents on sleep, feeding, behaviour, immunity, and safety"
+     ]
+    },
+    {
+     "type": "p",
+     "html": "We also offer structured follow-up programmes to ensure the child’s full recovery, optimal growth, and continued well-being, with smooth transition to speciality care whenever required."
+    }
+   ]
+  },
+  {
+   "heading": "We have dedicated clinic for",
+   "blocks": [
+    {
+     "type": "chips",
+     "items": [
+      "Inflammatory Bowel Disease (IBD)",
+      "Coeliac Disease and Food Allergies/Intolerances",
+      "Chronic Constipation and Soiling (Encopresis)",
+      "Liver Diseases (Hepatology)",
+      "Intestinal Failure and Nutritional Support"
+     ]
+    }
+   ]
+  }
+ ],
+ "mediaHeading": "",
+ "media": [],
+ "excluded": [
+  "hidden panel \"Nutrition and Dietetics\" (11 text segments)",
+  "hidden panel \"Endoscopy and Interventional Gastroenterology\" (0 text segments)"
+ ]
+}

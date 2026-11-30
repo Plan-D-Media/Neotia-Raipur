@@ -1,6 +1,6 @@
 <%- include('partials/header', { 
-    title: "Advanced Cardiac Cath Lab in Kolkata | Neotia Bhagirathi",
-    description: "Advanced Paediatric Cardiac Cath Lab in New Town, Kolkata. Expert minimally invasive heart care, ASD/VSD device closure & angiography for kids. Book now.",
+    title: "Cardiac Cath Lab | Neotia Bhagirathi",
+    description: "Paediatric Cardiac Cath Lab. Minimally invasive heart care, ASD/VSD device closure & angiography for children.",
     bodyClass: 'specalities'
 }) %>
 
@@ -169,8 +169,8 @@
             <div class="container">
                 <div class="row justify-content-center align-items-center">
                     <div class="col-md-5 col-lg-5">
-                        <h1 class="fadeInUp animatable">State-of-the-Art Cardiac Cath Lab in Kolkata | Expert Heart Care</h1>
-                        <p class="fadeInUp animatable">Neotia Bhagirathi offers state-of-the-art cardiac cath lab services in New Town, Kolkata. Precise diagnosis and treatment for heart conditions with expert care.</p>
+                        <h1 class="fadeInUp animatable">Cardiac Cath Lab</h1>
+                        <p class="fadeInUp animatable">Neotia Bhagirathi offers cardiac cath lab services for the diagnosis and treatment of heart conditions.</p>
                         <a href="/book-an-appointment" class="book-app fadeInUp animatable">Book Appointment</a>
                     </div>
                     <div class="col-md-6 col-lg-6">
@@ -377,7 +377,7 @@ Intestinal Failure and Nutritional Support</div>
                                     <span class="calendar-icon"><i class="fa-solid fa-calendar-days calendar-icon"></i></span>
                                 </div>
 
-                                <input type="hidden" name="hospital_center" class="form-control readonly-field" value="NBWCCC, New Town" readonly="">
+                                <input type="hidden" name="hospital_center" class="form-control readonly-field" value="<%= siteInfo.hospitalCentre %>" readonly="">
                             </div>
                         </div>
 
@@ -433,6 +433,8 @@ Intestinal Failure and Nutritional Support</div>
         </div>
     </div>
 </div>
+
+<%- include('partials/speciality-extras') %>
 
 <%- include('partials/footer') %>
 

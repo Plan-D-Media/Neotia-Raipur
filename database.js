@@ -112,7 +112,13 @@ class Database {
     return PREVIEW_MODE;
   }
 
+  // Bumped on every save; the search index (lib/search/index.js) rebuilds when it changes
+  getVersion() {
+    return this.version || 0;
+  }
+
   save() {
+    this.version = (this.version || 0) + 1;
     if (PREVIEW_MODE) return;
     const dir = path.dirname(DB_FILE);
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -128,8 +134,17 @@ class Database {
   // --- Doctors ---
   getDoctors(filter = {}) {
     let list = [...this.data.doctors];
+    // Round 4: hidden doctors (status "draft") never reach the public site; the admin passes includeHidden
+    if (!filter.includeHidden) list = list.filter(d => d.status !== 'draft');
+    if (filter.department) list = list.filter(d => Array.isArray(d.departments) && d.departments.includes(filter.department));
     if (filter.speciality) {
       const q = filter.speciality.toLowerCase().trim();
+      // a department name: its doctors are the ones mapped to it (doctors[].departments), when any are
+      const dept = this.data.departments.find(d => d.name.toLowerCase() === q || d.slug === q);
+      if (dept) {
+        const mapped = list.filter(d => Array.isArray(d.departments) && d.departments.includes(dept.slug));
+        if (mapped.length) return filter.search ? mapped.filter(d => d.name.toLowerCase().includes(filter.search.toLowerCase().trim()) || (d.speciality && d.speciality.toLowerCase().includes(filter.search.toLowerCase().trim()))) : mapped;
+      }
       // Generate keywords from department query (ignore common words like 'and', 'sciences', 'care', 'paediatric')
       const stopWords = ['and', '&', 'sciences', 'science', 'care', 'paediatric', 'department', 'in', 'unit'];
       const keywords = q.split(/[\s,&]+/).filter(w => w.length > 2 && !stopWords.includes(w));
@@ -221,8 +236,9 @@ class Database {
   }
 
   // --- Blogs ---
-  getBlogs() {
-    return this.data.blogs;
+  // Public lists leave out drafts; the admin passes includeDrafts
+  getBlogs({ includeDrafts = false } = {}) {
+    return includeDrafts ? this.data.blogs : this.data.blogs.filter(b => b.status !== 'draft');
   }
 
   getBlogBySlug(slug) {
@@ -366,6 +382,66 @@ class Database {
   // --- FAQs ---
   getFaqs() {
     return this.data.faqs;
+  }
+
+  // --- Campaigns (homepage hero slides + /events). Fields: title, subtitle, image, ctaText, ctaLink,
+  // startDate, endDate (YYYY-MM-DD, either may be blank), active (bool), location, description
+  getCampaigns() {
+    if (!Array.isArray(this.data.campaigns)) this.data.campaigns = [];
+    return this.data.campaigns;
+  }
+
+  getCampaignById(id) {
+    return this.getCampaigns().find(c => c.id == id);
+  }
+
+  saveCampaign(campaign) {
+    const list = this.getCampaigns();
+    const clean = {
+      title: String(campaign.title || '').trim(),
+      subtitle: String(campaign.subtitle || '').trim(),
+      description: String(campaign.description || '').trim(),
+      image: String(campaign.image || '').trim(),
+      ctaText: String(campaign.ctaText || '').trim(),
+      ctaLink: String(campaign.ctaLink || '').trim(),
+      startDate: String(campaign.startDate || '').trim(),
+      endDate: String(campaign.endDate || '').trim(),
+      location: String(campaign.location || '').trim(),
+      active: campaign.active === true || campaign.active === '1' || campaign.active === 'on' || campaign.active === 'true'
+    };
+    if (campaign.id) {
+      const idx = list.findIndex(c => c.id == campaign.id);
+      if (idx !== -1) {
+        list[idx] = { ...list[idx], ...clean, updatedAt: new Date().toISOString() };
+        this.save();
+        return list[idx];
+      }
+    }
+    const created = { id: list.length ? Math.max(...list.map(c => c.id)) + 1 : 1, ...clean, createdAt: new Date().toISOString() };
+    list.push(created);
+    this.save();
+    return created;
+  }
+
+  deleteCampaign(id) {
+    this.data.campaigns = this.getCampaigns().filter(c => c.id != id);
+    this.save();
+  }
+
+  // --- Default "Your care journey" steps for speciality pages (departments[].journey overrides)
+  getCareJourney() {
+    return Array.isArray(this.data.careJourney) && this.data.careJourney.length ? this.data.careJourney : [];
+  }
+
+  // --- Homepage care slider (Round 3). Fields: image, imageAlt, imageSide, label, heading, text, ctaText, ctaLink
+  getHomeSlides() {
+    return Array.isArray(this.data.homeSlides) ? this.data.homeSlides : [];
+  }
+
+  // --- Awards (homepage slider). Fields: title, issuer, year, image
+  getAwards() {
+    if (!Array.isArray(this.data.awards)) this.data.awards = [];
+    return this.data.awards;
   }
 
   // --- Page Management & CMS ---

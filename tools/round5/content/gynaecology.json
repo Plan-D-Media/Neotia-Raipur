@@ -1,0 +1,272 @@
+{
+ "slug": "gynaecology",
+ "name": "Gynaecology",
+ "group": "woman",
+ "order": 2,
+ "seoTitle": "Gynaecology in Raipur | Women's Health | Neotia Bhagirathi Woman and Child Care Centre",
+ "seoDescription": "Gynaecologists for periods, PCOS, fibroids, menopause, contraception and gynaecological surgery at Neotia Bhagirathi, Devendra Nagar, Raipur. Book on 0771 6515000.",
+ "seoDescriptionDraft": "Gynaecologists for periods, PCOS, fibroids, menopause, contraception and gynaecological surgery at Neotia Bhagirathi, Devendra Nagar, Raipur. Book on 0771 6515000.",
+ "hero": {
+  "line": "Care for every woman, at every age.",
+  "support": "From a teenager's first period question to care after menopause — gynaecologists who listen first."
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "heading": "Introduction",
+   "paras": [
+    "Many women put off a gynaecology visit because a problem feels private, or \"normal\", or not urgent enough. Our gynaecology team sees women of every age in a private, unhurried consultation. We explain the cause, the options and what each option involves, so that you decide with full information.",
+    "If you need surgery, the gynaecology, anaesthesia and nursing teams work in the same hospital, and your follow-up is with the doctor who treated you."
+   ]
+  },
+  {
+   "kind": "services",
+   "heading": "What we look after",
+   "groups": [
+    {
+     "title": "",
+     "items": [
+      {
+       "text": "Irregular, painful or heavy periods",
+       "icon": "/upload/service-icons/about-icon-3.webp"
+      },
+      {
+       "text": "PCOS / PCOD and hormonal problems",
+       "icon": "/upload/service-icons/ovarian-cyst.png"
+      },
+      {
+       "text": "Fibroids, ovarian cysts and endometriosis",
+       "icon": "/upload/service-icons/endometriosis.png"
+      },
+      {
+       "text": "White discharge, infections and pelvic pain",
+       "icon": "/upload/service-icons/about-icon-2.webp"
+      },
+      {
+       "text": "Adolescent gynaecology — a first consultation for girls and their parents",
+       "icon": "/upload/service-icons/about-icon-1.webp"
+      },
+      {
+       "text": "Contraception and family planning advice",
+       "icon": "/upload/service-icons/about-icon-7.webp"
+      },
+      {
+       "text": "Menopause care — hot flushes, sleep, bone health",
+       "icon": "/upload/service-icons/about-icon-5.webp"
+      },
+      {
+       "text": "Cervical cancer screening (Pap smear / HPV test) and HPV vaccination",
+       "icon": "/img/vaccination.png"
+      },
+      {
+       "text": "Initial evaluation for couples who are finding it difficult to conceive",
+       "icon": "/upload/service-icons/infertility.png"
+      },
+      {
+       "text": "Laparoscopic (keyhole) and hysteroscopic surgery [TBC: confirm availability and surgeons]",
+       "icon": "/upload/service-icons/laparoscopy.png"
+      },
+      {
+       "text": "Urinary leakage and pelvic floor problems [TBC]",
+       "icon": "/upload/service-icons/abdominal-surgery.png"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "highlight",
+   "heading": "What a visit here feels like",
+   "paras": [
+    "You will be seen in a closed room, not behind a curtain. You can bring your mother, your sister or no one at all. If a scan or a blood test is needed, it is done in the same building, often the same day [TBC], so you are not sent across the city with a slip of paper. And if you need surgery, the doctor who examined you will usually be the one who operates, and the one you see afterwards."
+   ]
+  },
+  {
+   "kind": "alert",
+   "heading": "When to see a gynaecologist",
+   "lead": "Book a consultation if you have:",
+   "items": [
+    "Periods that have become much heavier, longer or more painful than usual",
+    "Bleeding between periods, after intercourse, or after menopause",
+    "No period for three months or more, without pregnancy",
+    "Pelvic pain that keeps coming back",
+    "Difficulty conceiving after a year of trying (or six months, if you are over 35)"
+   ],
+   "tail": "Women aged 30 and above should have regular cervical screening, as advised by their doctor."
+  },
+  {
+   "kind": "faqs",
+   "heading": "Frequently asked questions"
+  },
+  {
+   "kind": "doctors",
+   "heading": "Our doctors",
+   "placeholder": "[Directory: Name · Qualification · Specialty · Registration No. · OPD days and timings]",
+   "note": ""
+  },
+  {
+   "kind": "book",
+   "heading": "Book a consultation",
+   "text": "Call 0771 6515000 · Book online [link] · Mandi Gate, Devendra Nagar, Raipur"
+  },
+  {
+   "kind": "footer",
+   "heading": "",
+   "text": "Information on this page is general and does not replace a consultation with a doctor. Treatment is decided by the treating doctor after examination."
+  }
+ ],
+ "faqs": [
+  {
+   "question": "Can an unmarried woman or a teenager see a gynaecologist?",
+   "answer": "Yes. Gynaecology is for every woman, whether or not she is married. Teenagers can come with a parent."
+  },
+  {
+   "question": "Will I always need an internal examination?",
+   "answer": "No. The doctor will explain whether an examination is needed and why, and will ask for your consent first."
+  },
+  {
+   "question": "Is laparoscopic surgery right for me?",
+   "answer": "It depends on your condition. Your surgeon will discuss whether keyhole surgery suits you, along with its benefits and risks."
+  },
+  {
+   "question": "Do you have female gynaecologists?",
+   "answer": "[TBC: confirm panel.]"
+  }
+ ],
+ "hi": {
+  "name": "स्त्री रोग विभाग",
+  "title": "स्त्री रोग विभाग (Gynaecology)",
+  "seoTitle": "रायपुर में स्त्री रोग विशेषज्ञ | महिला स्वास्थ्य | नेओटिया भागीरथी वुमन एंड चाइल्ड केयर सेंटर",
+  "seoDescription": "पीरियड्स की समस्या, PCOS, फाइब्रॉइड, मेनोपॉज़, गर्भनिरोध और स्त्री रोग सर्जरी — नेओटिया भागीरथी, देवेंद्र नगर, रायपुर। अपॉइंटमेंट: 0771 6515000",
+  "seoDescriptionDraft": "पीरियड्स की समस्या, PCOS, फाइब्रॉइड, मेनोपॉज़, गर्भनिरोध और स्त्री रोग सर्जरी — नेओटिया भागीरथी, देवेंद्र नगर, रायपुर। अपॉइंटमेंट: 0771 6515000",
+  "hero": {
+   "line": "हर उम्र में, हर महिला की देखभाल।",
+   "support": "किशोरी के पहले पीरियड के सवाल से लेकर मेनोपॉज़ के बाद की देखभाल तक — ऐसे डॉक्टर जो पहले आपकी बात सुनते हैं।"
+  },
+  "sections": [
+   {
+    "kind": "intro",
+    "heading": "परिचय",
+    "paras": [
+     "बहुत-सी महिलाएँ स्त्री रोग विशेषज्ञ के पास जाना टाल देती हैं, क्योंकि समस्या निजी लगती है, या \"आम बात\" लगती है, या उतनी ज़रूरी नहीं लगती। हमारी टीम हर उम्र की महिलाओं को निजी और बिना जल्दबाज़ी वाले परामर्श में देखती है। हम कारण, विकल्प और हर विकल्प में क्या शामिल है — यह सब समझाते हैं, ताकि आप पूरी जानकारी के साथ फ़ैसला लें।",
+     "अगर सर्जरी की ज़रूरत हो, तो स्त्री रोग, एनेस्थीसिया और नर्सिंग टीम एक ही अस्पताल में काम करती हैं, और फ़ॉलो-अप उसी डॉक्टर के साथ होता है जिन्होंने आपका इलाज किया।"
+    ]
+   },
+   {
+    "kind": "services",
+    "heading": "हम किन बातों का ध्यान रखते हैं",
+    "groups": [
+     {
+      "title": "",
+      "items": [
+       {
+        "text": "अनियमित, दर्दनाक या ज़्यादा ब्लीडिंग वाले पीरियड्स",
+        "icon": "/upload/service-icons/about-icon-3.webp"
+       },
+       {
+        "text": "PCOS / PCOD और हार्मोन से जुड़ी समस्याएँ",
+        "icon": "/upload/service-icons/ovarian-cyst.png"
+       },
+       {
+        "text": "फाइब्रॉइड, ओवेरियन सिस्ट और एंडोमेट्रियोसिस",
+        "icon": "/upload/service-icons/endometriosis.png"
+       },
+       {
+        "text": "सफ़ेद पानी, संक्रमण और पेडू में दर्द",
+        "icon": "/upload/service-icons/about-icon-2.webp"
+       },
+       {
+        "text": "किशोरियों की स्त्री रोग देखभाल — बेटियों और उनके माता-पिता के लिए पहला परामर्श",
+        "icon": "/upload/service-icons/about-icon-1.webp"
+       },
+       {
+        "text": "गर्भनिरोध और परिवार नियोजन सलाह",
+        "icon": "/upload/service-icons/about-icon-7.webp"
+       },
+       {
+        "text": "मेनोपॉज़ के दौरान देखभाल — हॉट फ़्लैशेज़, नींद, हड्डियों की सेहत",
+        "icon": "/upload/service-icons/about-icon-5.webp"
+       },
+       {
+        "text": "सर्वाइकल कैंसर स्क्रीनिंग (पैप स्मीयर / HPV टेस्ट) और HPV टीकाकरण",
+        "icon": "/img/vaccination.png"
+       },
+       {
+        "text": "गर्भधारण में कठिनाई वाले दंपतियों की शुरुआती जाँच",
+        "icon": "/upload/service-icons/infertility.png"
+       },
+       {
+        "text": "लेप्रोस्कोपिक (दूरबीन से) और हिस्टेरोस्कोपिक सर्जरी [TBC: सुविधा और सर्जन की पुष्टि]",
+        "icon": "/upload/service-icons/laparoscopy.png"
+       },
+       {
+        "text": "पेशाब रिसना और पेल्विक फ़्लोर की समस्याएँ [TBC]",
+        "icon": "/upload/service-icons/abdominal-surgery.png"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "highlight",
+    "heading": "यहाँ आना कैसा लगेगा",
+    "paras": [
+     "आपकी जाँच पर्दे के पीछे नहीं, बंद कमरे में होगी। साथ में माँ, बहन या किसी को भी लाना आपकी मर्ज़ी है। अगर स्कैन या ख़ून की जाँच चाहिए, तो वह इसी भवन में, अक्सर उसी दिन हो जाती है [TBC] — आपको पर्ची लेकर शहर के दूसरे कोने में नहीं जाना पड़ता। और अगर ऑपरेशन की ज़रूरत हो, तो आमतौर पर जिन डॉक्टर ने आपकी जाँच की, वही ऑपरेशन करेंगे और बाद में वही आपसे मिलेंगे।"
+    ]
+   },
+   {
+    "kind": "alert",
+    "heading": "कब स्त्री रोग विशेषज्ञ से मिलें",
+    "lead": "अपॉइंटमेंट लें, अगर —",
+    "items": [
+     "पीरियड्स पहले से बहुत ज़्यादा, लंबे या दर्दनाक हो गए हैं",
+     "दो पीरियड्स के बीच, संबंध के बाद, या मेनोपॉज़ के बाद ब्लीडिंग हो रही है",
+     "बिना गर्भावस्था के तीन महीने या ज़्यादा से पीरियड नहीं आया",
+     "पेडू में दर्द बार-बार होता है",
+     "एक साल की कोशिश के बाद भी गर्भधारण नहीं हो रहा (35 वर्ष से अधिक उम्र हो तो छह महीने बाद)"
+    ],
+    "tail": "30 वर्ष और उससे अधिक उम्र की महिलाओं को डॉक्टर की सलाह के अनुसार नियमित रूप से सर्वाइकल स्क्रीनिंग करवानी चाहिए।"
+   },
+   {
+    "kind": "faqs",
+    "heading": "अक्सर पूछे जाने वाले सवाल"
+   },
+   {
+    "kind": "doctors",
+    "heading": "हमारे डॉक्टर",
+    "placeholder": "[डायरेक्टरी: नाम · योग्यता · विशेषज्ञता · रजिस्ट्रेशन नंबर · OPD दिन और समय]",
+    "note": ""
+   },
+   {
+    "kind": "book",
+    "heading": "अपॉइंटमेंट लें",
+    "text": "कॉल करें 0771 6515000 · ऑनलाइन बुक करें [लिंक] · मंडी गेट, देवेंद्र नगर, रायपुर"
+   },
+   {
+    "kind": "footer",
+    "heading": "",
+    "text": "इस पेज की जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है। इलाज का निर्णय जाँच के बाद इलाज करने वाले डॉक्टर द्वारा लिया जाता है।"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "क्या अविवाहित महिला या किशोरी स्त्री रोग विशेषज्ञ से मिल सकती है?",
+    "answer": "हाँ। स्त्री रोग देखभाल हर महिला के लिए है, चाहे वह विवाहित हो या नहीं। किशोरियाँ माता-पिता के साथ आ सकती हैं।"
+   },
+   {
+    "question": "क्या हर बार अंदरूनी जाँच (इंटरनल एग्ज़ाम) ज़रूरी है?",
+    "answer": "नहीं। डॉक्टर बताएँगे कि जाँच की ज़रूरत है या नहीं और क्यों, और पहले आपकी सहमति लेंगे।"
+   },
+   {
+    "question": "क्या लेप्रोस्कोपिक सर्जरी मेरे लिए सही है?",
+    "answer": "यह आपकी स्थिति पर निर्भर करता है। आपके सर्जन बताएँगे कि यह आपके लिए उपयुक्त है या नहीं, और इसके फ़ायदे व जोखिम क्या हैं।"
+   },
+   {
+    "question": "क्या महिला स्त्री रोग विशेषज्ञ उपलब्ध हैं?",
+    "answer": "[TBC: पैनल की पुष्टि करें]"
+   }
+  ]
+ },
+ "pairing": [],
+ "wordCount": 475
+}

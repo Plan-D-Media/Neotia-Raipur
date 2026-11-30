@@ -1,5 +1,5 @@
 <%- include('partials/header', { 
-    title: 'Trusted Pediatric Urology Care in Kolkata| Neotia Bhagirathi',
+    title: 'Paediatric Urology | Neotia Bhagirathi',
     description: 'Specialised paediatric urology for hernia, VUR, phimosis & undescended testes. Compassionate care from newborns to adolescents at Neotia Hospital. Visit us.',
     bodyClass: 'specalities'
 }) %>
@@ -216,13 +216,13 @@
         <div class="container">
             <div class="row justify-content-center align-items-center">
                 <div class="col-md-5 col-lg-5">
-                    <h1 class="fadeInUp animatable">Paediatric Urology in New Town | Expert Child Urinary Care</h1>
+                    <h1 class="fadeInUp animatable">Paediatric Urology | Child Urinary Care</h1>
                     <p class="fadeInUp animatable">Compassionate urinary and genital care designed to comfort children and reassure families.</p>
                     <a href="#book_sectio" class="book-app fadeInUp animatable">Book Appointment</a>
                 </div>
                 <div class="col-md-6 col-lg-6">
                     <div class="banner-img">
-                        <img src="/upload/fileManager/banner/paediatric_urology_hero_banner.jpg" alt="Paediatric Urology in New Town" class="img-fluid">
+                        <img src="/upload/fileManager/banner/paediatric_urology_hero_banner.jpg" alt="Paediatric Urology" class="img-fluid">
                     </div>
                 </div>
             </div>
@@ -568,7 +568,7 @@
                                         <input type="date" class="form-control" placeholder="Date" min="<%= new Date().toISOString().split('T')[0] %>" name="preffered_date" id="preffered_date" required>
                                         <span class="calendar-icon"><i class="fa-solid fa-calendar-days"></i></span>
                                     </div>
-                                    <input type="hidden" name="hospital_center" class="form-control readonly-field" value="NBWCCC, New Town" readonly>
+                                    <input type="hidden" name="hospital_center" class="form-control readonly-field" value="<%= siteInfo.hospitalCentre %>" readonly>
                                 </div>
                             </div>
                             <div class="row mt-3">
@@ -651,6 +651,8 @@
         </div>
     </div>
 </div>
+
+<%- include('partials/speciality-extras') %>
 
 <%- include('partials/footer') %>
 
@@ -745,7 +747,7 @@ $(document).ready(function() {
                 department: document.getElementById('department').value,
                 consultant: document.getElementById('consultant').value,
                 preffered_date: document.getElementById('preffered_date').value,
-                hospital_center: 'NBWCCC, New Town'
+                hospital_center: '<%= siteInfo.hospitalCentre %>'
             };
 
             loading.style.display = 'block';
@@ -787,7 +789,7 @@ $(document).ready(function() {
         $.get(remoteUrl, function(data) {
             $('#modal-body').html(data);
         }).fail(function() {
-            $('#modal-body').html('<div class="p-4 text-center"><h5>Book Appointment with Dr. Poonam Guha Vaze</h5><p class="text-muted">Paediatric Urology & Surgery Specialist</p><p>Please call our hospital desk at <a href="tel:03366405000">033 6640 5000</a> or submit the appointment form on this page.</p></div>');
+            $('#modal-body').html('<div class="p-4 text-center"><h5>Book Appointment with Dr. Poonam Guha Vaze</h5><p class="text-muted">Paediatric Urology & Surgery Specialist</p><p><%- contact.emergency[0] ? 'Please call our hospital desk at <a href="tel:' + tel(contact.emergency[0]) + '">' + contact.emergency[0] + '</a> or submit' : 'Please submit' %> the appointment form on this page.</p></div>');
         });
     });
 
@@ -800,7 +802,7 @@ $(document).ready(function() {
         $.get(remoteUrl, function(data) {
             $('#modal-body2').html(data);
         }).fail(function() {
-            $('#modal-body2').html('<div class="p-3 text-center"><h5>Request a Callback</h5><p>Call our emergency desk at <a href="tel:9147331175">9147331175</a>.</p></div>');
+            $('#modal-body2').html('<div class="p-3 text-center"><h5>Request a Callback</h5><p><%- contact.emergency[1] ? 'Call our emergency desk at <a href="tel:' + tel(contact.emergency[1]) + '">' + contact.emergency[1] + '</a>.' : 'Please use the Request a Callback form on this page.' %></p></div>');
         });
     });
 });

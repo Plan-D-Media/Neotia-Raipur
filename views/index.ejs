@@ -1,50 +1,55 @@
-<%- include('partials/header', { 
-    title: (typeof page !== 'undefined' && page && page.seoTitle) ? page.seoTitle : 'Paediatric & Child Hospital in Raipur | Neotia Bhagirathi',
-    description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Looking for a pediatric or child hospital in Raipur? Neotia Bhagirathi provides expert pediatricians advanced child care & compassionate treatment in Raipur.',
+<%#
+  Homepage (Part G). Built around booking: hero slider (default brand slide with the H1, search and the two
+  buttons, plus any active campaign slides from campaigns[]), then Woman & Child Care, the speciality tabs,
+  Care at Neotia Bhagirathi, Our Doctors (Quick Booking on every card), contact numbers (only when set),
+  What's New, and Rainbow Bridge together with the Awards slider (awards[]; placeholder in preview mode).
+  Slider behaviour: public/js/round2.js (pause on hover/focus, no autoplay under prefers-reduced-motion).
+%>
+<%- include('partials/header', {
+    title: (typeof page !== 'undefined' && page && page.seoTitle) ? page.seoTitle : 'Woman and Child Care Centre in Raipur | Neotia Bhagirathi',
+    description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Neotia Bhagirathi Woman and Child Care Centre, Raipur: care for women and children, from pregnancy and childbirth to your child’s growth.',
     bodyClass: 'index-main',
     bodyId: 'home-page'
 }) %>
+<%
+  const heading = (typeof page !== 'undefined' && page && page.heading) ? page.heading : 'Woman and Child Care Centre in Raipur';
+  const lead = (typeof page !== 'undefined' && page && page.subheading) ? page.subheading : '';
+%>
 
-<!-- ========================================== -->
-<!-- 1. HERO BANNER SECTION WITH VIDEO           -->
-<!-- ========================================== -->
+<!-- 1. Hero: the background video with its overlay, the H1, the search bar and the two buttons (restored in Round 3) -->
 <section class="banner-sec" id="home-banner">
     <div class="banner-area">
-        <video autoplay="" muted="" loop="" playsinline="" poster="/img/home-banner.png" style="width: 100%; object-fit: cover;">
+        <div class="banner-video" aria-hidden="true"><video autoplay="" muted="" loop="" playsinline="" poster="/img/home-banner.png" style="width: 100%; object-fit: cover;" aria-hidden="true">
             <source src="/img/banner_video.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
+        </video></div>
         <div class="banner-overley">
             <div class="container">
                 <div class="row justify-content-center align-items-center">
                     <div class="col-lg-12">
                         <div class="home-banner-text">
-                            <h1 class="fadeInUp animatable" style="color: var(--white) !important;"><%= (typeof page !== 'undefined' && page && page.heading) ? page.heading : 'Eastern India’s Trusted Name in Child Care' %></h1>
+                            <h1 class="fadeInUp animatable" style="color: var(--white) !important;"><%= heading %></h1>
                             <div class="banner-main-form">
-                                <form class="banner-form" id="searchform" name="searchform" action="/find-a-doctor" method="GET">
-                                    <input type="text" id="searchInput" name="search" autocomplete="off" placeholder="Search For Doctor & Specialties...">
+                                <form class="banner-form" id="searchform" name="searchform" action="/search" method="GET" role="search" data-site-search>
+                                    <label for="searchInput" class="visually-hidden">Search for a doctor or speciality</label>
+                                    <input type="search" id="searchInput" name="q" autocomplete="off" placeholder="Search For Doctor & Specialties..." data-search-input aria-controls="suggestions">
+                                    <div class="search-suggestions" id="suggestions" data-search-suggestions></div>
                                     <button type="submit" class="srh-btn" aria-label="Search">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48" fill="#ffffff">
-                                            <path d="m40.9 39.485-7.813-7.812a14.878 14.878 0 0 0 3.72-9.865c0-4.007-1.56-7.774-4.393-10.607s-6.6-4.393-10.606-4.393S14.034 8.368 11.2 11.2s-4.393 6.6-4.393 10.607 1.56 7.773 4.393 10.606 6.6 4.394 10.607 4.394c3.67 0 7.13-1.323 9.865-3.721l7.812 7.812a.997.997 0 0 0 1.414 0 1 1 0 0 0 0-1.414zM12.614 31c-2.455-2.456-3.807-5.72-3.807-9.192s1.352-6.737 3.807-9.193c2.456-2.455 5.72-3.807 9.193-3.807S28.544 10.16 31 12.615c2.455 2.456 3.808 5.72 3.808 9.193S33.455 28.544 31 31c-2.456 2.455-5.72 3.808-9.192 3.808S15.07 33.455 12.615 31z"></path>
-                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48" fill="#ffffff" aria-hidden="true"><path d="m40.9 39.485-7.813-7.812a14.878 14.878 0 0 0 3.72-9.865c0-4.007-1.56-7.774-4.393-10.607s-6.6-4.393-10.606-4.393S14.034 8.368 11.2 11.2s-4.393 6.6-4.393 10.607 1.56 7.773 4.393 10.606 6.6 4.394 10.607 4.394c3.67 0 7.13-1.323 9.865-3.721l7.812 7.812a.997.997 0 0 0 1.414 0 1 1 0 0 0 0-1.414zM12.614 31c-2.455-2.456-3.807-5.72-3.807-9.192s1.352-6.737 3.807-9.193c2.456-2.455 5.72-3.807 9.193-3.807S28.544 10.16 31 12.615c2.455 2.456 3.808 5.72 3.808 9.193S33.455 28.544 31 31c-2.456 2.455-5.72 3.808-9.192 3.808S15.07 33.455 12.615 31z"></path></svg>
                                     </button>
                                 </form>
                                 <!-- Trending Suggestions Box -->
                                 <div class="trending-box" id="trendingBox">
-                                    <div class="tags" id="suggestions"></div>
                                     <div class="tags" id="initial_srch_div">
-                                        <h4>Specialties</h4>
+                                        <p class="trending-heading">Specialties</p>
                                         <div class="tag-details">
-                                            <% departments.slice(0, 10).forEach(dept => { %>
-                                                <span><a href="/<%= dept.slug %>"><%= dept.name %></a></span>
-                                            <% }); %>
+                                            <% departments.slice(0, 10).forEach(dept => { %><span><a href="/<%= dept.slug %>"><%= dept.name %></a></span><% }); %>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <p class="from-pera home_button">
-                                <a href="<%= (typeof page !== 'undefined' && page && page.ctaLink) ? page.ctaLink : '/book-an-appointment' %>"><%= (typeof page !== 'undefined' && page && page.ctaText) ? page.ctaText : 'Book Appointment' %></a>
-                                <a href="javascript:void(0)" class="home_call open_modal_callback" data-bs-toggle="modal" data-bs-target="#requestcallback">Request a Callback</a>
+                                <a href="<%= (typeof page !== 'undefined' && page && page.ctaLink) ? page.ctaLink : '/book-an-appointment' %>"><%= (typeof page !== 'undefined' && page && page.ctaText) ? page.ctaText : 'Book An Appointment' %></a>
+                                <a href="/contact" class="home_call" data-callback-trigger>Request a Callback</a>
                             </p>
                         </div>
                     </div>
@@ -54,443 +59,266 @@
     </div>
 </section>
 
-<!-- ========================================== -->
-<!-- 2. ABOUT US SECTION WITH PLAY VIDEO MODAL   -->
-<!-- ========================================== -->
+<!-- 1b. Care slider: Mother Care / Child Care (homeSlides[] in the data) -->
+<% const careSlides = (typeof homeSlides !== 'undefined' && Array.isArray(homeSlides)) ? homeSlides.filter(s => s && s.heading) : []; %>
+<% if (careSlides.length) { %>
+<section class="care-slider" id="care-slider" data-care-slider role="region" aria-roledescription="carousel" aria-label="Woman and child care">
+    <div class="care-slider__track">
+        <% careSlides.forEach((s, i) => { const side = s.imageSide === 'left' ? 'left' : 'right'; const contain = /\.png$/i.test(s.image || ''); const webp = typeof webpFor === 'function' ? webpFor(s.image) : ''; %>
+        <article class="care-slide care-slide--img-<%= side %><%= contain ? ' care-slide--contain' : '' %><%= i === 0 ? ' is-active' : '' %>" role="group" aria-roledescription="slide" aria-label="<%= i + 1 %> of <%= careSlides.length %>"<%= i === 0 ? '' : ' aria-hidden="true" inert' %>>
+            <div class="care-slide__media">
+                <% if (contain) { %><%- include('partials/plus-mnemonic') %><% } %>
+                <% if (s.image) { %>
+                <picture>
+                    <% if (webp) { %><source type="image/webp" srcset="<%= webp %>"><% } %>
+                    <img src="<%= s.image %>" alt="<%= s.imageAlt || '' %>" width="<%= s.imageWidth || (contain ? 446 : 1920) %>" height="<%= s.imageHeight || (contain ? 440 : 1080) %>" loading="<%= i === 0 ? 'eager' : 'lazy' %>" decoding="async">
+                </picture>
+                <% } %>
+            </div>
+            <div class="care-slide__body">
+                <% if (s.label) { %><p class="hero__eyebrow"><%= s.label %></p><% } %>
+                <h2 class="care-slide__heading"><%= s.heading %></h2>
+                <% if (s.text) { %><p class="care-slide__text"><%= s.text %></p><% } %>
+                <% if (s.ctaText && s.ctaLink) { %><p class="mb-0"><a href="<%= s.ctaLink %>" class="btn btn-brand-primary btn-lg"><%= s.ctaText %></a></p><% } %>
+            </div>
+        </article>
+        <% }); %>
+    </div>
+    <% if (careSlides.length > 1) { %>
+    <div class="care-slider__controls">
+        <button type="button" class="hero__arrow" data-slider-prev aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <div class="hero__dots" role="tablist" aria-label="Choose slide">
+            <% careSlides.forEach((s, i) => { %><button type="button" class="hero__dot" role="tab" aria-selected="<%= i === 0 ? 'true' : 'false' %>" tabindex="<%= i === 0 ? '0' : '-1' %>" aria-label="Go to slide <%= i + 1 %>: <%= s.heading %>" data-slider-dot="<%= i %>"><span></span></button><% }); %>
+        </div>
+        <button type="button" class="hero__arrow" data-slider-next aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        <button type="button" class="hero__pause" data-slider-pause aria-pressed="false" aria-label="Pause"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
+        <span class="visually-hidden" aria-live="polite" data-slider-live></span>
+    </div>
+    <% } %>
+</section>
+<% } %>
+
+<!-- 2. Woman & Child Care -->
 <section class="about-sec section-padding">
     <div class="container">
-        <div class="row align-items-center">
+        <div class="row align-items-center g-4">
             <div class="col-lg-6">
                 <div class="about-content">
-                    <h2 class="section-heading mb-3 fadeInUp animatable">
-                        <% if (typeof page !== 'undefined' && page && page.subheading) { %>
-                            <%= page.subheading %>
-                        <% } else { %>
-                            East India's Trusted <br>
-                            Destination for Woman <br>
-                            <span>&amp; Child Care</span>
-                        <% } %>
+                    <h2 class="section-heading fadeInUp animatable">
+                        <% if (typeof page !== 'undefined' && page && page.subheading) { %><%= page.subheading %><% } else { %>Woman <span>&amp; Child Care</span><% } %>
                     </h2>
                     <div class="about-text-content">
                         <% if (typeof page !== 'undefined' && page && page.content) { %>
-                            <% page.content.split('\n').map(p => p.trim()).filter(Boolean).forEach(para => { %>
-                                <p class="fadeInUp animatable mb-3"><%= para %></p>
-                            <% }); %>
+                            <% page.content.split('\n').map(p => p.trim()).filter(Boolean).forEach(para => { %><p class="fadeInUp animatable mb-3"><%= para %></p><% }); %>
                         <% } else { %>
-                            <p class="fadeInUp animatable">
-                                Your journey to safe motherhood and a healthy childhood starts here. We offer advanced maternity services, specialised paediatric care and a wide range of treatments tailored to children’s unique needs. Our expert teams provide personalised support, underpinned by the latest medical technology and evidence-based practices.
-                            </p>
-                            <p class="fadeInUp animatable">
-                                Proudly recognised as the Best Child Specialist Hospital in East India, we are dedicated to delivering clinical excellence with empathy, ensuring the best possible outcomes for both mothers and children.
-                            </p>
+                            <p class="fadeInUp animatable">Your journey to motherhood and your child’s journey to a healthy future begin here.</p>
                         <% } %>
                     </div>
                 </div>
             </div>
             <div class="col-lg-6">
                 <div class="about-img fadeInUp animatable position-relative">
-                    <img src="<%= (typeof page !== 'undefined' && page && page.heroImage) ? page.heroImage : '/img/about-img.png' %>" alt="<%= (typeof page !== 'undefined' && page && page.altText) ? page.altText : 'East India\'s Trusted Destination for Woman & Child Care' %>" class="img-fluid" onerror="this.src='/img/landing.webp'">
-                    <a class="play-btn" data-fancybox="about-video" href="https://youtu.be/VAnJaaz0EaI?si=diXF7PHw3Tpizw_E" aria-label="Play Hospital Introduction Video"></a>
+                    <img src="<%= (typeof page !== 'undefined' && page && page.heroImage) ? page.heroImage : '/img/about-img.png' %>" alt="<%= (typeof page !== 'undefined' && page && page.altText) ? page.altText : 'Children playing with balloons at Neotia Bhagirathi' %>" class="img-fluid" width="640" height="420" loading="lazy" decoding="async" onerror="this.src='/img/landing.webp'">
+                    <a class="play-btn" data-fancybox="about-video" href="https://youtu.be/VAnJaaz0EaI?si=diXF7PHw3Tpizw_E" aria-label="Play hospital introduction video"></a>
                 </div>
             </div>
         </div>
     </div>
-    <img src="/img/big-plus.png" alt="big plus" class="abs-1">
-    <img src="/img/opacity-plus.png" alt="opacity plus" class="abs-2">
+    <img src="/img/big-plus.png" alt="" class="abs-1" width="120" height="156" loading="lazy" aria-hidden="true">
+    <img src="/img/opacity-plus.png" alt="" class="abs-2" width="90" height="117" loading="lazy" aria-hidden="true">
 </section>
 
-<!-- ========================================== -->
-<!-- 3. PAEDIATRIC & WOMAN CARE TABS SECTION    -->
-<!-- ========================================== -->
+<!-- 3. Speciality tabs -->
 <section class="about-tab-section p-bottom position-relative">
     <%- include('partials/speciality-tabs', { animClass: 'animatable' }) %>
-    <img src="/img/testi-bg.png" alt="" class="img-testi img-fluid">
+    <img src="/img/testi-bg.png" alt="" class="img-testi img-fluid" loading="lazy" aria-hidden="true">
 </section>
 
-<!-- ========================================== -->
-<!-- 4. WHY CHOOSE NEOTIA HOSPITALS NEW TOWN    -->
-<!-- ========================================== -->
+<!-- 4. Care at Neotia Bhagirathi -->
 <section class="why-choose section-padding">
     <div class="container">
-        <div class="row">
-            <div class="col-lg-12 text-center mb-5">
-                <h2 class="section-heading fadeInUp animatable">Why Choose Neotia Hospitals- <span>New Town</span></h2>
-            </div>
-        </div>
+        <h2 class="section-heading text-center fadeInUp animatable">Care at <span>Neotia Bhagirathi</span></h2>
         <div class="row g-4">
-            <!-- Card 1 -->
+            <% [
+                ['Excellence', 'Care for women and children'],
+                ['Holistic', 'Obstetrics, gynaecology and maternity services'],
+                ['State-of-the-art', 'Paediatric and newborn care'],
+                ['Patient-centred', 'Specialist paediatric services'],
+                ['Excellence', 'Diagnostics and support services'],
+                ['Holistic', 'Warm, patient-centred care']
+            ].forEach(([icon, text]) => { %>
             <div class="col-md-4 col-sm-6">
                 <div class="feature-card fadeInUp animatable">
-                    <div class="icon">
-                        <img class="img-resposive why_icon" src="/upload/fileManager/new/Excellence.png" alt="Excellence" onerror="this.src='/img/big-plus.png'">
-                    </div>
-                    <p>Proven Excellence in Woman &amp; Child Healthcare</p>
+                    <div class="icon"><img class="img-resposive why_icon" src="/upload/fileManager/new/<%= icon %>.png" alt="" width="48" height="48" loading="lazy" onerror="this.src='/img/big-plus.png'"></div>
+                    <p><%= text %></p>
                 </div>
             </div>
-            <!-- Card 2 -->
-            <div class="col-md-4 col-sm-6">
-                <div class="feature-card fadeInUp animatable">
-                    <div class="icon">
-                        <img class="img-resposive why_icon" src="/upload/fileManager/new/Award-winning.png" alt="Award" onerror="this.src='/img/big-plus.png'">
-                    </div>
-                    <p>Award-winning Clinical Care in the East</p>
-                </div>
-            </div>
-            <!-- Card 3 -->
-            <div class="col-md-4 col-sm-6">
-                <div class="feature-card fadeInUp animatable">
-                    <div class="icon">
-                        <img class="img-resposive why_icon" src="/upload/fileManager/new/State-of-the-art.png" alt="Facilities" onerror="this.src='/img/big-plus.png'">
-                    </div>
-                    <p>State-of-the-art Facilities, especially in Child Care</p>
-                </div>
-            </div>
-            <!-- Card 4 -->
-            <div class="col-md-4 col-sm-6">
-                <div class="feature-card fadeInUp animatable">
-                    <div class="icon">
-                        <img class="img-resposive why_icon" src="/upload/fileManager/new/Holistic.png" alt="Holistic" onerror="this.src='/img/big-plus.png'">
-                    </div>
-                    <p>Holistic &amp; Specialist Paediatric Care</p>
-                </div>
-            </div>
-            <!-- Card 5 -->
-            <div class="col-md-4 col-sm-6">
-                <div class="feature-card fadeInUp animatable">
-                    <div class="icon">
-                        <img class="img-resposive why_icon" src="/img/Recognised.png" alt="Recognised" onerror="this.src='/img/big-plus.png'">
-                    </div>
-                    <p>Recognised for Safety and Sustainability</p>
-                </div>
-            </div>
-            <!-- Card 6 -->
-            <div class="col-md-4 col-sm-6">
-                <div class="feature-card fadeInUp animatable">
-                    <div class="icon">
-                        <img class="img-resposive why_icon" src="/upload/fileManager/new/Patient-centred.png" alt="Patient Centred" onerror="this.src='/img/big-plus.png'">
-                    </div>
-                    <p>Warm, patient-centred environment</p>
-                </div>
-            </div>
+            <% }); %>
         </div>
     </div>
 </section>
 
-<!-- ========================================== -->
-<!-- 5. OUR DOCTORS CAROUSEL SECTION             -->
-<!-- ========================================== -->
-<section class="home-testimonial section-padding">
+<!-- 5. Our Doctors -->
+<section class="home-doctors section-padding" aria-labelledby="homeDoctorsTitle">
     <div class="container">
-        <div class="row">
-            <div class="col-lg-12 text-center mb-4 fadeInUp animatable">
-                <h2 class="section-heading">Our Doctors</h2>
-                <p>Choose the speciality- Find &amp; select the doctor- Book an appointment</p>
+        <div class="sp-section__head fadeInUp animatable">
+            <div>
+                <h2 class="section-heading mb-1" id="homeDoctorsTitle">Our Doctors</h2>
+                <p class="mb-0">Choose the speciality, find the doctor, book an appointment.</p>
             </div>
-            <div class="sec00-doctor owl-carousel mt-0">
-                <% doctors.forEach(doc => { %>
-                    <div class="sec001-item fadeInUp animatable">
-                        <div class="img-doctor">
-                            <img src="<%= doc.image ? (doc.image.startsWith('http') ? doc.image : (doc.image.startsWith('/') ? doc.image : '/' + doc.image)) : '/img/about-img.png' %>" alt="<%= doc.name %>" onerror="this.src='/img/about-img.png'">
-                            <h4 class="doctor-name"><%= doc.name %></h4>
-                        </div>
-                        <div class="doctor-content">
-                            <h5><%= doc.speciality %></h5>
-                            <% if (doc.experience && doc.experience.trim()) { %>
-                                <span><%= doc.experience %></span>
-                            <% } %>
-                            <% if (doc.qualifications) { %>
-                                <p><%= doc.qualifications %></p>
-                            <% } %>
-                            <% if (doc.regNo && doc.regNo.trim()) { %>
-                                <p><%= doc.regNo %></p>
-                            <% } %>
-                            <a href="/doctor/<%= doc.slug %>">View Profile</a>
-                        </div>
-                        <a href="/book-an-appointment?doctor=<%= encodeURIComponent(doc.name) %>" class="book-app">Book Appointment</a>
-                    </div>
-                <% }); %>
-            </div>
+            <a href="/find-a-doctor" class="sp-link">View all doctors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="dc-carousel owl-carousel" data-doctor-carousel aria-roledescription="carousel" aria-label="Our doctors">
+            <% doctors.slice(0, 16).forEach(doc => { %><%- include('partials/doctor-card', { doc }) %><% }); %>
         </div>
     </div>
 </section>
 
-<!-- ========================================== -->
-<!-- 6. CALL NUMBERS & ACTION BOXES SECTION     -->
-<!-- ========================================== -->
+<!-- 6. Contact numbers: each box shows only when siteInfo holds its Raipur number -->
+<% const callBoxes = [
+    { label: 'Emergency No.', cls: 'call_number_box', icon: 'emergency', number: contact.emergency[0], shown: contact.emergency.join(', ') },
+    { label: 'Appointment No.', cls: 'call_number_box1', icon: 'appoinment', number: contact.appointment, shown: contact.appointmentDisplay },
+    { label: 'OPD No.', cls: 'call_number_box1 fourth', icon: 'opd', number: contact.opd, shown: contact.opd },
+    { label: 'Diagnostic No.', cls: 'call_number_box2', icon: 'diagnostic', number: contact.diagnostics, shown: contact.diagnostics }
+].filter(b => b.number); %>
+<% if (callBoxes.length) { const callCol = 'col-md-' + Math.max(3, Math.floor(12 / callBoxes.length)) + ' col-sm-6'; %>
 <section class="call_number section-padding">
     <div class="container">
-        <div class="row g-3">
-            <div class="col-md-3 col-sm-6">
-                <a href="tel:<%= siteInfo.emergencyNumbers[0].replace(/\s+/g, '') %>">
-                    <div class="call_number_box">
-                        <div class="icon">
-                            <img class="img-fluid" src="/img/emergency.png" alt="emergency">
-                        </div>
-                        <div class="call_content_box">
-                            <p>Emergency No.</p>
-                            <h2><%= siteInfo.emergencyNumbers.join(', ') %></h2>
-                        </div>
+        <div class="row g-3 justify-content-center">
+            <% callBoxes.forEach(box => { %>
+            <div class="<%= callCol %>">
+                <a href="tel:<%= tel(box.number) %>">
+                    <div class="<%= box.cls %>">
+                        <div class="icon"><img class="img-fluid" src="/img/<%= box.icon %>.png" alt="" width="48" height="48" loading="lazy"></div>
+                        <div class="call_content_box"><p><%= box.label %></p><strong class="call_number_value"><%= box.shown %></strong></div>
                     </div>
                 </a>
             </div>
-            <div class="col-md-3 col-sm-6">
-                <a href="tel:<%= siteInfo.appointmentNumber.replace(/[^0-9+]/g, '') %>">
-                    <div class="call_number_box1">
-                        <div class="icon">
-                            <img class="img-fluid" src="/img/appoinment.png" alt="appoinment">
-                        </div>
-                        <div class="call_content_box">
-                            <p>Appoinment No.</p>
-                            <h2><%= siteInfo.appointmentNumberDisplay %></h2>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-3 col-sm-6">
-                <a href="tel:<%= siteInfo.opdEnquiriesNumber.replace(/[^0-9+]/g, '') %>">
-                    <div class="call_number_box1 fourth">
-                        <div class="icon">
-                            <img class="img-fluid" src="/img/opd.png" alt="opd">
-                        </div>
-                        <div class="call_content_box">
-                            <p>OPD No.</p>
-                            <h2><%= siteInfo.opdEnquiriesNumber %></h2>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-3 col-sm-6">
-                <a href="tel:<%= siteInfo.diagnosticsNumber.replace(/[^0-9+]/g, '') %>">
-                    <div class="call_number_box2">
-                        <div class="icon">
-                            <img class="img-fluid" src="/img/diagnostic.png" alt="diagnostic">
-                        </div>
-                        <div class="call_content_box">
-                            <p>Diagnostic No.</p>
-                            <h2><%= siteInfo.diagnosticsNumber %></h2>
-                        </div>
-                    </div>
-                </a>
-            </div>
+            <% }); %>
         </div>
     </div>
 </section>
+<% } %>
 
-<!-- ========================================== -->
-<!-- 7. MEDIA COVERAGE SECTION                  -->
-<!-- ========================================== -->
-<section class="media_coverage">
+<!-- 7. What's New -->
+<section class="whats-new section-padding section-padding--flush-bottom">
     <div class="container">
-        <div class="row g-4">
-            <div class="col-lg-12 text-center mb-4 fadeInUp animated">
-                <h2 class="section-heading">Media Coverage of NBWCCC - New Town</h2>
-                <p>Expansion of Paediatric Multispecialty Services Draws Local and Regional Media Attention</p>
-            </div>
-            
-            <div class="owl-carousel media-carousel">
-                <div class="item">
-                    <a href="https://thebengal.in/2026/02/26/nbwccc-cochlear-implant-clinic-newtown/" target="_blank" class="book-media">
-                        <div class="modern-card d-flex">
-                            <div class="col-5 modern-card-img">
-                                <img src="/upload/fileManager/media/the-bengal-cochlear.png" alt="Cochlear Implant Clinic" onerror="this.src='/img/landing.webp'">
-                            </div>
-                            <div class="col-7 modern-card-content">
-                                <div class="modern-date">26<sup>th</sup>&nbsp;February,&nbsp;2026</div>
-                                <div class="modern-title publication">Publication: The Bengal</div>
-                                <div class="modern-title">Neotia Bhagirathi Launches Advanced Cochlear Implant Clinic in New Town</div>
-                                <span class="explore-link">Explore</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item">
-                    <a href="https://theinsightwire.in/neotia-bhagirathi-woman-and-child-care-centre-launches-advanced-cochlear-implant-clinic-in-new-town/" target="_blank" class="book-media">
-                        <div class="modern-card d-flex">
-                            <div class="col-5 modern-card-img">
-                                <img src="/upload/fileManager/media/the-insight-wire-cochlear.png" alt="Cochlear Clinic" onerror="this.src='/img/landing.webp'">
-                            </div>
-                            <div class="col-7 modern-card-content">
-                                <div class="modern-date">26<sup>th</sup>&nbsp;February,&nbsp;2026</div>
-                                <div class="modern-title publication">Publication: The Insight Wire</div>
-                                <div class="modern-title">Neotia Bhagirathi Woman and Child Care Centre Launches Advanced Cochlear Implant Clinic</div>
-                                <span class="explore-link">Explore</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item">
-                    <a href="https://newtown.neotiahospital.com/upload/fileManager/media/news1.jpg" data-fancybox="media-gallery" data-caption="Healthcare facility for children launched" class="book-media">
-                        <div class="modern-card d-flex">
-                            <div class="col-5 modern-card-img">
-                                <img src="/upload/fileManager/media/news1_listi.jpg" alt="Child Healthcare Facility" onerror="this.src='/img/landing.webp'">
-                            </div>
-                            <div class="col-7 modern-card-content">
-                                <div class="modern-date">16<sup>th</sup>&nbsp;December,&nbsp;2025</div>
-                                <div class="modern-title publication">Publication: Healthcare India</div>
-                                <div class="modern-title">Healthcare facility for children launched at Neotia Bhagirathi Women &amp; Child Care Centre</div>
-                                <span class="explore-link">Explore</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="item">
-                    <a href="https://newtown.neotiahospital.com/upload/fileManager/media/news3deatil.jpg" data-fancybox="media-gallery" data-caption="Comprehensive child care under one roof" class="book-media">
-                        <div class="modern-card d-flex">
-                            <div class="col-5 modern-card-img">
-                                <img src="/upload/fileManager/media/news2_listi.jpg" alt="The Telegraph Feature" onerror="this.src='/img/landing.webp'">
-                            </div>
-                            <div class="col-7 modern-card-content">
-                                <div class="modern-date">15<sup>th</sup>&nbsp;December,&nbsp;2025</div>
-                                <div class="modern-title publication">Publication: The Telegraph</div>
-                                <div class="modern-title">Comprehensive child care under one roof in New Town</div>
-                                <span class="explore-link">Explore</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
+        <div class="text-center fadeInUp animatable">
+            <h2 class="section-heading">What’s New at Neotia Bhagirathi</h2>
+            <p>The latest updates and health articles from Neotia Bhagirathi</p>
         </div>
-    </div>
-</section>
-
-<!-- ========================================== -->
-<!-- 8. WHAT'S NEW AT NBWCCC (HEALTH BLOGS)     -->
-<!-- ========================================== -->
-<section class="whats-new section-padding">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12 text-center mb-4 fadeInUp animatable">
-                <h2 class="section-heading">What’s New At NBWCCC - New Town</h2>
-                <p>Discover the latest updates, expert insights and patient stories from Neotia Hospitals</p>
+        <div class="whats-new-area owl-carousel">
+            <% blogs.slice(0, 9).forEach(b => { %>
+            <div class="card custom-card fadeInUp animatable">
+                <img src="<%= b.image ? (b.image.startsWith('http') ? b.image : (b.image.startsWith('/') ? b.image : '/' + b.image)) : '/img/landing.webp' %>" class="card-img" alt="<%= b.title %>" width="400" height="300" loading="lazy" decoding="async" onerror="this.src='/img/landing.webp'">
+                <div class="card-overlay">
+                    <div class="card-date"><%- b.date %></div>
+                    <div class="card-title text-uppercase"><%= b.title %></div>
+                    <a href="/blog-details/<%= b.slug %>" class="explore-link" aria-label="Read: <%= b.title %>">Explore</a>
+                </div>
             </div>
-            
-            <div class="whats-new-area owl-carousel">
-                <% blogs.forEach(b => { %>
-                    <div class="card custom-card fadeInUp animatable">
-                        <img src="<%= b.image ? (b.image.startsWith('http') ? b.image : (b.image.startsWith('/') ? b.image : '/' + b.image)) : '/img/landing.webp' %>" class="card-img" alt="<%= b.title %>" onerror="this.src='/img/landing.webp'">
-                        <div class="card-overlay">
-                            <div class="card-date"><%- b.date %></div>
-                            <div class="card-title text-uppercase"><%= b.title %></div>
-                            <a href="/blog-details/<%= b.slug %>" class="explore-link">Explore</a>
-                        </div>
-                    </div>
-                <% }); %>
-            </div>
+            <% }); %>
         </div>
-        
         <div class="text-center mt-4">
             <a href="/blog" class="blog_view_more">View More</a>
         </div>
     </div>
 </section>
 
-<!-- ========================================== -->
-<!-- 9. RAINBOW BRIDGE SOCIAL WELFARE BANNER    -->
-<!-- ========================================== -->
-<section class="width-banner-sec py-5">
+<!-- 8. Rainbow Bridge slider: slide 1 Rainbow Bridge (unchanged), then up to two event slides (campaigns data) -->
+<% const evSlides = Array.isArray(eventSlides) ? eventSlides : []; const rbTotal = 1 + evSlides.length; %>
+<section class="width-banner-sec section-padding" aria-label="Community and events">
     <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="full-banner">
-                    <img src="/img/landing.webp" alt="Rainbow Bridge Social Welfare Initiative" class="img-fluid dask-view">
-                    <div class="full-banner-overley">
-                        <h2 class="section-heading fadeInUp animatable">Rainbow Bridge</h2>
-                        <p class="fadeInUp animatable" style="color: var(--brand-blue-1); font-weight: 700;">Social Welfare Initiative</p>
-                        <p class="fadeInUp animatable">
-                            To extend support to the needy and underprivileged through comprehensive healthcare services focusing on mothers and children, our initiative encompasses three key wings providing hope, medical care, and developmental support.
-                        </p>
-                        <a target="_blank" href="https://neotiahospital.com/social-responsibility" class="explore-link fadeInUp animatable">Explore</a>
+        <div class="rb-slider<%= rbTotal > 1 ? ' rb-slider--multi' : '' %>" data-rb-slider role="region" aria-roledescription="carousel" aria-label="Rainbow Bridge and events">
+            <div class="rb-slider__track">
+                <div class="rb-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of <%= rbTotal %>">
+                    <div class="full-banner">
+                        <img src="/img/landing.webp" alt="Rainbow Bridge community outreach activities" class="img-fluid dask-view" width="1049" height="233" loading="lazy" decoding="async">
+                        <div class="full-banner-overley">
+                            <h2 class="section-heading fadeInUp animatable">Rainbow Bridge</h2>
+                            <p class="rb-subtitle fadeInUp animatable">Social Welfare Initiative</p>
+                            <p class="fadeInUp animatable">To extend support to the needy and underprivileged through comprehensive healthcare services focusing on mothers and children, our initiative encompasses three key wings providing hope, medical care, and developmental support.</p>
+                            <a target="_blank" rel="noopener" href="https://neotiahospital.com/social-responsibility" class="explore-link fadeInUp animatable">Explore Rainbow Bridge</a>
+                        </div>
                     </div>
                 </div>
+                <% evSlides.forEach((ev, k) => { %>
+                <div class="rb-slide rb-slide--event<%= ev.placeholder ? ' rb-slide--placeholder' : '' %>" role="group" aria-roledescription="slide" aria-label="<%= k + 2 %> of <%= rbTotal %>" aria-hidden="true" inert>
+                    <div class="full-banner rb-event">
+                        <% if (ev.image) { %><img src="<%= ev.image %>" alt="" class="img-fluid dask-view rb-event__img" width="1049" height="233" loading="lazy" decoding="async"><% } else { %><div class="rb-event__bg" aria-hidden="true"><%- include('partials/plus-mnemonic') %></div><% } %>
+                        <div class="full-banner-overley">
+                            <% if (ev.placeholder) { %><span class="placeholder-frame__flag">Placeholder – content to be provided</span><% } %>
+                            <p class="rb-subtitle"><%= ev.placeholder ? 'Upcoming event' : (ev.state === 'upcoming' ? 'Upcoming event' : 'Current event') %><%= ev.dateText ? ' · ' + ev.dateText : '' %></p>
+                            <h2 class="section-heading"><%= ev.title %></h2>
+                            <% if (ev.description) { %><p><%= ev.description %></p><% } %>
+                            <a href="<%= ev.ctaLink %>" class="explore-link"><%= ev.ctaText %></a>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
             </div>
+            <% if (rbTotal > 1) { %>
+            <div class="care-slider__controls rb-slider__controls">
+                <button type="button" class="hero__arrow" data-slider-prev aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <div class="hero__dots" role="tablist" aria-label="Choose slide">
+                    <% for (let i = 0; i < rbTotal; i++) { %><button type="button" class="hero__dot" role="tab" aria-selected="<%= i === 0 ? 'true' : 'false' %>" tabindex="<%= i === 0 ? '0' : '-1' %>" aria-label="Go to slide <%= i + 1 %>" data-slider-dot="<%= i %>"><span></span></button><% } %>
+                </div>
+                <button type="button" class="hero__arrow" data-slider-next aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                <button type="button" class="hero__pause" data-slider-pause aria-pressed="false" aria-label="Pause"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
+                <span class="visually-hidden" aria-live="polite" data-slider-live></span>
+            </div>
+            <% } %>
         </div>
     </div>
 </section>
 
+<!-- 9. Awards: data-driven, its own section, rendered only when there is something to show (placeholders in preview) -->
+<% if (Array.isArray(awards) && awards.length) { %>
+<section class="sp-section sp-section--white awards-section" aria-labelledby="awardsTitle">
+    <div class="container">
+        <div class="sp-section__head">
+            <h2 class="section-heading mb-0" id="awardsTitle">Awards</h2>
+        </div>
+        <div class="awards-slider owl-carousel" data-awards-slider aria-roledescription="carousel" aria-label="Awards">
+            <% awards.forEach(a => { %>
+            <div class="award-card<%= a.placeholder ? ' award-card--placeholder' : '' %>">
+                <% if (a.placeholder) { %><span class="placeholder-frame__flag">Placeholder – content to be provided</span><% } %>
+                <% if (a.image) { %><img class="award-card__img" src="<%= a.image %>" alt="" width="160" height="90" loading="lazy"><% } else { %><i class="fa-solid fa-award award-card__icon" aria-hidden="true"></i><% } %>
+                <p class="award-card__title"><%= a.title %></p>
+                <% if (a.issuer || a.year) { %><p class="award-card__meta"><%= [a.issuer, a.year].filter(Boolean).join(' · ') %></p><% } %>
+            </div>
+            <% }); %>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<script type="application/ld+json"><%- ld({
+    '@context': 'https://schema.org',
+    '@type': ['MedicalOrganization', 'Hospital'],
+    name: siteInfo.hospitalName,
+    url: (typeof origin !== 'undefined' ? origin : '') + '/',
+    logo: (typeof origin !== 'undefined' ? origin : '') + '/img/neotia-raipur-logo.svg',
+    parentOrganization: { '@type': 'Organization', name: siteInfo.parentOrg },
+    ...(siteInfo.address && !/to be confirmed/i.test(siteInfo.address) ? { address: { '@type': 'PostalAddress',
+        streetAddress: siteInfo.address.split(', ').filter(p => !/Neotia|Centre/.test(p) && !/^Raipur/.test(p)).join(', '),
+        addressLocality: 'Raipur', addressRegion: 'Chhattisgarh', addressCountry: 'IN' } } : {}),
+    ...(contact.appointment ? { telephone: '+91 ' + contact.appointment.replace(/^0/, '') } : {}),
+    medicalSpecialty: departments.map(d => d.name),
+    ...(contact.social.length ? { sameAs: contact.social.map(s => s.url) } : {})
+}) %></script>
+<%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }], ldOnly: true }) %>
+
 <%- include('partials/modals') %>
 <%- include('partials/footer') %>
 
-<!-- Carousel and Video initialization -->
 <script>
 $(document).ready(function () {
-    // 1. Paediatric Care Services Carousel
-    $(".area-card-about").owlCarousel({
-        loop: true,
-        margin: 20,
-        nav: false,
-        dots: true,
-        autoplay: true,
-        autoplaySpeed: 1000,
-        smartSpeed: 1200,
-        responsive: {
-            0: { items: 1, margin: 10 },
-            480: { items: 2, margin: 10 },
-            768: { items: 3, margin: 15 },
-            992: { items: 4, margin: 20 }
-        }
-    });
-
-    // 2. Doctor Carousel (if not handled by custom.js)
-    if (!$(".sec00-doctor").hasClass("owl-loaded")) {
-        $(".sec00-doctor").owlCarousel({
-            dots: true,
-            nav: false,
-            margin: 15,
-            autoplay: true,
-            autoplaySpeed: 1000,
-            smartSpeed: 1500,
-            loop: true,
-            responsive: {
-                0: { items: 1 },
-                600: { items: 2 },
-                992: { items: 3 }
-            }
-        });
-    }
-
-    // 3. Media Coverage Carousel
-    if (!$(".media-carousel").hasClass("owl-loaded")) {
-        $(".media-carousel").owlCarousel({
-            loop: true,
-            margin: 30,
-            nav: false,
-            dots: false,
-            autoplay: true,
-            autoplayTimeout: 4000,
-            smartSpeed: 800,
-            responsive: {
-                0: { items: 1 },
-                768: { items: 1 },
-                992: { items: 2 }
-            }
-        });
-    }
-
-    // 4. What's New Blogs Carousel
     $(".whats-new-area").owlCarousel({
-        loop: true,
-        margin: 25,
-        nav: false,
-        dots: true,
-        autoplay: true,
-        autoplayTimeout: 4500,
-        smartSpeed: 800,
-        responsive: {
-            0: { items: 1 },
-            600: { items: 2 },
-            992: { items: 3 }
-        }
+        loop: false, rewind: true, margin: 25, nav: false, dots: true,
+        autoplay: !window.matchMedia('(prefers-reduced-motion: reduce)').matches, autoplayTimeout: 5000, autoplayHoverPause: true, smartSpeed: 600,
+        responsive: { 0: { items: 1 }, 600: { items: 2 }, 992: { items: 3 } }
     });
-
-    // 5. Initialize Fancybox for video popups
-    if (window.Fancybox) {
-        Fancybox.bind("[data-fancybox]", {
-            Thumbs: false,
-            Toolbar: true
-        });
-    }
+    if (window.Fancybox) Fancybox.bind("[data-fancybox]", { Thumbs: false, Toolbar: true });
 });
 </script>

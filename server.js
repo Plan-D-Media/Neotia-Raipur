@@ -8,6 +8,12 @@ const crypto = require('crypto');
 const cookieSession = require('cookie-session');
 const cookieParser = require('cookie-parser');
 const multer = require('multer');
+const compression = require('compression');
+const search = require('./lib/search');
+const searchLog = require('./lib/search/log');
+const leads = require('./lib/leads');
+const doctorProfile = require('./lib/doctor-profile');
+const restoredContent = require('./lib/restored-content');
 
 // Production must be configured explicitly; development falls back with a warning
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
@@ -23,6 +29,8 @@ if (missingSettings.length) {
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
 const db = require('./database');
+// Lead pipeline store (Part J): the JSON database today, behind an interface a Postgres adapter can implement
+const leadStore = leads.jsonStore(db);
 
 // Read-only review mode: on Vercel (VERCEL is set by the platform) or with PREVIEW_MODE=true
 const PREVIEW_MODE = db.isPreview();
@@ -49,8 +57,9 @@ function isHiddenDepartment(slug) {
     return !!dept && dept.status === 'draft';
 }
 
-// Doctors matched to a speciality name. getDoctors() falls back to every doctor when nothing
-// matches, which would list unrelated doctors; this returns [] instead.
+// Doctors matched to a speciality name. Round 4: a department's doctors are the ones whose doctors[].departments
+// lists its slug (a doctor can belong to several pages); the old speciality-string matching is the fallback.
+// getDoctors() falls back to every doctor when nothing matches, which would list unrelated doctors; this returns [] instead.
 function matchedDoctors(specialityName) {
     const list = db.getDoctors({ speciality: specialityName });
     return list.length === db.getDoctors().length ? [] : list;
@@ -62,15 +71,197 @@ function doctorsForDepartment(dept) {
     return matchedDoctors(dept.name);
 }
 
-// Old speciality URLs -> Raipur sitemap slugs (301)
+// --- Round 2 helpers ---------------------------------------------------------------------------
+function todayISO() { return new Date().toISOString().split('T')[0]; }
+
+// Department a doctor belongs to, for pre-selecting the booking form: the first visible department
+// whose matched list contains the doctor (same matching as the speciality pages)
+function departmentForDoctor(doctor) {
+    if (!doctor) return null;
+    const own = (doctor.departments || []).map(s => visibleDepartmentBySlug(s)).find(Boolean);
+    return own || visibleDepartments().find(d => matchedDoctors(d.name).some(x => x.id === doctor.id)) || null;
+}
+// Larger photo for the doctor page hero: bannerImage, else the "-ban" twin of the list image when it exists
+function doctorHeroPhoto(doctor) {
+    if (doctor.bannerImage) return doctor.bannerImage;
+    const img = doctor.image || '';
+    const ban = img.replace(/-list(\.[a-z]+)$/i, '-ban$1');
+    if (ban !== img && fs.existsSync(path.join(__dirname, 'public', ban.replace(/^\//, '')))) return ban;
+    return img;
+}
+
+// ?doctor= accepts a slug, a name or an id
+function findDoctor(ref) {
+    if (!ref) return null;
+    const v = String(ref).trim();
+    return db.getDoctorBySlug(v) || db.getDoctors().find(d => d.name.toLowerCase() === v.toLowerCase()) || db.getDoctorById(v) || null;
+}
+
+// Campaigns (homepage hero slides + /events): state from the active flag and the dates
+function campaignState(c, today = todayISO()) {
+    if (!c.active) return 'inactive';
+    if (c.startDate && c.startDate > today) return 'upcoming';
+    if (c.endDate && c.endDate < today) return 'past';
+    return 'active';
+}
+function campaignsWithState() {
+    return db.getCampaigns().map(c => ({ ...c, state: campaignState(c) }));
+}
+// Preview mode (review link): two clearly marked placeholder slides while there are no real campaigns
+function placeholderCampaigns() {
+    return [
+        { id: 'placeholder-1', title: 'PCOS awareness class – details to be confirmed', subtitle: 'Campaign', ctaText: 'Request a Callback', ctaLink: '#callback', placeholder: true, state: 'active' },
+        { id: 'placeholder-2', title: 'Children’s Day vaccination drive – details to be confirmed', subtitle: 'Campaign', ctaText: 'Book An Appointment', ctaLink: '/book-an-appointment/vaccination', placeholder: true, state: 'active' }
+    ];
+}
+function heroCampaigns() {
+    const live = campaignsWithState().filter(c => c.state === 'active');
+    return live.length || !PREVIEW_MODE ? live : placeholderCampaigns();
+}
+// Awards slider: real awards from the data; placeholders in preview mode; hidden in production when empty
+function awardsForDisplay() {
+    const list = db.getAwards().filter(a => a && a.title);
+    if (list.length || !PREVIEW_MODE) return list;
+    return [1, 2, 3].map(() => ({ title: 'Award title – to be provided', issuer: '', year: '', image: '', placeholder: true }));
+}
+// Rainbow Bridge slider (Round 3, 4a): up to two active / upcoming events as slides. Preview mode shows two labelled
+// placeholders while there are none; production shows only real events (none -> Rainbow Bridge alone).
+function eventSlides() {
+    const fmt = d => { if (!d) return ''; const dt = new Date(d + 'T00:00:00'); return isNaN(dt) ? d : dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
+    const live = campaignsWithState()
+        .filter(c => c.state === 'active' || c.state === 'upcoming')
+        .sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''))
+        .slice(0, 2)
+        .map(c => ({
+            id: c.id,
+            title: c.title,
+            dateText: c.startDate && c.endDate && c.startDate !== c.endDate ? fmt(c.startDate) + ' – ' + fmt(c.endDate) : (fmt(c.startDate || c.endDate) || ''),
+            description: c.description || c.subtitle || '',
+            image: c.image || '',
+            ctaText: c.ctaText && c.ctaLink && c.ctaLink !== '#callback' ? c.ctaText : 'Events & Outreach',
+            ctaLink: c.ctaText && c.ctaLink && c.ctaLink !== '#callback' ? c.ctaLink : '/events',
+            state: c.state
+        }));
+    if (live.length || !PREVIEW_MODE) return live;
+    return [1, 2].map(i => ({ id: 'placeholder-' + i, title: 'Upcoming event – details to be provided', dateText: '', description: '', image: '', ctaText: 'Events & Outreach', ctaLink: '/events', placeholder: true }));
+}
+// Visible specialities grouped as in the menu (Woman Care -> Child Care -> Support)
+function departmentGroups() {
+    const labels = { woman: 'Woman Care', child: 'Child Care', support: 'Support' };
+    return ['woman', 'child', 'support']
+        .map(g => ({ key: g, label: labels[g], items: visibleDepartments().filter(d => d.group === g) }))
+        .filter(g => g.items.length);
+}
+function siteOrigin(req) {
+    return (process.env.SITE_URL || db.getSiteInfo().siteUrl || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+}
+// /path/image.png -> /path/image.webp when that file exists in public/ (cached per path)
+const webpCache = new Map();
+function webpFor(src) {
+    if (!src || /^https?:/i.test(src) || !/\.(png|jpe?g)$/i.test(src)) return '';
+    if (webpCache.has(src)) return webpCache.get(src);
+    const candidate = src.replace(/\.(png|jpe?g)$/i, '.webp');
+    const ok = fs.existsSync(path.join(__dirname, 'public', candidate.replace(/^\//, '')));
+    webpCache.set(src, ok ? candidate : '');
+    return webpCache.get(src);
+}
+// Locals shared by the speciality template and its alternative layout
+function specialityLocals(dept, extra = {}) {
+    const specialityDoctors = matchedDoctors(dept.name);
+    return {
+        department: dept,
+        specialityDoctors,
+        bookingDepartment: dept,
+        bookingDoctors: specialityDoctors,
+        bookingDoctor: null,
+        journey: Array.isArray(dept.journey) && dept.journey.length ? dept.journey : db.getCareJourney(),
+        ...extra
+    };
+}
+
+// Old speciality URLs -> the four speciality pages (301), always straight to the current slug (Round 5 renamed two). Also applied to /find-a-doctor/<slug> and
+// /book-an-appointment/<slug>; a target of "specialities" goes to the listing page (or the plain booking page).
 const RENAMED_SPECIALITIES = {
-    'obstetrics-and-gynaecology': 'obstetrics-gynaecology',
-    'foetal-medicine-and-maternal-care': 'foetal-medicine',
-    'fertility-and-reproductive-medicine': 'fertility-ivf',
-    'paediatric-medicine': 'paediatrics',
-    'vaccination-and-preventive-care': 'vaccination',
-    'ct-mri-scan': 'diagnostics'
+    // round 1 / 2 slugs
+    'obstetrics-and-gynaecology': 'gynaecology',
+    'foetal-medicine-and-maternal-care': 'maternity-and-obstetrics',
+    'fertility-and-reproductive-medicine': 'ivf-and-reproductive-medicine',
+    'paediatric-medicine': 'paediatrics-and-neonatology',
+    'vaccination-and-preventive-care': 'paediatrics-and-neonatology',
+    'ct-mri-scan': 'specialities',
+    'specialised-services': 'specialities',
+    // the 13 pages of rounds 1-3 (now draft) -> the four pages (client meeting 25 Nov 2026)
+    'obstetrics-gynaecology': 'gynaecology',
+    'womens-health': 'gynaecology',
+    'maternity-birthing': 'maternity-and-obstetrics',
+    'foetal-medicine': 'maternity-and-obstetrics',
+    'lactation-support': 'maternity-and-obstetrics',
+    'fertility-ivf': 'ivf-and-reproductive-medicine',
+    'paediatrics': 'paediatrics-and-neonatology',
+    'neonatal-intensive-care': 'paediatrics-and-neonatology',
+    'paediatric-intensive-care': 'paediatrics-and-neonatology',
+    'paediatric-surgery': 'paediatrics-and-neonatology',
+    'vaccination': 'paediatrics-and-neonatology',
+    'paediatric-cardiac-science': 'paediatrics-and-neonatology',
+    'paediatric-gastroenterology': 'paediatrics-and-neonatology',
+    'paediatric-neurology': 'paediatrics-and-neonatology',
+    'paediatric-orthopaedics': 'paediatrics-and-neonatology',
+    'paediatric-nephrology': 'paediatrics-and-neonatology',
+    'paediatric-urology': 'paediatrics-and-neonatology',
+    'paediatric-endocrinology': 'paediatrics-and-neonatology',
+    'paediatric-ent': 'paediatrics-and-neonatology',
+    'paediatric-dentistry': 'paediatrics-and-neonatology',
+    'diagnostics': 'specialities',
+    'emergency': 'specialities',
+    // the two Round-4 slugs renamed in Round 5 (client's Raipur pages)
+    'paediatric': 'paediatrics-and-neonatology',
+    'maternity-and-obstetric': 'maternity-and-obstetrics'
 };
+
+// Round 5: the client's draft pages keep "[TBC: …]" gaps. Preview shows chips; production must not go live with any.
+const tbcLib = require('./lib/tbc');
+function warnAboutTbc() {
+    if (PREVIEW_MODE) return;
+    const gaps = tbcLib.findTbc(db.getDepartments());
+    if (gaps.length) {
+        console.warn(`[Content] ${gaps.length} "[TBC]" gap(s) remain in published speciality pages (see docs/tbc-register.md). Production must not go live until the client confirms them. First: ${gaps[0].where} ${gaps[0].tbc}`);
+    }
+}
+
+// Contact details from siteInfo, blanks removed. Every phone, email, WhatsApp and social element
+// renders only when its value is set, so nothing shows until the Raipur values are entered in /admin/settings.
+function contactInfo(site = {}) {
+    const clean = v => (v == null ? '' : String(v)).trim();
+    const appointment = clean(site.appointmentNumber);
+    const social = site.socialLinks || {};
+    return {
+        emergency: (site.emergencyNumbers || []).map(clean).filter(Boolean),
+        appointment,
+        appointmentDisplay: clean(site.appointmentNumberDisplay) || appointment,
+        opd: clean(site.opdEnquiriesNumber),
+        diagnostics: clean(site.diagnosticsNumber),
+        whatsapp: clean(site.whatsappNumber).replace(/[^0-9]/g, ''),
+        email: clean(site.email),
+        social: ['instagram', 'facebook', 'linkedin', 'youtube', 'twitter'].filter(k => clean(social[k])).map(k => ({ key: k, url: clean(social[k]), icon: k === 'twitter' ? 'fa-x-twitter' : 'fa-' + k }))
+    };
+}
+const telHref = number => String(number || '').replace(/[^0-9+]/g, '');
+
+// FAQs / testimonials posted by the service form. Blank rows are dropped; qs can hand back an object once indexes get large.
+function postedRows(value) {
+    if (!value) return [];
+    return Array.isArray(value) ? value : Object.values(value);
+}
+function faqsFromForm(body) {
+    return postedRows(body.faqs)
+        .map(f => ({ question: String(f.question || '').trim(), answer: String(f.answer || '').trim() }))
+        .filter(f => f.question && f.answer);
+}
+function testimonialsFromForm(body) {
+    return postedRows(body.testimonials)
+        .map(t => ({ name: String(t.name || '').trim(), text: String(t.text || '').trim(), approved: t.approved === '1' }))
+        .filter(t => t.text);
+}
 
 // Setup upload parser
 const upload = multer();
@@ -104,13 +295,21 @@ app.use((req, res, next) => {
     if (PREVIEW_MODE) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     next();
 });
-// Local static files. On Vercel, public/ is served by the CDN at the same URLs and this is skipped.
-app.use(express.static(path.join(__dirname, 'public')));
+// gzip/brotli for HTML, CSS, JS and JSON (Part I5). Vercel's edge compresses too; this covers every other host.
+app.use(compression());
+// Local static files, cached for a week (asset URLs carry ?v= versions). On Vercel, public/ is served by the CDN at the same URLs and this is skipped.
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d', etag: true }));
 app.use((req, res, next) => {
     const m = req.path.match(/^\/(find-a-doctor\/|book-an-appointment\/)?([a-z0-9-]+)\/?$/);
     if ((req.method === 'GET' || req.method === 'HEAD') && m && RENAMED_SPECIALITIES[m[2]]) {
         const query = req.originalUrl.slice(req.originalUrl.indexOf('?') === -1 ? req.originalUrl.length : req.originalUrl.indexOf('?'));
-        return res.redirect(301, '/' + (m[1] || '') + RENAMED_SPECIALITIES[m[2]] + query);
+        const target = RENAMED_SPECIALITIES[m[2]];
+        if (target === 'specialities') {
+            // no page of its own any more: the listing, the doctor list or the plain booking page
+            const base = m[1] === 'find-a-doctor/' ? '/find-a-doctor' : m[1] === 'book-an-appointment/' ? '/book-an-appointment' : '/specialities';
+            return res.redirect(301, base + query);
+        }
+        return res.redirect(301, '/' + (m[1] || '') + target + query);
     }
     next();
 });
@@ -175,12 +374,25 @@ app.use((req, res, next) => {
     res.locals.departments = visibleDepartments();
     res.locals.doctors = db.getDoctors();
     res.locals.siteInfo = db.getSiteInfo();
+    res.locals.contact = contactInfo(res.locals.siteInfo);
+    res.locals.tel = telHref;
     // Public domain for canonical / og:url. Empty = relative links only (Raipur domain not final yet)
     res.locals.siteUrl = (process.env.SITE_URL || res.locals.siteInfo.siteUrl || '').replace(/\/+$/, '');
     // Public reCAPTCHA v3 site key for the forms (public by design, but tied to a domain)
     res.locals.recaptchaSiteKey = process.env.RECAPTCHA_SITE_KEY || '';
     res.locals.currentPath = req.path;
     res.locals.adminUser = req.session.adminUser || null;
+    // JSON-LD serialiser for the views (escapes "<" so a value can never close the script tag)
+    res.locals.ld = obj => JSON.stringify(obj).replace(/</g, '\\u003c');
+    // Round 5: "[TBC: …]" gaps in the client's draft render as a "To be confirmed" chip (lib/tbc.js)
+    res.locals.tbc = (text, lang) => tbcLib.renderTbc(text, lang || res.locals.currentLang);
+    res.locals.robots = '';
+    // Absolute origin for JSON-LD urls (SITE_URL, siteInfo.siteUrl, else this request's host)
+    res.locals.origin = siteOrigin(req);
+    // WebP twin of a large image, if tools/round2/make-webp.py produced one (Part I5)
+    res.locals.webpFor = webpFor;
+    // Layout plan for restored speciality content (Round 3), shared by the content and sections partials
+    res.locals.rcLayout = restoredContent.layout;
 
     // Check if URL matches a managed page in the CMS
     const managedPage = db.getPageByUrl(req.path) || (req.path === '/' ? (db.getPageBySlug('homepage') || db.getPageById(1)) : null);
@@ -189,6 +401,7 @@ app.use((req, res, next) => {
         res.locals.page = managedPage;
         if (managedPage.seoTitle) res.locals.title = managedPage.seoTitle;
         if (managedPage.metaDescription) res.locals.description = managedPage.metaDescription;
+        if (managedPage.indexing && /noindex/i.test(managedPage.indexing)) res.locals.robots = managedPage.indexing;
 
         // If page is draft or trashed and requested publicly, enforce 404 unless admin preview
         if (!req.path.startsWith('/admin') && !req.path.startsWith('/form-sub')) {
@@ -240,7 +453,11 @@ app.get('/', (req, res) => {
     res.render('index', {
         page,
         currentPage: page,
-        blogs
+        blogs,
+        campaigns: heroCampaigns(),
+        awards: awardsForDisplay(),
+        homeSlides: db.getHomeSlides(),
+        eventSlides: eventSlides()
     });
 });
 
@@ -291,35 +508,105 @@ app.get('/book-an-appointment-popup/:slug', (req, res) => {
 // 3. Individual Doctor Page
 app.get('/doctor/:slug', (req, res) => {
     const doctor = db.getDoctorBySlug(req.params.slug);
-    if (!doctor) {
+    if (!doctor || doctor.status === 'draft') {
         return res.status(404).render('404');
     }
-    // Related specialists in the same field
-    const relatedDoctors = db.getDoctors({ speciality: doctor.speciality }).filter(d => d.slug !== doctor.slug).slice(0, 4);
+    // Related specialists in the same field (matched, never the whole roster)
+    const relatedDoctors = matchedDoctors(doctor.speciality).filter(d => d.slug !== doctor.slug).slice(0, 4);
+    const department = departmentForDoctor(doctor);
     res.render('doctor-detail', {
         doctor,
-        relatedDoctors
+        relatedDoctors,
+        department,
+        profile: doctorProfile.build(doctor),
+        heroPhoto: doctorHeroPhoto(doctor),
+        bookingDepartment: department,
+        bookingDoctors: department ? matchedDoctors(department.name) : [doctor],
+        bookingDoctor: doctor
     });
 });
 
-// 4. Specialised Services Directory
-app.get('/specialised-services', (req, res) => {
-    res.render('specialised-services');
+// 4. Specialities Directory (the old /specialised-services URL 301s here via RENAMED_SPECIALITIES)
+app.get('/specialities', (req, res) => {
+    res.render('specialities');
 });
 
-// 5. Book an Appointment Flow
-app.get('/book-an-appointment', (req, res) => {
+// 4b. About Us
+app.get('/about', (req, res) => {
+    res.render('about');
+});
+
+// 4c. Events & Outreach: active and upcoming campaigns, past ones separately (Part G3)
+app.get('/events', (req, res) => {
+    const all = campaignsWithState();
+    let upcoming = all.filter(c => c.state === 'active' || c.state === 'upcoming').sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''));
+    const past = all.filter(c => c.state === 'past').sort((a, b) => (b.endDate || '').localeCompare(a.endDate || ''));
+    if (!upcoming.length && !past.length && PREVIEW_MODE) upcoming = placeholderCampaigns();
+    res.render('events', { upcoming, past });
+});
+
+// Search (docs/search.md): one engine for the autocomplete and the results page. The index covers the visible
+// specialities, every doctor, active / upcoming events and the main pages; it rebuilds when the data version changes.
+let doctorDeptCache = { version: -1, map: null };
+function searchData() {
+    const departments = visibleDepartments(), doctors = db.getDoctors();
+    if (doctorDeptCache.version !== db.getVersion() || !doctorDeptCache.map) {
+        doctorDeptCache = { version: db.getVersion(), map: search.mapDoctorDepartments(departments, doctors, name => matchedDoctors(name)) };
+    }
+    return { departments, doctors, campaigns: campaignsWithState().filter(c => c.state === 'active' || c.state === 'upcoming'), doctorDepartments: doctorDeptCache.map, version: db.getVersion() };
+}
+function logSearch(r, source) {
+    if (!r.query) return;
+    if (r.mode === 'none' || r.corrected) searchLog.logQuery({ q: r.query, mode: r.mode, corrected: r.corrected ? r.corrected.to : null, source }, { preview: PREVIEW_MODE });
+}
+
+// 4d. Search results page: corrected-query banner, "Did you mean", groups, no-results help (?exact=1 skips correction)
+app.get('/search', (req, res) => {
+    const q = String(req.query.q || req.query.search || '').trim().slice(0, 100);
+    const results = search.search(q, searchData(), { keywords: true, recall: true, expand: true, exact: req.query.exact === '1' });
+    logSearch(results, 'page');
+    res.render('search', { q, results });
+});
+
+// 4e. Sitemap and robots (Part I4): public, published pages only
+app.get('/sitemap.xml', (req, res) => {
+    const origin = siteOrigin(req);
+    const urls = ['/', '/specialities', '/find-a-doctor', '/book-an-appointment', '/about', '/events', '/contact', '/experience', '/blog', '/faq', '/privacy-and-policies', '/disclaimer'];
+    visibleDepartments().forEach(d => urls.push('/' + d.slug));
+    db.getDoctors().forEach(d => urls.push('/doctor/' + d.slug));
+    db.getBlogs().forEach(b => urls.push('/blog-details/' + b.slug));
+    db.getPages().filter(p => p.status === 'published' && !p.isSystem && p.url && !urls.includes(p.url)).forEach(p => urls.push(p.url));
+    const esc = v => v.replace(/&/g, '&amp;');
+    const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        urls.map(u => `  <url><loc>${esc(origin + u)}</loc></url>`).join('\n') + '\n</urlset>\n';
+    res.type('application/xml').send(xml);
+});
+
+app.get('/robots.txt', (req, res) => {
+    res.type('text/plain');
+    if (PREVIEW_MODE) return res.send('User-agent: *\nDisallow: /\n');
+    res.send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /form-sub/\nDisallow: /search\n\nSitemap: ${siteOrigin(req)}/sitemap.xml\n`);
+});
+
+// 5. Book an Appointment Flow. ?doctor=<slug|name> (Quick Booking) pre-selects the doctor and their
+// department; ?department=<name|slug> or /book-an-appointment/<slug> pre-selects the department.
+function renderBooking(req, res, { department = null } = {}) {
+    const bookingDoctor = findDoctor(req.query.doctor);
+    const wanted = String(req.query.department || '').trim();
+    const bookingDepartment = department
+        || (bookingDoctor ? departmentForDoctor(bookingDoctor) : null)
+        || visibleDepartments().find(d => d.name === wanted || d.slug === wanted)
+        || null;
     res.render('book-an-appointment', {
-        query: req.query
+        query: req.query,
+        bookingDepartment,
+        bookingDoctor,
+        bookingDoctors: bookingDepartment ? matchedDoctors(bookingDepartment.name) : [],
+        groups: departmentGroups()
     });
-});
-
-app.get('/book-an-appointment/:deptSlug', (req, res) => {
-    const dept = visibleDepartmentBySlug(req.params.deptSlug);
-    res.render('book-an-appointment', {
-        query: { department: dept ? dept.name : req.params.deptSlug }
-    });
-});
+}
+app.get('/book-an-appointment', (req, res) => renderBooking(req, res));
+app.get('/book-an-appointment/:deptSlug', (req, res) => renderBooking(req, res, { department: visibleDepartmentBySlug(req.params.deptSlug) }));
 
 // 6. Experience Page
 app.get('/experience', (req, res) => {
@@ -334,7 +621,7 @@ app.get('/blog', (req, res) => {
 
 app.get('/blog-details/:slug', (req, res) => {
     const blog = db.getBlogBySlug(req.params.slug);
-    if (!blog) {
+    if (!blog || blog.status === 'draft') {
         return res.status(404).render('404');
     }
     const recentBlogs = db.getBlogs().filter(b => b.slug !== blog.slug).slice(0, 4);
@@ -438,21 +725,22 @@ app.post('/form-sub/book_appointment_submit_step.php', upload.none(), (req, res)
     if (docRaw.includes('##')) docName = docRaw.split('##')[1];
     else docName = docRaw;
 
-    const appointment = db.createAppointment({
+    const appointment = leads.submit('appointment', {
         department_id: deptRaw,
-        department_name: deptName || 'General Paediatrics',
+        department_name: deptName || 'General',
         doctor_id: docRaw,
         doctor_name: docName || 'Any Specialist',
         appointment_date: body.preffered_date || body.appointment_date || temp.appointment_date || new Date().toISOString().split('T')[0],
-        appointment_time: body.appointment_time || temp.appointment_time || 'Morning',
+        appointment_time: body.appointment_time || temp.appointment_time || '',
         name: body.fname || temp.fname || body.name || temp.name || 'Anonymous Patient',
         phone: body.mobile || temp.mobile || body.phone || temp.phone || '',
         email: body.email || temp.email || '',
         address: body.address || temp.address || '',
         query: body.query || temp.query || '',
         hospital_center: body.hospital_center || db.getSiteInfo().hospitalCentre,
+        source: body.source || 'Booking form',
         status: 'New'
-    });
+    }, leadStore, { page: body.hlink || req.get('referer') || '' });
 
     // Clear session temp
     delete req.session.tempAppointment;
@@ -473,20 +761,21 @@ app.post('/form-sub/book_appointment_submit.php', upload.none(), (req, res) => {
     let docName = body.doctor_id || '';
     if (docName.includes('##')) docName = docName.split('##')[1];
 
-    const appointment = db.createAppointment({
+    const appointment = leads.submit('appointment', {
         department_id: body.department_id,
-        department_name: deptName || 'General Paediatrics',
+        department_name: deptName || 'General',
         doctor_id: body.doctor_id,
         doctor_name: docName || 'Any Specialist',
         appointment_date: body.appointment_date || new Date().toISOString().split('T')[0],
-        appointment_time: body.appointment_time || 'Morning',
+        appointment_time: body.appointment_time || '',
         name: body.name || '',
         phone: body.phone || '',
         email: body.email || '',
         address: body.address || '',
         query: body.query || '',
+        source: body.source || 'Booking form',
         status: 'New'
-    });
+    }, leadStore, { page: req.get('referer') || '' });
 
     res.json({
         rettype: 'success',
@@ -506,21 +795,22 @@ app.post('/form-sub/appointment_submit.php', upload.none(), (req, res) => {
     let docName = body.consultant || body.doctor_id || '';
     if (docName.includes('##')) docName = docName.split('##')[1];
 
-    const appointment = db.createAppointment({
+    const appointment = leads.submit('appointment', {
         department_id: body.department_id || '',
-        department_name: deptName || 'General Paediatrics',
+        department_name: deptName || 'General',
         doctor_id: body.doctor_id || '',
         doctor_name: docName || 'Any Specialist',
         appointment_date: body.preffered_date || body.appointment_date || new Date().toISOString().split('T')[0],
-        appointment_time: body.appointment_time || 'Morning',
+        appointment_time: body.appointment_time || '',
         name: body.fname || body.name || 'Anonymous Patient',
         phone: body.mobile || body.phone || '',
         email: body.email || '',
         address: body.address || '',
         query: body.query || '',
-        hospital_center: body.hospital_center || 'NBWCCC, Raipur',
+        hospital_center: body.hospital_center || db.getSiteInfo().hospitalCentre,
+        source: body.source || 'Doctor popup',
         status: 'New'
-    });
+    }, leadStore, { page: req.get('referer') || '' });
 
     console.log(`[Appointment Lead Captured] ID: #${appointment.id} | Name: ${appointment.name} | Doctor: ${appointment.doctor_name} | Phone: ${appointment.phone}`);
 
@@ -554,7 +844,7 @@ const handleEnquirySubmission = (req, res) => {
         msg = 'General callback request';
     }
 
-    const enquiry = db.createEnquiry({
+    const enquiry = leads.submit('enquiry', {
         name: body.name || body.fname || 'Website Visitor',
         phone: cleanPhone,
         email: (body.email || '').trim(),
@@ -562,7 +852,7 @@ const handleEnquirySubmission = (req, res) => {
         message: msg,
         source: body.source || (body.email ? 'Contact Us Page' : 'Callback Modal'),
         status: 'New'
-    });
+    }, leadStore, { page: req.get('referer') || '' });
 
     console.log(`[Lead Captured] ID: #${enquiry.id} | Name: ${enquiry.name} | Phone: ${enquiry.phone} | Dept: ${enquiry.department} | Source: ${enquiry.source}`);
 
@@ -587,49 +877,57 @@ app.post('/contact', upload.none(), handleEnquirySubmission);
 app.post('/book-an-appointment', upload.none(), (req, res) => {
     const body = req.body || {};
     if (body.phone) {
-        db.createEnquiry({
+        leads.submit('enquiry', {
             name: body.name || 'Website Visitor',
             phone: body.phone,
             department: body.department || '',
             message: body.message || (body.department ? `Appointment callback request for ${body.department}` : 'Appointment callback request'),
             source: 'Book an Appointment Form',
             status: 'New'
-        });
+        }, leadStore, { page: '/book-an-appointment' });
         return res.redirect('/thank-you-for-appointment');
     }
     res.redirect('/book-an-appointment');
 });
 
-// Live Search Suggestions Autocomplete (AJAX)
+// Live search suggestions (AJAX): header, hero, action-bar, mobile and /search page boxes (public/js/site_search.js)
 app.get('/form-sub/search_suggestions.php', (req, res) => {
-    const keyword = (req.query.keyword || '').toLowerCase().trim();
+    const keyword = String(req.query.keyword || req.query.q || '').trim().slice(0, 100);
+    res.set('Cache-Control', 'no-store');
     if (!keyword) {
-        return res.json({ Doctors: [], Departments: [] });
+        return res.json({ query: '', mode: 'none', corrected: null, didYouMean: null, didYouMeanUrl: null, alternatives: [], groups: [], total: 0, searchUrl: '', Doctors: [], Departments: [] });
     }
-
-    // Match departments
-    const matchedDepts = visibleDepartments()
-        .filter(d => d.name.toLowerCase().includes(keyword) || d.slug.includes(keyword))
-        .map(d => ({
-            phrase: d.name,
-            hrefurl: `/${d.slug}`
-        }));
-
-    // Match doctors
-    const matchedDocs = db.getDoctors()
-        .filter(d => d.name.toLowerCase().includes(keyword) || (d.speciality && d.speciality.toLowerCase().includes(keyword)))
-        .map(d => ({
-            display_name: d.name,
-            title: d.slug,
-            hrefurl: `/doctor/${d.slug}`,
-            image_url: d.image ? (d.image.startsWith('http') ? d.image : d.image) : '/img/about-img.png',
-            rating: '',
-            speciality: d.speciality
-        }));
-
+    const r = search.search(keyword, searchData(), { limit: 6 });
+    logSearch(r, 'autocomplete');
+    // up to 5 results, best first, grouped by type in order of first appearance; the best speciality and the best
+    // doctor are always among them when both matched
+    const top = r.all.slice(0, 5);
+    for (const type of ['speciality', 'doctor']) {
+        const bestOf = r.all.find(x => x.type === type);
+        if (bestOf && !top.includes(bestOf)) { top.pop(); top.push(bestOf); }
+    }
+    top.sort((a, b) => b.score - a.score);
+    const groups = [];
+    for (const item of top) {
+        let g = groups.find(x => x.type === item.type);
+        if (!g) { g = { type: item.type, label: { speciality: 'Specialities', doctor: 'Doctors', event: 'Events', page: 'Pages' }[item.type] || item.type, items: [] }; groups.push(g); }
+        g.items.push({ title: item.title, url: item.url, subtitle: item.subtitle || '', image: item.image || '', icon: item.icon || '', matched: item.matched || [] });
+    }
     res.json({
-        Departments: matchedDepts,
-        Doctors: matchedDocs
+        query: r.query,
+        mode: r.mode,
+        corrected: r.corrected,
+        didYouMean: r.didYouMean,
+        didYouMeanUrl: r.didYouMeanUrl,
+        alternatives: r.alternatives,
+        spellings: r.spellings,
+        groups,
+        total: r.all.length,
+        searchUrl: '/search?q=' + encodeURIComponent(keyword),
+        tookMs: Math.round(r.tookMs * 10) / 10,
+        // older shape, still used by tests
+        Departments: r.specialities.map(d => ({ phrase: d.title, hrefurl: d.url })),
+        Doctors: r.doctors.slice(0, 6).map(d => ({ display_name: d.title, title: d.slug, hrefurl: d.url, image_url: d.image, rating: '', speciality: d.subtitle }))
     });
 });
 
@@ -669,7 +967,7 @@ app.get('/admin', requireAdmin, (req, res) => {
         newAppointments: allAppointments.filter(a => a.status === 'New').length,
         totalEnquiries: allEnquiries.length,
         newEnquiries: allEnquiries.filter(e => e.status === 'New').length,
-        totalDoctors: db.getDoctors().length,
+        totalDoctors: db.getDoctors({ includeHidden: true }).length,
         totalDepartments: db.getDepartments().length
     };
     const recentAppointments = allAppointments.slice(0, 6);
@@ -738,7 +1036,7 @@ app.post('/admin/enquiries/:id/delete', requireAdmin, (req, res) => {
 
 // Doctors CRUD
 app.get('/admin/doctors', requireAdmin, (req, res) => {
-    const doctors = db.getDoctors();
+    const doctors = db.getDoctors({ includeHidden: true });
     renderAdmin(res, 'doctors', {
         activeTab: 'doctors',
         pageHeading: 'Specialist Doctors & Medical Faculty',
@@ -801,7 +1099,7 @@ app.get('/admin/services/new', requireAdmin, (req, res) => {
 });
 
 app.post('/admin/services/new', requireAdmin, (req, res) => {
-    db.saveDepartment(req.body);
+    db.saveDepartment({ ...req.body, faqs: faqsFromForm(req.body), testimonials: testimonialsFromForm(req.body) });
     res.redirect('/admin/services');
 });
 
@@ -817,7 +1115,7 @@ app.get('/admin/services/:id/edit', requireAdmin, (req, res) => {
 });
 
 app.post('/admin/services/:id/edit', requireAdmin, (req, res) => {
-    db.saveDepartment({ id: req.params.id, ...req.body });
+    db.saveDepartment({ ...req.body, id: req.params.id, faqs: faqsFromForm(req.body), testimonials: testimonialsFromForm(req.body) });
     res.redirect('/admin/services');
 });
 
@@ -828,7 +1126,7 @@ app.post('/admin/services/:id/delete', requireAdmin, (req, res) => {
 
 // Blogs CRUD
 app.get('/admin/blogs', requireAdmin, (req, res) => {
-    const blogs = db.getBlogs();
+    const blogs = db.getBlogs({ includeDrafts: true });
     renderAdmin(res, 'blogs', {
         activeTab: 'blogs',
         pageHeading: 'Health Articles & Blog Posts',
@@ -851,7 +1149,7 @@ app.post('/admin/blogs/new', requireAdmin, (req, res) => {
 });
 
 app.get('/admin/blogs/:id/edit', requireAdmin, (req, res) => {
-    const blog = db.getBlogs().find(b => b.id == req.params.id);
+    const blog = db.getBlogs({ includeDrafts: true }).find(b => b.id == req.params.id);
     if (!blog) return res.redirect('/admin/blogs');
     renderAdmin(res, 'blog-form', {
         activeTab: 'blogs',
@@ -869,6 +1167,41 @@ app.post('/admin/blogs/:id/edit', requireAdmin, (req, res) => {
 app.post('/admin/blogs/:id/delete', requireAdmin, (req, res) => {
     db.deleteBlog(req.params.id);
     res.redirect('/admin/blogs');
+});
+
+// Campaigns (homepage hero slides + /events): add, edit, schedule, activate. Read-only in preview mode.
+app.get('/admin/campaigns', requireAdmin, (req, res) => {
+    renderAdmin(res, 'campaigns', {
+        activeTab: 'campaigns',
+        pageHeading: 'Campaigns & Events',
+        campaigns: campaignsWithState(),
+        saved: req.query.saved === '1'
+    });
+});
+
+app.get('/admin/campaigns/new', requireAdmin, (req, res) => {
+    renderAdmin(res, 'campaign-form', { activeTab: 'campaigns', pageHeading: 'Add Campaign', isEdit: false, campaign: { active: true } });
+});
+
+app.post('/admin/campaigns/new', requireAdmin, (req, res) => {
+    db.saveCampaign(req.body);
+    res.redirect('/admin/campaigns?saved=1');
+});
+
+app.get('/admin/campaigns/:id/edit', requireAdmin, (req, res) => {
+    const campaign = db.getCampaignById(req.params.id);
+    if (!campaign) return res.redirect('/admin/campaigns');
+    renderAdmin(res, 'campaign-form', { activeTab: 'campaigns', pageHeading: 'Edit Campaign: ' + campaign.title, isEdit: true, campaign });
+});
+
+app.post('/admin/campaigns/:id/edit', requireAdmin, (req, res) => {
+    db.saveCampaign({ ...req.body, id: req.params.id });
+    res.redirect('/admin/campaigns?saved=1');
+});
+
+app.post('/admin/campaigns/:id/delete', requireAdmin, (req, res) => {
+    db.deleteCampaign(req.params.id);
+    res.redirect('/admin/campaigns');
 });
 
 // Global Site Settings
@@ -893,6 +1226,7 @@ app.post('/admin/settings', requireAdmin, (req, res) => {
         emergencyNumbers: [body.emergency1, body.emergency2],
         appointmentNumber: body.appointmentNumber,
         opdEnquiriesNumber: body.opdEnquiriesNumber,
+        diagnosticsNumber: body.diagnosticsNumber || '',
         whatsappNumber: body.whatsappNumber,
         socialLinks: {
             instagram: body.instagram,
@@ -1115,6 +1449,8 @@ app.post('/admin/pages/api/category', requireAdmin, (req, res) => {
 });
 
 // Dynamic speciality route (e.g. /obstetrics-gynaecology). Hidden specialities 404.
+// All visible specialities render the shared template (views/speciality.ejs + views/partials/speciality/*),
+// with the page content in departments[] (overview, careFor, journey, media, faqs, heroImage, heroImageSide).
 app.get('/:serviceSlug', (req, res, next) => {
     if (isHiddenDepartment(req.params.serviceSlug)) {
         return res.status(404).render('404');
@@ -1123,27 +1459,18 @@ app.get('/:serviceSlug', (req, res, next) => {
     if (!dept) {
         return next();
     }
-    const specialityDoctors = doctorsForDepartment(dept);
-    // Doctor dropdown of the booking form at the top of the page (views/partials/speciality-booking.ejs):
-    // only the doctors matched to this speciality (none -> just "Any Doctor"), the same list
-    // /form-sub/get_doctors.php returns with matched_only=1
-    const bookingDoctors = matchedDoctors(dept.name);
+    const locals = specialityLocals(dept);
 
-    // Check if custom view exists for this service (e.g., paediatric-cardiac-science.ejs)
+    // Alternative layout for the client to compare (Obstetrics only, reachable by ?layout=alt, not linked)
+    if (req.query.layout === 'alt' && dept.slug === 'obstetrics-gynaecology') {
+        return res.render('speciality-alt', locals);
+    }
+    // Hidden sub-specialities still have their own legacy views; they are used only if republished
     const specificView = path.join(__dirname, 'views', `${req.params.serviceSlug}.ejs`);
     if (fs.existsSync(specificView)) {
-        return res.render(req.params.serviceSlug, {
-            department: dept,
-            specialityDoctors,
-            bookingDoctors
-        });
+        return res.render(req.params.serviceSlug, locals);
     }
-
-    res.render('service-detail', {
-        department: dept,
-        specialityDoctors,
-        bookingDoctors
-    });
+    res.render('speciality', locals);
 });
 
 // Dynamic CMS page handler for custom created/cloned pages that don't have dedicated routes
@@ -1198,6 +1525,8 @@ app.use((err, req, res, next) => {
         res.locals.siteInfo = res.locals.siteInfo || db.getSiteInfo();
         res.locals.departments = res.locals.departments || visibleDepartments();
         res.locals.doctors = res.locals.doctors || db.getDoctors();
+        res.locals.contact = res.locals.contact || contactInfo(res.locals.siteInfo);
+        res.locals.tel = res.locals.tel || telHref;
     } catch (localsErr) {
         console.error('[Error] could not load layout data for the error page', localsErr);
     }
@@ -1216,6 +1545,7 @@ app.use((err, req, res, next) => {
 if (!process.env.VERCEL) {
     app.listen(PORT, () => {
         console.log(`Neotia Bhagirathi Hospital Server running live at: http://localhost:${PORT}`);
+        warnAboutTbc();
         console.log(`Admin CMS Portal: http://localhost:${PORT}/admin (log in with ADMIN_USERNAME / ADMIN_PASSWORD from .env)`);
         if (PREVIEW_MODE) console.log('Preview mode is ON: read-only, nothing is saved, pages are noindex.');
     });

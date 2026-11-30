@@ -1,0 +1,617 @@
+{
+ "mapping": {
+  "assigned": [
+   {
+    "slug": "dr-nitin-vyas",
+    "name": "Dr. Nitin Vyas",
+    "speciality": "Paediatric & Neonatal Surgery",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-bikramjit-das",
+    "name": "Dr. Bikramjit Das",
+    "speciality": "Neonatal Intensivist & Paediatrician",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-sayan-banerjee",
+    "name": "Dr. Sayan Banerjee",
+    "speciality": "Paediatric Endocrinologist",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-sanjiban-ghosh",
+    "name": "Dr. Sanjiban Ghosh",
+    "speciality": "Paediatric and Foetal Cardiology",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-aritra-mukherji",
+    "name": "Dr. Aritra Mukherji",
+    "speciality": "Paediatric and Foetal Cardiology",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-nilanjan-dutta",
+    "name": "Dr. Nilanjan Dutta",
+    "speciality": "Paediatric and Congenital Cardiac Surgery",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-subhamoy-das",
+    "name": "Dr. Subhamoy Das",
+    "speciality": "Paediatric Gastroenterologist & Hepatologist",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-debapriya-roy",
+    "name": "Dr. Debapriya Roy",
+    "speciality": "Paediatric Neurology",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-prosun-bera",
+    "name": "Dr. Prosun Bera",
+    "speciality": "IVF Specialist & Laparoscopic Surgeon",
+    "departments": [
+     "ivf-and-reproductive-medicine"
+    ]
+   },
+   {
+    "slug": "dr-somenath-gorain",
+    "name": "Dr. Somenath Gorain",
+    "speciality": "Paediatrics & Paediatric Intensivist | PICU In-Charge",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-chandrani-pal",
+    "name": "Dr. Chandrani Pal",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-indrasish-ray-chaudhuri",
+    "name": "Dr. Indrasish Ray Chaudhuri",
+    "speciality": "Paediatric Neurology",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-sumantra-kumar-raut",
+    "name": "Dr. Sumantra Kumar Raut",
+    "speciality": "Paediatric Nephrology",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-sumona-haque",
+    "name": "Dr. Sumona Haque",
+    "speciality": "Maternal Foetal Medicine",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-afzal-hussain",
+    "name": "Dr. Afzal Hussain",
+    "speciality": "Paediatrician & Neonatologist",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-niladri-bose",
+    "name": "Dr. Niladri Bose",
+    "speciality": "Newborn & Child Specialist | Trained in Paediatric Nephrology",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-sulagna-dutta",
+    "name": "Dr. Sulagna Dutta",
+    "speciality": "Paediatrics & Neonatology",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-ryan-sohail-kaiser",
+    "name": "Dr. Ryan Sohail Kaiser",
+    "speciality": "Paediatric Gastroenterology",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-poonam-guha-vaze",
+    "name": "Dr. Poonam Guha Vaze",
+    "speciality": "Paediatric Urology",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-abha-saraf",
+    "name": "Dr. Abha Saraf",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-abhijit-ghosh",
+    "name": "Dr. Abhijit Ghosh",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-alok-basu",
+    "name": "Dr. Alok Basu",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-amitoj-athwal",
+    "name": "Dr. Amitoj Athwal",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-ankita-mandal",
+    "name": "Dr. Ankita Mandal",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-avishek-bhadra",
+    "name": "Dr. Avishek Bhadra",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-barun-chakraborty",
+    "name": "Dr. Barun Chakraborty",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-bimla-goenka",
+    "name": "Dr. Bimla Goenka",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-biswajyoti-guha",
+    "name": "Dr. Biswajyoti Guha",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-bratati-bhattacharyya",
+    "name": "Dr. Bratati Bhattacharyya",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-debalina-brahma",
+    "name": "Dr. Debalina Brahma",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-dibyendu-banerjee",
+    "name": "Dr. Dibyendu Banerjee",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-indranil-saha",
+    "name": "Dr. Indranil Saha",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-jayeeta-roy-mitra",
+    "name": "Dr. Jayeeta Roy (Mitra)",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-kasturi-bhaumik",
+    "name": "Dr. Kasturi Bhaumik",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-kavita-mandal",
+    "name": "Dr. Kavita Mandal",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-nandini-chakrabarti-bhattacharyya",
+    "name": "Dr. Nandini Chakrabarti Bhattacharyya",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-nilabha-bhaduri",
+    "name": "Dr. Nilabha Bhaduri",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-prajnanika-gurung",
+    "name": "Dr. Prajnanika Gurung",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-ratnabali-chakravorty",
+    "name": "Dr. Ratnabali Chakravorty",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-rupa-sharan-ganguli",
+    "name": "Dr. Rupa Sharan Ganguli",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-sankar-das-mahapatra",
+    "name": "Dr. Sankar Das Mahapatra",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-shivanjali-nayak",
+    "name": "Dr. Shivanjali Nayak",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-shubhra-ghosh-paul",
+    "name": "Dr. Shubhra Ghosh Paul",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-subhas-chandra-biswas",
+    "name": "Dr. Subhas Chandra Biswas",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-suchandra-mukhopadhyay",
+    "name": "Dr. Suchandra Mukhopadhyay",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-susmita-deb-majumder",
+    "name": "Dr. Susmita Deb Majumder",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-trina-sengupta",
+    "name": "Dr. Trina Sengupta",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-vineeta-kaul-nee-verma",
+    "name": "Dr. Vineeta Kaul nee Verma",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-vinita-khemani",
+    "name": "Dr. Vinita Khemani",
+    "speciality": "Obstetrics & Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-ajanta-samanta",
+    "name": "Dr. Ajanta Samanta",
+    "speciality": "Obstetrics and Gynaecology",
+    "departments": [
+     "gynaecology",
+     "maternity-and-obstetric"
+    ]
+   },
+   {
+    "slug": "dr-rima-nandi",
+    "name": "Dr. Rima Nandi",
+    "speciality": "Paediatric Dentistry",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-hriday-de",
+    "name": "Dr. Hriday De",
+    "speciality": "Paediatric Endocrinology",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-himanish-roy",
+    "name": "Dr. Himanish Roy",
+    "speciality": "Paediatric Medicine",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-kamalika-das",
+    "name": "Dr. Kamalika Das",
+    "speciality": "Paediatric Medicine",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-moupia-chakraborti",
+    "name": "Dr. Moupia Chakraborti",
+    "speciality": "Paediatric Medicine",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-niloy-mitra",
+    "name": "Dr. Niloy Mitra",
+    "speciality": "Paediatric Medicine",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-pavitra-chakravarty",
+    "name": "Dr. Pavitra Chakravarty",
+    "speciality": "Paediatric Medicine",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-rishikant-bajaj",
+    "name": "Dr. Rishikant Bajaj",
+    "speciality": "Paediatric Medicine",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-smarajit-maiti",
+    "name": "Dr. Smarajit Maiti",
+    "speciality": "Paediatric Medicine",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-soumitra-dutta",
+    "name": "Dr. Soumitra Dutta",
+    "speciality": "Paediatric Medicine",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-sudeshna-banerjee",
+    "name": "Dr. Sudeshna Banerjee",
+    "speciality": "Paediatric Medicine",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-sudeshna-mallik",
+    "name": "Dr. Sudeshna Mallik",
+    "speciality": "Paediatric Medicine",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-arijit-chattopadhay",
+    "name": "Dr. Arijit Chattopadhay",
+    "speciality": "Paediatric Neurology",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-abhishek-nandi",
+    "name": "Dr. Abhishek Nandi",
+    "speciality": "Paediatric Orthopaedics",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-soumya-paik",
+    "name": "Dr. Soumya Paik",
+    "speciality": "Paediatric Orthopaedics",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-mayank-dokania",
+    "name": "Dr. Mayank Dokania",
+    "speciality": "Consultant, Paediatric Surgery",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-rishavdeb-patra",
+    "name": "Dr. Rishavdeb Patra",
+    "speciality": "Paediatric Surgery",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-somak-krishna-biswas",
+    "name": "Dr. Somak Krishna Biswas",
+    "speciality": "Paediatric Surgery",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-tapanjyoti-banerjee",
+    "name": "Dr. Tapanjyoti Banerjee",
+    "speciality": "Paediatric Surgery",
+    "departments": [
+     "paediatric"
+    ]
+   },
+   {
+    "slug": "dr-debalina-karmakar",
+    "name": "Dr. Debalina Karmakar",
+    "speciality": "Paediatric Surgery",
+    "departments": [
+     "paediatric"
+    ]
+   }
+  ],
+  "hidden": [
+   {
+    "slug": "dr-sayandeep-jana",
+    "name": "Dr. Sayandeep Jana",
+    "speciality": "Cardiac Anaesthesia and Critical Care"
+   },
+   {
+    "slug": "dr-supratik-bhattacharyya",
+    "name": "Dr. Supratik Bhattacharyya",
+    "speciality": "Endocrinology"
+   }
+  ]
+ },
+ "ids": {
+  "paediatric": 24,
+  "gynaecology": 25,
+  "maternity-and-obstetric": 26,
+  "ivf-and-reproductive-medicine": 27
+ }
+}

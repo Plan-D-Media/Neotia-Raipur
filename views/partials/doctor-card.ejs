@@ -1,0 +1,22 @@
+<%#
+  Doctor card with Quick Booking (Part E3). Locals: doc, quickDept (department the booking should pre-select, optional).
+  On pages with a booking form, round2.js intercepts [data-quick-book] and pre-selects the doctor in the page form;
+  elsewhere the link opens /book-an-appointment?doctor=<slug> with the doctor and department pre-selected.
+%>
+<% const img = doc.image ? (doc.image.startsWith('http') || doc.image.startsWith('/') ? doc.image : '/' + doc.image) : '/img/about-img.png';
+   const qd = typeof quickDept !== 'undefined' && quickDept ? quickDept : null; %>
+<article class="dc-card">
+    <a class="dc-card__photo" href="/doctor/<%= doc.slug %>" tabindex="-1" aria-hidden="true">
+        <img src="<%= img %>" alt="" width="320" height="240" loading="lazy" decoding="async" onerror="this.src='/img/about-img.png'">
+    </a>
+    <div class="dc-card__body">
+        <h3 class="dc-card__name"><a href="/doctor/<%= doc.slug %>"><%= doc.name %></a></h3>
+        <p class="dc-card__spec"><%= doc.speciality %></p>
+        <% if (doc.qualifications) { %><p class="dc-card__qual"><%= doc.qualifications %></p><% } %>
+        <% if (doc.experience && doc.experience.trim()) { %><p class="dc-card__exp"><i class="fa-regular fa-clock" aria-hidden="true"></i> <%= doc.experience.trim() %></p><% } %>
+    </div>
+    <div class="dc-card__actions">
+        <a href="/doctor/<%= doc.slug %>" class="btn btn-brand-secondary btn-sm">View Profile</a>
+        <a href="/book-an-appointment?doctor=<%= encodeURIComponent(doc.slug) %>" class="btn btn-brand-primary btn-sm" data-quick-book="<%= doc.id %>##<%= doc.name %>"<% if (qd) { %> data-quick-book-dept="<%= qd.id %>##<%= qd.name %>"<% } %> aria-label="Quick Booking with <%= doc.name %>">Quick Booking</a>
+    </div>
+</article>

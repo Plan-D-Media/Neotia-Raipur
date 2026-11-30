@@ -1,6 +1,6 @@
 <%- include('partials/header', { 
-    title: 'Pediatric Endocrinology in Kolkata | Neotia Bhagirathi',
-    description: 'Neotia Bhagirathi provides expert pediatric endocrinology care New Town, Kolkata. Advanced treatment for hormonal and growth disorders in children.',
+    title: 'Paediatric Endocrinology | Neotia Bhagirathi',
+    description: 'Neotia Bhagirathi provides paediatric endocrinology care for hormonal and growth disorders in children.',
     bodyClass: 'specalities'
 }) %>
 
@@ -402,7 +402,7 @@ Intestinal Failure and Nutritional Support</div>
                         <div class="row mt-3">
                             <div class="col-12 text-end">
 
-                                <input type="hidden" name="hlink" value="https://newtown.neotiahospital.com/paediatric-endocrinology">
+                                <input type="hidden" name="hlink" value="/paediatric-endocrinology">
                                 <input type="hidden" name="ip" value="116.193.136.40">
                                 <input name="step" type="hidden" value="1">
                                 <input name="getanappointment" type="hidden" value="1">
@@ -441,7 +441,7 @@ Intestinal Failure and Nutritional Support</div>
                                     <span class="calendar-icon"><i class="fa-solid fa-calendar-days calendar-icon"></i></span>
                                 </div>
 
-                                <input type="hidden" name="hospital_center" class="form-control readonly-field" value="NBWCCC, New Town" readonly="">
+                                <input type="hidden" name="hospital_center" class="form-control readonly-field" value="<%= siteInfo.hospitalCentre %>" readonly="">
                             </div>
                         </div>
 
@@ -549,6 +549,8 @@ Intestinal Failure and Nutritional Support</div>
     </div>
 </div>
 
+<%- include('partials/speciality-extras') %>
+
 <%- include('partials/footer') %>
 
 <script>
@@ -628,7 +630,7 @@ $(document).ready(function() {
                 department: document.getElementById('department') ? document.getElementById('department').value : '14##Paediatric Endocrinology',
                 consultant: document.getElementById('consultant') ? document.getElementById('consultant').value : '',
                 preffered_date: document.getElementById('preffered_date') ? document.getElementById('preffered_date').value : '',
-                hospital_center: 'NBWCCC, New Town'
+                hospital_center: '<%= siteInfo.hospitalCentre %>'
             };
 
             if (loading) loading.style.display = 'block';

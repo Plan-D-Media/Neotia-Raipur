@@ -1,0 +1,272 @@
+{
+ "slug": "maternity-and-obstetric",
+ "name": "Maternity and Obstetrics",
+ "group": "woman",
+ "order": 3,
+ "seoTitle": "Maternity and Obstetrics in Raipur | Neotia Bhagirathi",
+ "seoDescription": "Maternity and obstetric care in Raipur at Neotia Bhagirathi Woman and Child Care Centre: antenatal check-ups, delivery and postnatal care. Book online.",
+ "content": {
+  "version": 2,
+  "source": "Client sister site https://guwahati.neotiahospital.com/maternity-and-obstetric, copied word for word and localised for Raipur (Round 4, client meeting 25 Nov 2026). Copy fixes: docs/guwahati-content-notes.md.",
+  "sections": [
+   {
+    "kind": "intro",
+    "heading": "Compassionate Care for Every Stage of Motherhood",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "At Neotia Bhagirathi Woman and Child Care Centre, Raipur, our maternity and obstetric specialists provide expert care throughout pregnancy, delivery and postnatal recovery."
+     },
+     {
+      "type": "p",
+      "text": "From routine antenatal check-ups to advanced delivery support, our team ensures safe childbirth and personalised care for both mother and baby."
+     },
+     {
+      "type": "cta",
+      "text": "Book a Maternity Consultation"
+     }
+    ]
+   },
+   {
+    "kind": "services",
+    "heading": "Our Maternity & Obstetric Services",
+    "blocks": [
+     {
+      "type": "cards",
+      "items": [
+       {
+        "title": "Normal Delivery",
+        "text": "Experience Painless Normal Delivery with Expert Epidural Care",
+        "icon": "/upload/service-icons/nl-dl-service.webp"
+       },
+       {
+        "title": "Assisted Delivery",
+        "text": "Vaginal delivery assisted using medical instruments when necessary",
+        "icon": "/upload/service-icons/Assisted-service.webp"
+       },
+       {
+        "title": "Caesarean Delivery",
+        "text": "Delivery with Minimal Abdominal Incision for safe and comfortable birth",
+        "icon": "/upload/service-icons/Cesarean-sevice.webp"
+       },
+       {
+        "title": "Benign Breast Disorders",
+        "text": "Early diagnosis and non-surgical or surgical treatment of non-cancerous breast conditions.",
+        "icon": "/upload/service-icons/about-icon-4.webp"
+       },
+       {
+        "title": "High-risk Maternity",
+        "text": "Specialised obstetric care for pregnancies with medical complications (Hypertension, Diabetes, Obesity etc...)",
+        "icon": "/upload/service-icons/high-risk-service.webp"
+       },
+       {
+        "title": "Obstetric Care",
+        "text": "Complete maternity care with expert monitoring by our experienced obstetric team.",
+        "icon": "/img/foetal.png"
+       },
+       {
+        "title": "Medical Disorders During Pregnancy",
+        "text": "Integrated care for conditions such as diabetes, hypertension and thyroid disorders during pregnancy",
+        "icon": "/upload/service-icons/about-icon-10.webp"
+       },
+       {
+        "title": "Lamaze Class (Antenatal Exercise)",
+        "text": "Antenatal exercise class focused on movement, breathing and relaxation to support a smoother birth",
+        "icon": "/upload/service-icons/Lamaze-Class.png"
+       },
+       {
+        "title": "Lactation Expert",
+        "text": "Specialist guidance and support for breastfeeding mothers and infant nutrition needs.",
+        "icon": "/upload/service-icons/lactation.png"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "symptoms",
+    "heading": "Comprehensive Pregnancy Care",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Pregnancy requires specialised medical support and careful monitoring to ensure the health of both mother and baby. Our maternity team provides complete pregnancy care services including:"
+     },
+     {
+      "type": "checklist",
+      "items": [
+       "Advanced Antenatal Check-ups",
+       "Pregnancy monitoring and diagnostics",
+       "High-risk pregnancy management",
+       "Delivery planning and labour care",
+       "Postnatal care for mother and baby"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Our goal is to provide a safe, comfortable and reassuring pregnancy journey supported by experienced obstetricians and modern medical facilities."
+     },
+     {
+      "type": "cta",
+      "text": "Schedule Your Pregnancy Consultation"
+     }
+    ]
+   },
+   {
+    "kind": "details",
+    "heading": "Expert Maternity & Obstetric Services",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Advanced maternity and obstetric services delivered by experienced specialists, combining safety, comfort, and compassionate care."
+     },
+     {
+      "type": "p",
+      "text": "We offer all-trimester diagnosis of foetal anomalies. Our prenatal scans include Foetal Viability Scans , followed by an NT scan."
+     },
+     {
+      "type": "detail-cards",
+      "items": [
+       {
+        "title": "Non-Stress Test (NST)",
+        "text": "Monitoring foetal heart rate and movements in the third trimester to assess foetal wellbeing.",
+        "list": []
+       },
+       {
+        "title": "Family Planning & IUCD Insertion",
+        "text": "Personalised contraception counselling, IUCD insertion and sterilisation services.",
+        "list": []
+       },
+       {
+        "title": "Antenatal & Postnatal Care",
+        "text": "Comprehensive care from pregnancy through childbirth and the postnatal period.",
+        "list": []
+       },
+       {
+        "title": "foetal Medicine & Advanced Ultrasound",
+        "text": "Specialised foetal assessments and monitoring for healthy pregnancy outcomes.",
+        "list": []
+       },
+       {
+        "title": "Obstetric Scans",
+        "text": "Obstetric scans, also known as prenatal or obstetric ultrasounds, use sound waves to create real-time images of the developing foetus, helping assess both foetal growth and maternal health during pregnancy.",
+        "list": []
+       },
+       {
+        "title": "Doppler Studies",
+        "text": "Doppler Study is a specialised ultrasound technique that measures blood flow in vessels, helping monitor foetal health and well-being during pregnancy.",
+        "list": []
+       },
+       {
+        "title": "Cyst Aspiration",
+        "text": "Cyst aspiration is a foetal medicine procedure in which fluid from a foetal cyst is removed under ultrasound guidance to support normal development and reduce associated risks.",
+        "list": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "urgent-list",
+    "heading": "When to Consult an Obstetrician",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Expectant mothers should seek medical advice if they experience:"
+     },
+     {
+      "type": "checklist",
+      "items": [
+       "Severe abdominal pain during pregnancy",
+       "Vaginal bleeding or unusual discharge",
+       "High fever or persistent vomiting",
+       "Reduced baby movements",
+       "Sudden swelling of hands or face",
+       "Severe headaches or blurred vision"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Early consultation helps ensure timely medical care and protects both maternal and fetal health."
+     },
+     {
+      "type": "cta",
+      "text": "Consult Our Maternity Specialists"
+     }
+    ]
+   },
+   {
+    "kind": "closing",
+    "heading": "Begin Your Motherhood Journey with Confidence",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Pregnancy is a special and life-changing journey, and the right medical support makes all the difference. At Neotia Bhagirathi Woman and Child Care Centre, Raipur, our maternity specialists are committed to ensuring a safe, comfortable and memorable childbirth experience."
+     }
+    ]
+   },
+   {
+    "kind": "why",
+    "heading": "Why Choose Neotia Bhagirathi for Maternity Care",
+    "blocks": [
+     {
+      "type": "detail-cards",
+      "items": [
+       {
+        "title": "Experienced Obstetricians",
+        "text": "Our team of skilled specialists provides expert care throughout pregnancy and childbirth.",
+        "list": []
+       },
+       {
+        "title": "Advanced Maternity Facilities",
+        "text": "Modern labour rooms, operation theatres and neonatal care units ensure safe delivery and newborn care.",
+        "list": []
+       },
+       {
+        "title": "Comprehensive Pregnancy Support",
+        "text": "From antenatal care to post-delivery support, we provide complete maternity care under one roof.",
+        "list": []
+       },
+       {
+        "title": "Patient-Centred Approach",
+        "text": "We focus on personalised care, ensuring mothers feel confident, supported and comfortable throughout their journey.",
+        "list": []
+       }
+      ]
+     },
+     {
+      "type": "p",
+      "text": "This commitment makes us a trusted destination for maternity and obstetric care in Raipur and Chhattisgarh."
+     },
+     {
+      "type": "cta",
+      "text": "Book Your Maternity Consultation Today"
+     }
+    ],
+    "placement": "after-doctors"
+   }
+  ]
+ },
+ "faqs": [
+  {
+   "question": "When should I visit an obstetrician during pregnancy?",
+   "answer": "You should schedule your first consultation as soon as pregnancy is confirmed to begin regular antenatal check-ups and pregnancy monitoring."
+  },
+  {
+   "question": "Can I opt for painless delivery?",
+   "answer": "Yes. Epidural options are available to help reduce pain during labour while ensuring safe delivery."
+  },
+  {
+   "question": "Is caesarean delivery safe?",
+   "answer": "Yes. Caesarean delivery is a common and safe surgical procedure when recommended by your obstetrician."
+  },
+  {
+   "question": "How often should I visit the doctor during pregnancy?",
+   "answer": "Regular antenatal visits are recommended throughout pregnancy to monitor the health of both mother and baby."
+  },
+  {
+   "question": "Do you provide postnatal care?",
+   "answer": "Yes. Our maternity team provides comprehensive postnatal care for both mother and newborn to support recovery and early development."
+  }
+ ],
+ "wordCount": 716
+}

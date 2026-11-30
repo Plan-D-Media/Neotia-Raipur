@@ -1,0 +1,127 @@
+<%#
+  Restored original speciality content (Round 3). Renders departments[].content, recovered word for word from the
+  pre-Round-2 views (tools/round3/extract_content.py -> tools/round3/content/<slug>.json -> data).
+  Presentation only: overview in two columns with the page illustration, card grids for lists of services or
+  conditions, tabs (desktop) / accordion (mobile) for consecutive groups of cards, highlight panels for long prose,
+  pill lists for short items, video tiles for the case studies. No text is rewritten, shortened or merged.
+  Styles: public/css/brand.css §10. Tabs/accordion + reveal: public/js/round2.js.
+%>
+<%
+  const c = department.content;
+  const esc = s => String(s == null ? '' : s).replace(/&(?!(amp|lt|gt|quot|#\d+|[a-z]+);)/gi, '&amp;');
+  const plus = '<svg class="plus-mnemonic" viewBox="0 0 6000 6000" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><polygon fill="var(--brand-blue-2)" points="4000,4000 4000,6000 2000,6000 2000,4000"/><polygon fill="var(--brand-blue-1)" points="4000,0 4000,4000 2000,4000 2000,0"/><polygon fill="var(--brand-orange)" points="4000,2000 6000,2000 6000,4000 0,4000 0,2000 2000,2000 4000,4000"/></svg>';
+  const plan = rcLayout(c, department.name);
+  const intro = plan.intro, flow = plan.flow, tabsHeading = plan.tabsHeading;
+  const sideImage = c.sideImage || '';
+  const introParas = intro.blocks.filter(b => b.type === 'p');
+  const introOther = intro.blocks.filter(b => b.type !== 'p' && b.type !== 'image');
+  let bg = 0; const nextBg = () => (bg++ % 2 === 0 ? 'sp-section--grey' : 'sp-section--white');
+  let uid = 0;
+
+  function cardHtml(item) {
+      const title = item.title ? `<h4 class="rc-card__title">${esc(item.title)}</h4>` : '';
+      const paras = (item.paras || []).map(p => `<p class="rc-card__text">${esc(p)}</p>`).join('');
+      return `<li class="rc-card reveal"><span class="rc-card__icon" aria-hidden="true">${plus}</span><div>${title}${paras}</div></li>`;
+  }
+  function blockHtml(b) {
+      if (b.type === 'p') return `<p class="rc-p">${esc(b.html)}</p>`;
+      if (b.type === 'items') return `<ul class="rc-cards" role="list">${b.items.map(cardHtml).join('')}</ul>`;
+      if (b.type === 'list') return `<ul class="rc-list" role="list">${b.items.map(i => `<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${esc(i)}</span></li>`).join('')}</ul>`;
+      if (b.type === 'chips') return `<ul class="rc-chips" role="list">${b.items.map(i => `<li class="rc-chip">${esc(i)}</li>`).join('')}</ul>`;
+      if (b.type === 'image') return `<figure class="rc-figure reveal"><img src="${esc(b.src)}" alt="${esc(b.alt || department.name)}" width="800" height="400" loading="lazy" decoding="async"></figure>`;
+      return '';
+  }
+  // Blocks in their original order. A run of 3+ paragraphs becomes a highlight panel + two columns; consecutive
+  // card blocks (with any image between them) become one grid, the image following the grid.
+  function renderBlocks(blocks) {
+      let html = '', i = 0;
+      while (i < blocks.length) {
+          const b = blocks[i];
+          if (b.type === 'p') {
+              let j = i; while (j < blocks.length && blocks[j].type === 'p') j++;
+              const run = blocks.slice(i, j);
+              if (run.length >= 3) html += `<div class="rc-prose rc-prose--split reveal"><div class="rc-highlight">${blockHtml(run[0])}</div><div class="rc-prose__cols">${run.slice(1).map(blockHtml).join('')}</div></div>`;
+              else html += `<div class="rc-prose reveal">${run.map(blockHtml).join('')}</div>`;
+              i = j; continue;
+          }
+          if (b.type === 'items') {
+              let j = i; const items = []; const imgs = [];
+              while (j < blocks.length && (blocks[j].type === 'items' || blocks[j].type === 'image')) { if (blocks[j].type === 'items') items.push(...blocks[j].items); else imgs.push(blocks[j]); j++; }
+              html += `<div class="rc-block"><ul class="rc-cards" role="list">${items.map(cardHtml).join('')}</ul></div>` + imgs.map(im => `<div class="rc-block">${blockHtml(im)}</div>`).join('');
+              i = j; continue;
+          }
+          html += `<div class="rc-block reveal">${blockHtml(b)}</div>`;
+          i++;
+      }
+      return html;
+  }
+  const sectionBody = renderBlocks;
+%>
+
+<%# 1. Overview: lead + intro paragraphs beside the page illustration %>
+<section class="sp-section sp-section--white rc-overview-section" id="overview" aria-labelledby="overviewTitle">
+    <div class="container">
+        <div class="rc-overview<%= sideImage ? '' : ' rc-overview--no-image' %>">
+            <div class="rc-overview__text reveal">
+                <h2 class="sp-h2" id="overviewTitle">Overview</h2>
+                <% if (c.lead) { %><p class="rc-lead"><%- esc(c.lead) %></p><% } %>
+                <% intro.blocks.filter(b => b.type !== 'image').forEach((b, i) => { %><% if (b.type === 'p') { %><p class="rc-p<%= !c.lead && i === 0 ? ' rc-lead' : '' %>"><%- esc(b.html) %></p><% } else { %><div class="rc-block"><%- blockHtml(b) %></div><% } %><% }); %>
+            </div>
+            <div class="rc-overview__side reveal" aria-hidden="true">
+                <% if (sideImage) { %>
+                <img src="<%= sideImage %>" alt="" width="800" height="400" loading="lazy" decoding="async">
+                <% } else { %>
+                <div class="rc-overview__plus"><%- plus %></div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</section>
+
+<% flow.forEach(part => { const cls = nextBg(); const id = 'rc' + (++uid); %>
+<% if (part.tabs) { %>
+<section class="sp-section <%= cls %>" aria-labelledby="<%= id %>Title">
+    <div class="container">
+        <h2 class="sp-h2 text-center reveal" id="<%= id %>Title"><%- esc(tabsHeading || department.name) %></h2>
+        <div class="ctabs reveal" data-ctabs>
+            <div class="ctabs__list" role="tablist" aria-label="<%= esc(tabsHeading || department.name) %>">
+                <% part.tabs.forEach((t, i) => { %>
+                <button class="ctabs__tab" role="tab" type="button" id="<%= id %>-tab<%= i %>" aria-controls="<%= id %>-panel<%= i %>" aria-selected="<%= i === 0 ? 'true' : 'false' %>" tabindex="<%= i === 0 ? '0' : '-1' %>"><%- esc(t.heading) %></button>
+                <% }); %>
+            </div>
+            <% part.tabs.forEach((t, i) => { %>
+            <div class="ctabs__item">
+                <h3 class="ctabs__acc"><button type="button" class="ctabs__acc-btn" aria-expanded="<%= i === 0 ? 'true' : 'false' %>" aria-controls="<%= id %>-panel<%= i %>"><span><%- esc(t.heading) %></span><i class="fas fa-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="ctabs__panel" role="tabpanel" id="<%= id %>-panel<%= i %>" aria-labelledby="<%= id %>-tab<%= i %>"<%= i === 0 ? '' : ' hidden' %>>
+                    <%- renderBlocks(t.blocks) %>
+                </div>
+            </div>
+            <% }); %>
+        </div>
+    </div>
+</section>
+<% } else { %>
+<section class="sp-section <%= cls %>" aria-labelledby="<%= id %>Title">
+    <div class="container">
+        <h2 class="sp-h2 reveal<%= part.blocks.some(b => b.type === 'items' || b.type === 'chips') && !part.blocks.some(b => b.type === 'p') ? ' text-center' : '' %>" id="<%= id %>Title"><%- esc(part.heading) %></h2>
+        <%- sectionBody(part.blocks) %>
+    </div>
+</section>
+<% } %>
+<% }); %>
+
+<% if ((c.media || []).length) { const cls = nextBg(); %>
+<section class="sp-section <%= cls %>" id="case-studies" aria-labelledby="caseStudiesTitle">
+    <div class="container">
+        <h2 class="sp-h2 text-center reveal" id="caseStudiesTitle"><%- esc(c.mediaHeading || 'Case Studies') %></h2>
+        <div class="media-grid reveal">
+            <% c.media.forEach(m => { %>
+            <a class="media-tile media-tile--video" href="<%= m.src %>" data-fancybox="case-studies" aria-label="Play video">
+                <img src="<%= m.thumb %>" alt="" width="640" height="400" loading="lazy" decoding="async">
+                <span class="media-tile__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+            </a>
+            <% }); %>
+        </div>
+    </div>
+</section>
+<% } %>

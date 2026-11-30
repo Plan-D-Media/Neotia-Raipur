@@ -1,0 +1,25 @@
+{
+  "_comment": "CRM webhook field mapping (Part J1 d). Left: our lead field; right: the field name the client's CRM expects. Update once the client shares the CRM details. 'static' values are sent with every lead. Set 'passthrough' true to also send every raw field.",
+  "fields": {
+    "type": "lead_type",
+    "id": "website_lead_id",
+    "receivedAt": "received_at",
+    "name": "full_name",
+    "phone": "phone",
+    "email": "email",
+    "department_name": "speciality",
+    "department": "speciality",
+    "doctor_name": "doctor",
+    "appointment_date": "preferred_date",
+    "message": "message",
+    "query": "message",
+    "source": "lead_source",
+    "page": "landing_page",
+    "hospital_center": "unit"
+  },
+  "static": {
+    "brand": "Neotia Bhagirathi Woman and Child Care Centre, Raipur",
+    "channel": "Website"
+  },
+  "passthrough": false
+}

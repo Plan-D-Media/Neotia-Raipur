@@ -1,0 +1,200 @@
+{
+ "slug": "ivf-and-reproductive-medicine",
+ "name": "IVF and Reproductive Medicine",
+ "group": "woman",
+ "order": 4,
+ "seoTitle": "IVF and Reproductive Medicine in Raipur | Neotia Bhagirathi",
+ "seoDescription": "IVF and reproductive medicine in Raipur at Neotia Bhagirathi Woman and Child Care Centre: fertility consultation, evaluation and treatment planning.",
+ "content": {
+  "version": 2,
+  "source": "Client sister site https://guwahati.neotiahospital.com/ivf-and-reproductive-medicine, copied word for word and localised for Raipur (Round 4, client meeting 25 Nov 2026). Copy fixes: docs/guwahati-content-notes.md.",
+  "sections": [
+   {
+    "kind": "intro",
+    "heading": "A Trusted Start to Your Parenthood Journey",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "At Neotia Bhagirathi Woman and Child Care Centre, Raipur, we understand that every fertility journey is unique. Our approach combines advanced reproductive care with compassionate clinical support, helping you move forward with clarity and confidence."
+     },
+     {
+      "type": "p",
+      "text": "With experienced specialists and a structured care pathway, we ensure that every consultation is tailored to your individual needs."
+     },
+     {
+      "type": "cta",
+      "text": "Take the First Step with Confidence"
+     }
+    ]
+   },
+   {
+    "kind": "symptoms",
+    "heading": "Comprehensive IVF & Fertility Services",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Our fertility services are designed to provide complete and personalised care at every stage:"
+     },
+     {
+      "type": "checklist",
+      "items": [
+       "Detailed fertility consultation and medical evaluation",
+       "Guidance on IVF and assisted reproductive techniques",
+       "Hormonal and diagnostic assessments",
+       "Personalised treatment planning",
+       "Continuous monitoring and clinical support"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Our goal is to provide a safe, comfortable and reassuring pregnancy journey supported by experienced obstetricians and modern medical facilities."
+     }
+    ]
+   },
+   {
+    "kind": "urgent-list",
+    "heading": "Why Choose Our Fertility Care",
+    "blocks": [
+     {
+      "type": "checklist",
+      "items": [
+       "Experienced fertility specialists and multidisciplinary team",
+       "Advanced reproductive medicine support",
+       "Ethical, transparent, and patient-focused approach",
+       "Modern infrastructure with a safe clinical environment",
+       "Integrated women and childcare under one roof"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "approach",
+    "heading": "Our Approach to Fertility Care",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "A Structured and Patient-Centred Process"
+     },
+     {
+      "type": "feature-cards",
+      "items": [
+       {
+        "title": "Initial Consultation",
+        "text": "A detailed understanding of your medical history and concerns.",
+        "list": []
+       },
+       {
+        "title": "Diagnostic Evaluation",
+        "text": "Appropriate investigations to assess reproductive health.",
+        "list": []
+       },
+       {
+        "title": "Personalised Care Plan",
+        "text": "A tailored treatment approach based on clinical findings.",
+        "list": []
+       },
+       {
+        "title": "Ongoing Support",
+        "text": "Continuous guidance and monitoring throughout your journey",
+        "list": []
+       }
+      ]
+     },
+     {
+      "type": "cta",
+      "text": "Book Your IVF Consultation Today"
+     }
+    ]
+   },
+   {
+    "kind": "closing",
+    "heading": "Your journey deserves the right care, guidance, and expertise.",
+    "blocks": []
+   },
+   {
+    "kind": "why",
+    "heading": "When Should You Consider an IVF Consultation?",
+    "blocks": [
+     {
+      "type": "detail-cards",
+      "items": [
+       {
+        "title": "Difficulty in conceiving",
+        "text": "",
+        "list": []
+       },
+       {
+        "title": "Planning pregnancy with medical guidance",
+        "text": "",
+        "list": []
+       },
+       {
+        "title": "Irregular cycles or hormonal concerns",
+        "text": "",
+        "list": []
+       },
+       {
+        "title": "Need for expert reproductive health advice",
+        "text": "",
+        "list": []
+       },
+       {
+        "title": "Previous unsuccessful attempts to conceive",
+        "text": "",
+        "list": []
+       }
+      ]
+     }
+    ],
+    "placement": "after-doctors"
+   },
+   {
+    "kind": "facilities",
+    "heading": "Advanced Facilities & Clinical Support",
+    "blocks": [
+     {
+      "type": "checklist",
+      "items": [
+       "Modern consultation and diagnostic infrastructure",
+       "Access to advanced reproductive technologies",
+       "Dedicated and experienced care team",
+       "Clean, safe, and patient-friendly environment"
+      ]
+     },
+     {
+      "type": "cta",
+      "text": "Book Your IVF Consultation Today"
+     }
+    ],
+    "placement": "after-doctors"
+   }
+  ]
+ },
+ "faqs": [
+  {
+   "question": "What is IVF and how does it work?",
+   "answer": "IVF (In Vitro Fertilisation) is an assisted reproductive technique where fertilisation takes place outside the body under controlled medical conditions."
+  },
+  {
+   "question": "When should I consult a fertility specialist?",
+   "answer": "If you are having trouble in conceiving or planning pregnancy with medical guidance, it is advisable to consult a specialist."
+  },
+  {
+   "question": "Is IVF suitable for everyone?",
+   "answer": "Suitability depends on individual medical conditions, which are evaluated during consultation."
+  },
+  {
+   "question": "How long does the IVF process take?",
+   "answer": "The duration varies depending on individual health factors and the treatment plan advised by the specialist."
+  },
+  {
+   "question": "Do both partners need evaluation?",
+   "answer": "Yes, fertility assessment may involve both partners to ensure accurate diagnosis and planning."
+  },
+  {
+   "question": "How can I book a consultation?",
+   "answer": "You can contact our care team directly or visit the hospital to schedule your appointment."
+  }
+ ],
+ "wordCount": 379
+}

@@ -1,0 +1,39 @@
+<%#
+  Shared speciality page template (Part D6): hero with merged booking form + the fixed section order.
+  Rendered by server.js for every visible department (content in data/database.json departments[]).
+  Partials: partials/speciality/hero.ejs, partials/speciality/sections.ejs, partials/booking-form.ejs, partials/doctor-card.ejs.
+  Alternative layout for comparison: views/speciality-alt.ejs (?layout=alt on Obstetrics only).
+%>
+<%
+  // Round 5: the client's Hindi SEO fields when the page is viewed in Hindi (content version 3)
+  const pageHi = currentLang === 'hi' && department.content && department.content.version === 3 && department.content.hi;
+  const pageName = pageHi && department.nameHi ? department.nameHi : department.name;
+  const pageTitle = (pageHi && department.seoTitleHi) || department.seoTitle || (department.name + ' in Raipur | Neotia Bhagirathi');
+  const pageDescription = (pageHi && department.seoDescriptionHi) || department.seoDescription || department.metaDescription || (department.name + ' at Neotia Bhagirathi Woman and Child Care Centre, Raipur. Book an appointment.');
+%>
+<%- include('partials/header', {
+    title: pageTitle,
+    description: pageDescription,
+    bodyClass: 'speciality-page'
+}) %>
+<script src="/js/i18n-content.js?v=1.0"></script>
+
+<%- include('partials/speciality/hero') %>
+<main id="main">
+<%- include('partials/speciality/sections') %>
+</main>
+
+<script type="application/ld+json"><%- ld({
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    name: pageName,
+    url: (typeof origin !== 'undefined' ? origin : '') + '/' + department.slug,
+    description: pageDescription,
+    inLanguage: currentLang === 'hi' ? 'hi' : 'en',
+    about: { '@type': 'MedicalSpecialty', name: department.name },
+    specialty: department.name,
+    provider: { '@type': 'MedicalOrganization', name: siteInfo.hospitalName, url: (typeof origin !== 'undefined' ? origin : '') + '/' }
+}) %></script>
+
+<%- include('partials/modals') %>
+<%- include('partials/footer') %>

@@ -109,7 +109,8 @@ Try preview mode locally with `PREVIEW_MODE=true npm start` (PowerShell: `$env:P
 | Route | Page |
 |---|---|
 | `/` | Homepage |
-| `/specialised-services` | All specialities (Woman Care / Child Care / Support) |
+| `/specialities` | All specialities (Woman Care / Child Care / Support); `/specialised-services` 301s here |
+| `/about` | About Us |
 | `/:slug` | A speciality, e.g. `/obstetrics-gynaecology`. Uses `views/<slug>.ejs` if it exists, otherwise `views/service-detail.ejs` |
 | `/find-a-doctor`, `/find-a-doctor/:slug` | Doctor finder, optionally filtered by speciality |
 | `/doctor/:slug` | Doctor profile |
@@ -118,9 +119,21 @@ Try preview mode locally with `PREVIEW_MODE=true npm start` (PowerShell: `$env:P
 | `/privacy-and-policies`, `/disclaimer` | Legal pages |
 | `/thank-you-for-appointment`, `/thank-you-for-enquiry` | Confirmation pages |
 
+Seven specialities (Obstetrics, Foetal Medicine, Paediatrics, NICU, Paediatric Surgery, Vaccination, Diagnostics) carry their **original page copy** in `departments[].content` (restored in Round 3 from the pre-Round-2 views: `tools/round3/extract_content.py` → `tools/round3/content/*.json` → `node tools/round3/migrate.js`), rendered by `views/partials/speciality/content.ejs` with the layout plan in `lib/restored-content.js`. Check that nothing is missing with `python tools/round3/check_restore.py` (writes `docs/content-restore-check.md`); claim-type lines are listed by `python tools/round3/list_claims.py` (`docs/claims-to-review.md`). The homepage care slider reads `homeSlides[]` (image, heading, text, ctaText, ctaLink, imageSide).
+
+**Doctor pages** (`/doctor/:slug`) keep the pre-Round-2 structure and text: banner, "Doctor Overview" (the doctor's `overview` HTML split at its own headings, shown as timelines / chips / lists by `lib/doctor-profile.js`), "Quick Appointment" form with the doctor pre-selected, other specialists. `node tools/round3/check_doctor_restore.js` compares three pages with the old template and writes the result to `docs/content-restore-check.md`.
+
+**Homepage Rainbow Bridge slider**: slide 1 is Rainbow Bridge; active / upcoming campaigns add up to two event slides (preview mode shows placeholders). The awards section renders only when `awards[]` has entries.
+
+**Four speciality pages (Round 5, the client's Raipur draft; Round 4 named them after the client meeting of 25 Nov 2026):** `/paediatrics-and-neonatology`, `/gynaecology`, `/maternity-and-obstetrics`, `/ivf-and-reproductive-medicine`, with the client's Guwahati copy localised for Raipur (`docs/guwahati-content-notes.md`, `docs/claims-to-review.md`). The 13 earlier pages are draft and 301 to them. A doctor can belong to several pages (`doctors[].departments`); doctors who fit none are draft. Progress log: `docs/round-4-progress.md`.
+
 **Specialities** come from `departments[]` in the database: `name`, `order`, `group` (`woman` / `child` / `support`), and `status`.
+
+All visible specialities render one shared template (`views/speciality.ejs` + `views/partials/speciality/`). Seven of them (Obstetrics, Foetal Medicine, Paediatrics, NICU, Paediatric Surgery, Vaccination, Diagnostics) carry their **original page copy** in `departments[].content`, restored in Round 3 from the pre-Round-2 views (`tools/round3/extract_content.py` → `tools/round3/content/*.json` → `node tools/round3/migrate.js`, server stopped) and rendered by `views/partials/speciality/content.ejs` with the layout plan in `lib/restored-content.js`. `python tools/round3/check_restore.py` proves nothing is missing (`docs/content-restore-check.md`); `python tools/round3/list_claims.py` lists claim-type lines (`docs/claims-to-review.md`). The other pages use the Round-2 fields (`overview`, `careFor`, `journey`), edited in `tools/round2/content.js`. The homepage care slider reads `homeSlides[]` (image, imageSide, label, heading, text, ctaText, ctaLink).
 - `status: "draft"` hides a speciality and makes it return 404. The paediatric sub-specialities are kept this way until the doctor roster is confirmed.
 - Renamed speciality URLs redirect with a 301 (`RENAMED_SPECIALITIES` in `server.js`).
+
+**Site search** (`docs/search.md`): every search box (homepage hero, sticky action bar, mobile panel, `/search` page) calls one engine, `lib/search.js`, which indexes the visible specialities, all doctors, active / upcoming events and the main pages. It tolerates misspellings (weighted Damerau-Levenshtein, prefix-aware distance for half-typed words, Jaro-Winkler, trigrams, Double Metaphone and an Indian-English phonetic key, consonant skeletons), corrects queries Google-style ("Showing results for obstetrics"), understands lay terms and Hindi (`data/search-synonyms.json`), and returns an honest "no results" for nonsense. Accuracy is measured by `npm run test:search:fuzzy`.
 
 Form and search endpoints used by the front-end:
 - `POST /form-sub/get_doctors.php`

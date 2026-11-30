@@ -1,0 +1,142 @@
+{
+ "slug": "vaccination",
+ "lead": "With every shot and every check-up, we protect your child’s health today, so they can smile brighter.",
+ "sideImage": "/upload/fileManager/specialise_banner/PaediatricVaccination.png",
+ "sections": [
+  {
+   "heading": "",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "At our Paediatric Preventive Care Department, we focus on keeping children healthy and well from birth through adolescence. Our comprehensive approach integrates the latest immunisation guidelines, regular health screenings and personalised advice to manage risks and promote optimal physical and developmental growth."
+    },
+    {
+     "type": "p",
+     "html": "Our Specialised Services include:"
+    }
+   ]
+  },
+  {
+   "heading": "Immunisation and Infectious Disease Prevention",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Standard Immunisation Schedule",
+       "paras": [
+        "<strong>Routine Vaccinations:</strong>Administration of all core vaccines according to national guidelines (e.g., MMR, DTaP, Polio, Hib, Pneumococcal, Rotavirus, Meningococcal and Hepatitis).",
+        "<strong>Catch-Up Schedules:</strong>Developing and implementing personalised plans for children who have missed or delayed vaccinations."
+       ]
+      },
+      {
+       "title": "Seasonal and Travel Vaccinations",
+       "paras": [
+        "<strong>Influenza (Flu) Vaccine:</strong>Annual administration for all eligible children to prevent seasonal illness.",
+        "<strong>Travel Consultations:</strong>Providing necessary vaccines (e.g., Yellow Fever, Typhoid) and prophylactic medications for families travelling internationally."
+       ]
+      },
+      {
+       "title": "Infectious Disease Risk Management",
+       "paras": [
+        "<strong>Exposure Counselling:</strong>Guidance and testing following exposure to common childhood diseases (e.g., chickenpox, pertussis).",
+        "<strong>Antibiotic Stewardship:</strong>Promoting responsible use of antibiotics to combat drug resistance."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Health Surveillance and Screening",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Physical Growth and Vitals Monitoring",
+       "paras": [
+        "<strong>Physical Examination:</strong>Comprehensive assessment of growth (height, weight, head circumference) and physical health at routine intervals.",
+        "<strong>Vision and Hearing Screening:</strong>Early detection of sensory impairments that can affect learning and development.",
+        "<strong>Blood Pressure and Anaemia Screening:</strong>Monitoring for hypertension and nutritional deficiencies at appropriate ages."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/upload/fileManager/specialise_banner/PaediatricVaccination.png",
+     "alt": "Paediatric Vaccination Speciality Banner"
+    },
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Developmental and Behavioural Screening",
+       "paras": [
+        "<strong>Standardised Screening Tools:</strong>Routine use of validated questionnaires (e.g., ASQ, M-CHAT) to identify potential delays in motor, speech, cognitive and social development.",
+        "<strong>Early Intervention Referrals:</strong>Prompt referral to specialists (e.g., Speech Therapy, Occupational Therapy, Child Psychology) when concerns are identified."
+       ]
+      },
+      {
+       "title": "Adolescent Health Screening",
+       "paras": [
+        "<strong>Mental Health Assessment:</strong>Screening for depression, anxiety, substance use and eating disorders.",
+        "<strong>Sexual Health Counselling:</strong>Confidential, age-appropriate advice and testing services."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Health Education and Risk Reduction",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Nutrition and Healthy Lifestyle Guidance",
+       "paras": [
+        "<strong>Dietary Counselling:</strong>Personalised advice to prevent obesity, manage nutritional deficiencies and establish healthy eating habits.",
+        "<strong>Physical Activity Promotion:</strong>Encouraging age-appropriate exercise to support bone health and cardiovascular fitness."
+       ]
+      },
+      {
+       "title": "Injury and Accident Prevention",
+       "paras": [
+        "<strong>Safety Counselling:</strong>Detailed advice on home safety, car seat use, water safety, helmet use and playground safety at every health visit.",
+        "<strong>Poison Prevention:</strong>Education on safe storage of medications and household toxins."
+       ]
+      },
+      {
+       "title": "Oral Health and Dental Care",
+       "paras": [
+        "<strong>Dental Varnish Application:</strong>Applying topical fluoride for decay prevention in high-risk groups.",
+        "<strong>Referral Guidance:</strong>Recommendations for establishing a \"dental home\" and routine check-ups."
+       ]
+      },
+      {
+       "title": "Sleep Hygiene Education",
+       "paras": [
+        "Advice on establishing healthy sleep routines for infants (SIDS prevention) and managing sleep disorders in older children and teens."
+       ]
+      },
+      {
+       "title": "School Readiness and Adjustment",
+       "paras": [
+        "Counselling and support for parents and children transitioning to nursery, primary school and secondary school environments."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "mediaHeading": "",
+ "media": [],
+ "excluded": [
+  "hidden panel \"Developmental Screening and Health Education\" (0 text segments)",
+  "hidden panel \"Accident and Injury Prevention\" (0 text segments)"
+ ]
+}

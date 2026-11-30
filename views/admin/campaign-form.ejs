@@ -1,0 +1,60 @@
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="table-card p-4 p-md-5">
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                <h5 class="mb-0 fw-bold"><%= isEdit ? 'Edit Campaign' : 'Add Campaign' %></h5>
+                <a href="/admin/campaigns" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i> Back</a>
+            </div>
+            <form action="<%= isEdit ? '/admin/campaigns/' + campaign.id + '/edit' : '/admin/campaigns/new' %>" method="POST">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label small fw-bold" for="c-title">Title <span class="text-danger">*</span></label>
+                        <input id="c-title" type="text" name="title" class="form-control" value="<%= campaign.title || '' %>" required maxlength="90" placeholder="e.g. PCOS awareness class">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold d-block">Active</label>
+                        <div class="form-check form-switch mt-2"><input class="form-check-input" type="checkbox" name="active" value="1" id="c-active" <%= campaign.active ? 'checked' : '' %>><label class="form-check-label small" for="c-active">Show when within the dates</label></div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold" for="c-subtitle">Subtitle (one line on the slide)</label>
+                        <input id="c-subtitle" type="text" name="subtitle" class="form-control" value="<%= campaign.subtitle || '' %>" maxlength="140">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold" for="c-desc">Description (events page only)</label>
+                        <textarea id="c-desc" name="description" class="form-control" rows="3"><%= campaign.description || '' %></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold" for="c-start">Start date</label>
+                        <input id="c-start" type="date" name="startDate" class="form-control" value="<%= campaign.startDate || '' %>">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold" for="c-end">End date</label>
+                        <input id="c-end" type="date" name="endDate" class="form-control" value="<%= campaign.endDate || '' %>">
+                        <small class="text-muted">Leave blank for an open-ended campaign. After the end date it moves to "Past events".</small>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold" for="c-location">Location (optional)</label>
+                        <input id="c-location" type="text" name="location" class="form-control" value="<%= campaign.location || '' %>" placeholder="e.g. OPD block, ground floor">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold" for="c-image">Image path or URL (optional)</label>
+                        <input id="c-image" type="text" name="image" class="form-control" value="<%= campaign.image || '' %>" placeholder="/upload/pages/… (landscape, about 1200×700)">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold" for="c-cta">Button text</label>
+                        <input id="c-cta" type="text" name="ctaText" class="form-control" value="<%= campaign.ctaText || '' %>" placeholder="e.g. Register interest">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold" for="c-link">Button link</label>
+                        <input id="c-link" type="text" name="ctaLink" class="form-control" value="<%= campaign.ctaLink || '' %>" placeholder="/book-an-appointment/vaccination or #callback">
+                        <small class="text-muted">Use <code>#callback</code> to open the Request a Callback form.</small>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a href="/admin/campaigns" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary px-4"><%= isEdit ? 'Save Changes' : 'Create Campaign' %></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

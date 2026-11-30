@@ -1,0 +1,214 @@
+{
+ "slug": "paediatric-surgery",
+ "lead": "Behind every small scar is a story of courage. We make sure it ends in healing and hope.",
+ "sideImage": "/upload/fileManager/specialise_banner/PaediatricSurgery.png",
+ "sections": [
+  {
+   "heading": "",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "Paediatric General and Laparoscopic Surgery at our Paediatric Surgery Department, we are dedicated to providing the highest standard of surgical diagnosis, intervention and post-operative care for children, from newborns to adolescents. With a highly trained team, state-of-the-art facilities and a commitment to minimally invasive techniques, we ensure expert and compassionate care for every child."
+    },
+    {
+     "type": "p",
+     "html": "Our Specialised Services include:"
+    }
+   ]
+  },
+  {
+   "heading": "Surgical Diagnostics and Planning",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Advanced Cross-Sectional Imaging Review:",
+       "paras": [
+        "Utilising high-resolution CT, MRI and ultrasound to meticulously plan complex operations, ensuring the most precise and safest surgical approach."
+       ]
+      },
+      {
+       "title": "Multidisciplinary Tumour Board:",
+       "paras": [
+        "Collaborative review with paediatric oncologists, radiologists and pathologists for the surgical management of paediatric tumours."
+       ]
+      },
+      {
+       "title": "Foetal Counselling and Intervention Planning:",
+       "paras": [
+        "Expert consultation for parents facing conditions diagnosed in utero (before birth), allowing for immediate surgical intervention planning at birth."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "/upload/fileManager/specialise_banner/PaediatricSurgery.png",
+     "alt": ""
+    }
+   ]
+  },
+  {
+   "heading": "General Paediatric and Abdominal Surgery",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Minimally Invasive (Laparoscopic and Thoracoscopic) Surgery",
+       "paras": [
+        "<strong>Appendicectomy and Cholecystectomy:</strong>Performing removal of the appendix or gallbladder through tiny incisions, leading to faster recovery and minimal scarring.",
+        "<strong>Laparoscopic Hernia Repair:</strong> Precision repair of inguinal and umbilical hernias, often as a day-case procedure.",
+        "<strong>Fundoplication (for GORD):</strong>Laparoscopic surgery to correct severe Gastro-Oesophageal Reflux Disease (GORD) when medical treatment fails."
+       ]
+      },
+      {
+       "title": "Gastrointestinal Surgery",
+       "paras": [
+        "<strong>Intussusception:</strong>Surgical reduction or resection of the bowel when non-surgical methods are unsuccessful.",
+        "<strong>Pyloric Stenosis Repair (Pyloromyotomy):</strong>Corrective surgery for infants with blocked stomach outlet.",
+        "<strong>Inflammatory Bowel Disease (IBD) Surgery:</strong>Resection and reconstruction for complications of Crohn's Disease and Ulcerative Colitis.",
+        "<strong>Congenital Malformations:</strong>Surgical repair of Malrotation, Hirschsprung's Disease and Anorectal Malformations.",
+        "<strong>Emergency Paediatric Trauma Surgery</strong>Rapid, expert surgical intervention for injuries to the chest, abdomen and limbs in critically injured children."
+       ]
+      },
+      {
+       "title": "Emergency Paediatric Trauma Surgery:",
+       "paras": [
+        "Rapid, expert surgical intervention for injuries to the chest, abdomen and limbs in critically injured children."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Neonatal and Congenital Surgery",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "",
+       "paras": [
+        "<strong>Oesophageal Atresia and Tracheo-Oesophageal Fistula Repair:</strong>Complex surgery performed shortly after birth to connect the upper and lower parts of the oesophagus."
+       ]
+      },
+      {
+       "title": "",
+       "paras": [
+        "<strong>Congenital Diaphragmatic Hernia (CDH) Repair:</strong>Surgical correction of the defect in the diaphragm to allow normal lung function."
+       ]
+      },
+      {
+       "title": "",
+       "paras": [
+        "<strong>Abdominal Wall Defects:</strong>Primary or staged closure of Omphalocele and Gastroschisis in newborns."
+       ]
+      },
+      {
+       "title": "",
+       "paras": [
+        "<strong>Intestinal Atresia and Necrotising Enterocolitis (NEC) Surgery:</strong>Urgent surgical management of blocked or severely damaged intestines in premature and sick infants."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Paediatric Urology",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "",
+       "paras": [
+        "<strong>Hypospadias and Epispadias Repair:</strong>Corrective surgery for congenital abnormalities of the male urethra and penis."
+       ]
+      },
+      {
+       "title": "",
+       "paras": [
+        "<strong>Vesico-Ureteric Reflux (VUR) Correction:</strong>Surgical or endoscopic treatment to prevent urine from flowing backwards from the bladder to the kidneys."
+       ]
+      },
+      {
+       "title": "",
+       "paras": [
+        "<strong>Pyeloplasty:</strong>Surgical repair of the Pelvic Ureteric Junction (PUJ) obstruction to improve kidney drainage."
+       ]
+      },
+      {
+       "title": "",
+       "paras": [
+        "<strong>Cryptorchidism (Undescended Testes) Repair (Orchidopexy):</strong>Surgical relocation and fixation of testes into the scrotum."
+       ]
+      },
+      {
+       "title": "",
+       "paras": [
+        "<strong>Posterior Urethral Valves (PUV) Ablation:</strong>Endoscopic surgery in infants to remove obstructive membranes in the urethra."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Specialised Surgery",
+   "blocks": [
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "Paediatric Thoracic Surgery",
+       "paras": [
+        "<strong>Congenital Pulmonary Airway Malformation (CPAM) Resection:</strong>Removal of congenital lung lesions.",
+        "<strong>Management of Pleural Effusions and Empyema:</strong>Thoracoscopic procedures for lung infections and fluid build-up."
+       ]
+      },
+      {
+       "title": "Head and Neck Surgery",
+       "paras": [
+        "<strong>Thyroglossal Duct Cyst and Branchial Cleft Cyst Excision:</strong>Removal of congenital neck masses."
+       ]
+      },
+      {
+       "title": "Solid Tumour Surgery",
+       "paras": [
+        "<strong>Neuroblastoma, Wilms’ Tumour (Nephroblastoma) and Teratoma Resection:</strong>Complex surgery often performed as part of a multi-modality treatment plan."
+       ]
+      },
+      {
+       "title": "Paediatric Liver Transplant Surgery",
+       "paras": [
+        "Pre-operative assessment, donor surgery (for living-related transplant) and the full transplant procedure for children with end-stage liver disease."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "mediaHeading": "Case Studies",
+ "media": [
+  {
+   "type": "video",
+   "src": "https://www.youtube.com/watch?v=_ldjjlUnFrc",
+   "thumb": "/upload/fileManager/thumbnail/nitin_thumb1.jpg"
+  },
+  {
+   "type": "video",
+   "src": "https://www.youtube.com/watch?v=ZtFJQ0lsyUU",
+   "thumb": "/upload/fileManager/thumbnail/nitin_thumb2.jpg"
+  }
+ ],
+ "excluded": [
+  "hidden panel \"Neonatal Surgery\" (0 text segments)",
+  "hidden panel \"Paediatric Urology\" (0 text segments)",
+  "videos removed in round 1: FeOQLTWhFMk"
+ ]
+}

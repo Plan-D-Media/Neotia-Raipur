@@ -1,0 +1,286 @@
+{
+ "slug": "gynaecology",
+ "name": "Gynaecology",
+ "group": "woman",
+ "order": 2,
+ "seoTitle": "Gynaecology in Raipur | Neotia Bhagirathi",
+ "seoDescription": "Gynaecology in Raipur at Neotia Bhagirathi Woman and Child Care Centre: menstrual health, PCOS, endometriosis, laparoscopy and menopause care. Book online.",
+ "content": {
+  "version": 2,
+  "source": "Client sister site https://guwahati.neotiahospital.com/gynaecology, copied word for word and localised for Raipur (Round 4, client meeting 25 Nov 2026). Copy fixes: docs/guwahati-content-notes.md.",
+  "sections": [
+   {
+    "kind": "intro",
+    "heading": "Women’s Health & Gynaecology Care",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "At Neotia Bhagirathi Woman and Child Care Centre, Raipur, our gynaecology department provides specialised care for women at every stage of life. From menstrual health and hormonal disorders to reproductive care and complex gynaecological conditions, our specialists offer personalised treatment supported by modern diagnostics"
+     },
+     {
+      "type": "cta",
+      "text": "Book a Consultation"
+     }
+    ]
+   },
+   {
+    "kind": "services",
+    "heading": "Our Gynaecology Services",
+    "blocks": [
+     {
+      "type": "cards",
+      "items": [
+       {
+        "title": "Adolescent Health Care & Wellness",
+        "text": "Adolescence brings important hormonal and physical changes. Our specialists provide confidential care and guidance for menstrual health, hormonal balance and adolescent wellness.",
+        "icon": "/upload/service-icons/about-icon-1.webp"
+       },
+       {
+        "title": "Reproductive & Endocrine Care",
+        "text": "Hormonal disorders can affect menstrual cycles, fertility and reproductive health. Our specialists provide personalised treatment to restore hormonal balance and support reproductive wellness.",
+        "icon": "/upload/service-icons/about-icon-2.webp"
+       },
+       {
+        "title": "Ovarian Cyst Disorder ( PCOD/PCOS)",
+        "text": "PCOS and PCOD are common hormonal conditions that may affect menstrual cycles and fertility. Our specialists provide comprehensive evaluation and personalised PCOS treatment in Raipur to help manage symptoms effectively.",
+        "icon": "/upload/service-icons/ovarian-cyst.png"
+       },
+       {
+        "title": "Endometriosis",
+        "text": "Endometriosis can cause pelvic pain, heavy periods and fertility challenges. Our specialists provide accurate diagnosis and personalised treatment to manage symptoms and improve quality of life.",
+        "icon": "/upload/service-icons/endometriosis.png"
+       },
+       {
+        "title": "Laparoscopic Surgery",
+        "text": "Minimally invasive surgery that includes small incisions for precise treatment and faster post-operative recovery.",
+        "icon": "/upload/service-icons/laparoscopy.png"
+       },
+       {
+        "title": "Abdominal Surgery",
+        "text": "Advanced surgical care for complex abdominal conditions, ensuring safety, and comprehensive recovery support.",
+        "icon": "/upload/service-icons/abdominal-surgery.png"
+       },
+       {
+        "title": "Infertility Treatment",
+        "text": "Supporting your path to conception with personalised treatment.",
+        "icon": "/img/IVF.png"
+       },
+       {
+        "title": "Menstrual Disorders Management",
+        "text": "Comprehensive evaluation and treatment of irregular, painful or heavy menstrual cycles.",
+        "icon": "/upload/service-icons/about-icon-3.webp"
+       },
+       {
+        "title": "Menopause Disorders Management",
+        "text": "Personalised care to manage physical and emotional symptoms associated with menopause.",
+        "icon": "/upload/service-icons/about-icon-5.webp"
+       },
+       {
+        "title": "Contraception & Family Planning",
+        "text": "Individualised counselling and safe contraceptive options to support informed family planning.",
+        "icon": "/upload/service-icons/about-icon-7.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "symptoms",
+    "heading": "Symptoms That Need a Gynaecologist Consultation",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "If you experience any of the following symptoms, it is advisable to consult an experienced gynaecologist in Raipur:"
+     },
+     {
+      "type": "checklist",
+      "items": [
+       "Irregular or missed periods",
+       "Severe menstrual pain",
+       "Heavy or prolonged bleeding",
+       "Pelvic pain or discomfort",
+       "Unusual vaginal discharge",
+       "Hormonal imbalance symptoms",
+       "Difficulty conceiving"
+      ]
+     },
+     {
+      "type": "cta",
+      "text": "Book a Gynaecology Consultation"
+     }
+    ]
+   },
+   {
+    "kind": "details",
+    "heading": "Expert Gynaecology Services",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Advanced gynaecology services delivered by experienced specialists, combining safety, comfort, and compassionate care."
+     },
+     {
+      "type": "detail-cards",
+      "items": [
+       {
+        "title": "Gynaecological Ultrasound (USG)",
+        "text": "A safe, radiation-free scan of the uterus and ovaries",
+        "list": []
+       },
+       {
+        "title": "Outpatient, Inpatient & Emergency Care",
+        "text": "Complete gynaecological care including screening, high-risk pregnancy management and emergency services.",
+        "list": []
+       },
+       {
+        "title": "Pap Smear & Cancer Screening",
+        "text": "Early detection of cervical and other gynaecological cancers through routine screening.",
+        "list": []
+       },
+       {
+        "title": "Diagnostic Laparoscopy / Hysteroscopy",
+        "text": "Minimally invasive procedures for diagnosis and treatment of gynaecological conditions.",
+        "list": []
+       },
+       {
+        "title": "Advanced Laparoscopy Surgery",
+        "text": "Minimally invasive surgery for precise treatment and faster recovery.",
+        "list": []
+       },
+       {
+        "title": "Advance Abdominal Surgical Management",
+        "text": "Expert surgical care for complex abdominal conditions with precision and safety.",
+        "list": []
+       },
+       {
+        "title": "Menopause & Well Woman Clinic",
+        "text": "Preventive care, counselling and treatment for hormonal and age-related changes.",
+        "list": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "urgent",
+    "heading": "When to Seek Immediate Gynaecological Care",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Certain symptoms require urgent medical attention. Seek medical advice immediately if you experience:"
+     },
+     {
+      "type": "feature-cards",
+      "items": [
+       {
+        "title": "Severe Pelvic Pain",
+        "text": "Sudden or intense pelvic pain may indicate ovarian cyst complications or infection.",
+        "list": []
+       },
+       {
+        "title": "Heavy Vaginal Bleeding",
+        "text": "Bleeding between periods or after menopause should always be evaluated by a specialist.",
+        "list": []
+       },
+       {
+        "title": "Signs of Infection",
+        "text": "Unusual discharge, irritation or persistent discomfort should not be ignored.",
+        "list": []
+       },
+       {
+        "title": "Persistent Irregular Periods",
+        "text": "Major changes in menstrual cycles may indicate hormonal conditions such as PCOS.",
+        "list": []
+       },
+       {
+        "title": "Difficulty Conceiving",
+        "text": "If pregnancy has not occurred after a prolonged period of trying, a consultation with a fertility specialist may be recommended.",
+        "list": []
+       }
+      ]
+     },
+     {
+      "type": "cta",
+      "text": "Consult Our Women’s Health Specialists"
+     }
+    ]
+   },
+   {
+    "kind": "closing",
+    "heading": "Prioritise Your Health",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "If you are experiencing symptoms or need expert guidance on women’s health, our specialists are here to help."
+     },
+     {
+      "type": "p",
+      "text": "Book an Appointment with an Experienced Gynaecologist at Neotia Bhagirathi Woman and Child Care Centre, Raipur."
+     }
+    ]
+   },
+   {
+    "kind": "why",
+    "heading": "Why Choose Neotia Bhagirathi for Women’s Healthcare",
+    "blocks": [
+     {
+      "type": "detail-cards",
+      "items": [
+       {
+        "title": "Experienced Specialists",
+        "text": "Our team includes skilled gynaecologists dedicated to women’s health and reproductive care.",
+        "list": []
+       },
+       {
+        "title": "Comprehensive Women’s Care",
+        "text": "From adolescent health to complex gynaecological treatment, we provide complete care under one roof.",
+        "list": []
+       },
+       {
+        "title": "Advanced Diagnostics & Treatment",
+        "text": "Modern medical technology supports accurate diagnosis and effective treatment.",
+        "list": []
+       },
+       {
+        "title": "Patient-Centric Care",
+        "text": "Every patient receives personalised treatment in a safe and supportive environment.",
+        "list": []
+       }
+      ]
+     },
+     {
+      "type": "p",
+      "text": "This commitment makes us a trusted destination for gynaecological care in Raipur and Chhattisgarh."
+     },
+     {
+      "type": "cta",
+      "text": "Book Your Appointment Today"
+     }
+    ],
+    "placement": "after-doctors"
+   }
+  ]
+ },
+ "faqs": [
+  {
+   "question": "When should I visit a gynaecologist?",
+   "answer": "You should consult a gynaecologist if you experience irregular periods, pelvic pain, hormonal symptoms or fertility concerns."
+  },
+  {
+   "question": "What are the common symptoms of PCOS?",
+   "answer": "Irregular periods, acne, weight gain and excessive hair growth are common symptoms of PCOS."
+  },
+  {
+   "question": "Can ovarian cysts be treated?",
+   "answer": "Yes. Many ovarian cysts can be managed through medication and monitoring, while certain cases may require medical procedures."
+  },
+  {
+   "question": "Is endometriosis treatable?",
+   "answer": "Yes. With proper diagnosis and treatment, symptoms of endometriosis can be managed effectively."
+  },
+  {
+   "question": "How can I book a consultation?",
+   "answer": "Appointments can be scheduled online or by contacting the hospital to consult an experienced gynaecologist in Raipur."
+  }
+ ],
+ "wordCount": 719
+}

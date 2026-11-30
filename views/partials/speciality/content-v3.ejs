@@ -1,0 +1,158 @@
+<%#
+  Speciality content, version 3 (Round 5): departments[].content from the client's own Raipur draft
+  (brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx -> tools/round5/extract_docx.py -> migrate.js), word for word,
+  English and Hindi side by side (content.hi has the same structure; rendered when currentLang === 'hi' instead of the
+  Google Translate fallback, so the wrapper is marked notranslate).
+  Document order -> components:
+    Introduction            two-column lead block            (which: 'before')
+    What we look after      icon card grids; sub-groups as titled groups, tabs on desktop / accordion on mobile when >= 3
+    What parents can expect / What a visit here feels like / What will feel different / Why couples may find it easier here
+                            large highlight panel (quote style, soft brand background, image slot)
+    When to see … / When to come to hospital without waiting
+                            alert-style checklist panel; the phone number in the call line is a click-to-call button
+    [Experience our facility placeholder, FAQs and Our doctors come from sections.ejs]
+    Our doctors note        e.g. "ART Clinic Registration No.: [TBC]"           (which: 'after')
+    Book a consultation     CTA band: Call 0771 6515000 (tel:), Book online (scrolls to the hero form), address
+    Footer                  the document's disclaimer in a small legal-note box
+  "[TBC: …]" gaps render as a "To be confirmed" chip (lib/tbc.js, res.locals.tbc); never filled in.
+  Styles: public/css/brand.css §11.3 (shared v2 components) and §11.4 (v3 panels, chip).
+%>
+<%
+  const c = department.content;
+  const isHi = (typeof currentLang !== 'undefined' && currentLang === 'hi') && c.hi && Array.isArray(c.hi.sections);
+  const lang = isHi ? 'hi' : 'en';
+  const L = isHi ? c.hi : c;
+  const side = typeof which !== 'undefined' ? which : 'before';
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const T = s => tbc(s, lang);
+  const plus = '<svg class="plus-mnemonic" viewBox="0 0 6000 6000" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><polygon fill="var(--brand-blue-2)" points="4000,4000 4000,6000 2000,6000 2000,4000"/><polygon fill="var(--brand-blue-1)" points="4000,0 4000,4000 2000,4000 2000,0"/><polygon fill="var(--brand-orange)" points="4000,2000 6000,2000 6000,4000 0,4000 0,2000 2000,2000 4000,4000"/></svg>';
+  const langAttr = isHi ? ' lang="hi" translate="no"' : '';
+  const langCls = isHi ? ' notranslate' : '';
+  const by = kind => (L.sections || []).find(s => s.kind === kind);
+  const phone = (typeof contact !== 'undefined' && contact && contact.appointment) ? contact.appointment : '0771 6515000';
+  const telHref = n => 'tel:' + String(n).replace(/[^0-9+]/g, '');
+  const isPreview = typeof previewMode !== 'undefined' && !!previewMode;
+  let uid = typeof v3Uid !== 'undefined' ? v3Uid : 300;
+
+  // every bullet: stored service icon when one fits, otherwise the plus mnemonic
+  const card = it => `<li class="v2-service v3-service reveal"><span class="v2-service__icon" aria-hidden="true">${it.icon ? `<img src="${esc(it.icon)}" alt="" width="48" height="48" loading="lazy" decoding="async">` : plus}</span><p class="v2-service__title v3-service__text">${T(it.text)}</p></li>`;
+  const grid = items => `<ul class="v2-services v3-services" role="list">${items.map(card).join('')}</ul>`;
+  // "Call 0771 6515000 · Book online [link] · Mandi Gate, Devendra Nagar, Raipur" -> three parts
+  const bookParts = text => String(text || '').split(/\s·\s/).map(s => s.replace(/\s*\[(link|लिंक)\]\s*/i, '').trim()).filter(Boolean);
+  // the number in a call line becomes the click-to-call button, nothing else is reworded
+  const callLine = text => T(text).replace(/(0771\s?6515000)/, (m) => `<a class="btn btn-brand-primary v3-alert__call" href="${telHref(m)}">${m}</a>`);
+%>
+<% if (side === 'before') { %>
+<% const intro = by('intro'); if (intro) { %>
+<section class="sp-section sp-section--white v2-section v2-intro v3-section<%= langCls %>" id="overview" aria-labelledby="v3IntroTitle"<%- langAttr %>>
+    <div class="container">
+        <div class="rc-overview rc-overview--no-image">
+            <div class="rc-overview__text reveal">
+                <h2 class="sp-h2" id="v3IntroTitle"><%= intro.heading %></h2>
+                <% (intro.paras || []).forEach((p, i) => { %><p class="rc-p<%= i === 0 ? ' rc-lead' : '' %>"><%- T(p) %></p><% }); %>
+            </div>
+            <div class="rc-overview__side reveal" aria-hidden="true"><div class="rc-overview__plus"><%- plus %></div></div>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<% const svc = by('services'); if (svc && (svc.groups || []).length) { const groups = svc.groups; const titled = groups.filter(g => g.title).length === groups.length; const id = 'v3svc' + (++uid); %>
+<section class="sp-section sp-section--grey v2-section v2-kind-services v3-section<%= langCls %>" id="services" aria-labelledby="<%= id %>Title"<%- langAttr %>>
+    <div class="container">
+        <h2 class="sp-h2 text-center reveal" id="<%= id %>Title"><%= svc.heading %></h2>
+        <% if (groups.length >= 3 && titled) { %>
+        <%# three or more titled groups: tabs on desktop, accordion on mobile (public/js/round2.js [data-ctabs]) %>
+        <div class="ctabs v3-groups reveal" data-ctabs>
+            <div class="ctabs__list" role="tablist" aria-label="<%= esc(svc.heading) %>">
+                <% groups.forEach((g, i) => { %>
+                <button class="ctabs__tab" role="tab" type="button" id="<%= id %>-tab<%= i %>" aria-controls="<%= id %>-panel<%= i %>" aria-selected="<%= i === 0 ? 'true' : 'false' %>" tabindex="<%= i === 0 ? '0' : '-1' %>"><%= g.title %></button>
+                <% }); %>
+            </div>
+            <% groups.forEach((g, i) => { %>
+            <div class="ctabs__item">
+                <h3 class="ctabs__acc"><button type="button" class="ctabs__acc-btn" aria-expanded="<%= i === 0 ? 'true' : 'false' %>" aria-controls="<%= id %>-panel<%= i %>"><span><%= g.title %></span><i class="fas fa-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="ctabs__panel v3-group" role="tabpanel" id="<%= id %>-panel<%= i %>" aria-labelledby="<%= id %>-tab<%= i %>"<%= i === 0 ? '' : ' hidden' %>>
+                    <%- grid(g.items) %>
+                </div>
+            </div>
+            <% }); %>
+        </div>
+        <% } else { %>
+        <% groups.forEach(g => { %>
+        <div class="v3-group<%= g.title ? ' v3-group--titled' : '' %>">
+            <% if (g.title) { %><h3 class="sp-h3 v3-group__title reveal"><%= g.title %></h3><% } %>
+            <%- grid(g.items) %>
+        </div>
+        <% }); %>
+        <% } %>
+    </div>
+</section>
+<% } %>
+
+<% const hl = by('highlight'); if (hl) { const img = department.highlightImage || ''; %>
+<section class="sp-section sp-section--white v2-section v3-section<%= langCls %>" id="highlight" aria-labelledby="v3HighlightTitle"<%- langAttr %>>
+    <div class="container">
+        <div class="v3-highlight reveal<%= (img || isPreview) ? ' v3-highlight--media' : '' %>">
+            <span class="v3-highlight__device" aria-hidden="true"><%- plus %></span>
+            <div class="v3-highlight__body">
+                <h2 class="sp-h2 v3-highlight__title" id="v3HighlightTitle"><%= hl.heading %></h2>
+                <blockquote class="v3-highlight__quote">
+                    <% (hl.paras || []).forEach(p => { %><p><%- T(p) %></p><% }); %>
+                </blockquote>
+            </div>
+            <% if (img) { %>
+            <figure class="v3-highlight__media"><img src="<%= img %>" alt="<%= department.highlightImageAlt || '' %>" width="520" height="420" loading="lazy" decoding="async"></figure>
+            <% } else if (isPreview) { %>
+            <div class="v3-highlight__media placeholder-frame placeholder-frame--compact" role="note">
+                <span class="placeholder-frame__flag">Placeholder – content to be provided</span>
+                <i class="fa-regular fa-image placeholder-frame__icon" aria-hidden="true"></i>
+                <p>Photo slot</p>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<% const al = by('alert'); if (al) { %>
+<section class="sp-section sp-section--grey v2-section v3-section<%= langCls %>" id="urgent" aria-labelledby="v3AlertTitle"<%- langAttr %>>
+    <div class="container">
+        <div class="v2-alert v3-alert reveal">
+            <h2 class="sp-h2 v2-alert__title" id="v3AlertTitle"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <%= al.heading %></h2>
+            <% if (al.lead) { %><p class="rc-p v3-alert__lead"><%- T(al.lead) %></p><% } %>
+            <ul class="v2-check v3-check" role="list"><% (al.items || []).forEach(i => { %><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><%- T(i) %></span></li><% }); %></ul>
+            <% if (al.tail) { %><p class="rc-p v3-alert__tail"><%- callLine(al.tail) %></p><% } %>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<% } else { %>
+<%# ---- after Our doctors: registration note, Book a consultation band, legal note ---- %>
+<% const dn = by('doctors'); if (dn && dn.note) { %>
+<div class="container v3-section<%= langCls %>"<%- langAttr %>><p class="v3-doctors-note reveal"><%- T(dn.note) %></p></div>
+<% } %>
+<% const bk = by('book'); if (bk) { const parts = bookParts(bk.text); const callText = parts[0] || ''; const onlineText = parts[1] || ''; const addr = parts.slice(2).join(' · '); %>
+<section class="cta-band cta-band--v3 v3-section<%= langCls %>" id="book" aria-labelledby="ctaTitle"<%- langAttr %>>
+    <div class="cta-band__device" aria-hidden="true"><%- plus %></div>
+    <div class="container cta-band__inner">
+        <div class="cta-band__copy">
+            <h2 class="cta-band__title" id="ctaTitle"><%= bk.heading %></h2>
+            <% if (addr) { %><p class="cta-band__text cta-band__address"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <%- T(addr) %></p><% } %>
+        </div>
+        <div class="cta-band__actions">
+            <% if (callText) { %><a href="<%= telHref(phone) %>" class="btn btn-brand-primary"><i class="fa-solid fa-phone" aria-hidden="true"></i> <%= callText %></a><% } %>
+            <% if (onlineText) { %><a href="#book_sectio" class="btn btn-brand-secondary" data-booking-link><%= onlineText %></a><% } %>
+        </div>
+    </div>
+</section>
+<% } %>
+<% const ft = by('footer'); if (ft && ft.text) { %>
+<section class="v3-legal-wrap v3-section<%= langCls %>" aria-label="<%= isHi ? 'कानूनी सूचना' : 'Legal note' %>"<%- langAttr %>>
+    <div class="container">
+        <p class="v3-legal" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <%- T(ft.text) %></p>
+    </div>
+</section>
+<% } %>
+<% } %>

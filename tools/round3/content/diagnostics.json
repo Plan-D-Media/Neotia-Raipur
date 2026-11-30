@@ -1,0 +1,77 @@
+{
+ "slug": "diagnostics",
+ "lead": "CT &amp; MRI scans that look deeper to safeguard little lives.",
+ "sideImage": "/upload/fileManager/specialise_banner/CTMRIScan.png",
+ "sections": [
+  {
+   "heading": "",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "Neotia Bhagirathi Woman and Child Care Centre offers CT &amp; MRI services for children and adults."
+    },
+    {
+     "type": "image",
+     "src": "/upload/fileManager/specialise_banner/CTMRIScan.png",
+     "alt": ""
+    },
+    {
+     "type": "items",
+     "items": [
+      {
+       "title": "",
+       "paras": [
+        "To put it simply, world-class diagnostic imaging has now come within the reach of everyone, irrespective of age and gender, albeit with a special focus on paediatric care. Male or female, young or old – there is no restriction on access to these useful medical tools."
+       ]
+      },
+      {
+       "title": "",
+       "paras": [
+        "Paediatric radiologists are on hand, along with anaesthesia support."
+       ]
+      },
+      {
+       "title": "",
+       "paras": [
+        "There are a few more advantages that the CT and MRI services here offer patients."
+       ]
+      },
+      {
+       "title": "",
+       "paras": [
+        "Firstly, low-dose CT technology is used here which translates into safer diagnostics. Added to this is the facility of high-resolution MRI for brain, spine, abdomen &amp; joints that results in clearer and precise imagery, aiding diagnosis and cure."
+       ]
+      },
+      {
+       "title": "",
+       "paras": [
+        "And to top it all we ensure accurate reporting that goes a long way in ensuring quicker diagnosis and care."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "We have dedicated clinic for",
+   "blocks": [
+    {
+     "type": "chips",
+     "items": [
+      "Inflammatory Bowel Disease (IBD)",
+      "Coeliac Disease and Food Allergies/Intolerances",
+      "Chronic Constipation and Soiling (Encopresis)",
+      "Liver Diseases (Hepatology)",
+      "Intestinal Failure and Nutritional Support"
+     ]
+    }
+   ]
+  }
+ ],
+ "mediaHeading": "",
+ "media": [],
+ "excluded": [
+  "hidden panel \"Nutrition and Dietetics\" (11 text segments)",
+  "hidden panel \"Endoscopy and Interventional Gastroenterology\" (0 text segments)"
+ ]
+}

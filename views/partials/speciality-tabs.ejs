@@ -1,5 +1,5 @@
 <%#
-  Speciality tabs + cards, shared by the homepage and /specialised-services.
+  Speciality tabs + cards, shared by the homepage and /specialities.
   Rendered from the published departments (data/database.json, already in sitemap order),
   grouped as in the Raipur sitemap: Woman Care -> Child Care -> Support.
   Optional: animClass ('animatable' animates on scroll, 'animated' shows immediately).
@@ -8,9 +8,9 @@
   const anim = typeof animClass !== 'undefined' ? animClass : 'animatable';
   const groups = [
       { key: 'women', group: 'woman', label: 'Woman Care',
-        description: 'Our Women’s Health Department provides personalised, compassionate care at every stage of life. Combining the latest medical advancements with a team of experts we focus on empowering women through expert guidance, proactive health management and treatments designed to promote overall well-being and vitality.' },
+        description: 'Care for women at every stage of life: pregnancy and birth, routine check-ups and screening, fertility and the changes of midlife. Our gynaecologists and obstetricians listen first and plan care around you.' },
       { key: 'child', group: 'child', label: 'Child Care',
-        description: 'Our Paediatric Speciality Department delivers comprehensive, compassionate and expert care. Supported by cutting-edge technology and a team of highly skilled paediatricians and sub-specialists, we uphold the highest standards of clinical excellence, ensuring every child receives top-notch care.' },
+        description: 'Care for children from birth to adolescence, from everyday illnesses to newborn and intensive care. Our paediatricians and paediatric specialists take time to listen to you and your child.' },
       { key: 'support', group: 'support', label: 'Support', description: '' }
   ].map(g => ({ ...g, items: departments.filter(d => d.group === g.group) })).filter(g => g.items.length);
 %>
@@ -36,7 +36,7 @@
             <div class="row about-cards justify-content-center">
                 <% g.items.forEach(dept => { %>
                 <div class="col-6 col-lg-3">
-                    <a class="spl" href="/<%= dept.slug %>">
+                    <a class="spl" href="/<%= dept.slug %>" aria-label="<%= dept.name %>">
                         <div class="about-card fadeInUp <%= anim %>">
                             <div class="icon mb-3"><img class="img-resposive women_child_icon" src="<%= dept.menuIcon %>" alt="<%= dept.name %>"></div>
                             <h4><%= dept.name %></h4>

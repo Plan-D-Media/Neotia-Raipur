@@ -1,0 +1,22 @@
+<%#
+  Breadcrumb nav + BreadcrumbList JSON-LD (Part I3). Locals: crumbs = [{ name, url }] (last item = current page,
+  url optional), light = true on dark backgrounds.
+%>
+<% const list = (typeof crumbs !== 'undefined' && Array.isArray(crumbs)) ? crumbs : [{ name: 'Home', url: '/' }];
+   const isLight = typeof light !== 'undefined' && light;
+   const onlyLd = typeof ldOnly !== 'undefined' && ldOnly;
+   const base = (typeof origin !== 'undefined' && origin) ? origin : ''; %>
+<% if (!onlyLd) { %>
+<nav class="crumbs<%= isLight ? ' crumbs--light' : '' %>" aria-label="Breadcrumb">
+    <ol class="crumbs__list">
+        <% list.forEach((c, i) => { const last = i === list.length - 1; %>
+        <li class="crumbs__item"><% if (!last && c.url) { %><a href="<%= c.url %>"><%= c.name %></a><% } else { %><span aria-current="page"><%= c.name %></span><% } %></li>
+        <% }); %>
+    </ol>
+</nav>
+<% } %>
+<script type="application/ld+json"><%- ld({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: base + (c.url || currentPath) }))
+}) %></script>

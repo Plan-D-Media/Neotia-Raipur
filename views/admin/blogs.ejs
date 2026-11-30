@@ -27,7 +27,7 @@
                             <div class="d-flex align-items-center gap-3">
                                 <img src="<%= b.image ? (b.image.startsWith('http') ? b.image : (b.image.startsWith('/') ? b.image : '/' + b.image)) : '/img/about-img.png' %>" alt="<%= b.title %>" style="width: 50px; height: 38px; object-fit: cover; border-radius: 6px;" onerror="this.src='/img/about-img.png'">
                                 <div>
-                                    <strong class="d-block text-dark"><%= b.title %></strong>
+                                    <strong class="d-block text-dark"><%= b.title %><% if (b.status === 'draft') { %> <span class="badge bg-secondary">Draft</span><% } %></strong>
                                     <small class="text-muted"><%= b.excerpt ? b.excerpt.substring(0, 60) + '...' : '' %></small>
                                 </div>
                             </div>

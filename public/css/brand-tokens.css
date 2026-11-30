@@ -1,4 +1,4 @@
-/* Neotia Bhagirathi brand tokens: the single source for colours and the web font.
+/* Neotia Bhagirathi brand tokens: the single source for colours, the web font and the spacing scale.
  * Loaded before style.css on every public page (partials/header.ejs) and on the admin pages.
  * Use var(--token) everywhere; never hard-code a colour. */
 /* BRAND-TOKENS-START */
@@ -63,9 +63,36 @@
     --action-bar-height: 0px;
     --mobile-bar-height: 0px;
 
+    /* Spacing scale (Round 2, Part F): section = between sections, block = between blocks inside a section,
+       heading = heading-to-content gap. Desktop values here; tablet and mobile below. */
+    --space-section: 96px;
+    --space-block: 40px;
+    --space-heading: 24px;
+    --space-gap: 16px;
+    /* Cards and content width */
+    --radius-card: 16px;
+    --radius-control: 12px;
+    --shadow-card: 0 6px 24px rgba(var(--brand-blue-2-rgb), 0.08);
+    --shadow-card-hover: 0 12px 32px rgba(var(--brand-blue-2-rgb), 0.14);
+    --content-max: 1200px;
+
     /* Legacy names still used across the stylesheets */
     --theme-color: var(--brand-blue-2);
     --snd-color: var(--brand-orange);
     --body-color: var(--grey-700);
+}
+@media (max-width: 991px) {
+    :root {
+        --space-section: 72px;
+        --space-block: 32px;
+        --space-heading: 20px;
+    }
+}
+@media (max-width: 767px) {
+    :root {
+        --space-section: 56px;
+        --space-block: 24px;
+        --space-heading: 16px;
+    }
 }
 /* BRAND-TOKENS-END */

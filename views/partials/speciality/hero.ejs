@@ -1,0 +1,46 @@
+<%#
+  Speciality hero with the booking form merged in (Part D1).
+  - departments[].heroImage (the old banner cut-out) becomes the hero visual; heroImageSide ("left" | "right")
+    says where the person is, and the H1 + tagline + form card take the opposite side. The layout mirrors by CSS.
+  - No image -> brand-colour hero with the plus mnemonic as the graphic device (Brand Manual 2.13-2.14).
+  - <= 991px: the image is a short band above, then the H1 and the form.
+  Styles: public/css/brand.css §9.
+%>
+<%
+  const side = department.heroImageSide === 'left' ? 'left' : 'right';
+  const heroImg = department.heroImage || department.banner || '';
+  const hasImg = !!heroImg;
+  const w = department.heroImageWidth || 420, h = department.heroImageHeight || 480;
+  const webp = typeof webpFor === 'function' ? webpFor(heroImg) : '';
+  // Round 5: the client's Hindi (content.hi) replaces the translate fallback for the H1 and the hero lines
+  const heroHi = typeof currentLang !== 'undefined' && currentLang === 'hi' && department.content && department.content.version === 3 && department.content.hi;
+  const heroName = heroHi && department.nameHi ? department.nameHi : department.name;
+  const heroTagline = heroHi && department.taglineHi ? department.taglineHi : department.tagline;
+  const heroSupport = heroHi ? (department.taglineSupportHi || '') : (department.taglineSupport || '');
+  const heroLangAttr = heroHi ? ' lang="hi" translate="no"' : '';
+  const heroLangCls = heroHi ? ' notranslate' : '';
+%>
+<section class="sp-hero <%= hasImg ? 'sp-hero--image' : 'sp-hero--brand' %> sp-hero--img-<%= side %>" id="specialityHero">
+    <div class="sp-hero__device" aria-hidden="true"><%- include('../plus-mnemonic') %></div>
+    <div class="container">
+        <div class="sp-hero__grid">
+            <div class="sp-hero__content">
+                <%- include('../breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Specialities', url: '/specialities' }, { name: heroName }], light: !hasImg }) %>
+                <h1 class="sp-hero__title<%= heroLangCls %>"<%- heroLangAttr %>><%= heroName %></h1>
+                <% if (heroTagline) { %><p class="sp-hero__tagline<%= heroSupport ? ' sp-hero__tagline--lead' : '' %><%= heroLangCls %>"<%- heroLangAttr %>><%= heroTagline %></p><% } %>
+                <% if (heroSupport) { %><p class="sp-hero__support<%= heroLangCls %>"<%- heroLangAttr %>><%= heroSupport %></p><% } %>
+                <div class="sp-hero__card reveal">
+                    <%- include('../booking-form', { formVariant: 'card', formHlink: '/' + department.slug, showEmail: false, formHeading: 'Book an appointment' }) %>
+                </div>
+            </div>
+            <% if (hasImg) { %>
+            <div class="sp-hero__visual" aria-hidden="true">
+                <picture>
+                    <% if (webp) { %><source type="image/webp" srcset="<%= webp %>"><% } %>
+                    <img src="<%= heroImg %>" alt="" width="<%= w %>" height="<%= h %>" fetchpriority="high" decoding="async">
+                </picture>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</section>

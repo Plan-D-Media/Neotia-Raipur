@@ -1,6 +1,6 @@
 <%- include('partials/header', { 
-    title: "Pediatric Dentistry in New Town, Kolkata | Neotia Bhagirathi",
-    description: "Neotia Bhagirathi provides gentle pediatric dental care in New Town, Kolkata. Expert treatments for healthy teeth & smiles for children of all ages.",
+    title: "Paediatric Dentistry | Neotia Bhagirathi",
+    description: "Neotia Bhagirathi provides gentle paediatric dental care for children of all ages.",
     bodyClass: 'specalities'
 }) %>
 
@@ -169,7 +169,7 @@
             <div class="container">
                 <div class="row justify-content-center align-items-center">
                     <div class="col-md-5 col-lg-5">
-                        <h1 class="fadeInUp animatable">Expert Paediatric Dentistry in Kolkata | Caring for Your Child’s Smile</h1>
+                        <h1 class="fadeInUp animatable">Paediatric Dentistry | Caring for Your Child’s Smile</h1>
                         <p class="fadeInUp animatable">Pain-free, child-friendly dental care that builds trust, confidence and long-term oral health.</p>
                         <a href="/book-an-appointment/paediatric-dentistry" class="book-app fadeInUp animatable">Book Appointment</a>
                     </div>
@@ -498,7 +498,7 @@ Intestinal Failure and Nutritional Support</div>
                                     <span class="calendar-icon"><i class="fa-solid fa-calendar-days calendar-icon"></i></span>
                                 </div>
 
-                                <input type="hidden" name="hospital_center" class="form-control readonly-field" value="NBWCCC, New Town" readonly="">
+                                <input type="hidden" name="hospital_center" class="form-control readonly-field" value="<%= siteInfo.hospitalCentre %>" readonly="">
                             </div>
                         </div>
 
@@ -564,6 +564,8 @@ Intestinal Failure and Nutritional Support</div>
         </div>
     </div>
 </div>
+
+<%- include('partials/speciality-extras') %>
 
 <%- include('partials/footer') %>
 

@@ -1,0 +1,264 @@
+{
+ "slug": "ivf-and-reproductive-medicine",
+ "name": "IVF & Reproductive Medicine",
+ "group": "woman",
+ "order": 4,
+ "seoTitle": "IVF & Fertility Treatment in Raipur | Neotia Bhagirathi Woman and Child Care Centre",
+ "seoDescription": "Fertility evaluation for both partners, IUI, IVF and counselling at Neotia Bhagirathi, Devendra Nagar, Raipur. Book on 0771 6515000.",
+ "seoDescriptionDraft": "Fertility evaluation for both partners, IUI, IVF and counselling at Neotia Bhagirathi, Devendra Nagar, Raipur. ART registration no. [TBC]. Book on 0771 6515000.",
+ "hero": {
+  "line": "When it is taking longer than you hoped.",
+  "support": "A fertility team that starts by understanding both of you, explains every option honestly, and goes at a pace you are comfortable with."
+ },
+ "sections": [
+  {
+   "kind": "intro",
+   "heading": "Introduction",
+   "paras": [
+    "Trying for a baby month after month, without news, is hard. It is harder when relatives keep asking, and when every clinic seems to promise a result. We will not promise you one. What we will do is find out, as clearly as we can, why it has not happened yet, and tell you what each option involves — the steps, the time, the cost, and the realistic chances in your situation.",
+    "Fertility is a question for both partners, not only the woman. That is why the first consultation looks at both of you. Many couples need simpler treatment than they fear; some need IVF. Either way, the decision stays with you."
+   ]
+  },
+  {
+   "kind": "services",
+   "heading": "What we look after",
+   "groups": [
+    {
+     "title": "",
+     "items": [
+      {
+       "text": "Fertility evaluation for both partners — history, hormone tests, scans and semen analysis",
+       "icon": "/upload/service-icons/infertility.png"
+      },
+      {
+       "text": "Ovulation tracking and ovulation induction",
+       "icon": "/upload/service-icons/ovarian-cyst.png"
+      },
+      {
+       "text": "Intrauterine insemination (IUI)",
+       "icon": "/img/IVF.png"
+      },
+      {
+       "text": "In vitro fertilisation (IVF) [TBC: only if Level 2 registration]",
+       "icon": "/img/IVF.png"
+      },
+      {
+       "text": "ICSI [TBC: only if Level 2 registration]",
+       "icon": "/img/IVF.png"
+      },
+      {
+       "text": "Embryo freezing [TBC]",
+       "icon": "/img/IVF.png"
+      },
+      {
+       "text": "Care for conditions that affect fertility, such as PCOS, endometriosis, fibroids and blocked tubes, with our gynaecology team",
+       "icon": "/upload/service-icons/ovarian-cyst.png"
+      },
+      {
+       "text": "Counselling before, during and after treatment",
+       "icon": "/upload/service-icons/about-icon-1.webp"
+      },
+      {
+       "text": "Pregnancy care after fertility treatment, continuing with our maternity team in the same hospital",
+       "icon": "/upload/service-icons/high-risk-service.webp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "highlight",
+   "heading": "Why couples may find it easier here",
+   "paras": [
+    "If treatment works, you do not start again with strangers. Your pregnancy care, your delivery and your baby's first check-ups all happen in the same hospital, with teams who already know your history. That continuity matters most to couples who have waited the longest."
+   ]
+  },
+  {
+   "kind": "alert",
+   "heading": "When to see a fertility specialist",
+   "lead": "",
+   "items": [
+    "You have been trying for a year without pregnancy",
+    "You are 35 or older and have been trying for six months",
+    "Periods are very irregular or absent",
+    "You have known PCOS, endometriosis, or past pelvic infection or surgery",
+    "You have had more than one miscarriage"
+   ],
+   "tail": ""
+  },
+  {
+   "kind": "faqs",
+   "heading": "Frequently asked questions"
+  },
+  {
+   "kind": "doctors",
+   "heading": "Our doctors",
+   "placeholder": "[Directory: Name · Qualification · Specialty · Registration No. · OPD days] · ART Clinic Registration No.: [TBC]",
+   "note": "ART Clinic Registration No.: [TBC]"
+  },
+  {
+   "kind": "book",
+   "heading": "Book a consultation",
+   "text": "Call 0771 6515000 · Book online [link] · Mandi Gate, Devendra Nagar, Raipur"
+  },
+  {
+   "kind": "footer",
+   "heading": "",
+   "text": "ART services are provided in accordance with the ART (Regulation) Act, 2021. Sex selection is prohibited. Outcomes of fertility treatment vary from person to person and cannot be guaranteed."
+  }
+ ],
+ "faqs": [
+  {
+   "question": "Does a fertility evaluation mean we will need IVF?",
+   "answer": "No. Many couples are helped by simpler steps. IVF is advised only when the evaluation shows it is the right option."
+  },
+  {
+   "question": "Should my husband be tested too?",
+   "answer": "Yes. A semen analysis is a simple test, and it is part of every first evaluation."
+  },
+  {
+   "question": "What is your success rate?",
+   "answer": "Any honest answer depends on age, the cause of infertility and the treatment chosen. Your doctor will explain what the chances look like in your case, rather than quote a general figure."
+  },
+  {
+   "question": "Is there an age limit?",
+   "answer": "Under the ART (Regulation) Act, 2021, ART services are available to women aged 21 to 50 and men aged 21 to 55."
+  },
+  {
+   "question": "Can you help us choose the sex of the baby?",
+   "answer": "No. Sex selection is prohibited by law and is never offered."
+  }
+ ],
+ "hi": {
+  "name": "IVF एवं प्रजनन चिकित्सा",
+  "title": "IVF एवं प्रजनन चिकित्सा (IVF & Reproductive Medicine)",
+  "seoTitle": "रायपुर में IVF और फ़र्टिलिटी इलाज | नेओटिया भागीरथी वुमन एंड चाइल्ड केयर सेंटर",
+  "seoDescription": "पति-पत्नी दोनों की फ़र्टिलिटी जाँच, IUI, IVF और काउंसलिंग — नेओटिया भागीरथी, देवेंद्र नगर, रायपुर। 0771 6515000",
+  "seoDescriptionDraft": "पति-पत्नी दोनों की फ़र्टिलिटी जाँच, IUI, IVF और काउंसलिंग — नेओटिया भागीरथी, देवेंद्र नगर, रायपुर। ART रजिस्ट्रेशन नं. [TBC]। 0771 6515000",
+  "hero": {
+   "line": "जब इंतज़ार सोचा था उससे लंबा हो जाए।",
+   "support": "एक ऐसी टीम, जो पहले आप दोनों को समझती है, हर विकल्प ईमानदारी से बताती है, और आपकी रफ़्तार से आगे बढ़ती है।"
+  },
+  "sections": [
+   {
+    "kind": "intro",
+    "heading": "परिचय",
+    "paras": [
+     "हर महीने उम्मीद करना और कोई ख़बर न आना — यह आसान नहीं होता। और मुश्किल तब हो जाता है जब रिश्तेदार बार-बार पूछते हैं, और हर क्लिनिक नतीजे का वादा करता दिखता है। हम ऐसा कोई वादा नहीं करेंगे। हम इतना ज़रूर करेंगे कि जितना साफ़ हो सके, उतना साफ़ पता लगाएँ कि अब तक क्यों नहीं हुआ, और हर विकल्प के बारे में बताएँ — क्या-क्या कदम होंगे, कितना समय लगेगा, कितना ख़र्च होगा, और आपकी स्थिति में सफ़लता की वास्तविक संभावना क्या है।",
+     "गर्भधारण सिर्फ़ महिला का सवाल नहीं है, पति-पत्नी दोनों का है। इसीलिए पहले परामर्श में दोनों की जाँच होती है। बहुत से दंपतियों को उतने बड़े इलाज की ज़रूरत नहीं पड़ती जितना वे डरते हैं; कुछ को IVF की ज़रूरत होती है। दोनों ही स्थितियों में फ़ैसला आपका ही रहता है।"
+    ]
+   },
+   {
+    "kind": "services",
+    "heading": "हम किन बातों का ध्यान रखते हैं",
+    "groups": [
+     {
+      "title": "",
+      "items": [
+       {
+        "text": "पति-पत्नी दोनों की फ़र्टिलिटी जाँच — हिस्ट्री, हार्मोन टेस्ट, स्कैन और सीमेन एनालिसिस",
+        "icon": "/upload/service-icons/infertility.png"
+       },
+       {
+        "text": "ओवुलेशन ट्रैकिंग और ओवुलेशन इंडक्शन",
+        "icon": "/upload/service-icons/ovarian-cyst.png"
+       },
+       {
+        "text": "इंट्रायूटेराइन इनसेमिनेशन (IUI)",
+        "icon": "/img/IVF.png"
+       },
+       {
+        "text": "इन विट्रो फ़र्टिलाइज़ेशन (IVF) [TBC: केवल लेवल 2 रजिस्ट्रेशन होने पर]",
+        "icon": "/img/IVF.png"
+       },
+       {
+        "text": "ICSI [TBC: केवल लेवल 2 रजिस्ट्रेशन होने पर]",
+        "icon": "/img/IVF.png"
+       },
+       {
+        "text": "भ्रूण संरक्षण (एम्ब्रियो फ़्रीज़िंग) [TBC]",
+        "icon": "/img/IVF.png"
+       },
+       {
+        "text": "PCOS, एंडोमेट्रियोसिस, फाइब्रॉइड और बंद ट्यूब जैसी समस्याओं का इलाज, स्त्री रोग टीम के साथ",
+        "icon": "/upload/service-icons/ovarian-cyst.png"
+       },
+       {
+        "text": "इलाज से पहले, दौरान और बाद में काउंसलिंग",
+        "icon": "/upload/service-icons/about-icon-1.webp"
+       },
+       {
+        "text": "फ़र्टिलिटी इलाज के बाद गर्भावस्था की देखभाल, इसी अस्पताल की प्रसूति टीम के साथ",
+        "icon": "/upload/service-icons/high-risk-service.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "highlight",
+    "heading": "यहाँ क्यों आसान लग सकता है",
+    "paras": [
+     "अगर इलाज सफ़ल होता है, तो आपको नए लोगों के साथ शुरुआत नहीं करनी पड़ती। गर्भावस्था की देखभाल, डिलीवरी और बच्चे की पहली जाँच — सब इसी अस्पताल में, उन टीमों के साथ जो आपकी पूरी हिस्ट्री जानती हैं। जिन दंपतियों ने सबसे लंबा इंतज़ार किया है, उनके लिए यह बहुत मायने रखता है।"
+    ]
+   },
+   {
+    "kind": "alert",
+    "heading": "कब फ़र्टिलिटी विशेषज्ञ से मिलें",
+    "lead": "",
+    "items": [
+     "एक साल की कोशिश के बाद भी गर्भधारण नहीं हुआ",
+     "आपकी उम्र 35 वर्ष या अधिक है और छह महीने से कोशिश कर रही हैं",
+     "पीरियड्स बहुत अनियमित हैं या आते ही नहीं",
+     "PCOS, एंडोमेट्रियोसिस, या पहले पेडू का संक्रमण या ऑपरेशन हुआ है",
+     "एक से ज़्यादा बार गर्भपात हुआ है"
+    ],
+    "tail": ""
+   },
+   {
+    "kind": "faqs",
+    "heading": "अक्सर पूछे जाने वाले सवाल"
+   },
+   {
+    "kind": "doctors",
+    "heading": "हमारे डॉक्टर",
+    "placeholder": "[डायरेक्टरी: नाम · योग्यता · विशेषज्ञता · रजिस्ट्रेशन नंबर · OPD दिन] · ART क्लिनिक रजिस्ट्रेशन नं.: [TBC]",
+    "note": "ART क्लिनिक रजिस्ट्रेशन नं.: [TBC]"
+   },
+   {
+    "kind": "book",
+    "heading": "अपॉइंटमेंट लें",
+    "text": "कॉल करें 0771 6515000 · ऑनलाइन बुक करें [लिंक] · मंडी गेट, देवेंद्र नगर, रायपुर"
+   },
+   {
+    "kind": "footer",
+    "heading": "",
+    "text": "ART सेवाएँ ART (विनियमन) अधिनियम, 2021 के अनुसार दी जाती हैं। लिंग चयन प्रतिबंधित है। फ़र्टिलिटी इलाज के परिणाम हर व्यक्ति में अलग होते हैं और इनकी गारंटी नहीं दी जा सकती।"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "क्या फ़र्टिलिटी जाँच का मतलब है कि IVF करना ही पड़ेगा?",
+    "answer": "नहीं। बहुत से दंपतियों को सरल इलाज से ही मदद मिल जाती है। IVF की सलाह तभी दी जाती है जब जाँच में वही सही विकल्प दिखे।"
+   },
+   {
+    "question": "क्या पति की जाँच भी ज़रूरी है?",
+    "answer": "हाँ। सीमेन एनालिसिस एक आसान जाँच है, और यह हर पहली जाँच का हिस्सा है।"
+   },
+   {
+    "question": "आपका सक्सेस रेट क्या है?",
+    "answer": "ईमानदार जवाब उम्र, कारण और चुने गए इलाज पर निर्भर करता है। कोई आम आँकड़ा बताने के बजाय, आपके डॉक्टर आपकी स्थिति में संभावना समझाएँगे।"
+   },
+   {
+    "question": "क्या उम्र की कोई सीमा है?",
+    "answer": "ART (विनियमन) अधिनियम, 2021 के अनुसार ART सेवाएँ 21 से 50 वर्ष की महिलाओं और 21 से 55 वर्ष के पुरुषों के लिए हैं।"
+   },
+   {
+    "question": "क्या आप बच्चे का लिंग चुनने में मदद कर सकते हैं?",
+    "answer": "नहीं। लिंग चयन कानूनन प्रतिबंधित है और यह कभी नहीं किया जाता।"
+   }
+  ]
+ },
+ "pairing": [],
+ "wordCount": 517
+}

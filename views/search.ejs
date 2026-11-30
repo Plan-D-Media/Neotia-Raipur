@@ -1,0 +1,159 @@
+<%# Search results: /search?q= using lib/search (one engine with the autocomplete). Recall mode: every entity above the
+    recall floor, grouped Specialities -> Doctors -> Events -> Pages, best first; doctors matched by name before the
+    doctors of each matched speciality ("Doctors in …"); groups longer than 12 fold behind "Show all". docs/search.md %>
+<%- include('partials/header', {
+    title: (q ? 'Search: ' + q + ' | Neotia Bhagirathi Raipur' : 'Search | Neotia Bhagirathi Raipur'),
+    description: 'Search doctors, specialities, events and pages at Neotia Bhagirathi Woman and Child Care Centre, Raipur.',
+    bodyClass: 'search-page'
+}) %>
+<%
+  const specs = results.specialities || [], docs = results.doctors || [], events = results.events || [], pages = results.pages || [];
+  const total = specs.length + docs.length + events.length + pages.length;
+  const dymList = (results.alternatives && results.alternatives.length > 1) ? results.alternatives : (results.didYouMean ? [{ title: results.didYouMean, url: results.didYouMeanUrl }] : []);
+  const spellings = results.spellings || [];
+  const FOLD = 12;
+  // doctors: direct matches first, then one block per speciality they were added through
+  const grouped = d => (d.via === 'department' || d.via === 'speciality') && d.viaTitle;
+  const directDocs = docs.filter(d => !grouped(d));
+  const byDept = [];
+  docs.filter(grouped).forEach(d => { let b = byDept.find(x => x.title === d.viaTitle); if (!b) { b = { title: d.viaTitle, items: [] }; byDept.push(b); } b.items.push(d); });
+%>
+<section class="page-hero">
+    <div class="page-hero__device" aria-hidden="true"><%- include('partials/plus-mnemonic') %></div>
+    <div class="container">
+        <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Search results' }] }) %>
+        <h1 class="page-hero__title">Search results</h1>
+        <form class="search-form" action="/search" method="get" role="search" data-site-search>
+            <label for="searchPageInput" class="visually-hidden">Search for a doctor, speciality, event or page</label>
+            <i class="fas fa-magnifying-glass action-search-icon" aria-hidden="true"></i>
+            <input type="search" id="searchPageInput" name="q" value="<%= q %>" placeholder="Search for a doctor or speciality" autocomplete="off" data-search-input aria-controls="searchPageSuggestions">
+            <button type="submit" class="btn btn-brand-primary">Search</button>
+            <div class="search-suggestions" id="searchPageSuggestions" data-search-suggestions></div>
+        </form>
+    </div>
+</section>
+
+<main id="main">
+<section class="sp-section sp-section--white">
+    <div class="container">
+        <% if (q && total) { %>
+        <p class="search-count"><%= total %> <span><%= total === 1 ? 'result' : 'results' %></span> <span>for</span> “<%= q %>”</p>
+        <% } %>
+        <% if (q && results.corrected) { %>
+        <p class="search-dym search-corrected">
+            <span>Showing results for</span> <strong><%= results.corrected.to %></strong>.
+            <span>Search instead for</span> <a href="/search?q=<%= encodeURIComponent(results.corrected.from) %>&amp;exact=1"><%= results.corrected.from %></a>
+        </p>
+        <% } %>
+        <% if (q && spellings.length) { %>
+        <p class="search-spellings"><span>Did you mean</span>: <% spellings.forEach((s, i) => { %><% if (i) { %> · <% } %><a href="<%= s.url %>"><%= s.text %></a><% }); %></p>
+        <% } %>
+        <% if (q && results.mode === 'dym' && dymList.length) { %>
+        <p class="search-dym"><span>Did you mean</span>
+            <% dymList.forEach((d, i) => { %><% if (i) { %> <span>or</span> <% } %><a href="<%= d.url %>"><strong><%= d.title %></strong></a><% }); %>?
+        </p>
+        <% } %>
+        <% if (q && results.fallback) { %>
+        <p class="search-dym"><span>Showing</span> <a href="<%= results.fallback.url || '/' + results.fallback.slug %>"><strong><%= results.fallback.name || results.fallback.title %></strong></a> <span>as the closest match for</span> “<%= q %>”.</p>
+        <% } %>
+
+        <% if (!q) { %>
+        <p class="search-help">Try a doctor’s name, a speciality or a common word such as pregnancy, vaccine or scan.</p>
+        <% } else if (!total) { %>
+        <div class="empty-state">
+            <i class="fa-regular fa-face-smile" aria-hidden="true"></i>
+            <p><strong>No results found</strong> <span>for</span> “<%= q %>”.</p>
+            <p>Try a doctor’s name, a speciality or a common word such as pregnancy, vaccine or scan.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-3">
+                <a href="/specialities" class="btn btn-brand-secondary">Browse all specialities</a>
+                <a href="/find-a-doctor" class="btn btn-brand-secondary">Find a Doctor</a>
+                <a href="/book-an-appointment" class="btn btn-brand-primary">Book an Appointment</a>
+                <button type="button" class="btn btn-brand-secondary" data-callback-trigger>Request a Callback</button>
+            </div>
+        </div>
+        <% } else { %>
+        <% if (specs.length) { %>
+        <h2 class="sp-h2">Specialities</h2>
+        <ul class="result-list" role="list" id="results-specialities">
+            <% specs.forEach((s, i) => { %>
+            <li class="result-card<%= i >= FOLD ? ' is-folded' : '' %>">
+                <a href="<%= s.url %>" class="result-card__link">
+                    <span class="result-card__icon" aria-hidden="true"><% if (s.icon) { %><img src="<%= s.icon %>" alt="" width="40" height="40" loading="lazy"><% } %></span>
+                    <span><strong><%= s.title %></strong><% if (s.via === 'synonym' || s.via === 'keyword') { %><small class="result-card__why"><span>matches</span> “<%= s.hypothesis || q %>”</small><% } else if (s.subtitle) { %><small class="result-card__why"><%= s.subtitle %></small><% } %></span>
+                    <i class="fa-solid fa-arrow-right ms-auto" aria-hidden="true"></i>
+                </a>
+            </li>
+            <% }); %>
+        </ul>
+        <% if (specs.length > FOLD) { %><button type="button" class="btn btn-brand-secondary btn-sm show-all" data-show-all="results-specialities">Show all <%= specs.length %></button><% } %>
+        <% } %>
+
+        <% if (docs.length) { %>
+        <h2 class="sp-h2 mt-5">Doctors</h2>
+        <% let n = 0; %>
+        <ul class="result-list" role="list" id="results-doctors">
+            <% directDocs.forEach(d => { %>
+            <li class="result-card<%= n++ >= FOLD ? ' is-folded' : '' %>">
+                <a href="<%= d.url %>" class="result-card__link">
+                    <img class="result-card__photo" src="<%= d.image %>" alt="" width="56" height="56" loading="lazy" onerror="this.src='/img/about-img.png'">
+                    <span><strong><%= d.title %></strong><small class="result-card__why"><%= d.subtitle %></small></span>
+                    <span class="ms-auto d-flex gap-2 flex-wrap justify-content-end"><span class="btn btn-brand-secondary btn-sm">View Profile</span></span>
+                </a>
+                <a href="/book-an-appointment?doctor=<%= encodeURIComponent(d.slug) %>" class="btn btn-brand-primary btn-sm result-card__book" aria-label="Quick Booking with <%= d.title %>">Quick Booking</a>
+            </li>
+            <% }); %>
+            <% byDept.forEach(b => { %>
+            <li class="result-sub<%= n >= FOLD ? ' is-folded' : '' %>" role="presentation"><span>Doctors in</span> <%= b.title %></li>
+            <% b.items.forEach(d => { %>
+            <li class="result-card<%= n++ >= FOLD ? ' is-folded' : '' %>">
+                <a href="<%= d.url %>" class="result-card__link">
+                    <img class="result-card__photo" src="<%= d.image %>" alt="" width="56" height="56" loading="lazy" onerror="this.src='/img/about-img.png'">
+                    <span><strong><%= d.title %></strong><small class="result-card__why"><%= d.subtitle %></small></span>
+                    <span class="ms-auto d-flex gap-2 flex-wrap justify-content-end"><span class="btn btn-brand-secondary btn-sm">View Profile</span></span>
+                </a>
+                <a href="/book-an-appointment?doctor=<%= encodeURIComponent(d.slug) %>" class="btn btn-brand-primary btn-sm result-card__book" aria-label="Quick Booking with <%= d.title %>">Quick Booking</a>
+            </li>
+            <% }); %>
+            <% }); %>
+        </ul>
+        <% if (docs.length > FOLD) { %><button type="button" class="btn btn-brand-secondary btn-sm show-all" data-show-all="results-doctors">Show all <%= docs.length %></button><% } %>
+        <% } %>
+
+        <% if (events.length) { %>
+        <h2 class="sp-h2 mt-5">Events</h2>
+        <ul class="result-list" role="list" id="results-events">
+            <% events.forEach((e, i) => { %>
+            <li class="result-card<%= i >= FOLD ? ' is-folded' : '' %>">
+                <a href="<%= e.url %>" class="result-card__link">
+                    <span class="result-card__icon" aria-hidden="true"><i class="fa-regular fa-calendar"></i></span>
+                    <span><strong><%= e.title %></strong><% if (e.subtitle) { %><small class="result-card__why"><%= e.subtitle %></small><% } %></span>
+                    <i class="fa-solid fa-arrow-right ms-auto" aria-hidden="true"></i>
+                </a>
+            </li>
+            <% }); %>
+        </ul>
+        <% if (events.length > FOLD) { %><button type="button" class="btn btn-brand-secondary btn-sm show-all" data-show-all="results-events">Show all <%= events.length %></button><% } %>
+        <% } %>
+
+        <% if (pages.length) { %>
+        <h2 class="sp-h2 mt-5">Pages</h2>
+        <ul class="result-list" role="list" id="results-pages">
+            <% pages.forEach((p, i) => { %>
+            <li class="result-card<%= i >= FOLD ? ' is-folded' : '' %>">
+                <a href="<%= p.url %>" class="result-card__link">
+                    <span class="result-card__icon" aria-hidden="true"><i class="fa-regular fa-file-lines"></i></span>
+                    <span><strong><%= p.title %></strong></span>
+                    <i class="fa-solid fa-arrow-right ms-auto" aria-hidden="true"></i>
+                </a>
+            </li>
+            <% }); %>
+        </ul>
+        <% if (pages.length > FOLD) { %><button type="button" class="btn btn-brand-secondary btn-sm show-all" data-show-all="results-pages">Show all <%= pages.length %></button><% } %>
+        <% } %>
+        <% } %>
+    </div>
+</section>
+</main>
+
+<%- include('partials/modals') %>
+<%- include('partials/footer') %>

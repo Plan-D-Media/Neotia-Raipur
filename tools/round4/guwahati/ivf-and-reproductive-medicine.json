@@ -1,0 +1,199 @@
+{
+ "slug": "ivf-and-reproductive-medicine",
+ "title": "IVF & Reproductive Medicine in Guwahati | Neotia Bhagirathi",
+ "sections": [
+  {
+   "class": "about-tab-section paediatric_page p-bottom position-relative",
+   "heading": "A Trusted Start to Your Parenthood Journey",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Neotia Bhagirathi Women and Child Care Centre, Guwahati, we understand that every fertility journey is unique. Our approach combines advanced reproductive care with compassionate clinical support, helping you move forward with clarity and confidence."
+    },
+    {
+     "type": "p",
+     "text": "With experienced specialists and a structured care pathway, we ensure that every consultation is tailored to your individual needs."
+    },
+    {
+     "type": "cta",
+     "text": "Take the First Step with Confidence",
+     "href": "../book-an-appointment"
+    }
+   ]
+  },
+  {
+   "class": "why-choose maternal section-padding",
+   "heading": "Comprehensive IVF & Fertility Services",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Our fertility services are designed to provide complete and personalised care at every stage:"
+    },
+    {
+     "type": "checklist",
+     "items": [
+      "Detailed fertility consultation and medical evaluation",
+      "Guidance on IVF and assisted reproductive techniques",
+      "Hormonal and diagnostic assessments",
+      "Personalised treatment planning",
+      "Continuous monitoring and clinical support"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Our goal is to provide a safe, comfortable and reassuring pregnancy journey supported by experienced obstetricians and modern medical facilities."
+    }
+   ]
+  },
+  {
+   "class": "why-choose maternal second1 section-padding pb-5 ivf_seco",
+   "heading": "Why Choose Our Fertility Care",
+   "blocks": [
+    {
+     "type": "checklist",
+     "items": [
+      "Experienced fertility specialists and multidisciplinary team",
+      "Advanced reproductive medicine support",
+      "Ethical, transparent, and patient-focused approach",
+      "Modern infrastructure with a safe clinical environment",
+      "Integrated women and childcare under one roof"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "why-choose paediatric maternal section-padding pb-5 ivf_se",
+   "heading": "Our Approach to Fertility Care",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Structured and Patient-Centred Process"
+    },
+    {
+     "type": "feature-cards",
+     "items": [
+      {
+       "title": "Initial Consultation",
+       "text": "A detailed understanding of your medical history and concerns."
+      },
+      {
+       "title": "Diagnostic Evaluation",
+       "text": "Appropriate investigations to assess reproductive health."
+      },
+      {
+       "title": "Personalised Care Plan",
+       "text": "A tailored treatment approach based on clinical findings."
+      },
+      {
+       "title": "Ongoing Support",
+       "text": "Continuous guidance and monitoring throughout your journey"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Book Your IVF Consultation Today",
+     "href": "../book-an-appointment"
+    }
+   ]
+  },
+  {
+   "class": "extra_work",
+   "heading": "Your journey deserves the right care, guidance, and expertise.",
+   "blocks": []
+  },
+  {
+   "class": "why-choose-guwati ivf",
+   "heading": "When Should You Consider an IVF Consultation?",
+   "blocks": [
+    {
+     "type": "detail-cards",
+     "items": [
+      {
+       "title": "Difficulty in conceiving",
+       "text": "",
+       "list": []
+      },
+      {
+       "title": "Planning pregnancy with medical guidance",
+       "text": "",
+       "list": []
+      },
+      {
+       "title": "Irregular cycles or hormonal concerns",
+       "text": "",
+       "list": []
+      },
+      {
+       "title": "Need for expert reproductive health advice",
+       "text": "",
+       "list": []
+      },
+      {
+       "title": "Previous unsuccessful attempts to conceive",
+       "text": "",
+       "list": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "class": "why-choose paediatric  maternal section-padding pb-5 ",
+   "heading": "Advanced Facilities & Clinical Support",
+   "blocks": [
+    {
+     "type": "checklist",
+     "items": [
+      "Modern consultation and diagnostic infrastructure",
+      "Access to advanced reproductive technologies",
+      "Dedicated and experienced care team",
+      "Clean, safe, and patient-friendly environment"
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Book Your IVF Consultation Today",
+     "href": "../book-an-appointment"
+    }
+   ]
+  },
+  {
+   "class": "faq_section py-3",
+   "heading": "Frequently Asked Questions",
+   "blocks": [
+    {
+     "type": "faq",
+     "question": "What is IVF and how does it work?",
+     "answer": "IVF (In Vitro Fertilisation) is an assisted reproductive technique where fertilisation takes place outside the body under controlled medical conditions."
+    },
+    {
+     "type": "faq",
+     "question": "When should I consult a fertility specialist?",
+     "answer": "If you are having trouble in conceiving or planning pregnancy with medical guidance, it is advisable to consult a specialist."
+    },
+    {
+     "type": "faq",
+     "question": "Is IVF suitable for everyone?",
+     "answer": "Suitability depends on individual medical conditions, which are evaluated during consultation."
+    },
+    {
+     "type": "faq",
+     "question": "How long does the IVF process take?",
+     "answer": "The duration varies depending on individual health factors and the treatment plan advised by the specialist."
+    },
+    {
+     "type": "faq",
+     "question": "Do both partners need evaluation?",
+     "answer": "Yes, fertility assessment may involve both partners to ensure accurate diagnosis and planning."
+    },
+    {
+     "type": "faq",
+     "question": "How can I book a consultation?",
+     "answer": "You can contact our care team directly or visit the hospital to schedule your appointment."
+    }
+   ]
+  }
+ ],
+ "icons": []
+}

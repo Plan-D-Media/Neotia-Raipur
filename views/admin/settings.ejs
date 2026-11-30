@@ -18,12 +18,12 @@
                 <h6 class="text-uppercase fw-bold text-primary small mb-3">Emergency Lines &amp; Helplines</h6>
                 <div class="row g-3 mb-4">
                     <div class="col-md-6">
-                        <label class="form-label font-weight-bold small">Emergency Hotline #1 <span class="text-danger">*</span></label>
-                        <input type="text" name="emergency1" class="form-control" value="<%= siteInfo.emergencyNumbers[0] %>" required>
+                        <label class="form-label font-weight-bold small">Emergency Hotline #1</label>
+                        <input type="text" name="emergency1" class="form-control" value="<%= siteInfo.emergencyNumbers[0] %>">
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label font-weight-bold small">Emergency Hotline #2 <span class="text-danger">*</span></label>
-                        <input type="text" name="emergency2" class="form-control" value="<%= siteInfo.emergencyNumbers[1] %>" required>
+                        <label class="form-label font-weight-bold small">Emergency Hotline #2</label>
+                        <input type="text" name="emergency2" class="form-control" value="<%= siteInfo.emergencyNumbers[1] %>">
                     </div>
                     <div class="col-md-4">
                         <label class="form-label font-weight-bold small">OPD Appointment Line</label>
@@ -37,7 +37,12 @@
                         <label class="form-label font-weight-bold small">WhatsApp Number</label>
                         <input type="text" name="whatsappNumber" class="form-control" value="<%= siteInfo.whatsappNumber %>">
                     </div>
+                    <div class="col-md-4">
+                        <label class="form-label font-weight-bold small">Diagnostics Number</label>
+                        <input type="text" name="diagnosticsNumber" class="form-control" value="<%= siteInfo.diagnosticsNumber || '' %>">
+                    </div>
                 </div>
+                <p class="small text-muted mb-4">Every phone, WhatsApp, email and social element on the site renders only when its value here is set. Leave a field blank to hide it.</p>
 
                 <h6 class="text-uppercase fw-bold text-primary small mb-3">Hospital Details &amp; Address</h6>
                 <div class="row g-3 mb-4">
@@ -47,7 +52,7 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label font-weight-bold small">Contact Email</label>
-                        <input type="email" name="email" class="form-control" value="<%= siteInfo.email %>" required>
+                        <input type="email" name="email" class="form-control" value="<%= siteInfo.email %>">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label font-weight-bold small">Centre name on appointment forms</label>
@@ -88,6 +93,10 @@
                     <div class="col-md-6">
                         <label class="form-label font-weight-bold small">YouTube</label>
                         <input type="text" name="youtube" class="form-control" value="<%= siteInfo.socialLinks.youtube %>">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label font-weight-bold small">X (Twitter)</label>
+                        <input type="text" name="twitter" class="form-control" value="<%= siteInfo.socialLinks.twitter || '' %>">
                     </div>
                 </div>
 

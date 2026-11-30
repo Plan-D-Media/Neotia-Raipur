@@ -1,0 +1,206 @@
+<%#
+  Speciality page body (Part D2), same order on every page:
+  1 Overview  2 What we care for  3 Your care journey  4 Our doctors  5 Experience our facility  6 FAQs  7 Closing CTA
+  Content comes from departments[] (overview, careFor, journey, media, faqs). Sections alternate white / grey.
+  Styles: public/css/brand.css §9. Reveal animation: .reveal (public/js/round2.js, off under prefers-reduced-motion).
+%>
+<%
+  const overviewText = String(department.overview || '');
+  const overviewIsHtml = /<\w+[^>]*>/.test(overviewText);
+  const overviewParas = overviewIsHtml ? [] : overviewText.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  const careItems = (department.careFor || []).filter(i => i && i.name);
+  const steps = (typeof journey !== 'undefined' && Array.isArray(journey)) ? journey : [];
+  const mediaItems = (department.media || []).filter(m => m && m.src);
+  const showMediaPlaceholder = !mediaItems.length && typeof previewMode !== 'undefined' && previewMode;
+  const faqs = (department.faqs || []).filter(f => f && f.question && f.answer);
+  const docs = (typeof specialityDoctors !== 'undefined' && Array.isArray(specialityDoctors)) ? specialityDoctors : [];
+%>
+
+<% const v3 = !!(department.content && department.content.version === 3); const v2 = !!(department.content && department.content.version === 2); const restored = !v2 && !v3 && !!(department.content && department.content.sections); let bgAfter = 'sp-section--white'; let v2State = null; %>
+<% const isHi = v3 && typeof currentLang !== 'undefined' && currentLang === 'hi' && department.content.hi; const hiAttr = isHi ? ' lang="hi" translate="no"' : ''; const hiCls = isHi ? ' notranslate' : ''; %>
+<% if (v3) { %>
+<%# Round 5: the client's Raipur draft (partials/speciality/content-v3.ejs), document order %>
+<%- include('content-v3', { which: 'before' }) %>
+<% } else if (v2) { %>
+<%# Round 4: content imported from the client's Guwahati pages (partials/speciality/content-v2.ejs); Guwahati order up to the closing text %>
+<%- include('content-v2', { which: 'before' }) %>
+<% } else if (restored) { %>
+<%# Round 3: the original page copy, restored word for word and laid out by partials/speciality/content.ejs %>
+<%- include('content') %>
+<% bgAfter = rcLayout(department.content, department.name).sectionCount % 2 === 0 ? 'sp-section--white' : 'sp-section--grey'; %>
+<% } else { %>
+<%# 1. Overview %>
+<% if (overviewIsHtml || overviewParas.length) { %>
+<section class="sp-section sp-section--white" id="overview" aria-labelledby="overviewTitle">
+    <div class="container sp-narrow">
+        <h2 class="sp-h2 reveal" id="overviewTitle">Overview</h2>
+        <div class="sp-overview reveal">
+            <% if (overviewIsHtml) { %><%- overviewText %><% } else { overviewParas.forEach(p => { %><p><%= p %></p><% }); } %>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<%# 2. What we care for %>
+<% if (careItems.length) { %>
+<section class="sp-section sp-section--grey" id="care" aria-labelledby="careTitle">
+    <div class="container">
+        <h2 class="sp-h2 text-center reveal" id="careTitle">What we care for</h2>
+        <ul class="care-grid" role="list">
+            <% careItems.forEach(item => { const pending = /to be confirmed/i.test(item.name); %>
+            <li class="care-card reveal<%= pending ? ' care-card--pending' : '' %>">
+                <span class="care-card__icon" aria-hidden="true"><%- include('../plus-mnemonic') %></span>
+                <div>
+                    <h3 class="care-card__name"><%= item.name %></h3>
+                    <% if (item.line) { %><p class="care-card__line"><%= item.line %></p><% } %>
+                </div>
+            </li>
+            <% }); %>
+        </ul>
+    </div>
+</section>
+<% } %>
+
+<% } %>
+
+<%# 3. Your care journey (a compact band after restored content; not part of the Round-4 page order) %>
+<% if (steps.length && !v2 && !v3) { %>
+<section class="sp-section <%= restored ? bgAfter + ' journey--compact' : 'sp-section--white' %>" id="journey" aria-labelledby="journeyTitle">
+    <div class="container">
+        <h2 class="sp-h2 text-center reveal" id="journeyTitle">Your care journey</h2>
+        <ol class="journey" role="list">
+            <% steps.forEach((s, i) => { %>
+            <li class="journey__step reveal">
+                <span class="journey__icon" aria-hidden="true"><i class="fa-solid <%= s.icon || 'fa-circle-check' %>"></i></span>
+                <h3 class="journey__title"><%= s.title %></h3>
+                <p class="journey__text"><%= s.text %></p>
+            </li>
+            <% }); %>
+        </ol>
+    </div>
+</section>
+<% } %>
+
+<%# 4. Our doctors (v3 pages: after the FAQs, see below) %>
+<% if (docs.length && !v3) { %>
+<section class="sp-section sp-section--grey" id="doctors" aria-labelledby="doctorsTitle">
+    <div class="container">
+        <div class="sp-section__head reveal">
+            <h2 class="sp-h2" id="doctorsTitle">Our doctors</h2>
+            <a href="/find-a-doctor/<%= department.slug %>" class="sp-link">View all doctors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="dc-carousel owl-carousel" data-doctor-carousel aria-roledescription="carousel" aria-label="Doctors in <%= department.name %>">
+            <% docs.forEach(doc => { %>
+            <%- include('../doctor-card', { doc, quickDept: department }) %>
+            <% }); %>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<% if (v2) { %>
+<%# Round 4: Why Choose (and what follows it on the source page) after Our doctors %>
+<%- include('content-v2', { which: 'after', v2Bg: 1, v2Uid: 50 }) %>
+<% } %>
+
+<%# 5. Experience our facility (data-driven gallery / video; placeholder in preview mode, hidden in production when empty) %>
+<% if (mediaItems.length || showMediaPlaceholder) { %>
+<section class="sp-section sp-section--white" id="facility" aria-labelledby="facilityTitle">
+    <div class="container">
+        <h2 class="sp-h2 text-center reveal" id="facilityTitle">Experience our facility</h2>
+        <% if (mediaItems.length) { %>
+        <div class="media-grid reveal">
+            <% mediaItems.forEach(m => { %>
+            <% if (m.type === 'video') { %>
+            <a class="media-tile media-tile--video" href="<%= m.src %>" data-fancybox="facility" aria-label="Play video<%= m.caption ? ': ' + m.caption : '' %>">
+                <img src="<%= m.thumb || '/img/landing.webp' %>" alt="" width="640" height="400" loading="lazy" decoding="async">
+                <span class="media-tile__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                <% if (m.caption) { %><span class="media-tile__caption"><%= m.caption %></span><% } %>
+            </a>
+            <% } else { %>
+            <a class="media-tile" href="<%= m.src %>" data-fancybox="facility" data-caption="<%= m.caption || '' %>">
+                <img src="<%= m.thumb || m.src %>" alt="<%= m.caption || department.name + ' facility' %>" width="640" height="400" loading="lazy" decoding="async">
+                <% if (m.caption) { %><span class="media-tile__caption"><%= m.caption %></span><% } %>
+            </a>
+            <% } %>
+            <% }); %>
+        </div>
+        <% } else { %>
+        <div class="placeholder-frame reveal" role="note">
+            <span class="placeholder-frame__flag">Placeholder – content to be provided</span>
+            <i class="fa-regular fa-images placeholder-frame__icon" aria-hidden="true"></i>
+            <p>Facility photos and video will appear here once the hospital shares them.</p>
+        </div>
+        <% } %>
+    </div>
+</section>
+<% } %>
+
+<%# 6. FAQs (accordion, public/js/speciality-extras.js) + FAQPage JSON-LD %>
+<% const faqRows = faqs.map(f => (isHi && f.hi && f.hi.question && f.hi.answer) ? f.hi : f); const faqSec = v3 ? ((isHi && department.content.hi.sections) || department.content.sections || []).find(s => s.kind === 'faqs') : null; const faqHeading = (faqSec && faqSec.heading) || (isHi ? 'अक्सर पूछे जाने वाले सवाल' : 'Frequently Asked Questions'); %>
+<% if (faqs.length) { %>
+<section class="sp-section sp-section--grey speciality-faqs<%= hiCls %>" id="faqs" aria-labelledby="specialityFaqsTitle"<%- hiAttr %>>
+    <div class="container">
+        <h2 class="sp-h2 text-center reveal" id="specialityFaqsTitle"><%= faqHeading %></h2>
+        <div class="faq-accordion reveal" data-faq-accordion>
+            <% faqRows.forEach((faq, i) => { %>
+            <div class="faq-accordion-item">
+                <h3 class="faq-accordion-heading">
+                    <button type="button" class="faq-accordion-button" id="faqButton<%= i %>" aria-expanded="false" aria-controls="faqPanel<%= i %>">
+                        <span><%- v3 ? tbc(faq.question, isHi ? 'hi' : 'en') : faq.question.replace(/&/g, '&amp;').replace(/</g, '&lt;') %></span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                </h3>
+                <div class="faq-accordion-panel" id="faqPanel<%= i %>" role="region" aria-labelledby="faqButton<%= i %>" hidden>
+                    <p><%- v3 ? tbc(faq.answer, isHi ? 'hi' : 'en') : faq.answer.replace(/&/g, '&amp;').replace(/</g, '&lt;') %></p>
+                </div>
+            </div>
+            <% }); %>
+        </div>
+    </div>
+</section>
+<script type="application/ld+json"><%- ld({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    ...(isHi ? { inLanguage: 'hi' } : {}),
+    mainEntity: faqRows.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } }))
+}) %></script>
+<% if (!v3) { %><script src="/js/i18n-faqs.js?v=1.1" defer></script><% } %>
+<% } %>
+
+<% if (v3 && docs.length) { const docsSec = (isHi && department.content.hi.sections || department.content.sections || []).find(s => s.kind === 'doctors'); %>
+<%# 4 (v3). Our doctors after the FAQs, as in the client's document; heading from the document %>
+<section class="sp-section sp-section--white" id="doctors" aria-labelledby="doctorsTitle">
+    <div class="container">
+        <div class="sp-section__head reveal">
+            <h2 class="sp-h2" id="doctorsTitle"<%- hiAttr %>><%= (docsSec && docsSec.heading) || 'Our doctors' %></h2>
+            <a href="/find-a-doctor/<%= department.slug %>" class="sp-link">View all doctors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="dc-carousel owl-carousel" data-doctor-carousel aria-roledescription="carousel" aria-label="Doctors in <%= department.name %>">
+            <% docs.forEach(doc => { %>
+            <%- include('../doctor-card', { doc, quickDept: department }) %>
+            <% }); %>
+        </div>
+    </div>
+</section>
+<% } %>
+<% if (v3) { %>
+<%- include('content-v3', { which: 'after' }) %>
+<% } %>
+
+<%# 7. Closing CTA band (v3 pages render the document's "Book a consultation" band in content-v3.ejs instead) %>
+<% if (!v3) { %>
+<section class="cta-band" aria-labelledby="ctaTitle">
+    <div class="cta-band__device" aria-hidden="true"><%- include('../plus-mnemonic') %></div>
+    <div class="container cta-band__inner">
+        <div>
+            <h2 class="cta-band__title" id="ctaTitle">Ready to book?</h2>
+            <p class="cta-band__text">Choose a date online, or ask us to call you back.</p>
+        </div>
+        <div class="cta-band__actions">
+            <a href="#book_sectio" class="btn btn-brand-primary" data-booking-link>Book An Appointment</a>
+            <button type="button" class="btn btn-brand-secondary" data-callback-trigger>Request a Callback</button>
+        </div>
+    </div>
+</section>
+<% } %>

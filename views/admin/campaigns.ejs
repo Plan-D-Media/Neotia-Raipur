@@ -1,0 +1,35 @@
+<div class="table-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div>
+            <h5 class="mb-0 fw-bold">Campaigns &amp; Events</h5>
+            <small class="text-muted">Shown as hero slides on the homepage while active, and listed on /events (upcoming, then past).</small>
+        </div>
+        <a href="/admin/campaigns/new" class="btn btn-primary btn-sm"><i class="fas fa-plus me-1"></i> Add campaign</a>
+    </div>
+    <% if (typeof saved !== 'undefined' && saved) { %><div class="alert alert-success py-2 small">Campaign saved.</div><% } %>
+    <% if (!campaigns.length) { %>
+    <p class="text-muted mb-0">No campaigns yet. Add one with a title, dates and a link; it appears on the homepage slider as soon as it is active and within its dates.</p>
+    <% } else { %>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Title</th><th>Dates</th><th>Status</th><th>Link</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            <% campaigns.forEach(c => { %>
+                <tr>
+                    <td><strong><%= c.title %></strong><% if (c.subtitle) { %><br><small class="text-muted"><%= c.subtitle %></small><% } %></td>
+                    <td class="small"><%= c.startDate || '—' %> → <%= c.endDate || '—' %></td>
+                    <td><span class="badge badge-status-<%= c.state === 'active' ? 'Confirmed' : (c.state === 'upcoming' ? 'scheduled' : (c.state === 'past' ? 'Cancelled' : 'draft')) %>"><%= c.state %></span></td>
+                    <td class="small"><%= c.ctaLink || '' %></td>
+                    <td class="text-end text-nowrap">
+                        <a href="/admin/campaigns/<%= c.id %>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <form action="/admin/campaigns/<%= c.id %>/delete" method="POST" class="d-inline" onsubmit="return confirm('Delete this campaign?');">
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }); %>
+            </tbody>
+        </table>
+    </div>
+    <% } %>
+</div>

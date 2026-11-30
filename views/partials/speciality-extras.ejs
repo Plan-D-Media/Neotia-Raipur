@@ -1,0 +1,42 @@
+<%#
+  FAQs for the legacy speciality views (the hidden sub-specialities keep their own views until they are
+  republished). The 13 visible specialities use views/speciality.ejs + partials/speciality/sections.ejs instead.
+  Testimonials were removed in round 2 (client: no testimonials at this stage); the departments[].testimonials
+  field stays in the data for later. Behaviour: public/js/speciality-extras.js. Styles: public/css/brand.css §8.
+%>
+<% if (typeof department !== 'undefined' && department && department.id) {
+    const specialityFaqs = (department.faqs || []).filter(f => f && f.question && f.answer);
+%>
+<% if (specialityFaqs.length) { %>
+<section class="speciality-faqs section-padding" aria-labelledby="specialityFaqsTitle">
+    <div class="container">
+        <h2 class="section-heading text-center mb-4" id="specialityFaqsTitle">Frequently Asked Questions</h2>
+        <div class="faq-accordion" data-faq-accordion>
+            <% specialityFaqs.forEach((faq, i) => { %>
+            <div class="faq-accordion-item">
+                <h3 class="faq-accordion-heading">
+                    <button type="button" class="faq-accordion-button" id="faqButton<%= i %>" aria-expanded="false" aria-controls="faqPanel<%= i %>">
+                        <span><%= faq.question %></span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                </h3>
+                <div class="faq-accordion-panel" id="faqPanel<%= i %>" role="region" aria-labelledby="faqButton<%= i %>" hidden>
+                    <p><%= faq.answer %></p>
+                </div>
+            </div>
+            <% }); %>
+        </div>
+    </div>
+</section>
+<script type="application/ld+json"><%- JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: specialityFaqs.map(f => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer }
+    }))
+}).replace(/</g, '\\u003c') %></script>
+<script src="/js/i18n-faqs.js?v=1.1" defer></script>
+<% } %>
+<% } %>

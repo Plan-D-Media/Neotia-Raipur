@@ -1,0 +1,27 @@
+<%#
+  "Find care by speciality" (Part C3): shortcut cards to every visible speciality, grouped Woman Care / Child Care /
+  Support in menu order. Data-driven from departments (res.locals) or the `groups` local from server.js.
+%>
+<%
+  const labels = { woman: 'Woman Care', child: 'Child Care', support: 'Support' };
+  const careGroups = (typeof groups !== 'undefined' && Array.isArray(groups) && groups.length)
+      ? groups
+      : ['woman', 'child', 'support'].map(g => ({ key: g, label: labels[g], items: departments.filter(d => d.group === g) })).filter(g => g.items.length);
+%>
+<div class="find-care">
+    <% careGroups.forEach(g => { %>
+    <div class="find-care__group">
+        <h3 class="find-care__label" id="findCare-<%= g.key %>"><%= g.label %></h3>
+        <ul class="find-care__grid" role="list" aria-labelledby="findCare-<%= g.key %>">
+            <% g.items.forEach(d => { %>
+            <li>
+                <a class="find-care__card" href="/<%= d.slug %>">
+                    <img src="<%= d.menuIcon || d.icon || '/img/plus.png' %>" alt="" width="36" height="36" loading="lazy" decoding="async">
+                    <span><%= d.name %></span>
+                </a>
+            </li>
+            <% }); %>
+        </ul>
+    </div>
+    <% }); %>
+</div>

@@ -1,0 +1,337 @@
+{
+ "slug": "paediatric",
+ "title": "Trusted Paediatric Hospital in Guwahati | NICU & Child Care",
+ "sections": [
+  {
+   "class": "about-tab-section paediatric_page p-bottom position-relative",
+   "heading": "Dedicated Care for Children’s Health",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At Neotia Bhagirathi Woman and Child Care Centre, Guwahati, our paediatric department provides comprehensive healthcare for infants, children and adolescents. Our experienced paediatricians focus on early diagnosis, preventive care and specialised treatment to support healthy growth and development."
+    },
+    {
+     "type": "p",
+     "text": "With access to modern diagnostic facilities and advanced neonatal care infrastructure, we ensure every child receives safe, compassionate and evidence-based medical care."
+    },
+    {
+     "type": "cta",
+     "text": "Book a Paediatric Consultation",
+     "href": "../book-an-appointment/paediatric"
+    },
+    {
+     "type": "heading",
+     "text": "Our Paediatric Services"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Neonatal Care",
+       "text": "Specialised care for newborns and premature babies.",
+       "icon": "upload/fileManager/about-icon/Neonatal-care.png",
+       "iconAlt": "newborn care NICU Guwahati"
+      },
+      {
+       "title": "Paediatric Care",
+       "text": "Ensuring health and wellbeing at every stage for infants, children and adolescents",
+       "icon": "upload/fileManager/about-icon/Paediatrics-care.png",
+       "iconAlt": "child care paediatric hospital Guwahati"
+      },
+      {
+       "title": "Low Birth Weight Management",
+       "text": "Specialised care ensuring growth, health, and early development support.",
+       "icon": "upload/fileManager/about-icon/low-birth.png",
+       "iconAlt": "premature baby care Guwahati NICU"
+      },
+      {
+       "title": "General Paediatric",
+       "text": "Caring for your child’s health at every stage, guided by skilled paediatricians.",
+       "icon": "upload/fileManager/about-icon/general-paediatric.png",
+       "iconAlt": "child specialist general paediatrics Guwahati"
+      },
+      {
+       "title": "Paediatric Surgery",
+       "text": "Specialised surgical care for infants, children and adolescents.",
+       "icon": "upload/fileManager/about-icon/surgery.png",
+       "iconAlt": "hospital surgery services Guwahati"
+      },
+      {
+       "title": "Neonatal Intensive Care Unit (NICU)",
+       "text": "Advanced care for critically ill and premature newborns.",
+       "icon": "upload/fileManager/about-icon/NICU.png",
+       "iconAlt": "NICU intensive care unit Guwahati"
+      },
+      {
+       "title": "Paediatric Orthopaedics",
+       "text": "Expert diagnosis and treatment of bone, joint, and musculoskeletal conditions in children.",
+       "icon": "upload/fileManager/about-icon/ortho.png",
+       "iconAlt": "paediatric orthopedic care services Guwahati"
+      },
+      {
+       "title": "Paediatric Rheumatology",
+       "text": "Expert care for children with joint, muscle, and autoimmune conditions.",
+       "icon": "upload/fileManager/about-icon/rheumatology.png",
+       "iconAlt": "rheumatology care hospital Guwahati"
+      },
+      {
+       "title": "Paediatric ENT",
+       "text": "Clear breathing, better hearing care that helps children thrive.",
+       "icon": "upload/fileManager/about-icon/icon/ENT.png",
+       "iconAlt": "paediatric ENT doctor Guwahati hospital"
+      },
+      {
+       "title": "Paediatric Neurology",
+       "text": "Specialised care for children’s neurological health.",
+       "icon": "upload/fileManager/about-icon/neuro.png",
+       "iconAlt": "neurology care Guwahati hospital"
+      },
+      {
+       "title": "Pulmonology (Allergy and Asthma )",
+       "text": "Expert for care and respiratory & lung conditions, ensuring healthy breathing & lung development.",
+       "icon": "upload/fileManager/about-icon/pulmonology.png",
+       "iconAlt": "lung specialist pulmonology Guwahati"
+      },
+      {
+       "title": "Immunisation / Vaccination",
+       "text": "Protecting infants, children, and adolescents from preventable diseases with safe and timely vaccines.",
+       "icon": "upload/fileManager/about-icon/vaccination.png",
+       "iconAlt": "child immunization services Guwahati"
+      },
+      {
+       "title": "Paediatric Physiotherapy",
+       "text": "Expert therapy to support children’s movement, development, and recovery from injuries.",
+       "icon": "upload/fileManager/about-icon/physiotherapy.png",
+       "iconAlt": "rehabilitation physiotherapy Guwahati"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "class": "why-choose maternal section-padding",
+   "heading": "Symptoms That Require a Paediatric Consultation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Parents should consult a paediatrician in Guwahati if their child experiences:"
+    },
+    {
+     "type": "checklist",
+     "items": [
+      "Persistent fever",
+      "Difficulty breathing",
+      "Poor feeding in infants",
+      "Delayed growth or development",
+      "Frequent infections",
+      "Severe cough or vomiting",
+      "Unusual behaviour or lethargy",
+      "Need another here"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Early medical consultation helps ensure accurate diagnosis and effective treatment."
+    },
+    {
+     "type": "cta",
+     "text": "Consult Our Paediatric Specialists",
+     "href": "../book-an-appointment/paediatric"
+    }
+   ]
+  },
+  {
+   "class": "gynecology-section",
+   "heading": "Expert Maternity & Obstetric Services",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Advanced maternity and obstetric services delivered by experienced specialists, combining safety, comfort, and compassionate care."
+    },
+    {
+     "type": "detail-cards",
+     "items": [
+      {
+       "title": "Newborn Emergency Care",
+       "text": "",
+       "list": [
+        "Prematurity",
+        "Birth Complications",
+        "Congenital Disorders",
+        "Neonatal Infections"
+       ]
+      },
+      {
+       "title": "Common Childhood Illnesses",
+       "text": "",
+       "list": [
+        "Respiratory Infections",
+        "Gastrointestinal Problems",
+        "Allergies and Asthma",
+        "Growth Issues",
+        "Immunisation/Vaccination"
+       ]
+      },
+      {
+       "title": "Chronic Conditions",
+       "text": "",
+       "list": [
+        "Childhood Diabetes",
+        "Epilepsy",
+        "Developmental Disorders",
+        "Genetic Conditions"
+       ]
+      },
+      {
+       "title": "Paediatric Emergencies",
+       "text": "",
+       "list": [
+        "Acute Infections",
+        "Trauma",
+        "Respiratory Distress",
+        "Critical Illnesses"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "class": "why-choose paediatric second1 section-padding",
+   "heading": "When to Seek Immediate Child Medical Care",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Some symptoms may require urgent medical attention. Parents should seek immediate paediatric care if a child experiences:"
+    },
+    {
+     "type": "feature-cards",
+     "items": [
+      {
+       "title": "High Fever in Infants",
+       "text": "Fever in newborns or very young infants should always be evaluated by a doctor."
+      },
+      {
+       "title": "Breathing Difficulty",
+       "text": "Rapid breathing, wheezing or shortness of breath may indicate a serious condition."
+      },
+      {
+       "title": "Severe Dehydration",
+       "text": "Persistent vomiting, diarrhoea or reduced fluid intake can lead to dehydration."
+      },
+      {
+       "title": "Unusual Drowsiness or Weakness",
+       "text": "Extreme lethargy or difficulty waking a child requires immediate medical attention."
+      },
+      {
+       "title": "Convulsions or Seizures",
+       "text": "Any seizure activity should be assessed by a paediatric specialist without delay."
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Seek Paediatric Care Immediately",
+     "href": "../book-an-appointment/paediatric"
+    }
+   ]
+  },
+  {
+   "class": "extra_work",
+   "heading": "Your Child’s Health Deserves Expert Care",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Every child deserves attentive medical care and the right support for healthy growth and development. Whether your child requires routine health check-ups, vaccination support, specialised neonatal care or treatment for childhood illnesses, our team is here to guide you at every stage."
+    }
+   ]
+  },
+  {
+   "class": "why-choose-guwati",
+   "heading": "Why Choose Neotia Bhagirathi for Paediatric Care",
+   "blocks": [
+    {
+     "type": "detail-cards",
+     "items": [
+      {
+       "title": "Experienced Paediatricians",
+       "text": "Our specialists are highly trained in child healthcare and developmental medicine.",
+       "list": []
+      },
+      {
+       "title": "Advanced Neonatal Facilities",
+       "text": "Modern neonatal infrastructure ensures specialised care for newborns and premature babies.",
+       "list": []
+      },
+      {
+       "title": "Comprehensive Child Healthcare",
+       "text": "From preventive care and vaccination to specialised paediatric treatment, we provide complete healthcare support for children.",
+       "list": []
+      },
+      {
+       "title": "Family-Centred Care",
+       "text": "We work closely with parents to provide compassionate, supportive and personalised treatment for every child.",
+       "list": []
+      },
+      {
+       "title": "Treatment & Procedures",
+       "text": "This commitment makes us a trusted destination for paediatric care in Guwahati and North East India.",
+       "list": []
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Book Your Child’s Consultation Today",
+     "href": "../book-an-appointment/paediatric"
+    }
+   ]
+  },
+  {
+   "class": "faq_section py-3",
+   "heading": "Frequently Asked Questions",
+   "blocks": [
+    {
+     "type": "faq",
+     "question": "When should I take my child to a paediatrician?",
+     "answer": "You should consult a paediatrician for routine health check-ups, vaccinations, persistent fever, breathing problems or changes in your child’s behaviour."
+    },
+    {
+     "type": "faq",
+     "question": "What services are included in paediatric care?",
+     "answer": "Paediatric care includes newborn care, vaccination programmes, treatment of childhood illnesses, growth monitoring and developmental assessments."
+    },
+    {
+     "type": "faq",
+     "question": "How often should children have routine health check-ups?",
+     "answer": "Infants require regular visits during their first year, while older children should have periodic health check-ups as recommended by their paediatrician."
+    },
+    {
+     "type": "faq",
+     "question": "Do you provide specialised care for premature babies?",
+     "answer": "Yes. Our neonatal care services provide specialised monitoring and treatment for premature and low birth weight babies."
+    },
+    {
+     "type": "faq",
+     "question": "How can I book a paediatric appointment?",
+     "answer": "You can book an appointment online or contact the hospital to consult an experienced paediatrician in Guwahati."
+    }
+   ]
+  }
+ ],
+ "icons": [
+  "upload/fileManager/about-icon/Neonatal-care.png",
+  "upload/fileManager/about-icon/Paediatrics-care.png",
+  "upload/fileManager/about-icon/low-birth.png",
+  "upload/fileManager/about-icon/general-paediatric.png",
+  "upload/fileManager/about-icon/surgery.png",
+  "upload/fileManager/about-icon/NICU.png",
+  "upload/fileManager/about-icon/ortho.png",
+  "upload/fileManager/about-icon/rheumatology.png",
+  "upload/fileManager/about-icon/icon/ENT.png",
+  "upload/fileManager/about-icon/neuro.png",
+  "upload/fileManager/about-icon/pulmonology.png",
+  "upload/fileManager/about-icon/vaccination.png",
+  "upload/fileManager/about-icon/physiotherapy.png"
+ ]
+}
