@@ -1,14 +1,14 @@
 """Round 5 verification (client's Raipur pages): python tools/checks/round5_checks.py [prod_base] [preview_base]
 
 Checks: every old slug (31 Round-1..4 slugs + the two Round-4 slugs renamed in Round 5) 301s straight to the current
-page, no chains (also /find-a-doctor/… and /book-an-appointment/…); the table is re-measured into docs/round-4/redirects.md
-and docs/round-5/redirects.md; a crawl of the
+page, no chains (also /find-a-doctor/… and /book-an-appointment/…); the table is re-measured into reports/round-4/redirects.md
+and reports/round-5/redirects.md; a crawl of the
 site finds 0 broken internal links; 0 Guwahati / Assam / 0361 and 0 Kolkata / New Town matches on every public page;
 no white-on-orange text and >= 4.5:1 contrast for every text on the blue doctor hero; search lands the agreed queries
 on the right page and "pizza" returns nothing; booking pre-selection from the doctor-page hero; Hindi through the
 fallback; the client's Hindi rendered server-side on the four pages (lang="hi" wrapper, no fallback), "[TBC]" chips
 (preview and production), >= 4.5:1 contrast on the alert panel and the chips; no console errors. Screenshots of the four
-pages at 1440 / 1024 / 768 / 390, English and Hindi, normal and preview, into docs/round-5/.
+pages at 1440 / 1024 / 768 / 390, English and Hindi, normal and preview, into reports/round-5/.
 Needs the production server (default :3000) and a PREVIEW_MODE=true instance (default :3001).
 """
 import json
@@ -25,8 +25,8 @@ from playwright.sync_api import sync_playwright
 PROD = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:3000'
 PREV = sys.argv[2] if len(sys.argv) > 2 else 'http://localhost:3001'
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-OUT = os.path.join(ROOT, 'docs', 'round-5')
-OUT_R4 = os.path.join(ROOT, 'docs', 'round-4')
+OUT = os.path.join(ROOT, 'reports', 'round-5')
+OUT_R4 = os.path.join(ROOT, 'reports', 'round-4')
 failed = 0
 FOUR = ['paediatrics-and-neonatology', 'gynaecology', 'maternity-and-obstetrics', 'ivf-and-reproductive-medicine']
 REDIRECTS = {
@@ -317,12 +317,12 @@ with sync_playwright() as p:
             print('screenshots', mode, width)
     browser.close()
 
-# redirect table for the report: re-measured into docs/round-4/redirects.md (every Round-4 target now the Round-5 URL) and docs/round-5/
+# redirect table for the report: re-measured into reports/round-4/redirects.md (every Round-4 target now the Round-5 URL) and reports/round-5/
 for out_dir in (OUT, OUT_R4):
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, 'redirects.md'), 'w', encoding='utf-8') as f:
         f.write('Re-measured after Round 5 (' + time.strftime('%Y-%m-%d') + '): every old URL lands on the current page in one hop (no chains).\n\n| Old URL | Status | Location |\n|---|---|---|\n')
         for u, st, l in table:
             f.write(f'| {u} | {st} | {l} |\n')
-print(f'\nROUND 5 CHECKS: {failed} failed. Screenshots in docs/round-5/, redirect tables docs/round-5/redirects.md + docs/round-4/redirects.md')
+print(f'\nROUND 5 CHECKS: {failed} failed. Screenshots in reports/round-5/, redirect tables reports/round-5/redirects.md + reports/round-4/redirects.md')
 sys.exit(1 if failed else 0)

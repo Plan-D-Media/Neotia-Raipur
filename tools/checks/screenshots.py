@@ -1,7 +1,7 @@
 """Round-2 screenshots: python tools/checks/screenshots.py before|after [base_url]
 
 Takes the Part K set at 1440 / 1024 / 768 / 390 (top of page, plus a scrolled shot of the
-homepage) and saves them under docs/round-2/<before|after>/. Uses the installed Chrome through
+homepage) and saves them under reports/round-2/<before|after>/. Uses the installed Chrome through
 Python Playwright (pip install playwright). The server must be running (default localhost:3000).
 """
 import os
@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 PHASE = sys.argv[1] if len(sys.argv) > 1 else 'before'
 BASE = sys.argv[2] if len(sys.argv) > 2 else 'http://localhost:3000'
-OUT = os.path.join(ROOT, 'docs', 'round-2', PHASE)
+OUT = os.path.join(ROOT, 'reports', 'round-2', PHASE)
 os.makedirs(OUT, exist_ok=True)
 
 PAGES = [

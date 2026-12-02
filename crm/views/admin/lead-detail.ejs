@@ -1,0 +1,96 @@
+<%#
+  Round 6: one lead, in full (the only place the phone shows unmasked — the view is audit-logged).
+  Locals: lead, deliveries (array), fmtIST, csrfToken
+%>
+<div class="mb-3">
+    <a href="javascript:history.back()" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="table-card p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <h5 class="mb-1"><%= lead.name %></h5>
+                    <span class="font-monospace small text-muted"><%= lead.lead_id %></span>
+                </div>
+                <% const pCls = lead.priority === 'High' ? 'danger' : lead.priority === 'Low' ? 'secondary' : /spam/i.test(lead.priority) ? 'warning text-dark' : 'success'; %>
+                <span class="badge bg-<%= pCls %> fs-6"><%= lead.priority %></span>
+            </div>
+            <table class="table table-sm">
+                <tbody>
+                    <tr><th class="text-muted" style="width:200px;">Type</th><td><%= lead.lead_type %></td></tr>
+                    <tr><th class="text-muted">Received (IST)</th><td><%= fmtIST(lead.created_at) %></td></tr>
+                    <tr><th class="text-muted">Phone</th><td class="font-monospace"><a href="tel:<%= lead.phone_e164 %>"><%= lead.phone_e164 %></a></td></tr>
+                    <% if (lead.email) { %><tr><th class="text-muted">Email</th><td><%= lead.email %></td></tr><% } %>
+                    <tr><th class="text-muted">Concern</th><td><%= lead.concern %></td></tr>
+                    <% if (lead.message && lead.message !== lead.concern) { %><tr><th class="text-muted">Message</th><td><%= lead.message %></td></tr><% } %>
+                    <% if (lead.preferred_doctor) { %><tr><th class="text-muted">Preferred doctor</th><td><%= lead.preferred_doctor %></td></tr><% } %>
+                    <% if (lead.appointment_date) { %><tr><th class="text-muted">Appointment date</th><td><%= String(lead.appointment_date).slice(0, 10) %> <%= lead.appointment_time || '' %></td></tr><% } %>
+                    <tr><th class="text-muted">Form</th><td><%= lead.form_location %></td></tr>
+                    <tr><th class="text-muted">Source / Medium</th><td><%= lead.source %> / <%= lead.medium %></td></tr>
+                    <% if (lead.campaign) { %><tr><th class="text-muted">Campaign</th><td><%= lead.campaign %> <%= lead.utm_term ? '· ' + lead.utm_term : '' %> <%= lead.utm_content ? '· ' + lead.utm_content : '' %></td></tr><% } %>
+                    <% if (lead.landing_page) { %><tr><th class="text-muted">Landing page</th><td class="small"><%= lead.landing_page %></td></tr><% } %>
+                    <% if (lead.referrer) { %><tr><th class="text-muted">Referrer</th><td class="small"><%= lead.referrer %></td></tr><% } %>
+                    <% if (lead.gclid) { %><tr><th class="text-muted">GCLID</th><td class="small font-monospace"><%= lead.gclid %></td></tr><% } %>
+                    <% if (lead.fbclid) { %><tr><th class="text-muted">FBCLID</th><td class="small font-monospace"><%= lead.fbclid %></td></tr><% } %>
+                    <tr><th class="text-muted">Device</th><td><%= lead.device %></td></tr>
+                    <% if (lead.spam_reasons) { %><tr><th class="text-muted">Spam signals</th><td class="text-warning-emphasis small"><%= lead.spam_reasons %></td></tr><% } %>
+                    <% if (lead.imported_from) { %><tr><th class="text-muted">Imported from</th><td><%= lead.imported_from %></td></tr><% } %>
+                    <tr><th class="text-muted">Consent</th><td class="small text-muted"><%= lead.consent_version %> · <%= lead.consent_at ? fmtIST(lead.consent_at) : '' %><br><%= lead.consent_text %></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="table-card p-4 mb-4">
+            <h6 class="mb-3"><i class="fas fa-flag me-2"></i>Status &amp; notes</h6>
+            <form method="post" action="/admin/leads/<%= lead.id %>/status">
+                <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+                <div class="mb-2">
+                    <select name="status" class="form-select form-select-sm">
+                        <% ['New', 'Contacted', 'Appointment Booked', 'Not Reachable', 'Not Interested', 'Duplicate', 'Spam'].forEach(s => { %>
+                        <option value="<%= s %>"<%= lead.status === s ? ' selected' : '' %>><%= s %></option>
+                        <% }); %>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <textarea name="notes" rows="3" class="form-control form-control-sm" placeholder="Notes for the care team"><%= lead.notes || '' %></textarea>
+                </div>
+                <button class="btn btn-sm btn-primary" type="submit">Save</button>
+            </form>
+        </div>
+
+        <div class="table-card p-4">
+            <h6 class="mb-3"><i class="fas fa-truck-fast me-2"></i>Delivery</h6>
+            <table class="table table-sm align-middle">
+                <thead><tr><th>Channel</th><th>Status</th><th>Attempts</th><th></th></tr></thead>
+                <tbody>
+                    <% deliveries.forEach(d => { %>
+                    <tr>
+                        <td class="text-capitalize"><%= d.channel %></td>
+                        <td>
+                            <% const cls = d.status === 'delivered' ? 'success' : d.status === 'dead' ? 'danger' : d.status === 'failed' ? 'warning text-dark' : d.status === 'skipped' ? 'secondary' : 'info text-dark'; %>
+                            <span class="badge bg-<%= cls %>"><%= d.status %></span>
+                            <% if (d.delivered_at) { %><div class="small text-muted"><%= fmtIST(d.delivered_at) %></div><% } %>
+                            <% if (d.external_ref) { %><div class="small text-muted"><%= d.external_ref %></div><% } %>
+                            <% if (d.last_error && d.status !== 'delivered') { %><div class="small text-danger"><%= d.last_error.slice(0, 160) %></div><% } %>
+                        </td>
+                        <td><%= d.attempts %></td>
+                        <td>
+                            <% if (d.status !== 'delivered' && d.status !== 'skipped') { %>
+                            <form method="post" action="/admin/leads/<%= lead.id %>/retry/<%= d.channel %>" class="d-inline">
+                                <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+                                <button class="btn btn-sm btn-outline-primary" type="submit">Retry now</button>
+                            </form>
+                            <% } %>
+                        </td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+            <div class="small text-muted">Retries run with backoff automatically (1m → 6h). "Retry now" queues an immediate attempt, also for dead rows.</div>
+        </div>
+    </div>
+</div>

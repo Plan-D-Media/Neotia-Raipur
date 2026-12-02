@@ -1,13 +1,13 @@
 // Intent-based search (Part H): lib/search.js directly plus the live endpoints.
 // Run with the server on localhost:3000 (PORT=3001 for another instance): npm run test:search
 const path = require('path');
-const { search } = require(path.join(__dirname, '..', 'lib', 'search'));
-const db = require(path.join(__dirname, '..', 'database'));
+const { search } = require(path.join(__dirname, '..', 'backend', 'lib', 'search'));
+const db = require(path.join(__dirname, '..', 'backend', 'database'));
 const BASE = 'http://localhost:' + (process.env.PORT || 3000);
 
 const departments = db.getDepartments().filter(d => d.status !== 'draft');
 const doctors = db.getDoctors();
-const { mapDoctorDepartments } = require(path.join(__dirname, '..', 'lib', 'search'));
+const { mapDoctorDepartments } = require(path.join(__dirname, '..', 'backend', 'lib', 'search'));
 const dd = mapDoctorDepartments(departments, doctors, name => db.getDoctors({ speciality: name }));
 let failures = 0, passed = 0;
 

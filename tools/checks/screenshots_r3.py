@@ -1,7 +1,7 @@
 """Round 3 screenshot set: python tools/checks/screenshots_r3.py [prod_base] [preview_base]
 
 Home (hero video, care slider, Rainbow Bridge slider) and three doctor pages at 1440 / 1024 / 768 / 390, in normal
-and preview mode, into docs/round-3/<mode>/. Needs the production server (default :3000) and a PREVIEW_MODE=true
+and preview mode, into reports/round-3/<mode>/. Needs the production server (default :3000) and a PREVIEW_MODE=true
 instance (default :3001).
 """
 import os
@@ -18,7 +18,7 @@ WIDTHS = [1440, 1024, 768, 390]
 with sync_playwright() as p:
     browser = p.chromium.launch(channel='chrome', headless=True)
     for mode, base in BASES.items():
-        out = os.path.join(ROOT, 'docs', 'round-3', mode)
+        out = os.path.join(ROOT, 'reports', 'round-3', mode)
         os.makedirs(out, exist_ok=True)
         for width in WIDTHS:
             height = 900 if width >= 1024 else (1024 if width == 768 else 844)
@@ -41,4 +41,4 @@ with sync_playwright() as p:
                 print('ok', mode, name, width)
             ctx.close()
     browser.close()
-print('saved to docs/round-3/<normal|preview>')
+print('saved to reports/round-3/<normal|preview>')

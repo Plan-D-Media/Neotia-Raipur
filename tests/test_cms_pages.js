@@ -155,8 +155,19 @@ async function runTests() {
     console.log(`✓ Proposed editable column present: ${hasProposedSide}`);
     console.log(`✓ Tone & Objective presets present: ${hasPresets}`);
 
-    // 9. Test Rewrite & Republish Submission
+    // 9. Test Rewrite & Republish Submission — snapshot the live page first so the
+    // test can put every field back afterwards (it used to leave "Test rewrite" on
+    // the obstetrics-gynaecology page's SEO fields in data/database.json).
     console.log('\n9. Testing Rewrite Approval Submission (POST /admin/pages/rewrite/16)...');
+    const fs = require('fs');
+    const pathMod = require('path');
+    const DB_FILE = pathMod.join(__dirname, '..', 'data', 'database.json');
+    const REWRITE_FIELDS = ['title', 'heading', 'content', 'seoTitle', 'metaDescription', 'altText', 'ctaText', 'ctaLink', 'status'];
+    const pageBefore = JSON.parse(fs.readFileSync(DB_FILE, 'utf8')).pages.find(p => String(p.id) === '16');
+    if (!pageBefore) throw new Error('Page 16 not found in data/database.json — cannot snapshot for restore');
+    const original = {};
+    REWRITE_FIELDS.forEach(f => original[f] = pageBefore[f] == null ? '' : String(pageBefore[f]));
+
     const rewriteData = 'title=Obstetrics+%26+Gynaecology&heading=Obstetrics+%26+Gynaecology&content=Test+rewrite+content.&seoTitle=Obstetrics+%26+Gynaecology+in+Raipur&metaDescription=Test+rewrite+meta+description.&altText=Obstetrics+and+Gynaecology&ctaText=Book+Appointment&ctaLink=/book-an-appointment&status=published&note=Test+rewrite+republish+flow';
     const rewritePostRes = await request({
         hostname: 'localhost',
@@ -170,6 +181,25 @@ async function runTests() {
         }
     }, rewriteData);
     console.log(`✓ Rewrite approval saved and redirected to: ${rewritePostRes.headers.location}`);
+
+    // 9b. Restore the original content through the same endpoint, then prove it took.
+    console.log('9b. Restoring the original page content (POST /admin/pages/rewrite/16)...');
+    const restoreData = new URLSearchParams({ ...original, note: 'Automated test restore (test_cms_pages.js)' }).toString();
+    const restorePostRes = await request({
+        hostname: 'localhost',
+        port: process.env.PORT || 3000,
+        path: '/admin/pages/rewrite/16',
+        method: 'POST',
+        headers: {
+            Cookie: sessionCookie,
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'Content-Length': Buffer.byteLength(restoreData)
+        }
+    }, restoreData);
+    const pageAfter = JSON.parse(fs.readFileSync(DB_FILE, 'utf8')).pages.find(p => String(p.id) === '16');
+    const restored = REWRITE_FIELDS.every(f => String(pageAfter[f] == null ? '' : pageAfter[f]) === original[f]);
+    if (!restored) throw new Error('Restore after the rewrite test did not bring back the original field values');
+    console.log(`✓ Original content restored (status ${restorePostRes.statusCode}); no test residue left in data/database.json.`);
 
     // 10. Test Soft-Trash on Clone
     console.log(`\n10. Testing Soft-Trash (POST /admin/pages/trash/${cloneId})...`);

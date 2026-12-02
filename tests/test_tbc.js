@@ -1,11 +1,11 @@
-// Round 5: "[TBC: …]" gaps in the client's draft speciality pages (docs/tbc-register.md).
+// Round 5: "[TBC: …]" gaps in the client's draft speciality pages (reports/tbc-register.md).
 // Preview mode (PREVIEW_MODE=true): the gaps render as "To be confirmed" chips -> PASS (and every chip is reported).
 // Production mode: any gap left in a published page, its SEO fields or its JSON-LD -> FAIL, by design, so the site
 // cannot go live with a placeholder. Server on localhost:3000 (PORT=3001 for the preview instance).
 const BASE = 'http://localhost:' + (process.env.PORT || 3000);
 const path = require('path');
-const db = require(path.join(__dirname, '..', 'database'));
-const { findTbc } = require(path.join(__dirname, '..', 'lib', 'tbc'));
+const db = require(path.join(__dirname, '..', 'backend', 'database'));
+const { findTbc } = require(path.join(__dirname, '..', 'backend', 'lib', 'tbc'));
 
 (async () => {
     const home = await fetch(BASE + '/');
@@ -35,7 +35,7 @@ const { findTbc } = require(path.join(__dirname, '..', 'lib', 'tbc'));
     }
     console.table(rows);
     console.log(`Mode: ${preview ? 'PREVIEW' : 'PRODUCTION'} | data gaps (published departments): ${dataGaps.length} | chips rendered: ${rendered} | raw [TBC in visible HTML: ${raw}`);
-    if (!preview && dataGaps.length) { failures++; console.log(`[FAIL] ${dataGaps.length} [TBC] gap(s) in published data (first: ${dataGaps[0].where} ${dataGaps[0].tbc}). See docs/tbc-register.md.`); }
+    if (!preview && dataGaps.length) { failures++; console.log(`[FAIL] ${dataGaps.length} [TBC] gap(s) in published data (first: ${dataGaps[0].where} ${dataGaps[0].tbc}). See reports/tbc-register.md.`); }
     if (preview) console.log(`[PASS] preview: ${dataGaps.length} gap(s) shown as chips; the production check will fail until the client confirms them`);
     console.log(failures ? `TBC CHECK: ${failures} failure(s)` : 'TBC CHECK PASSED');
     if (failures) process.exitCode = 1;

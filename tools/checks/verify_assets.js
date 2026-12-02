@@ -21,7 +21,7 @@ http.get(BASE + '/', (res) => {
                 // external or absolute
                 found++;
             } else {
-                const localPath = path.join(__dirname, '..', '..', 'public', src);
+                const localPath = path.join(__dirname, '..', '..', 'frontend', 'public', src);
                 if (fs.existsSync(localPath)) {
                     found++;
                 } else {

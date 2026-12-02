@@ -1,0 +1,125 @@
+<%#
+  Speciality content, version 2 (Round 4): departments[].content imported from the client's Guwahati pages, word for
+  word and localised (tools/round4/build_content.py). Sections render in the source order with the Round-3 component
+  styles: intro block, icon card grid for services, checklists for symptoms, detail cards, an alert-style panel for
+  "when to seek immediate care", a highlight band for the closing text, feature cards for Why Choose.
+  Include with `which: 'before'` (everything up to the closing text) and `which: 'after'` (Why Choose and what follows
+  it, rendered after "Our doctors"). Layout variant (reports/speciality-layouts.md): departments[].layoutVariant
+  "standard" | "extended"; automatic by word count when unset (<= 1500 words -> standard).
+  Styles: public/css/brand.css §11. Tabs / accordion, reveal and "View all": public/js/round2.js, public/js/site_search.js.
+%>
+<%
+  const c = department.content;
+  const side = typeof which !== 'undefined' ? which : 'before';
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const plus = '<svg class="plus-mnemonic" viewBox="0 0 6000 6000" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><polygon fill="var(--brand-blue-2)" points="4000,4000 4000,6000 2000,6000 2000,4000"/><polygon fill="var(--brand-blue-1)" points="4000,0 4000,4000 2000,4000 2000,0"/><polygon fill="var(--brand-orange)" points="4000,2000 6000,2000 6000,4000 0,4000 0,2000 2000,2000 4000,4000"/></svg>';
+  const textOf = b => b.type === 'p' || b.type === 'cta' ? [b.text] : b.type === 'checklist' ? b.items : (b.items || []).flatMap(i => [i.title, i.text, ...(i.list || [])]);
+  const words = (c.sections || []).reduce((n, s) => n + (s.heading || '').split(/\s+/).length + s.blocks.reduce((m, b) => m + textOf(b).join(' ').split(/\s+/).filter(Boolean).length, 0), 0);
+  const variant = ['standard', 'extended'].includes(department.layoutVariant) ? department.layoutVariant : (words > 1500 ? 'extended' : 'standard');
+  const all = (c.sections || []);
+  const mine = all.filter(s => (s.placement === 'after-doctors') === (side === 'after'));
+  const SERVICES_FOLD = 8;
+  let bg = typeof v2Bg !== 'undefined' ? v2Bg : 0;
+  const nextBg = () => (bg++ % 2 === 0 ? 'sp-section--white' : 'sp-section--grey');
+  let uid = typeof v2Uid !== 'undefined' ? v2Uid : 0;
+  const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  const cta = b => `<p class="v2-cta"><a href="#book_sectio" class="btn btn-brand-primary" data-booking-link>${esc(b.text)}</a></p>`;
+  const checklist = b => `<ul class="v2-check" role="list">${b.items.map(i => `<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${esc(i)}</span></li>`).join('')}</ul>`;
+  const para = b => `<p class="rc-p">${esc(b.text)}</p>`;
+  const serviceCards = (b, fold) => {
+      const items = b.items;
+      const id = 'svc' + (++uid);
+      let html = `<ul class="v2-services" role="list" id="${id}">` + items.map((it, i) => `<li class="v2-service reveal${fold && i >= SERVICES_FOLD ? ' is-folded' : ''}"><span class="v2-service__icon" aria-hidden="true">${it.icon ? `<img src="${esc(it.icon)}" alt="" width="48" height="48" loading="lazy" decoding="async">` : plus}</span><h3 class="v2-service__title">${esc(it.title)}</h3>${it.text ? `<p class="v2-service__text">${esc(it.text)}</p>` : ''}</li>`).join('') + '</ul>';
+      if (fold && items.length > SERVICES_FOLD) html += `<p class="text-center"><button type="button" class="btn btn-brand-secondary show-all" data-show-all="${id}">View all ${items.length} services</button></p>`;
+      return html;
+  };
+  const detailCards = b => `<ul class="v2-details" role="list">` + b.items.map(it => `<li class="v2-detail reveal"><span class="v2-detail__icon" aria-hidden="true">${plus}</span><div><h3 class="v2-detail__title">${esc(it.title)}</h3>${it.text ? `<p>${esc(it.text)}</p>` : ''}${it.list && it.list.length ? `<ul class="v2-detail__list" role="list">${it.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></li>`).join('') + '</ul>';
+  const featureCards = (b, cls) => `<ul class="v2-features${cls ? ' ' + cls : ''}" role="list">` + b.items.map((it, i) => `<li class="v2-feature reveal"><span class="v2-feature__num" aria-hidden="true">${cls === 'v2-features--steps' ? i + 1 : '<i class="fa-solid fa-circle-exclamation"></i>'}</span><div><h3 class="v2-feature__title">${esc(it.title)}</h3>${it.text ? `<p>${esc(it.text)}</p>` : ''}</div></li>`).join('') + '</ul>';
+  const whyCards = b => `<ul class="v2-why" role="list">` + b.items.map(it => `<li class="v2-why__card reveal"><span class="v2-why__icon" aria-hidden="true">${plus}</span><h3 class="v2-why__title">${esc(it.title)}</h3>${it.text ? `<p>${esc(it.text)}</p>` : ''}</li>`).join('') + '</ul>';
+  const titleOnly = b => b.items.every(it => !it.text && !(it.list || []).length);
+
+  function body(sec, fold) {
+      return sec.blocks.map(b => {
+          if (b.type === 'p') return para(b);
+          if (b.type === 'cta') return cta(b);
+          if (b.type === 'checklist') return checklist(b);
+          if (b.type === 'cards') return serviceCards(b, fold);
+          if (b.type === 'detail-cards') return titleOnly(b) ? checklist({ items: b.items.map(i => i.title) }) : sec.kind === 'why' ? whyCards(b) : detailCards(b);
+          if (b.type === 'feature-cards') return sec.kind === 'approach' ? featureCards(b, 'v2-features--steps') : sec.kind === 'why' ? whyCards(b) : featureCards(b);
+          return '';
+      }).join('');
+  }
+  // extended layout: the middle sections (symptoms, details, when-to-seek, approach, facilities) collapse into tabs
+  const TABBED = ['symptoms', 'details', 'urgent', 'urgent-list', 'approach', 'facilities'];
+  const parts = [];
+  for (let i = 0; i < mine.length;) {
+      if (variant === 'extended' && side === 'before') {
+          let j = i; while (j < mine.length && TABBED.includes(mine[j].kind)) j++;
+          if (j - i >= 2) { parts.push({ tabs: mine.slice(i, j) }); i = j; continue; }
+      }
+      parts.push(mine[i]); i++;
+  }
+%>
+<% parts.forEach(part => { const cls = nextBg(); const id = 'v2s' + (++uid); %>
+<% if (part.tabs) { %>
+<section class="sp-section <%= cls %> v2-section v2-section--tabs" aria-label="<%= esc(part.tabs.map(t => t.heading).join(', ')) %>">
+    <div class="container">
+        <div class="ctabs reveal" data-ctabs>
+            <div class="ctabs__list" role="tablist" aria-label="<%= esc(department.name) %> details">
+                <% part.tabs.forEach((t, i) => { %>
+                <button class="ctabs__tab" role="tab" type="button" id="<%= id %>-tab<%= i %>" aria-controls="<%= id %>-panel<%= i %>" aria-selected="<%= i === 0 ? 'true' : 'false' %>" tabindex="<%= i === 0 ? '0' : '-1' %>"><%= t.heading %></button>
+                <% }); %>
+            </div>
+            <% part.tabs.forEach((t, i) => { %>
+            <div class="ctabs__item">
+                <h3 class="ctabs__acc"><button type="button" class="ctabs__acc-btn" aria-expanded="<%= i === 0 ? 'true' : 'false' %>" aria-controls="<%= id %>-panel<%= i %>"><span><%= t.heading %></span><i class="fas fa-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="ctabs__panel v2-kind-<%= t.kind %>" role="tabpanel" id="<%= id %>-panel<%= i %>" aria-labelledby="<%= id %>-tab<%= i %>"<%= i === 0 ? '' : ' hidden' %>>
+                    <h2 class="sp-h2 v2-tab-heading"><%= t.heading %></h2>
+                    <%- body(t, false) %>
+                </div>
+            </div>
+            <% }); %>
+        </div>
+    </div>
+</section>
+<% } else if (part.kind === 'intro') { %>
+<section class="sp-section sp-section--white v2-section v2-intro" id="overview" aria-labelledby="<%= id %>Title">
+    <div class="container">
+        <div class="rc-overview rc-overview--no-image">
+            <div class="rc-overview__text reveal">
+                <h2 class="sp-h2" id="<%= id %>Title"><%= part.heading %></h2>
+                <% part.blocks.forEach((b, i) => { %><% if (b.type === 'p') { %><p class="rc-p<%= i === 0 ? ' rc-lead' : '' %>"><%= b.text %></p><% } else { %><%- body({ kind: 'intro', blocks: [b] }, false) %><% } %><% }); %>
+            </div>
+            <div class="rc-overview__side reveal" aria-hidden="true"><div class="rc-overview__plus"><%- plus %></div></div>
+        </div>
+    </div>
+</section>
+<% } else if (part.kind === 'urgent') { %>
+<section class="sp-section <%= cls %> v2-section" id="<%= slugify(part.heading) %>" aria-labelledby="<%= id %>Title">
+    <div class="container">
+        <div class="v2-alert reveal">
+            <h2 class="sp-h2 v2-alert__title" id="<%= id %>Title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <%= part.heading %></h2>
+            <%- body(part, false) %>
+        </div>
+    </div>
+</section>
+<% } else if (part.kind === 'closing') { %>
+<section class="sp-section <%= cls %> v2-section" aria-labelledby="<%= id %>Title">
+    <div class="container">
+        <div class="v2-closing reveal">
+            <span class="v2-closing__device" aria-hidden="true"><%- plus %></span>
+            <h2 class="sp-h2" id="<%= id %>Title"><%= part.heading %></h2>
+            <%- body(part, false) %>
+        </div>
+    </div>
+</section>
+<% } else { %>
+<section class="sp-section <%= cls %> v2-section v2-kind-<%= part.kind %>" id="<%= slugify(part.heading) || id %>" aria-labelledby="<%= id %>Title">
+    <div class="container">
+        <h2 class="sp-h2 reveal<%= ['services', 'why', 'details'].includes(part.kind) ? ' text-center' : '' %>" id="<%= id %>Title"><%= part.heading %></h2>
+        <%- body(part, variant === 'extended' && part.kind === 'services') %>
+    </div>
+</section>
+<% } %>
+<% }); %>

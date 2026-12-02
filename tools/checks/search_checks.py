@@ -1,4 +1,4 @@
-"""Search UI checks + screenshots (docs/search.md): python tools/checks/search_checks.py [base]
+"""Search UI checks + screenshots (reports/search.md): python tools/checks/search_checks.py [base]
 
 Drives every search box through the one dropdown component: the homepage hero, the action bar on
 /book-an-appointment, the mobile search panel at 390, and the /search page box. Checks the ARIA combobox wiring,
@@ -6,7 +6,7 @@ keyboard navigation, grouping, "Did you mean", stale-request ordering, Hindi, an
 height under the cap, bottom edge not clipped (elementFromPoint), layered above the next section, Esc / outside
 click / clear behaviour.
 
-Screenshots: docs/search/ (the Round-4 set) and docs/search/dropdown/ (hero, action bar and mobile panel at
+Screenshots: reports/search/ (the Round-4 set) and reports/search/dropdown/ (hero, action bar and mobile panel at
 1440 / 1024 / 768 / 390 for aubstetrics, obeste, das bikramjit, tika and pizza, plus the hero scrolled so the
 search box sits near the bottom of the viewport).
 """
@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:3000'
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-OUT = os.path.join(ROOT, 'docs', 'search')
+OUT = os.path.join(ROOT, 'reports', 'search')
 OUT_DD = os.path.join(OUT, 'dropdown')
 os.makedirs(OUT_DD, exist_ok=True)
 QUERIES = ['aubstetrics', 'obeste', 'das bikramjit', 'tika', 'pizza']
@@ -287,7 +287,7 @@ with sync_playwright() as p:
     check('no page errors (mobile)', not merr, merr[:3])
     ctx.close()
 
-    # ---- 4. screenshot matrix: hero / action bar / mobile panel x widths x queries -> docs/search/dropdown ----
+    # ---- 4. screenshot matrix: hero / action bar / mobile panel x widths x queries -> reports/search/dropdown ----
     for width in WIDTHS:
         height = 900 if width >= 1024 else (1024 if width == 768 else 844)
         ctx = browser.new_context(viewport={'width': width, 'height': height}, is_mobile=width < 768, has_touch=width < 768)
@@ -333,5 +333,5 @@ with sync_playwright() as p:
         print('screenshots done for', width)
     browser.close()
 
-print('\nSEARCH UI CHECKS: %d failed. Screenshots in docs/search/ and docs/search/dropdown/' % failed)
+print('\nSEARCH UI CHECKS: %d failed. Screenshots in reports/search/ and reports/search/dropdown/' % failed)
 sys.exit(1 if failed else 0)

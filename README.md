@@ -59,7 +59,7 @@ Contact details (phones, address, map embed, email, social links, site domain) a
 ## Deploy to Vercel (review link)
 
 The site can run on Vercel as a **read-only review link** for the client and designers. No `vercel.json` is needed.
-Vercel detects `server.js` as an Express app and serves everything in `public/` from its CDN at the same URLs.
+Vercel detects `server.js` as an Express app and serves everything in `frontend/public/` from its CDN at the same URLs.
 
 On Vercel, **preview mode is always on** (the platform sets `VERCEL=1`):
 
@@ -111,7 +111,7 @@ Try preview mode locally with `PREVIEW_MODE=true npm start` (PowerShell: `$env:P
 | `/` | Homepage |
 | `/specialities` | All specialities (Woman Care / Child Care / Support); `/specialised-services` 301s here |
 | `/about` | About Us |
-| `/:slug` | A speciality, e.g. `/obstetrics-gynaecology`. Uses `views/<slug>.ejs` if it exists, otherwise `views/service-detail.ejs` |
+| `/:slug` | A speciality, e.g. `/obstetrics-gynaecology`. Uses `frontend/views/<slug>.ejs` if it exists, otherwise `frontend/views/service-detail.ejs` |
 | `/find-a-doctor`, `/find-a-doctor/:slug` | Doctor finder, optionally filtered by speciality |
 | `/doctor/:slug` | Doctor profile |
 | `/book-an-appointment`, `/book-an-appointment/:slug` | Booking form, optionally with a speciality pre-selected |
@@ -119,21 +119,21 @@ Try preview mode locally with `PREVIEW_MODE=true npm start` (PowerShell: `$env:P
 | `/privacy-and-policies`, `/disclaimer` | Legal pages |
 | `/thank-you-for-appointment`, `/thank-you-for-enquiry` | Confirmation pages |
 
-Seven specialities (Obstetrics, Foetal Medicine, Paediatrics, NICU, Paediatric Surgery, Vaccination, Diagnostics) carry their **original page copy** in `departments[].content` (restored in Round 3 from the pre-Round-2 views: `tools/round3/extract_content.py` → `tools/round3/content/*.json` → `node tools/round3/migrate.js`), rendered by `views/partials/speciality/content.ejs` with the layout plan in `lib/restored-content.js`. Check that nothing is missing with `python tools/round3/check_restore.py` (writes `docs/content-restore-check.md`); claim-type lines are listed by `python tools/round3/list_claims.py` (`docs/claims-to-review.md`). The homepage care slider reads `homeSlides[]` (image, heading, text, ctaText, ctaLink, imageSide).
+Seven specialities (Obstetrics, Foetal Medicine, Paediatrics, NICU, Paediatric Surgery, Vaccination, Diagnostics) carry their **original page copy** in `departments[].content` (restored in Round 3 from the pre-Round-2 views: `tools/round3/extract_content.py` → `tools/round3/content/*.json` → `node tools/round3/migrate.js`), rendered by `frontend/views/partials/speciality/content.ejs` with the layout plan in `backend/lib/restored-content.js`. Check that nothing is missing with `python tools/round3/check_restore.py` (writes `reports/content-restore-check.md`); claim-type lines are listed by `python tools/round3/list_claims.py` (`reports/claims-to-review.md`). The homepage care slider reads `homeSlides[]` (image, heading, text, ctaText, ctaLink, imageSide).
 
-**Doctor pages** (`/doctor/:slug`) keep the pre-Round-2 structure and text: banner, "Doctor Overview" (the doctor's `overview` HTML split at its own headings, shown as timelines / chips / lists by `lib/doctor-profile.js`), "Quick Appointment" form with the doctor pre-selected, other specialists. `node tools/round3/check_doctor_restore.js` compares three pages with the old template and writes the result to `docs/content-restore-check.md`.
+**Doctor pages** (`/doctor/:slug`) keep the pre-Round-2 structure and text: banner, "Doctor Overview" (the doctor's `overview` HTML split at its own headings, shown as timelines / chips / lists by `backend/lib/doctor-profile.js`), "Quick Appointment" form with the doctor pre-selected, other specialists. `node tools/round3/check_doctor_restore.js` compares three pages with the old template and writes the result to `reports/content-restore-check.md`.
 
 **Homepage Rainbow Bridge slider**: slide 1 is Rainbow Bridge; active / upcoming campaigns add up to two event slides (preview mode shows placeholders). The awards section renders only when `awards[]` has entries.
 
-**Four speciality pages (Round 5, the client's Raipur draft; Round 4 named them after the client meeting of 25 Nov 2026):** `/paediatrics-and-neonatology`, `/gynaecology`, `/maternity-and-obstetrics`, `/ivf-and-reproductive-medicine`, with the client's Guwahati copy localised for Raipur (`docs/guwahati-content-notes.md`, `docs/claims-to-review.md`). The 13 earlier pages are draft and 301 to them. A doctor can belong to several pages (`doctors[].departments`); doctors who fit none are draft. Progress log: `docs/round-4-progress.md`.
+**Four speciality pages (Round 5, the client's Raipur draft; Round 4 named them after the client meeting of 25 Nov 2026):** `/paediatrics-and-neonatology`, `/gynaecology`, `/maternity-and-obstetrics`, `/ivf-and-reproductive-medicine`, with the client's Guwahati copy localised for Raipur (`reports/guwahati-content-notes.md`, `reports/claims-to-review.md`). The 13 earlier pages are draft and 301 to them. A doctor can belong to several pages (`doctors[].departments`); doctors who fit none are draft. Progress log: `reports/round-4-progress.md`.
 
 **Specialities** come from `departments[]` in the database: `name`, `order`, `group` (`woman` / `child` / `support`), and `status`.
 
-All visible specialities render one shared template (`views/speciality.ejs` + `views/partials/speciality/`). Seven of them (Obstetrics, Foetal Medicine, Paediatrics, NICU, Paediatric Surgery, Vaccination, Diagnostics) carry their **original page copy** in `departments[].content`, restored in Round 3 from the pre-Round-2 views (`tools/round3/extract_content.py` → `tools/round3/content/*.json` → `node tools/round3/migrate.js`, server stopped) and rendered by `views/partials/speciality/content.ejs` with the layout plan in `lib/restored-content.js`. `python tools/round3/check_restore.py` proves nothing is missing (`docs/content-restore-check.md`); `python tools/round3/list_claims.py` lists claim-type lines (`docs/claims-to-review.md`). The other pages use the Round-2 fields (`overview`, `careFor`, `journey`), edited in `tools/round2/content.js`. The homepage care slider reads `homeSlides[]` (image, imageSide, label, heading, text, ctaText, ctaLink).
+All visible specialities render one shared template (`frontend/views/speciality.ejs` + `frontend/views/partials/speciality/`). Seven of them (Obstetrics, Foetal Medicine, Paediatrics, NICU, Paediatric Surgery, Vaccination, Diagnostics) carry their **original page copy** in `departments[].content`, restored in Round 3 from the pre-Round-2 views (`tools/round3/extract_content.py` → `tools/round3/content/*.json` → `node tools/round3/migrate.js`, server stopped) and rendered by `frontend/views/partials/speciality/content.ejs` with the layout plan in `backend/lib/restored-content.js`. `python tools/round3/check_restore.py` proves nothing is missing (`reports/content-restore-check.md`); `python tools/round3/list_claims.py` lists claim-type lines (`reports/claims-to-review.md`). The other pages use the Round-2 fields (`overview`, `careFor`, `journey`), edited in `tools/round2/content.js`. The homepage care slider reads `homeSlides[]` (image, imageSide, label, heading, text, ctaText, ctaLink).
 - `status: "draft"` hides a speciality and makes it return 404. The paediatric sub-specialities are kept this way until the doctor roster is confirmed.
-- Renamed speciality URLs redirect with a 301 (`RENAMED_SPECIALITIES` in `server.js`).
+- Renamed speciality URLs redirect with a 301 (`RENAMED_SPECIALITIES` in `backend/server.js`).
 
-**Site search** (`docs/search.md`): every search box (homepage hero, sticky action bar, mobile panel, `/search` page) calls one engine, `lib/search.js`, which indexes the visible specialities, all doctors, active / upcoming events and the main pages. It tolerates misspellings (weighted Damerau-Levenshtein, prefix-aware distance for half-typed words, Jaro-Winkler, trigrams, Double Metaphone and an Indian-English phonetic key, consonant skeletons), corrects queries Google-style ("Showing results for obstetrics"), understands lay terms and Hindi (`data/search-synonyms.json`), and returns an honest "no results" for nonsense. Accuracy is measured by `npm run test:search:fuzzy`.
+**Site search** (`reports/search.md`): every search box (homepage hero, sticky action bar, mobile panel, `/search` page) calls one engine, `backend/lib/search.js`, which indexes the visible specialities, all doctors, active / upcoming events and the main pages. It tolerates misspellings (weighted Damerau-Levenshtein, prefix-aware distance for half-typed words, Jaro-Winkler, trigrams, Double Metaphone and an Indian-English phonetic key, consonant skeletons), corrects queries Google-style ("Showing results for obstetrics"), understands lay terms and Hindi (`data/search-synonyms.json`), and returns an honest "no results" for nonsense. Accuracy is measured by `npm run test:search:fuzzy`.
 
 Form and search endpoints used by the front-end:
 - `POST /form-sub/get_doctors.php`
@@ -156,7 +156,7 @@ npm run test:cms         # CMS pages: search, filter, clone, rewrite, trash
 npm run test:i18n        # English / Hindi switching
 npm run test:booking     # 2-step appointment booking
 npm run test:leads       # enquiries and appointments reach the database
-npm run check:assets     # every image on the homepage exists in public/
+npm run check:assets     # every image on the homepage exists in frontend/public/
 ```
 
 To test a server on another port: `PORT=3001 npm test` (PowerShell: `$env:PORT=3001; npm test`).
@@ -169,19 +169,30 @@ To test a server on another port: `PORT=3001 npm test` (PowerShell: `$env:PORT=3
 
 ```
 neotia-raipur/
-├── server.js              Express app: routes, form endpoints, admin
-├── database.js            JSON database layer; seeds data/database.json on first run
-├── package.json
-├── .env.example           Settings template (copy to .env)
+├── server.js              Entry shim only — requires backend/server.js (keeps npm start / Vercel working)
+├── backend/
+│   ├── server.js          Express app: routes, form endpoints, admin
+│   ├── database.js        JSON content database layer; seeds data/database.json on first run
+│   └── lib/               Search engine, security middleware, admin auth, tbc, doctor-profile…
+├── frontend/
+│   ├── views/             EJS templates (partials/ = shared header, footer, action bar; admin/ = CMS)
+│   └── public/            Served files: css/, js/, img/, upload/ (upload/pages/ = admin uploads, git-ignored)
+├── crm/                   The lead system ("no lead is ever lost")
+│   ├── pipeline/          lead-pipeline, lead-store, delivery-worker, validate, priority, attribution
+│   ├── channels/          sheet, email, crm + the signed Apps Script client
+│   ├── db/                PostgreSQL client, migrate.js, migrations/, import-leads, purge-leads
+│   ├── apps-script/       lead-hub.gs (installed on the Google Sheet)
+│   ├── config/            lead-priority.json, crm-field-map.json
+│   └── views/admin/       Lead screens (list, detail, dead-letter)
 ├── data/
 │   ├── database.seed.json Committed starting content (no leads, no accounts)
 │   └── database.json      Live data, git-ignored, created on first run
-├── views/                 EJS templates (partials/ = shared header, footer, action bar; admin/ = CMS)
-├── public/                Served files: css/, js/, img/, upload/ (upload/pages/ = admin uploads, git-ignored)
+├── package.json
+├── .env.example           Settings template (copy to .env)
 ├── brand-assets/          Client logo files and brand manual (source files, not served)
 ├── tests/                 Test scripts (npm test)
-├── tools/checks/          verify_assets.js (npm run check:assets)
-└── docs/                  Brand audit and Raipur localisation reports
+├── tools/checks/          verify_assets.js (npm run check:assets) + browser/screenshot checks
+└── reports/               Client-facing docs: round logs, handover, audits, registers
 ```
 
-Colours and the web font are defined once in `public/css/brand-tokens.css`; see `docs/brand-audit.md` and `CLAUDE.md`.
+Colours and the web font are defined once in `frontend/public/css/brand-tokens.css`; see `reports/brand-audit.md` and `CLAUDE.md`.

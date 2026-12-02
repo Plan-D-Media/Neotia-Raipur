@@ -1,0 +1,18 @@
+{
+  "comment": "Round 6 lead priority rules, evaluated top to bottom by lib/priority.js. Spam suspicion overrides everything (leads are still saved and delivered, never dropped).",
+  "spamLabel": "Check – possible spam",
+  "high": {
+    "leadTypes": ["callback"],
+    "appointmentWithinDays": 1,
+    "maternityDepartmentPattern": "maternity|obstetric",
+    "maternityKeywords": [
+      "come to hospital", "coming to hospital", "labour", "labor", "contraction",
+      "water broke", "waters broke", "bleeding", "emergency", "pain since", "severe pain"
+    ],
+    "paidMediums": ["cpc", "paid_social", "paid", "ppc", "display"]
+  },
+  "low": {
+    "leadTypes": ["enquiry"]
+  },
+  "defaultPriority": "Normal"
+}

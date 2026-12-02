@@ -1,0 +1,91 @@
+# Apps Script lead hub — set-up steps (no coding needed)
+
+The website saves every lead to its own database first, then sends it to the Google Sheet
+and the notification email through one small Google script ("the lead hub"). These steps
+install that script on the existing sheet **"Neotia Raipur Website - Lead Sheet"** in the
+**plandleadtest@gmail.com** account. Allow 15–20 minutes.
+
+## 1. Open the script editor
+
+1. Sign in to Google as **plandleadtest@gmail.com**.
+2. Open the sheet **"Neotia Raipur Website - Lead Sheet"**.
+3. In the menu, click **Extensions → Apps Script**. A new tab opens with a code editor.
+4. Delete everything in the editor window (the `function myFunction() {}` stub, or the old
+   webhook code if it is there).
+5. Open the file `crm/apps-script/lead-hub.gs` from the website project, copy **all** of it,
+   and paste it into the editor.
+6. Click the floppy-disk **Save** icon (or Ctrl+S).
+
+## 2. Set the Script Properties
+
+1. In the left sidebar click the gear icon **Project Settings**.
+2. Scroll down to **Script Properties** → **Add script property**. Add these five,
+   one at a time (property names must match exactly):
+
+   | Property | Value |
+   |---|---|
+   | `APPS_SCRIPT_SECRET` | A long random string — the SAME value that goes into the website's `.env` as `APPS_SCRIPT_SECRET`. Generate one (ask Plan D, or run `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`). Never share it. |
+   | `LEADS_TAB` | The name of the tab that holds the leads (leave blank or set the tab name, e.g. `Leads`). Blank = the first tab. |
+   | `LEAD_EMAIL_TO` | **Test phase:** `teamplandmedia@gmail.com` only. **Live later:** `leads.raipur@neotiahealthcare.com,teamplandmedia@gmail.com` |
+   | `ALERT_EMAIL_TO` | `teamplandmedia@gmail.com` (system alerts: failed deliveries, low email quota) |
+   | `ADMIN_BASE_URL` | The website's address, e.g. `https://www.neotiabhagirathiraipur.com` (used by the "View lead in admin" button in the emails). Can be added later. |
+
+3. Click **Save script properties**.
+
+## 3. Run setupSheet once
+
+1. Back in the **Editor** (< > icon), in the toolbar dropdown next to "Debug", choose the
+   function **setupSheet**.
+2. Click **Run**.
+3. A permissions window appears the first time: click **Review permissions**, choose the
+   plandleadtest account, click **Advanced → Go to … (unsafe)** (it is your own script),
+   then **Allow**. It needs access to the spreadsheet and to send email as this account.
+4. The run should end without errors. It checks the header row (26 columns), freezes and
+   protects it, adds the Status / Called? / Outcome dropdowns, date checks on the Reminder
+   columns, colour-coding on Priority, and creates two hidden tabs ("Fallback", "Email log").
+   **If the header row of the sheet doesn't match the expected 26 columns, the run stops and
+   lists the differences — nothing is changed in that case.** Fix the headers (or ask Plan D)
+   and run it again.
+
+## 4. Deploy as a web app
+
+1. Click the blue **Deploy → New deployment**.
+2. Click the gear next to "Select type" and choose **Web app**.
+3. Fill in:
+   - Description: `lead hub v1`
+   - **Execute as: Me** (plandleadtest@gmail.com)
+   - **Who has access: Anyone** — this is safe: every request must carry a valid signature
+     computed with the secret; anything else is rejected.
+4. Click **Deploy**, then **Copy** the Web app URL (it ends in `/exec`).
+
+## 5. Connect the website
+
+In the website's `.env` file set (names only shown here — paste the real values):
+
+```
+APPS_SCRIPT_URL=   <the web app URL you copied>
+APPS_SCRIPT_SECRET=<the same secret you put in Script Properties>
+```
+
+Restart the website server. New leads now appear as rows in the sheet and as emails.
+
+## 6. After ANY code change later
+
+Do **not** create a new deployment (that would change the URL). Instead:
+
+1. **Deploy → Manage deployments**.
+2. Click the pencil **Edit** on the existing deployment.
+3. Under "Version" choose **New version**, then **Deploy**.
+
+The URL stays the same, so the website keeps working without any `.env` change.
+
+## Notes
+
+- The daily email limit on a personal Gmail account is about **100 recipients per day**, and
+  every address on an email counts. The website shows the remaining quota on the admin
+  dashboard and sends an alert when it drops below 20.
+- The "Fallback" hidden tab only ever gets rows if the website's database is down at the
+  moment a visitor submits a form; the website imports and clears them automatically when
+  the database is back.
+- The "Email log" hidden tab prevents a retried delivery from emailing twice. Leave both
+  hidden tabs alone.
