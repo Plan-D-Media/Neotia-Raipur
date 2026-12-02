@@ -54,6 +54,9 @@ reports/**/*.jpeg
 reports/**/*.webp
 reports/**/*.gif
 
+# Lead import drop folder (CSV/JSON exports land here for db:import-leads; may hold PII)
+import/
 
+# Database file variants (test backups etc.) — only the seed ships with the repo
 data/database.*.json
 !data/database.seed.json

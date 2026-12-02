@@ -30,12 +30,14 @@ async function call(action, data, { timeoutMs = 20000, url = null } = {}) {
     const secret = env('APPS_SCRIPT_SECRET');
     if (!target || !secret) throw new Error('Apps Script not configured (APPS_SCRIPT_URL / APPS_SCRIPT_SECRET)');
 
+    // Apps Script's Utilities.computeHmacSha256Signature(string, …) disagrees with Node's
+    // UTF-8 HMAC for non-ASCII characters, so the signed string must stay pure ASCII.
     const payload = JSON.stringify({
         action,
         ts: Date.now(),
         nonce: crypto.randomBytes(12).toString('hex'),
         data: data || {}
-    });
+    }).replace(/[\u0080-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
     const sig = crypto.createHmac('sha256', secret).update(payload, 'utf8').digest('hex');
 
     const res = await fetch(target, {
