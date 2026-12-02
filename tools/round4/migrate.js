@@ -10,7 +10,7 @@
  *   2. every other department set to draft (nothing deleted)
  *   3. doctors[].departments (a doctor can belong to several pages); doctors that fit none of the four -> draft
  *   4. homepage care slider CTAs, search synonyms for the four pages
- * Writes the doctor mapping to tools/round4/doctor-mapping.json for docs/round-4-progress.md. Idempotent.
+ * Writes the doctor mapping to tools/round4/doctor-mapping.json for reports/round-4-progress.md. Idempotent.
  */
 const fs = require('fs');
 const path = require('path');
@@ -57,7 +57,7 @@ function migrate(file) {
             seoTitle: c.seoTitle, seoDescription: c.seoDescription, metaDescription: c.seoDescription,
             faqs: c.faqs, testimonials: dept.testimonials || [],
             content: c.content,
-            layoutVariant: dept.layoutVariant || '',          // '' = automatic by word count (docs/speciality-layouts.md)
+            layoutVariant: dept.layoutVariant || '',          // '' = automatic by word count (reports/speciality-layouts.md)
             round4: { sourceUrl: 'https://guwahati.neotiahospital.com/' + slug, importedOn: '2026-11-27' }
         });
     }

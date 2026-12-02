@@ -1,7 +1,7 @@
 // SEO + content-rule checks across the public pages (Parts B1, I1-I4, K). Server on localhost:3000 (PORT=3001 for another).
 const BASE = 'http://localhost:' + (process.env.PORT || 3000);
 const path = require('path');
-const db = require(path.join(__dirname, '..', 'database'));
+const db = require(path.join(__dirname, '..', 'backend', 'database'));
 
 const visible = db.getDepartments().filter(d => d.status !== 'draft').sort((a, b) => a.order - b.order);
 const pages = ['/', '/specialities', '/find-a-doctor', '/book-an-appointment', '/about', '/events', '/contact', '/experience', '/blog', '/faq',
@@ -51,12 +51,12 @@ function textOnly(html) {
         const text = textOnly(html);
         const banned = text.match(BANNED_PLACES);
         check(`${label} no Kolkata / New Town words`, !banned, banned && banned[0]);
-        // Restored original client copy (Round 3) is reviewed in docs/claims-to-review.md, not failed here
+        // Restored original client copy (Round 3) is reviewed in reports/claims-to-review.md, not failed here
         const restoredSlug = p.replace(/^\//, '').split('?')[0];
         const restored = db.getDepartments().some(d => d.slug === restoredSlug && d.content && d.content.sections);
         // Round 5: the client's IVF FAQ asks "What is your success rate?" and answers that no figure is quoted; not a claim
         const claim = text.replace(/What is your success rate\?/g, '').match(BANNED_CLAIMS);
-        check(`${label} no claim words${restored ? ' (restored copy: listed in docs/claims-to-review.md)' : ''}`, restored || !claim, claim && claim[0]);
+        check(`${label} no claim words${restored ? ' (restored copy: listed in reports/claims-to-review.md)' : ''}`, restored || !claim, claim && claim[0]);
         check(`${label} no testimonials section`, !/speciality-testimonials|testimonial-slider/.test(html));
         check(`${label} no time slots`, !/Preferred Time Slot|appointment_time"/.test(html));
         check(`${label} no Montserrat font`, !/Montserrat/i.test(html));

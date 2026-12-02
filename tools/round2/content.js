@@ -1,6 +1,6 @@
 /*
  * Round 2 speciality content (draft – pending client review).
- * One source for: departments[] fields in data/database(.seed).json, docs/speciality-content.md and the
+ * One source for: departments[] fields in data/database(.seed).json, reports/speciality-content.md and the
  * Hindi strings in public/js/i18n-content.js. Apply with: node tools/round2/migrate.js (server stopped).
  *
  * Rules followed (client minutes, 4 Nov): corporate, warm, plain; general and universally true only;

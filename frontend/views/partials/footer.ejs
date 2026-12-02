@@ -1,0 +1,122 @@
+    <footer>
+        <div class="container">
+            <div class="row">
+                <!-- Logo + Contact -->
+                <div class="col-lg-5 col-md-6 mb-4">
+                    <div class="footer-logo">
+                        <a href="/"><img src="/img/neotia-raipur-logo.svg" alt="Neotia Bhagirathi Woman and Child Care Centre Raipur Logo" width="195" height="80" class="img-fluid"></a>
+                    </div>
+                    <p><%= siteInfo.hospitalName %> <br>(A Unit of <%= siteInfo.parentOrg %>)</p>
+                    <p><%= siteInfo.address %></p>
+                    <% if (contact.emergency.length || contact.email) { %>
+                    <p>
+                        <% if (contact.emergency.length) { %><strong>Emergency:</strong> <% contact.emergency.forEach((number, i) => { %><%= i ? ' / ' : '' %><a href="tel:<%= tel(number) %>"><%= number %></a><% }); %><br><% } %>
+                        <% if (contact.email) { %><strong>Email:</strong> <%= contact.email %><% } %>
+                    </p>
+                    <% } %>
+                    <%# Social icons (Part G5): each renders only when siteInfo.socialLinks has a value (/admin/settings) %>
+                    <% if (contact.social.length) { %>
+                    <ul class="social-icons" aria-label="Follow us">
+                        <% contact.social.forEach(link => { %><li><a href="<%= link.url %>" target="_blank" rel="noopener" aria-label="<%= link.key === 'twitter' ? 'X (Twitter)' : link.key.charAt(0).toUpperCase() + link.key.slice(1) %>"><i class="fab <%= link.icon %>" aria-hidden="true"></i></a></li><% }); %>
+                    </ul>
+                    <% } %>
+                </div>
+
+                <!-- Excellence & Specialties -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h2 class="footer-title">Specialities</h2>
+                    <ul class="list-unstyled">
+                        <% departments.forEach(dept => { %>
+                            <li><a href="/<%= dept.slug %>"><%= dept.name %></a></li>
+                        <% }); %>
+                    </ul>
+                </div>
+
+                <!-- Doctors -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h2 class="footer-title">Doctors</h2>
+                    <ul class="list-unstyled">
+                        <% doctors.slice(0, 15).forEach(doc => { %>
+                            <li><a href="/doctor/<%= doc.slug %>"><%= doc.name %></a></li>
+                        <% }); %>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h2 class="footer-title">Quick Links</h2>
+                    <ul class="list-unstyled">
+                        <li><a href="/book-an-appointment">Appointment</a></li>
+                        <li><a href="/specialities">Specialities</a></li>
+                        <li><a href="/find-a-doctor">Find a Doctor</a></li>
+                        <li><a href="/events">Events &amp; Outreach</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/experience">Experience</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/faq">FAQ</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                        <li><a href="/admin/login"><i class="fas fa-lock"></i> Staff / Admin Portal</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="copyright">
+                        © Neotia Bhagirathi <%= new Date().getFullYear() %>. All Rights Reserved. 
+                        <a href="/disclaimer">Disclaimer</a> | 
+                        <a href="/privacy-and-policies">Privacy &amp; Policies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <%# Pages that do not embed the callback modal get it from here when the action bar asks for it %>
+    <template id="callbackModalTemplate"><%- include('callback-modal') %></template>
+
+    <!-- Back to top button -->
+    <button type="button" class="go-top" id="goTopBtn" aria-label="Back to top"><i class="fas fa-angle-up" aria-hidden="true"></i></button>
+
+    <!-- WhatsApp Floating Action: only when a WhatsApp number is set -->
+    <% if (contact.whatsapp) { %>
+    <a href="https://api.whatsapp.com/send?phone=<%= contact.whatsapp %>&text=Hello%20Neotia%20Bhagirathi%20Hospital,%20I%20would%20like%20to%20enquire%20about..." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <% } %>
+
+    <!-- Core Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <%# Non-critical scripts are deferred (Part I5); they only touch the DOM on DOMContentLoaded or later %>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js" defer></script>
+    <script src="/js/custom.js?v=7.0" defer></script>
+    <script src="/js/lead-client.js?v=1.0" defer></script>
+    <script src="/js/custom_form.js?v=7.1" defer></script>
+    <script src="/js/site_search.js?v=7.0" defer></script>
+    <script src="/js/action-bar.js?v=7.0" defer></script>
+    <script src="/js/speciality-extras.js?v=7.0" defer></script>
+    <script src="/js/round2.js?v=1.0" defer></script>
+
+    <!-- Multilingual Translation Engine & Google Translate Bridge -->
+    <div id="google_translate_element" style="display:none;" aria-hidden="true"></div>
+    <script src="/js/i18n.js?v=7.1" defer></script>
+
+    <script>
+      // Scroll to top button handling
+      window.addEventListener('scroll', function() {
+        var goTop = document.getElementById('goTopBtn');
+        if (goTop) {
+          if (window.scrollY > 300) {
+            goTop.style.display = 'block';
+          } else {
+            goTop.style.display = 'none';
+          }
+        }
+      });
+      document.getElementById('goTopBtn')?.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    </script>
+</body>
+</html>

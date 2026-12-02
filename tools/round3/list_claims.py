@@ -1,6 +1,6 @@
 """Round 3 (brief 2e): list, without changing, the lines in the restored copy that make claims.
 
-python tools/round3/list_claims.py  -> docs/claims-to-review.md
+python tools/round3/list_claims.py  -> reports/claims-to-review.md
 """
 import html
 import json
@@ -66,6 +66,6 @@ for slug in SLUGS:
         words = ', '.join(sorted(set('%s (%s)' % (w, l) for l, w in hits)))
         lines.append('| %s | %s | %s |' % (kind, text.replace('|', '\|'), words))
     lines.append('')
-with open(os.path.join(ROOT, 'docs', 'claims-to-review.md'), 'w', encoding='utf-8') as f:
+with open(os.path.join(ROOT, 'reports', 'claims-to-review.md'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(lines) + '\n')
 print('claims rows:', len(rows), 'pages:', len(set(r[0] for r in rows)))

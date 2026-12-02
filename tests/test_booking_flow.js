@@ -1,131 +1,139 @@
-const http = require('http');
+/*
+ * Round 6 rewrite: appointment booking flows against the running server on
+ * localhost:3000 (PORT=3001 tests another instance), the way the pages' JS does it:
+ * CSRF cookie + X-NBR-CSRF header, nbr_key idempotency key, nbr_tts time-to-submit.
+ *
+ *  - 2-step booking (speciality hero / book-an-appointment): step 1 session stash, step 2 lead
+ *  - single-step booking
+ *  - no-JS fallback POST /book-an-appointment (redirect flow)
+ *  - enquiry submission
+ *
+ * Every lead is verified in PostgreSQL (leads.leads); the test deletes its own rows
+ * at the end (delivery rows cascade), so the dev database stays tidy.
+ */
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+const { createClient } = require('./helpers/form-client');
+const db = require('../crm/db/client');
 
-function postForm(path, data) {
-    return new Promise((resolve, reject) => {
-        const body = new URLSearchParams(data).toString();
-        const req = http.request({
-            hostname: 'localhost',
-            port: process.env.PORT || 3000,
-            path: path,
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-                'Content-Length': Buffer.byteLength(body),
-                'X-Requested-With': 'XMLHttpRequest'
-            }
-        }, (res) => {
-            let resBody = '';
-            res.on('data', chunk => resBody += chunk);
-            res.on('end', () => {
-                try {
-                    resolve({ status: res.statusCode, data: JSON.parse(resBody) });
-                } catch(e) {
-                    resolve({ status: res.statusCode, raw: resBody });
-                }
-            });
-        });
-        req.on('error', reject);
-        req.write(body);
-        req.end();
-    });
+const BASE = 'http://localhost:' + (process.env.PORT || 3000);
+const RUN = 'tbook-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+
+let failures = 0;
+function check(name, ok, detail = '') {
+    if (!ok) failures++;
+    console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  (' + detail + ')' : ''}`);
 }
 
-async function run() {
-    console.log('--- TESTING APPOINTMENT BOOKING FLOW ---');
-    let sessionCookie = '';
-
-    // Step 1
-    const res1 = await new Promise((resolve, reject) => {
-        const body = new URLSearchParams({
-            department_id: '1##Paediatric Cardiology & Heart Care',
-            doctor_id: '2##Dr. Debasree Gangopadhyay',
-            appointment_date: '2026-10-25',
-            appointment_time: 'Morning (9:00 AM - 1:00 PM)'
-        }).toString();
-
-        const req = http.request({
-            hostname: 'localhost',
-            port: process.env.PORT || 3000,
-            path: '/form-sub/book_appointment_submit_step.php',
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-                'Content-Length': Buffer.byteLength(body)
-            }
-        }, (res) => {
-            if (res.headers['set-cookie']) {
-                sessionCookie = res.headers['set-cookie'][0].split(';')[0];
-            }
-            let resBody = '';
-            res.on('data', chunk => resBody += chunk);
-            res.on('end', () => resolve({ status: res.statusCode, data: JSON.parse(resBody) }));
-        });
-        req.on('error', reject);
-        req.write(body);
-        req.end();
-    });
-    console.log('Step 1 response:', res1);
-
-    // Step 2
-    const res2 = await new Promise((resolve, reject) => {
-        const body = new URLSearchParams({
-            name: 'Aarav Sharma',
-            phone: '9876543210',
-            email: 'aarav.sharma@example.com',
-            address: 'Test Address, Raipur',
-            query: 'Routine pediatric checkup'
-        }).toString();
-
-        const req = http.request({
-            hostname: 'localhost',
-            port: process.env.PORT || 3000,
-            path: '/form-sub/book_appointment_submit_step.php',
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-                'Content-Length': Buffer.byteLength(body),
-                'Cookie': sessionCookie
-            }
-        }, (res) => {
-            let resBody = '';
-            res.on('data', chunk => resBody += chunk);
-            res.on('end', () => resolve({ status: res.statusCode, data: JSON.parse(resBody) }));
-        });
-        req.on('error', reject);
-        req.write(body);
-        req.end();
-    });
-    console.log('Step 2 response:', res2);
-
-    // Enquiry submission
-    const res3 = await new Promise((resolve, reject) => {
-        const body = new URLSearchParams({
-            name: 'Priyanka Sen',
-            phone: '9123456789',
-            email: 'priyanka@example.com',
-            department: 'Paediatric Intensive Care Unit (PICU)',
-            message: 'Need info regarding admission requirements.'
-        }).toString();
-
-        const req = http.request({
-            hostname: 'localhost',
-            port: process.env.PORT || 3000,
-            path: '/form-sub/enquiry_submit.php',
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-                'Content-Length': Buffer.byteLength(body)
-            }
-        }, (res) => {
-            let resBody = '';
-            res.on('data', chunk => resBody += chunk);
-            res.on('end', () => resolve({ status: res.statusCode, data: JSON.parse(resBody) }));
-        });
-        req.on('error', reject);
-        req.write(body);
-        req.end();
-    });
-    console.log('Enquiry response:', res3);
+async function leadByKey(key) {
+    const r = await db.query(
+        `SELECT lead_id, lead_type, phone_e164 AS phone, department, preferred_doctor, appointment_time, status
+           FROM leads.leads WHERE idempotency_key = $1`, [key]);
+    return r.rows[0];
 }
 
-run().catch(console.error);
+async function main() {
+    console.log('--- TESTING APPOINTMENT BOOKING FLOW (Round 6 pipeline) ---');
+    const client = createClient(BASE);
+    await client.visit('/book-an-appointment');
+
+    // ---------- 1. two-step booking: step 1 stashes, step 2 creates the lead ----------
+    const step1 = await client.post('/form-sub/book_appointment_submit_step.php', {
+        step: '1',
+        department_id: '1##Gynaecology',
+        doctor_id: '2##Dr. Chandrani Pal',
+        appointment_date: '2026-12-22',
+        appointment_time: 'Morning (9:00 AM - 1:00 PM)'
+    });
+    check('step 1 saved to the session', step1.status === 200 && step1.json && step1.json.rettype === 'success', JSON.stringify(step1.json));
+
+    const kStep = `${RUN}-twostep`;
+    const step2 = await client.post('/form-sub/book_appointment_submit_step.php', {
+        name: 'Aarav Sharma',
+        phone: '9876543210',
+        email: 'aarav.sharma@example.com',
+        query: 'Routine checkup',
+        nbr_key: kStep, nbr_tts: '9000'
+    });
+    check('step 2 returns success with a lead id',
+        step2.status === 200 && step2.json && step2.json.rettype === 'success' && /^NBR-\d{8}-\d{4}$/.test(step2.json.leadId),
+        JSON.stringify(step2.json));
+
+    const stepLead = await leadByKey(kStep);
+    check('two-step lead stored with the step-1 department, doctor and time',
+        !!stepLead && stepLead.lead_type === 'appointment' && stepLead.department === 'Gynaecology' &&
+        stepLead.preferred_doctor === 'Dr. Chandrani Pal' && stepLead.appointment_time === 'Morning (9:00 AM - 1:00 PM)' &&
+        stepLead.phone === '+919876543210',
+        JSON.stringify(stepLead));
+
+    // ---------- 2. single-step booking ----------
+    const kSingle = `${RUN}-single`;
+    const single = await client.post('/form-sub/book_appointment_submit.php', {
+        name: 'Priya Verma',
+        phone: '9876501234',
+        email: 'priya.verma@example.com',
+        department_id: '3##Paediatrics & Neonatology',
+        doctor_id: '4##Dr. Bikramjit Das',
+        appointment_date: '2026-12-23',
+        appointment_time: 'Evening (5:00 PM - 8:00 PM)',
+        query: 'Vaccination schedule',
+        nbr_key: kSingle, nbr_tts: '9000'
+    });
+    check('single-step booking returns success with a lead id',
+        single.status === 200 && single.json && single.json.rettype === 'success' && /^NBR-\d{8}-\d{4}$/.test(single.json.leadId),
+        JSON.stringify(single.json));
+
+    const singleLead = await leadByKey(kSingle);
+    check('single-step lead stored as appointment',
+        !!singleLead && singleLead.lead_type === 'appointment' && singleLead.department === 'Paediatrics & Neonatology' &&
+        singleLead.preferred_doctor === 'Dr. Bikramjit Das',
+        JSON.stringify(singleLead));
+
+    // ---------- 3. no-JS fallback: direct POST /book-an-appointment ----------
+    const kNoJs = `${RUN}-nojs`;
+    const noJs = await client.post('/book-an-appointment', {
+        name: 'Kavita Singh',
+        phone: '9876512340',
+        department: 'IVF & Reproductive Medicine',
+        nbr_key: kNoJs, nbr_tts: '9000'
+    }, { raw: true });
+    check('no-JS booking POST redirects to the thank-you page',
+        noJs.status === 302 && String(noJs.headers.get('location')).includes('/thank-you-for-appointment'),
+        `status=${noJs.status} location=${noJs.headers.get('location')}`);
+
+    const noJsLead = await leadByKey(kNoJs);
+    check('no-JS lead stored as callback with its department',
+        !!noJsLead && noJsLead.lead_type === 'callback' && noJsLead.department === 'IVF & Reproductive Medicine',
+        JSON.stringify(noJsLead));
+
+    // ---------- 4. enquiry submission ----------
+    const kEnq = `${RUN}-enquiry`;
+    const enquiry = await client.post('/form-sub/enquiry_submit.php', {
+        name: 'Priyanka Sen',
+        phone: '9123456789',
+        email: 'priyanka@example.com',
+        department: 'Paediatrics & Neonatology',
+        message: 'Need info regarding admission requirements.',
+        nbr_key: kEnq, nbr_tts: '9000'
+    });
+    check('enquiry returns success with a lead id',
+        enquiry.status === 200 && enquiry.json && enquiry.json.rettype === 'success' && /^NBR-\d{8}-\d{4}$/.test(enquiry.json.leadId),
+        JSON.stringify(enquiry.json));
+
+    const enqLead = await leadByKey(kEnq);
+    check('enquiry lead stored as enquiry', !!enqLead && enqLead.lead_type === 'enquiry', JSON.stringify(enqLead));
+
+    if (failures === 0) {
+        console.log('\n>>> ALL BOOKING FLOW TESTS PASSED <<<');
+    } else {
+        console.log(`\n>>> ${failures} TEST(S) FAILED! Check above logs. <<<`);
+        process.exitCode = 1;
+    }
+}
+
+main()
+    .catch(err => { console.error('Test run failed:', err); process.exitCode = 1; })
+    .finally(async () => {
+        try { await db.query('DELETE FROM leads.leads WHERE idempotency_key LIKE $1', [RUN + '%']); } catch (e) { /* leave them */ }
+        await db.close();
+    });

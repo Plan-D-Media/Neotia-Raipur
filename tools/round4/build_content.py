@@ -5,8 +5,8 @@ Raipur speciality content model (departments[].content, version 2) plus FAQs, an
 
 Outputs
   tools/round4/content/<slug>.json       content v2 + faqs + seo for tools/round4/migrate.js
-  docs/guwahati-content-notes.md         every copy fix applied (client meeting 25 Nov, item 2d) and oddities left as is
-  docs/claims-to-review.md               appended: "Round 4 – four speciality pages" claim lines (item 2e)
+  reports/guwahati-content-notes.md         every copy fix applied (client meeting 25 Nov, item 2d) and oddities left as is
+  reports/claims-to-review.md               appended: "Round 4 – four speciality pages" claim lines (item 2e)
 
 Rules (client meeting of 25 November):
   - body copy word for word, same sections in the same order
@@ -150,7 +150,7 @@ def build(slug):
                 items = []
                 for it in b['items']:
                     icon = OUR_ICONS.get(it['title']) or ('/upload/service-icons/' + os.path.basename(it['icon']) if it.get('icon') else '')
-                    if icon.startswith('/upload/service-icons/') and not os.path.exists(os.path.join(ROOT, 'public', icon.lstrip('/'))):
+                    if icon.startswith('/upload/service-icons/') and not os.path.exists(os.path.join(ROOT, 'frontend', 'public', icon.lstrip('/'))):
                         icon = ''
                     items.append({'title': localise(it['title'], slug, sec_label), 'text': localise(it['text'], slug, sec_label), 'icon': icon})
                 blocks.append({'type': 'cards', 'items': items})
@@ -195,7 +195,7 @@ def build(slug):
         'seoTitle': meta['seoTitle'], 'seoDescription': meta['seoDescription'],
         'content': {
             'version': 2,
-            'source': 'Client sister site https://guwahati.neotiahospital.com/' + slug + ', copied word for word and localised for Raipur (Round 4, client meeting 25 Nov 2026). Copy fixes: docs/guwahati-content-notes.md.',
+            'source': 'Client sister site https://guwahati.neotiahospital.com/' + slug + ', copied word for word and localised for Raipur (Round 4, client meeting 25 Nov 2026). Copy fixes: reports/guwahati-content-notes.md.',
             'sections': sections,
         },
         'faqs': faqs,
@@ -227,7 +227,7 @@ if __name__ == '__main__':
         json.dump(results[slug], open(os.path.join(OUT, slug + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print(slug, 'sections', len(results[slug]['content']['sections']), 'faqs', len(results[slug]['faqs']), 'words', results[slug]['wordCount'])
 
-    # ---- docs/guwahati-content-notes.md ----
+    # ---- reports/guwahati-content-notes.md ----
     lines = ['# Guwahati content: what was changed (Round 4, client meeting 25 Nov 2026)', '',
              'Source pages: https://guwahati.neotiahospital.com/{paediatric, gynaecology, maternity-and-obstetric, ivf-and-reproductive-medicine}. The body copy was taken word for word (tools/round4/extract_guwahati.py) and localised by tools/round4/build_content.py. Nothing else was reworded. Please confirm the items below.', '',
              '## Localisation (applied everywhere)', '',
@@ -251,10 +251,10 @@ if __name__ == '__main__':
     lines += ['', '## Word counts (layout variant, item 3c)', '']
     for slug, r in results.items():
         lines.append(f'- /{slug}: {r["wordCount"]} words → {"standard" if r["wordCount"] <= 1500 else "extended"} (auto; override with departments[].layoutVariant)')
-    open(os.path.join(ROOT, 'docs', 'guwahati-content-notes.md'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    open(os.path.join(ROOT, 'reports', 'guwahati-content-notes.md'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
 
-    # ---- docs/claims-to-review.md (append) ----
-    path = os.path.join(ROOT, 'docs', 'claims-to-review.md')
+    # ---- reports/claims-to-review.md (append) ----
+    path = os.path.join(ROOT, 'reports', 'claims-to-review.md')
     existing = open(path, encoding='utf-8').read() if os.path.exists(path) else '# Claims to review\n'
     marker = '## Round 4 – four speciality pages'
     if marker in existing:

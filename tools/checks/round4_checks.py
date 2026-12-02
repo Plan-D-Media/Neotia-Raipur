@@ -4,7 +4,7 @@ Checks: every old slug 301s to the right page (also /find-a-doctor/… and /book
 site finds 0 broken internal links; 0 Guwahati / Assam / 0361 and 0 Kolkata / New Town matches on every public page;
 no white-on-orange text and >= 4.5:1 contrast for every text on the blue doctor hero; search lands the agreed queries
 on the right page and "pizza" returns nothing; booking pre-selection from the doctor-page hero; Hindi through the
-fallback; no console errors. Screenshots at 1440 / 1024 / 768 / 390, normal and preview, into docs/round-4/.
+fallback; no console errors. Screenshots at 1440 / 1024 / 768 / 390, normal and preview, into reports/round-4/.
 Needs the production server (default :3000) and a PREVIEW_MODE=true instance (default :3001).
 """
 import json
@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 PROD = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:3000'
 PREV = sys.argv[2] if len(sys.argv) > 2 else 'http://localhost:3001'
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-OUT = os.path.join(ROOT, 'docs', 'round-4')
+OUT = os.path.join(ROOT, 'reports', 'round-4')
 failed = 0
 FOUR = ['paediatric', 'gynaecology', 'maternity-and-obstetric', 'ivf-and-reproductive-medicine']
 REDIRECTS = {
@@ -275,5 +275,5 @@ with open(os.path.join(OUT, 'redirects.md'), 'w', encoding='utf-8') as f:
     f.write('| Old URL | Status | Location |\n|---|---|---|\n')
     for u, s, l in table:
         f.write(f'| {u} | {s} | {l} |\n')
-print(f'\nROUND 4 CHECKS: {failed} failed. Screenshots in docs/round-4/, redirect table docs/round-4/redirects.md')
+print(f'\nROUND 4 CHECKS: {failed} failed. Screenshots in reports/round-4/, redirect table reports/round-4/redirects.md')
 sys.exit(1 if failed else 0)

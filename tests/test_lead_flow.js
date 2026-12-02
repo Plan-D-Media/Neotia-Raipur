@@ -1,111 +1,133 @@
-const http = require('http');
-const db = require('../database');
+/*
+ * Round 6 rewrite: form submission & backend lead reflection.
+ * Posts the three public forms exactly like the pages' JS does (CSRF cookie + header,
+ * nbr_key idempotency key, nbr_tts time-to-submit) against the running server on
+ * localhost:3000 (PORT=3001 tests another instance), then verifies each lead landed
+ * in PostgreSQL (leads.leads) with its delivery rows queued.
+ *
+ * Leads are saved in PostgreSQL now, not data/database.json. The test deletes its own
+ * rows at the end (delivery rows cascade), so the dev database stays tidy.
+ * Priority is NOT asserted: repeated runs within 10 minutes are rightly flagged
+ * "Check – possible spam" by the rate rules, and that is still a saved lead.
+ */
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+const { createClient } = require('./helpers/form-client');
+const db = require('../crm/db/client');
 
-function makeRequest(path, method, data, headers = {}) {
-    return new Promise((resolve, reject) => {
-        let body = '';
-        if (headers['Content-Type'] === 'application/json') {
-            body = JSON.stringify(data);
-        } else {
-            body = new URLSearchParams(data).toString();
-            headers['Content-Type'] = headers['Content-Type'] || 'application/x-www-form-urlencoded';
-        }
-        headers['Content-Length'] = Buffer.byteLength(body);
+const BASE = 'http://localhost:' + (process.env.PORT || 3000);
+const RUN = 'tflow-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
 
-        const req = http.request({
-            hostname: 'localhost',
-            port: process.env.PORT || 3000,
-            path: path,
-            method: method,
-            headers: headers
-        }, (res) => {
-            let resBody = '';
-            res.on('data', chunk => resBody += chunk);
-            res.on('end', () => {
-                let parsed = null;
-                try {
-                    parsed = JSON.parse(resBody);
-                } catch(e) {}
-                resolve({ statusCode: res.statusCode, headers: res.headers, data: parsed, body: resBody });
-            });
-        });
-        req.on('error', reject);
-        req.write(body);
-        req.end();
-    });
+let failures = 0;
+function check(name, ok, detail = '') {
+    if (!ok) failures++;
+    console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  (' + detail + ')' : ''}`);
 }
 
-async function runTests() {
-    console.log('--- TESTING FORM SUBMISSION & BACKEND LEAD REFLECTION ---');
+async function main() {
+    console.log('--- TESTING FORM SUBMISSION & BACKEND LEAD REFLECTION (PostgreSQL) ---');
+    const client = createClient(BASE);
+    await client.visit('/contact');
 
-    // 1. Contact Form Submission (AJAX JSON)
-    console.log('\n[1] Submitting Contact Us form via /form-sub/enquiry_submit.php...');
-    const testPhoneContact = '9876543210';
-    const contactRes = await makeRequest('/form-sub/enquiry_submit.php', 'POST', {
+    // [1] Contact Us form (enquiry)
+    const kContact = `${RUN}-contact`;
+    const contactRes = await client.post('/form-sub/enquiry_submit.php', {
         name: 'Rajesh Mukherjee (Test Contact)',
-        phone: testPhoneContact,
+        phone: '9876543210',
         email: 'rajesh.test@example.com',
-        department: 'Paediatric Surgery',
-        message: 'Inquiring about advanced laparoscopic surgical facilities for children.',
-        source: 'Contact Us Page'
-    }, {
-        'Accept': 'application/json',
-        'X-Requested-With': 'XMLHttpRequest'
+        department: 'Gynaecology',
+        message: 'Inquiring about advanced facilities.',
+        source: 'Contact Us Page',
+        nbr_key: kContact, nbr_tts: '9000'
     });
-    console.log('Contact response status:', contactRes.statusCode);
-    console.log('Contact response data:', contactRes.data);
+    check('[1] contact form accepted with a lead id',
+        contactRes.status === 200 && contactRes.json && contactRes.json.rettype === 'success' && /^NBR-\d{8}-\d{4}$/.test(contactRes.json.leadId),
+        JSON.stringify(contactRes.json));
 
-    // 2. Callback Modal Form Submission
-    console.log('\n[2] Submitting Callback Modal form via /form-sub/enquiry_submit.php...');
-    const testPhoneCallback = '9830012345';
-    const callbackRes = await makeRequest('/form-sub/enquiry_submit.php', 'POST', {
+    // [2] Callback modal (callback)
+    const kCallback = `${RUN}-callback`;
+    const callbackRes = await client.post('/form-sub/enquiry_submit.php', {
         name: 'Sneha Roy (Test Callback)',
-        phone: testPhoneCallback,
-        department: 'Obstetrics & Gynaecology',
-        source: 'Website Header Callback Modal'
-    }, {
-        'Accept': 'application/json'
+        phone: '9830012345',
+        department: 'Maternity & Obstetrics',
+        source: 'Website Header Callback Modal',
+        nbr_key: kCallback, nbr_tts: '9000'
     });
-    console.log('Callback response status:', callbackRes.statusCode);
-    console.log('Callback response data:', callbackRes.data);
+    check('[2] callback modal accepted with a lead id',
+        callbackRes.status === 200 && callbackRes.json && callbackRes.json.rettype === 'success' && /^NBR-\d{8}-\d{4}$/.test(callbackRes.json.leadId),
+        JSON.stringify(callbackRes.json));
 
-    // 3. Appointment Modal Form Submission
-    console.log('\n[3] Submitting Doctor Appointment Popup via /form-sub/appointment_submit.php...');
-    const testPhoneAppt = '9831198765';
-    const apptRes = await makeRequest('/form-sub/appointment_submit.php', 'POST', {
+    // [3] Doctor appointment popup (appointment)
+    const kAppt = `${RUN}-appt`;
+    const apptRes = await client.post('/form-sub/appointment_submit.php', {
         fname: 'Ananya Gupta (Test Child)',
-        mobile: testPhoneAppt,
+        mobile: '9831198765',
         email: 'gupta.parent@example.com',
-        department: 'Paediatric Cardiology',
-        consultant: 'Dr. Debasree Gangopadhyay',
-        preffered_date: '2026-11-05',
-        hospital_center: 'NBWCCC, Raipur'
-    }, {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
+        department: 'Paediatrics & Neonatology',
+        consultant: 'Dr. Chandrani Pal',
+        preffered_date: '2026-12-20',
+        nbr_key: kAppt, nbr_tts: '9000'
     });
-    console.log('Appointment response status:', apptRes.statusCode);
-    console.log('Appointment response data:', apptRes.data);
+    check('[3] appointment popup accepted with a lead id',
+        apptRes.status === 200 && apptRes.json && apptRes.json.rettype === 'success' && /^NBR-\d{8}-\d{4}$/.test(apptRes.json.leadId),
+        JSON.stringify(apptRes.json));
 
-    // 4. Verify in Database
-    console.log('\n[4] Verifying leads in backend database...');
-    db.init(); // Reload from disk to get changes made by server process
-    const enquiries = db.getEnquiries();
-    const contactLead = enquiries.find(e => e.phone === testPhoneContact);
-    const callbackLead = enquiries.find(e => e.phone === testPhoneCallback);
-    
-    const appointments = db.getAppointments();
-    const apptLead = appointments.find(a => a.phone === testPhoneAppt);
+    // [4] Verify in PostgreSQL
+    console.log('\n[4] Verifying leads in PostgreSQL…');
+    const keys = [kContact, kCallback, kAppt];
+    const rows = (await db.query(
+        `SELECT idempotency_key, lead_id, lead_type, phone_e164 AS phone, department, preferred_doctor, appointment_date, status
+           FROM leads.leads WHERE idempotency_key = ANY($1)`, [keys])).rows;
+    const by = k => rows.find(r => r.idempotency_key === k);
 
-    console.log('Found Contact Lead:', contactLead ? `SUCCESS (ID: #${contactLead.id}, Dept: ${contactLead.department}, Source: ${contactLead.source})` : 'FAILED');
-    console.log('Found Callback Lead:', callbackLead ? `SUCCESS (ID: #${callbackLead.id}, Dept: ${callbackLead.department}, Source: ${callbackLead.source})` : 'FAILED');
-    console.log('Found Appointment Lead:', apptLead ? `SUCCESS (ID: #${apptLead.id}, Doctor: ${apptLead.doctor_name}, Status: ${apptLead.status})` : 'FAILED');
+    const c = by(kContact);
+    check('contact lead stored as enquiry, phone E.164, status New',
+        !!c && c.lead_type === 'enquiry' && c.phone === '+919876543210' && c.department === 'Gynaecology' && c.status === 'New',
+        JSON.stringify(c));
+    check('contact lead id matches the response',
+        !!c && contactRes.json && c.lead_id === contactRes.json.leadId, c && c.lead_id);
 
-    if (contactLead && callbackLead && apptLead) {
-        console.log('\n>>> ALL LEAD CAPTURE TESTS PASSED! LEADS ARE PROPERLY REFLECTED IN BACKEND DATABASE <<<');
+    const cb = by(kCallback);
+    check('callback lead stored as callback with its department',
+        !!cb && cb.lead_type === 'callback' && cb.phone === '+919830012345' && cb.department === 'Maternity & Obstetrics',
+        JSON.stringify(cb));
+
+    const a = by(kAppt);
+    const apptDate = a && a.appointment_date instanceof Date
+        ? `${a.appointment_date.getFullYear()}-${String(a.appointment_date.getMonth() + 1).padStart(2, '0')}-${String(a.appointment_date.getDate()).padStart(2, '0')}`
+        : a && String(a.appointment_date).slice(0, 10);
+    check('appointment lead stored with doctor and date',
+        !!a && a.lead_type === 'appointment' && a.preferred_doctor === 'Dr. Chandrani Pal' && apptDate === '2026-12-20',
+        JSON.stringify(a));
+
+    // [5] Delivery rows queued for every lead (sheet + email + crm); none dead.
+    // APPS_SCRIPT_URL may be unset in dev, so sheet/email are pending or failed — never lost, never dead.
+    const dRows = (await db.query(
+        `SELECT l.idempotency_key AS k, d.channel, d.status
+           FROM leads.lead_deliveries d JOIN leads.leads l ON l.id = d.lead_uuid
+          WHERE l.idempotency_key = ANY($1)`, [keys])).rows;
+    for (const k of keys) {
+        const mine = dRows.filter(r => r.k === k);
+        const channels = mine.map(r => r.channel).sort().join(',');
+        const crm = mine.find(r => r.channel === 'crm');
+        const crmOk = process.env.CRM_ENABLED === 'true' ? !!crm : (crm && crm.status === 'skipped');
+        check(`deliveries queued for ${k.replace(RUN + '-', '')} (sheet+email+crm, none dead)`,
+            channels === 'crm,email,sheet' && crmOk && mine.every(r => r.status !== 'dead'),
+            JSON.stringify(mine));
+    }
+
+    if (failures === 0) {
+        console.log('\n>>> ALL LEAD CAPTURE TESTS PASSED! LEADS ARE PROPERLY REFLECTED IN POSTGRESQL <<<');
     } else {
-        console.log('\n>>> SOME TESTS FAILED! Check above logs. <<<');
+        console.log(`\n>>> ${failures} TEST(S) FAILED! Check above logs. <<<`);
+        process.exitCode = 1;
     }
 }
 
-runTests().catch(console.error);
+main()
+    .catch(err => { console.error('Test run failed:', err); process.exitCode = 1; })
+    .finally(async () => {
+        // tidy up this run's synthetic leads (delivery rows cascade)
+        try { await db.query('DELETE FROM leads.leads WHERE idempotency_key LIKE $1', [RUN + '%']); } catch (e) { /* leave them */ }
+        await db.close();
+    });

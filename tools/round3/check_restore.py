@@ -1,7 +1,7 @@
 """Round 3 restore check (brief 2d): prove no original text is missing on the 7 restored speciality pages.
 
 python tools/round3/check_restore.py [base_url]   (server running; default http://localhost:3000)
-  -> docs/content-restore-check.md
+  -> reports/content-restore-check.md
 
 Original = every visible text segment of the pre-Round-2 view (tools/round3/content/<slug>.original.txt, written by
 extract_content.py from git HEAD with the round-1 wording). Each segment must appear in the rendered page text.
@@ -64,10 +64,10 @@ lines.append('copied from the Gastroenterology template ("Nutrition and Dietetic
 lines.append('("Neonatal Surgery", "Paediatric Urology", "Developmental Screening and Health Education", "Accident and Injury Prevention").')
 lines.append('They were never visible to visitors and are not restored. Visible leftovers were kept: the "We have dedicated clinic for" strips')
 lines.append('on Paediatrics and Diagnostics list gastroenterology clinics (IBD, coeliac disease, constipation, liver, intestinal failure);')
-lines.append('see docs/claims-to-review.md.')
+lines.append('see reports/claims-to-review.md.')
 lines.append('')
 lines.append('Result: %s' % ('no original text is missing on any of the 7 pages' if not total_missing else '%d segment(s) missing, listed above' % total_missing))
-with open(os.path.join(ROOT, 'docs', 'content-restore-check.md'), 'w', encoding='utf-8') as f:
+with open(os.path.join(ROOT, 'reports', 'content-restore-check.md'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(lines) + '\n')
 print('TOTAL MISSING:', total_missing)
 sys.exit(1 if total_missing else 0)

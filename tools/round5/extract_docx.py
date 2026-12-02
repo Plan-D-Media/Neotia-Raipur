@@ -5,7 +5,7 @@ Part 1 English / Part 2 Hindi) word for word into the speciality content model (
 
 Outputs
   tools/round5/content/<slug>.json   -> tools/round5/migrate.js
-  docs/tbc-register.md               every [TBC: ...] gap, page / section / English + Hindi (client checklist)
+  reports/tbc-register.md               every [TBC: ...] gap, page / section / English + Hindi (client checklist)
 
 Document structure (both parts): Heading 2 = page; bold lines "SEO title:", "Meta description:", "URL:"; Heading 3 in
 this order: Hero, Introduction, What we look after, <highlight>, <when to see>, FAQs, Our doctors, Book a consultation;
@@ -269,7 +269,7 @@ if __name__ == '__main__':
                 f['slug'] = slug
                 register.append(f)
 
-    # ---- docs/tbc-register.md ----
+    # ---- reports/tbc-register.md ----
     def section_label(where, rec):
         m = re.match(r'sections\[(\d+)\]', where)
         if m:
@@ -305,5 +305,5 @@ if __name__ == '__main__':
               '- Pin code of the address (Mandi Gate, Devendra Nagar, Raipur): not in the document.',
               '- "Our doctors": the document says "[Directory to be populated …]"; our doctor cards from the data render there until the Raipur roster arrives.',
               '- Scope: 10 December vs January (which services open when) is not stated on the pages; the dated items are the `[TBC: 24x7 …]` entries above.']
-    open(os.path.join(ROOT, 'docs', 'tbc-register.md'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
-    print('TBC entries:', n, '-> docs/tbc-register.md')
+    open(os.path.join(ROOT, 'reports', 'tbc-register.md'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    print('TBC entries:', n, '-> reports/tbc-register.md')

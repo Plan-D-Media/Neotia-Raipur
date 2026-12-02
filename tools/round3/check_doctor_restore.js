@@ -2,7 +2,7 @@
  * Round 3 (3d): prove the doctor page lost no text. Renders the pre-Round-2 template
  * (git HEAD:views/doctor-detail.ejs) with today's data and the current partials, takes every visible text segment
  * of its doctor content (banner, Doctor Overview sections, Quick Appointment, other specialists) and checks each one
- * is on the live page. Appends the result to docs/content-restore-check.md.
+ * is on the live page. Appends the result to reports/content-restore-check.md.
  *
  *   node tools/round3/check_doctor_restore.js [base_url]   (server running; default http://localhost:3000)
  *
@@ -17,7 +17,7 @@ const ejs = require('ejs');
 const ROOT = path.join(__dirname, '..', '..');
 const BASE = process.argv[2] || 'http://localhost:3000';
 const SLUGS = ['dr-bikramjit-das', 'dr-nitin-vyas', 'dr-chandrani-pal'];
-const db = require(path.join(ROOT, 'database'));
+const db = require(path.join(ROOT, 'backend', 'database'));
 
 const headView = execSync('git show HEAD:views/doctor-detail.ejs', { cwd: ROOT }).toString('utf8');
 
@@ -50,7 +50,7 @@ const ALLOWED = [/^opd consultation schedule/, /^opd type$/, /^days$/, /^timings
         const site = db.getSiteInfo();
         const locals = { doctor, relatedDoctors: related, siteInfo: site, contact: contactInfo(site), tel: n => String(n || '').replace(/[^0-9+]/g, ''), departments: db.getDepartments().filter(d => d.status !== 'draft'), doctors: db.getDoctors(), currentLang: 'en', supportedLangs: [], currentPath: '/doctor/' + slug, previewMode: false, siteUrl: '', recaptchaSiteKey: '', robots: '', origin: '', ld: o => JSON.stringify(o), webpFor: () => '' };
         let oldHtml;
-        try { oldHtml = ejs.render(headView, locals, { filename: path.join(ROOT, 'views', 'doctor-detail.ejs') }); }
+        try { oldHtml = ejs.render(headView, locals, { filename: path.join(ROOT, 'frontend', 'views', 'doctor-detail.ejs') }); }
         catch (e) { console.error('old template render failed', slug, e.message); process.exitCode = 1; continue; }
         const newHtml = await (await fetch(BASE + '/doctor/' + slug)).text();
         const newText = norm(newHtml.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' '));
@@ -68,7 +68,7 @@ const ALLOWED = [/^opd consultation schedule/, /^opd type$/, /^days$/, /^timings
         console.log(`${slug}: segments=${segs.length} allowed=${allowed.length} missing=${real.length}`);
     }
     lines.push(`Result: ${total ? total + ' doctor-page segment(s) missing' : 'no doctor-page text is missing on the three template pages'}`);
-    fs.appendFileSync(path.join(ROOT, 'docs', 'content-restore-check.md'), lines.join('\n') + '\n', 'utf8');
+    fs.appendFileSync(path.join(ROOT, 'reports', 'content-restore-check.md'), lines.join('\n') + '\n', 'utf8');
     console.log('TOTAL MISSING:', total);
     process.exitCode = total ? 1 : 0;
 })();
