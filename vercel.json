@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "frontend/views/**",
+          "crm/views/**",
+          "frontend/public/**",
+          "data/database.seed.json",
+          "data/search-synonyms.json",
+          "data/name-variants.json",
+          "data/seo-keywords.json",
+          "crm/config/**"
+        ],
+        "excludeFiles": [
+          ".env",
+          "data/database.json",
+          "logs/**"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "/server.js" }
+  ]
+}

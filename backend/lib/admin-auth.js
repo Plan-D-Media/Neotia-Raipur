@@ -7,9 +7,18 @@
  * - Roles: 'SuperAdmin' (everything) and 'Moderator' (view and update leads only).
  */
 const crypto = require('crypto');
-const argon2 = require('argon2');
 
-const ARGON2_OPTIONS = { type: argon2.argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1 };
+// argon2 is a native module (prebuilt binaries resolved by node-gyp-build at require
+// time). Load it lazily, on the first login attempt, so that a host where the binary
+// is missing or blocked (e.g. a serverless preview) serves every public page fine and
+// only admin login fails — loudly, in the log, not with a crashed process at boot.
+let _argon2 = null;
+function argon2() {
+    if (!_argon2) _argon2 = require('argon2');
+    return _argon2;
+}
+
+const ARGON2_OPTIONS = { memoryCost: 19456, timeCost: 2, parallelism: 1 }; // + type: argon2id at the call sites
 
 function legacyHash(password) {
     return crypto.createHash('sha256').update(password + (process.env.PASSWORD_SALT || '')).digest('hex');
@@ -24,11 +33,19 @@ async function authenticate(db, username, password) {
     const admin = (db.data.admins || []).find(a => a.username === username);
     if (!admin) {
         // burn comparable time so a missing user is indistinguishable from a wrong password
-        await argon2.verify(await argon2.hash('timing-equaliser', ARGON2_OPTIONS), String(password)).catch(() => {});
+        try {
+            const a = argon2();
+            await a.verify(await a.hash('timing-equaliser', { type: a.argon2id, ...ARGON2_OPTIONS }), String(password));
+        } catch (e) { /* argon2 unavailable: nothing to time-equalise against */ }
         return null;
     }
     if (admin.argon2Hash) {
-        const ok = await argon2.verify(admin.argon2Hash, String(password)).catch(() => false);
+        let ok = false;
+        try {
+            ok = await argon2().verify(admin.argon2Hash, String(password));
+        } catch (e) {
+            console.error('[AdminAuth] argon2 unavailable, login refused:', e.message);
+        }
         return ok ? admin : null;
     }
     // legacy path: SHA-256(password + PASSWORD_SALT)
@@ -38,7 +55,8 @@ async function authenticate(db, username, password) {
     if (!ok) return null;
     // migrate to argon2id now that the password is known to be right
     try {
-        admin.argon2Hash = await argon2.hash(String(password), ARGON2_OPTIONS);
+        const a = argon2();
+        admin.argon2Hash = await a.hash(String(password), { type: a.argon2id, ...ARGON2_OPTIONS });
         delete admin.passwordHash;
         db.save();
         console.log(`[AdminAuth] migrated "${admin.username}" to argon2id`);
