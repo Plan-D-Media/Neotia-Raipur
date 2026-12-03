@@ -22,11 +22,14 @@ const security = require('./lib/security');
 const adminAuth = require('./lib/admin-auth');
 const { istTimestamp } = require('../crm/channels/sheet');
 
-// Production must be configured explicitly; development falls back with a warning
+// Production must be configured explicitly; development falls back with a warning.
+// Vercel sets NODE_ENV=production on every deployment, including the read-only review
+// link, which by design runs without secrets — preview mode must never be blocked here.
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+const IS_PREVIEW_HOST = !!process.env.VERCEL || process.env.PREVIEW_MODE === 'true';
 const missingSettings = ['SESSION_SECRET', 'PASSWORD_SALT', 'ADMIN_PASSWORD'].filter(name => !process.env[name]);
 if (missingSettings.length) {
-    if (IS_PRODUCTION) {
+    if (IS_PRODUCTION && !IS_PREVIEW_HOST) {
         console.error(`Refusing to start: ${missingSettings.join(', ')} not set. Copy .env.example to .env and fill it in.`);
         process.exit(1);
     }
