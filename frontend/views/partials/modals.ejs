@@ -43,7 +43,8 @@
                 <label class="form-label font-weight-bold" style="color: var(--grey-800); font-weight: 400;">Doctor</label>
                 <select name="doctor_id" id="pop_doctor_select" class="form-select" style="border-radius: 8px; padding: 10px 14px;">
                   <option value="">Select Doctor (or Any Doctor)</option>
-                  <% doctors.forEach(doc => { %>
+                  <%# Round 7: the dropdown offers the speciality-page doctors (a doctor with no bookable speciality page is reached from their own profile) %>
+                  <% doctors.filter(d => Array.isArray(d.departments) && d.departments.length).forEach(doc => { %>
                     <option value="<%= doc.id %>##<%= doc.name %>"><%= doc.name %> (<%= doc.speciality %>)</option>
                   <% }); %>
                 </select>

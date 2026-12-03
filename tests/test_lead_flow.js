@@ -66,7 +66,7 @@ async function main() {
             mobile: '9831198765',
             email: 'gupta.parent@example.com',
             department: 'Paediatrics & Neonatology',
-            consultant: 'Dr. Chandrani Pal',
+            consultant: 'Dr. Veronica Yuel',
             preffered_date: '2026-12-20',
             nbr_key: kAppt, nbr_tts: '9000'
         });
@@ -99,7 +99,7 @@ async function main() {
             ? `${a.appointment_date.getFullYear()}-${String(a.appointment_date.getMonth() + 1).padStart(2, '0')}-${String(a.appointment_date.getDate()).padStart(2, '0')}`
             : a && String(a.appointment_date).slice(0, 10);
         check('appointment lead stored with doctor and date',
-            !!a && a.lead_type === 'appointment' && a.preferred_doctor === 'Dr. Chandrani Pal' && apptDate === '2026-12-20',
+            !!a && a.lead_type === 'appointment' && a.preferred_doctor === 'Dr. Veronica Yuel' && apptDate === '2026-12-20',
             JSON.stringify(a));
 
         // [5] Delivery rows queued for every lead (sheet + email + crm); none dead.

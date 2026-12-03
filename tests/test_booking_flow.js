@@ -45,7 +45,7 @@ async function main() {
         const step1 = await client.post('/form-sub/book_appointment_submit_step.php', {
             step: '1',
             department_id: '1##Gynaecology',
-            doctor_id: '2##Dr. Chandrani Pal',
+            doctor_id: '1##Dr. Veronica Yuel',
             appointment_date: '2026-12-22',
             appointment_time: 'Morning (9:00 AM - 1:00 PM)'
         });
@@ -66,7 +66,7 @@ async function main() {
         const stepLead = await leadByKey(kStep);
         check('two-step lead stored with the step-1 department, doctor and time',
             !!stepLead && stepLead.lead_type === 'appointment' && stepLead.department === 'Gynaecology' &&
-            stepLead.preferred_doctor === 'Dr. Chandrani Pal' && stepLead.appointment_time === 'Morning (9:00 AM - 1:00 PM)' &&
+            stepLead.preferred_doctor === 'Dr. Veronica Yuel' && stepLead.appointment_time === 'Morning (9:00 AM - 1:00 PM)' &&
             stepLead.phone === '+919876543210',
             JSON.stringify(stepLead));
 
@@ -77,7 +77,7 @@ async function main() {
             phone: '9876501234',
             email: 'priya.verma@example.com',
             department_id: '3##Paediatrics & Neonatology',
-            doctor_id: '4##Dr. Bikramjit Das',
+            doctor_id: '5##Dr. Anuj Gautam',
             appointment_date: '2026-12-23',
             appointment_time: 'Evening (5:00 PM - 8:00 PM)',
             query: 'Vaccination schedule',
@@ -90,7 +90,7 @@ async function main() {
         const singleLead = await leadByKey(kSingle);
         check('single-step lead stored as appointment',
             !!singleLead && singleLead.lead_type === 'appointment' && singleLead.department === 'Paediatrics & Neonatology' &&
-            singleLead.preferred_doctor === 'Dr. Bikramjit Das',
+            singleLead.preferred_doctor === 'Dr. Anuj Gautam',
             JSON.stringify(singleLead));
 
         // ---------- 3. no-JS fallback: direct POST /book-an-appointment ----------

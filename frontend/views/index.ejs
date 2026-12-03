@@ -169,7 +169,8 @@
             <a href="/find-a-doctor" class="sp-link">View all doctors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
         <div class="dc-carousel owl-carousel" data-doctor-carousel aria-roledescription="carousel" aria-label="Our doctors">
-            <% doctors.slice(0, 16).forEach(doc => { %><%- include('partials/doctor-card', { doc }) %><% }); %>
+            <%# Round 7: the homepage shows the speciality-page doctors; one without a speciality page (Radiology) is on Find a Doctor only %>
+            <% doctors.filter(d => Array.isArray(d.departments) && d.departments.length).slice(0, 16).forEach(doc => { %><%- include('partials/doctor-card', { doc }) %><% }); %>
         </div>
     </div>
 </section>

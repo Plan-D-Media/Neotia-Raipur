@@ -15,7 +15,8 @@
   const experience = (doctor.experience || '').trim();
   const showDesignation = designation && designation.toLowerCase() !== experience.toLowerCase();
   const regNo = (doctor.regNo || '').trim();
-  const showAwards = profile.awards.length || previewMode;
+  // Round 7: sections the client's content doesn't cover are hidden entirely (no placeholder text)
+  const showAwards = profile.awards.length > 0;
   const sectionIcons = { timeline: 'fa-regular fa-calendar', chips: 'fa-solid fa-stethoscope', list: 'fa-solid fa-award', prose: 'fa-regular fa-user' };
 %>
 <%- include('partials/header', { title: seoTitle, description: seoDesc, bodyClass: 'doctor-page' }) %>
@@ -39,27 +40,29 @@
             <div class="dr-hero__photo-wrap">
                 <div class="dr-frame">
                     <span class="dr-frame__plus" aria-hidden="true"><%- include('partials/plus-mnemonic') %></span>
-                    <img class="dr-hero__photo" src="<%= photo %>" alt="<%= doctor.name %>" width="360" height="270" fetchpriority="high" decoding="async" onerror="this.src='/img/about-img.png'">
+                    <img class="dr-hero__photo" src="<%= photo %>" alt="<%= [doctor.name, designation, 'Neotia Bhagirathi Raipur'].filter(Boolean).join(', ') %>" width="360" height="270" fetchpriority="high" decoding="async" onerror="this.src='/img/doctor-placeholder.svg'">
                 </div>
             </div>
             <div class="dr-hero__info">
-                <h1 class="dr-hero__name"><%= doctor.name %></h1>
+                <h1 class="dr-hero__name notranslate" translate="no"><%= doctor.name %></h1>
                 <p class="dr-hero__spec"><%= doctor.speciality %></p>
                 <div class="gapline" aria-hidden="true"></div>
                 <% if (showDesignation) { %><p class="dr-hero__designation"><%= designation %></p><% } %>
-                <p class="dr-hero__qual"><%= doctor.qualifications || 'Consultant Specialist' %></p>
+                <p class="dr-hero__qual notranslate" translate="no"><%= doctor.qualifications || 'Consultant Specialist' %></p>
 
+                <%# Round 7: a doctor on more than one speciality page links to each of them from the one Speciality tile %>
+                <% const deptLinks = (doctor.departments || []).map(s => departments.find(d => d.slug === s)).filter(Boolean); %>
                 <% const tiles = [
                     experience ? { label: 'Experience', value: experience, icon: 'fa-regular fa-clock' } : null,
-                    regNo ? { label: 'Registration', value: regNo, icon: 'fa-regular fa-id-card' } : null,
-                    { label: 'Speciality', value: department ? department.name : doctor.speciality, icon: 'fa-solid fa-stethoscope', href: department ? '/' + department.slug : '' },
+                    regNo ? { label: 'Registration', value: regNo, icon: 'fa-regular fa-id-card', notranslate: true } : null,
+                    { label: 'Speciality', value: department ? department.name : doctor.speciality, icon: 'fa-solid fa-stethoscope', href: department ? '/' + department.slug : '', links: deptLinks.length > 1 ? deptLinks.map(d => ({ name: d.name, href: '/' + d.slug })) : null },
                     profile.languages ? { label: 'Languages', value: profile.languages, icon: 'fa-solid fa-language' } : null
                 ].filter(Boolean); %>
                 <ul class="dr-tiles" role="list">
                     <% tiles.forEach(t => { %>
                     <li class="dr-tile">
                         <p class="dr-tile__label"><i class="<%= t.icon %>" aria-hidden="true"></i> <%= t.label %></p>
-                        <p class="dr-tile__value"><% if (t.href) { %><a href="<%= t.href %>"><%= t.value %></a><% } else { %><%= t.value %><% } %></p>
+                        <p class="dr-tile__value<%= t.notranslate ? ' notranslate' : '' %>"<%- t.notranslate ? ' translate="no"' : '' %>><% if (t.links) { %><% t.links.forEach((l, i) => { %><%= i ? ' · ' : '' %><a href="<%= l.href %>"><%= l.name %></a><% }); %><% } else if (t.href) { %><a href="<%= t.href %>"><%= t.value %></a><% } else { %><%- tbc(t.value) %><% } %></p>
                     </li>
                     <% }); %>
                 </ul>
@@ -71,7 +74,8 @@
                         <thead><tr><th scope="col">Days</th><th scope="col">Timings</th><th scope="col">OPD type</th><th scope="col"><span class="visually-hidden">Book</span></th></tr></thead>
                         <tbody>
                             <% opdRows.forEach(r => { %>
-                            <tr><td><%= r.days %></td><td><%= r.time %></td><td><%= r.type %></td><td><a href="#book_sectio" class="btn btn-brand-primary btn-sm" data-booking-link aria-label="Book an appointment with <%= doctor.name %><%= r.days ? ', ' + r.days : '' %>">Book</a></td></tr>
+                            <%# days still to be confirmed render as the existing "To be confirmed" chip (lib/tbc.js) %>
+                            <tr><td><%- tbc(r.days) %></td><td><%= r.time %></td><td><%= r.type %></td><td><a href="#book_sectio" class="btn btn-brand-primary btn-sm" data-booking-link aria-label="Book an appointment with <%= doctor.name %><% const daysLabel = r.days.replace(/\[TBC[^\]]*\]/g, '').trim(); %><%= daysLabel ? ', ' + daysLabel : '' %>">Book</a></td></tr>
                             <% }); %>
                         </tbody>
                     </table>
@@ -83,8 +87,10 @@
                 <h2 class="dr-quick__heading">Quick Appointment</h2>
                 <p class="dr-quick__text">Book your consultation with <%= doctor.name %> online<%= contact.opd ? ' or call our OPD desk directly' : '' %>.</p>
                 <div class="sp-hero__card dr-quick">
-                    <% if (contact.opd) { %>
-                    <p class="dr-quick__opd"><small>OPD Direct Line</small><a href="tel:<%= tel(contact.opd) %>"><i class="fas fa-phone-alt me-1" aria-hidden="true"></i> <%= contact.opd %></a></p>
+                    <%# Round 7: the client's "Call 0771 6515000" CTA — the OPD line falls back to the hospital number %>
+                    <% const callNumber = contact.opd || contact.appointmentDisplay || ''; const callTel = contact.opd || contact.appointment || ''; %>
+                    <% if (callNumber) { %>
+                    <p class="dr-quick__opd"><small>Call</small><a href="tel:<%= tel(callTel) %>"><i class="fas fa-phone-alt me-1" aria-hidden="true"></i> <%= callNumber %></a></p>
                     <% } %>
                     <%- include('partials/booking-form', { formVariant: 'card', formHlink: '/doctor/' + doctor.slug, showEmail: false, formHeading: '' }) %>
                 </div>
@@ -161,7 +167,7 @@
     <div class="cta-band__device" aria-hidden="true"><%- include('partials/plus-mnemonic') %></div>
     <div class="container cta-band__inner">
         <div><h2 class="cta-band__title" id="ctaTitle">Ready to book?</h2><p class="cta-band__text">Choose a date online, or ask us to call you back.</p></div>
-        <div class="cta-band__actions"><a href="#book_sectio" class="btn btn-brand-primary" data-booking-link>Book An Appointment</a><button type="button" class="btn btn-brand-secondary" data-callback-trigger>Request a Callback</button></div>
+        <div class="cta-band__actions"><a href="#book_sectio" class="btn btn-brand-primary" data-booking-link><span>Book with&nbsp;</span><span class="notranslate" translate="no"><%= doctor.name %></span></a><button type="button" class="btn btn-brand-secondary" data-callback-trigger>Request a Callback</button></div>
     </div>
 </section>
 </main>
@@ -171,8 +177,9 @@
     '@type': 'Physician',
     name: doctor.name,
     url: (typeof origin !== 'undefined' ? origin : '') + '/doctor/' + doctor.slug,
-    image: (typeof origin !== 'undefined' ? origin : '') + img,
-    medicalSpecialty: department ? department.name : doctor.speciality,
+    // Round 7: confirmed facts only — the shared placeholder avatar is not the doctor's photo, so no image then
+    ...(img && img !== '/img/doctor-placeholder.svg' ? { image: (typeof origin !== 'undefined' ? origin : '') + img } : {}),
+    medicalSpecialty: doctor.speciality || (department ? department.name : ''),
     description: (profile.aboutText || (doctor.name + ', ' + doctor.speciality)).slice(0, 300),
     worksFor: { '@type': 'MedicalOrganization', name: siteInfo.hospitalName, url: (typeof origin !== 'undefined' ? origin : '') + '/' }
 }) %></script>

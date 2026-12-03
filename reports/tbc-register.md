@@ -28,6 +28,27 @@ Every `[TBC: …]` in brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx, ke
 | 22 | /ivf-and-reproductive-medicine | Our doctors | [Directory: Name · Qualification · Specialty · Registration No. · OPD days] · ART Clinic Registration No.: [TBC] | [डायरेक्टरी: नाम · योग्यता · विशेषज्ञता · रजिस्ट्रेशन नंबर · OPD दिन] · ART क्लिनिक रजिस्ट्रेशन नं.: [TBC] |
 | 23 | /ivf-and-reproductive-medicine | Our doctors | ART Clinic Registration No.: [TBC] | ART क्लिनिक रजिस्ट्रेशन नं.: [TBC] |
 
+## Doctors (Round 7 roster, Attachments_sent_by_client/Raipur_Doctor_Pages_Content.html)
+
+The client's doctor form responses leave three kinds of gap. They render as "To be confirmed" chips on the doctor
+pages and cards, start-up warns, and `npm run test:tbc` fails in production until each is confirmed. None of them
+appears in a meta title, meta description or JSON-LD.
+
+| # | Doctor | Field | Gap |
+|---|---|---|---|
+| D1 | Dr. Veronica Yuel | OPD days | `[TBC: OPD days to confirm]` (timing 10 AM to 5 PM is confirmed) |
+| D2 | Dr. Ritu S Haripriya | OPD days | `[TBC: OPD days to confirm]` (timing 10 AM to 6 PM is confirmed) |
+| D3 | Dr. Ritu S Haripriya | Registration No. | `MP [TBC: registration number to confirm]` |
+| D4 | Dr. Geeta Agrawal | OPD days | `[TBC: OPD days to confirm]` (timing 10 AM to 5 PM is confirmed) |
+| D5 | Dr. Aanchal Agrawal | OPD days | `[TBC: OPD days to confirm]` (timing 10 AM to 5 PM is confirmed) |
+| D6 | Dr. Anuj Gautam | OPD days | `[TBC: OPD days to confirm]` (timing 4 PM to 6 PM is confirmed) |
+| D7 | Dr. Nikita Agarwal | OPD days | `[TBC: OPD days to confirm]` (timing 10 AM to 6 PM is confirmed) |
+| D8 | Dr. Nikita Agarwal | Experience | `6 years [TBC: the form also says 10 years; to confirm]` |
+| D9 | Dr. Parul Koumarya | OPD days | `[TBC: OPD days to confirm]` (timing 10 AM to 6 PM is confirmed) |
+
+Also outstanding for the doctor pages, not shown as chips: all 7 photos (a shared neutral placeholder renders until
+each photo arrives — Dr. Ritu S Haripriya's photo was "received (link in form)" but the file has not reached us).
+
 ## Other gaps from the document
 
 - Emergency number: `[TBC: emergency number]` on the Paediatrics and Maternity pages; the emergency pills stay hidden and 0771 6515000 is never labelled "Emergency".

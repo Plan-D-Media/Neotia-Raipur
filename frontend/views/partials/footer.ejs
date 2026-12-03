@@ -36,7 +36,7 @@
                 <div class="col-lg-2 col-md-6 mb-4">
                     <h2 class="footer-title">Doctors</h2>
                     <ul class="list-unstyled">
-                        <% doctors.slice(0, 15).forEach(doc => { %>
+                        <% doctors.filter(doc => Array.isArray(doc.departments) && doc.departments.length).slice(0, 15).forEach(doc => { %>
                             <li><a href="/doctor/<%= doc.slug %>"><%= doc.name %></a></li>
                         <% }); %>
                     </ul>

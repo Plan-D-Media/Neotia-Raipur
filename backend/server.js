@@ -244,11 +244,21 @@ const RENAMED_SPECIALITIES = {
 const tbcLib = require('./lib/tbc');
 function warnAboutTbc() {
     if (PREVIEW_MODE) return;
-    const gaps = tbcLib.findTbc(db.getDepartments());
+    const gaps = tbcLib.findTbc(db.getDepartments(), db.getDoctors());
     if (gaps.length) {
-        console.warn(`[Content] ${gaps.length} "[TBC]" gap(s) remain in published speciality pages (see reports/tbc-register.md). Production must not go live until the client confirms them. First: ${gaps[0].where} ${gaps[0].tbc}`);
+        console.warn(`[Content] ${gaps.length} "[TBC]" gap(s) remain in published speciality / doctor pages (see reports/tbc-register.md). Production must not go live until the client confirms them. First: ${gaps[0].where} ${gaps[0].tbc}`);
     }
 }
+
+// Round 7: the pre-Raipur roster (72 Guwahati-era doctors) was moved to data/doctors-archive.json.
+// Every old /doctor/<slug> URL 301s straight to /find-a-doctor — one hop, no chains.
+let ARCHIVED_DOCTOR_SLUGS = new Set();
+try {
+    ARCHIVED_DOCTOR_SLUGS = new Set(
+        JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'doctors-archive.json'), 'utf8'))
+            .map(d => d.slug).filter(Boolean)
+    );
+} catch (e) { /* no archive file: nothing to redirect */ }
 
 // Contact details from siteInfo, blanks removed. Every phone, email, WhatsApp and social element
 // renders only when its value is set, so nothing shows until the Raipur values are entered in /admin/settings.
@@ -514,6 +524,18 @@ app.get('/', (req, res) => {
     });
 });
 
+// Round 7: the "Popular Specialties" filter tags — only specialities that list at least one doctor,
+// plus Radiology (a filter without a speciality page) while a radiology doctor is published.
+function doctorFilters() {
+    const filters = visibleDepartments()
+        .filter(d => matchedDoctors(d.name).length)
+        .map(d => ({ slug: d.slug, name: d.name }));
+    if (db.getDoctors().some(d => /radiolog/i.test(d.speciality || '') && !(Array.isArray(d.departments) && d.departments.length))) {
+        filters.push({ slug: 'radiology', name: 'Radiology' });
+    }
+    return filters;
+}
+
 // 2. Find a Doctor
 app.all('/find-a-doctor', (req, res) => {
     const search = req.query.search || req.body?.search || req.body?.search_keyword || req.query.search_keyword || '';
@@ -523,6 +545,7 @@ app.all('/find-a-doctor', (req, res) => {
     res.render('find-a-doctor', {
         doctors,
         departments,
+        doctorFilters: doctorFilters(),
         query: { search, speciality, search_keyword: search, ...req.query, ...req.body }
     });
 });
@@ -544,6 +567,7 @@ app.get('/find-a-doctor/:deptSlug', (req, res) => {
     res.render('find-a-doctor', {
         doctors,
         departments,
+        doctorFilters: doctorFilters(),
         query: { speciality: dept ? dept.name : req.params.deptSlug }
     });
 });
@@ -551,6 +575,8 @@ app.get('/find-a-doctor/:deptSlug', (req, res) => {
 // 2c. Doctor Appointment Popup
 app.get('/book-an-appointment-popup/:slug', (req, res) => {
     const doctor = db.getDoctorBySlug(req.params.slug);
+    // Round 7: an archived doctor's popup goes where their profile goes
+    if (!doctor && ARCHIVED_DOCTOR_SLUGS.has(req.params.slug)) return res.redirect(301, '/find-a-doctor');
     const departments = visibleDepartments();
     res.render('partials/appointment-popup', {
         doctor: doctor || { name: req.params.slug.replace(/-/g, ' '), speciality: 'General' },
@@ -561,6 +587,10 @@ app.get('/book-an-appointment-popup/:slug', (req, res) => {
 // 3. Individual Doctor Page
 app.get('/doctor/:slug', (req, res) => {
     const doctor = db.getDoctorBySlug(req.params.slug);
+    // Round 7: old roster profile URLs 301 straight to Find a Doctor (no chains)
+    if (!doctor && ARCHIVED_DOCTOR_SLUGS.has(req.params.slug)) {
+        return res.redirect(301, '/find-a-doctor');
+    }
     if (!doctor || doctor.status === 'draft') {
         return res.status(404).render('404');
     }
@@ -736,7 +766,8 @@ app.post('/form-sub/get_doctors.php', upload.none(), (req, res) => {
         return res.send(options);
     }
 
-    const doctors = deptName ? db.getDoctors({ speciality: deptName }) : db.getDoctors();
+    // Round 7: the generic list offers the speciality-page doctors only (a doctor without a speciality page books from their own profile)
+    const doctors = deptName ? db.getDoctors({ speciality: deptName }) : db.getDoctors().filter(d => Array.isArray(d.departments) && d.departments.length);
     let options = `<option value="">Doctor</option>`;
     doctors.forEach(doc => {
         options += `<option value='${doc.id}##${doc.name}'>${doc.name}</option>`;
