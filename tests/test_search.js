@@ -36,13 +36,12 @@ check('"aubstetrics": Maternity and Obstetrics first (typed query already strong
 check('"gaynekoloji": Gynaecology first, with the gynaecolog… reading applied or offered', firstSpec('gaynekoloji') === 'gynaecology' && ((top('gaynekoloji').corrected && /gynaecolog/.test(top('gaynekoloji').corrected.to)) || top('gaynekoloji').spellings.some(s => /gynaecolog/.test(s.text)) || top('gaynekoloji').mode === 'results'), JSON.stringify([top('gaynekoloji').corrected, top('gaynekoloji').spellings]));
 check('"gayneko" (ambiguous): not replaced, "gynaecology" offered as a reading', !top('gayneko').corrected && top('gayneko').spellings.some(s => /gynaecolog/.test(s.text)), JSON.stringify(top('gayneko').spellings));
 const gk = search('gayneko', { departments, doctors, campaigns: [], doctorDepartments: dd, version: 'ts' }, { recall: true, expand: true });
-check('"gayneko" (recall): Gynaecology and Dr. Bimla Goenka listed', gk.specialities.some(s => s.slug === 'gynaecology') && gk.doctors.some(d => d.slug === 'dr-bimla-goenka'), JSON.stringify(gk.specialities.map(s => s.slug)));
-check('"gayneko" (recall): O&G doctors listed under the speciality', gk.doctors.filter(d => (d.via === 'department' || d.via === 'speciality') && d.viaTitle === 'Gynaecology').length >= 10, gk.doctors.filter(d => d.via !== 'name' && d.via !== 'alias').length);
-check('"gayneko": name match ranks above department doctors', gk.doctors[0].slug === 'dr-bimla-goenka', gk.doctors[0] && gk.doctors[0].slug);
-check('"vimla goenka" finds Dr. Bimla Goenka (b/v variant)', firstDoctor('vimla goenka') === 'dr-bimla-goenka', firstDoctor('vimla goenka'));
-check('"mukhopadhyay" finds every Mukherjee', ['dr-aritra-mukherji', 'dr-suchandra-mukhopadhyay'].every(s => top('mukhopadhyay').doctors.some(d => d.slug === s)), JSON.stringify(top('mukhopadhyay').doctors.map(d => d.slug)));
-check('middle name "sohail" finds Dr. Ryan Sohail Kaiser', firstDoctor('sohail') === 'dr-ryan-sohail-kaiser', firstDoctor('sohail'));
-check('"das bikramjit" finds Dr. Bikramjit Das', firstDoctor('das bikramjit') === 'dr-bikramjit-das', firstDoctor('das bikramjit'));
+check('"gayneko" (recall): Gynaecology listed', gk.specialities.some(s => s.slug === 'gynaecology'), JSON.stringify(gk.specialities.map(s => s.slug)));
+check('"gayneko" (recall): the O&G doctors listed under the speciality', gk.doctors.filter(d => (d.via === 'department' || d.via === 'speciality') && d.viaTitle === 'Gynaecology').length >= 4, gk.doctors.filter(d => d.via !== 'name' && d.via !== 'alias').length);
+check('"veronika" finds Dr. Veronica Yuel (spelling variant)', firstDoctor('veronika') === 'dr-veronica-yuel', firstDoctor('veronika'));
+check('"agarwal" finds the Agrawal and Agarwal doctors (variant group)', ['dr-geeta-agrawal', 'dr-aanchal-agrawal', 'dr-nikita-agarwal'].every(s => top('agarwal').doctors.some(d => d.slug === s)), JSON.stringify(top('agarwal').doctors.map(d => d.slug)));
+check('surname "haripriya" finds Dr. Ritu S Haripriya', firstDoctor('haripriya') === 'dr-ritu-s-haripriya', firstDoctor('haripriya'));
+check('"gautam anuj" finds Dr. Anuj Gautam', firstDoctor('gautam anuj') === 'dr-anuj-gautam', firstDoctor('gautam anuj'));
 check('"lactashun" reaches Lactation Support', reach('lactashun', 'maternity-and-obstetrics'), JSON.stringify(top('lactashun').corrected));
 check('nonsense "pizza" returns nothing', top('pizza').mode === 'none' && !top('pizza').all.length, JSON.stringify(top('pizza').all.slice(0, 2)));
 check('main page "contact" is found', (top('contact').pages[0] || {}).url === '/contact', JSON.stringify(top('contact').pages[0]));
@@ -70,16 +69,25 @@ hindi.forEach(([q, slug]) => check(`hindi "${q}" -> ${slug}`, hasSpec(q, slug), 
 
 // 5. Word order and case / accents
 check('word order "gynaecology obstetrics"', ['gynaecology', 'maternity-and-obstetrics'].includes(firstSpec('gynaecology obstetrics')), firstSpec('gynaecology obstetrics'));
-check('word order "pal chandrani" -> doctor', firstDoctor('pal chandrani') === 'dr-chandrani-pal', firstDoctor('pal chandrani'));
+check('word order "koumarya parul" -> doctor', firstDoctor('koumarya parul') === 'dr-parul-koumarya', firstDoctor('koumarya parul'));
 check('case "NEONATAL intensive CARE"', firstSpec('NEONATAL intensive CARE') === 'paediatrics-and-neonatology', firstSpec('NEONATAL intensive CARE'));
 check('diagnostics / emergency terms lead to the Contact page', (top('blood test').pages[0] || {}).url === '/contact' && (top('ambulance').pages[0] || {}).url === '/contact', JSON.stringify([top('blood test').pages[0], top('ambulance').pages[0]]));
 check('accents "Gynäcology"', firstSpec('Gynäcology') === 'gynaecology', firstSpec('Gynäcology'));
 
 // 6. Doctors: name, partial name, speciality words
-check('doctor by surname "Chandrani"', firstDoctor('Chandrani') === 'dr-chandrani-pal', firstDoctor('Chandrani'));
-check('doctor by first name "nitin"', firstDoctor('nitin') === 'dr-nitin-vyas', firstDoctor('nitin'));
-check('doctor by typo "chandrni"', firstDoctor('chandrni') === 'dr-chandrani-pal', firstDoctor('chandrni'));
-check('doctor by speciality "neonatologist"', top('neonatologist').doctors.length > 0, '0 doctors');
+check('doctor by surname "Koumarya"', firstDoctor('Koumarya') === 'dr-parul-koumarya', firstDoctor('Koumarya'));
+check('doctor by first name "veronica"', firstDoctor('veronica') === 'dr-veronica-yuel', firstDoctor('veronica'));
+check('doctor by first name "geeta"', firstDoctor('geeta') === 'dr-geeta-agrawal', firstDoctor('geeta'));
+check('doctor by first name "anuj"', firstDoctor('anuj') === 'dr-anuj-gautam', firstDoctor('anuj'));
+check('doctor by first name "nikita"', firstDoctor('nikita') === 'dr-nikita-agarwal', firstDoctor('nikita'));
+check('doctor by first name "parul"', firstDoctor('parul') === 'dr-parul-koumarya', firstDoctor('parul'));
+check('doctor by typo "veroncia"', firstDoctor('veroncia') === 'dr-veronica-yuel', firstDoctor('veroncia'));
+check('doctor by designation "radiologist"', firstDoctor('radiologist') === 'dr-parul-koumarya', firstDoctor('radiologist'));
+check('doctor by speciality "neonatology"', top('neonatology').doctors.length > 0, '0 doctors');
+check('"neonatologist" reaches the Paediatrics page', firstSpec('neonatologist') === 'paediatrics-and-neonatology', firstSpec('neonatologist'));
+// Round 7: the archived roster is gone from search
+check('archived doctor "chandrani" finds no doctor', top('chandrani').doctors.length === 0, JSON.stringify(top('chandrani').doctors.map(d => d.slug)));
+check('archived doctor "bikramjit das" finds no doctor', top('bikramjit das').doctors.length === 0, JSON.stringify(top('bikramjit das').doctors.map(d => d.slug)));
 
 // 7. Child-related fallback and ranking rules
 check('"kids heart" falls back to Paediatrics', top('kids heart').fallback && top('kids heart').fallback.slug === 'paediatrics-and-neonatology', JSON.stringify(top('kids heart').fallback));
@@ -107,7 +115,7 @@ check('hidden specialities never appear', !allHits.some(s => hiddenSlugs.include
         const corr = await (await fetch(BASE + '/search?q=aubstetrics')).text();
         check('/search?q=aubstetrics lists Maternity and Obstetrics', corr.includes('/maternity-and-obstetrics') && corr.includes('“aubstetrics”'), 'missing');
         const gkPage = await (await fetch(BASE + '/search?q=gayneko')).text();
-        check('/search?q=gayneko: heading with the typed query, Gynaecology, Goenka, "Doctors in"', gkPage.includes('“gayneko”') && gkPage.includes('/gynaecology') && gkPage.includes('dr-bimla-goenka') && gkPage.includes('Doctors in'), 'missing parts');
+        check('/search?q=gayneko: heading with the typed query, Gynaecology, its doctors, "Doctors in"', gkPage.includes('“gayneko”') && gkPage.includes('/gynaecology') && gkPage.includes('dr-veronica-yuel') && gkPage.includes('Doctors in'), 'missing parts');
         const none = await fetch(BASE + '/search?q=xqzvtrp');
         const noneHtml = await none.text();
         check('/search no-results help', none.status === 200 && noneHtml.includes('No results found'), 'status ' + none.status);

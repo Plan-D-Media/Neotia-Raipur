@@ -2,1282 +2,187 @@
   "doctors": [
     {
       "id": 1,
-      "slug": "dr-nitin-vyas",
-      "name": "Dr. Nitin Vyas",
-      "speciality": "Paediatric & Neonatal Surgery",
-      "experience": "8+ years experience",
-      "designation": "8+ years experience",
-      "qualifications": "DrNB (Paediatric Surgery), MBBS",
-      "regNo": "Reg. No. WBMC 98875",
-      "image": "/upload/fileManager/doctor/DrNitinVyas-list.png",
+      "slug": "dr-veronica-yuel",
+      "name": "Dr. Veronica Yuel",
+      "speciality": "Obstetrics & Gynaecology",
+      "designation": "Clinical Head",
+      "experience": "25 years",
+      "qualifications": "MBBS, MD, DNB",
+      "regNo": "344/2011",
+      "image": "/img/doctor-placeholder.svg",
       "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Dr. Nitin Vyas is an experienced Paediatric and Neonatal Surgeon with strong expertise in managing a wide range of surgical conditions spanning newborns to adolescents. Skilled in both open and advanced laparoscopic (Level II) procedures, he provides comprehensive surgical care supported by excellent clinical judgement, counselling skills, and a patient-centred approach.</p>\n<p class=\"fadeInUp mb-2 animated\">He has extensive experience in performing complex neonatal surgeries, paediatric GI procedures, urological repairs, thoracic interventions, trauma management, and multidisciplinary care. Dr. Vyas is also actively involved in teaching and academic training for postgraduate students.</p>\n<div class=\"mt-5 mb-4 fadeInUp animated\">\n<h4>Experience</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\"><strong>Consultant Paediatric and Neonatal Surgeon, 2023</strong><br>J.K. Super-speciality Hospital &amp; LN Medical College, Bhopal, India<br>Worked as consultant paediatric and neonatal surgeon, successfully running OPD for paediatric surgery. Performed necessary investigations with interpretation of reports, counselled and convinced parents, and performed a variety of major and minor paediatric as well as neonatal open and laparoscopic surgeries, delivering excellent results.<br>Took lectures of paediatric surgery for postgraduate general surgery and MBBS students.<br>Surgeries performed include but are not limited to esophageal atresia with tracheo-esophageal fistula, neonatal intestinal atresias, meningocele, meningomyelocele, hypospadias, choledochal cyst, anorectal malformations, necrotizing enterocolitis, empyema chest, cleft lip, cleft palate, inguinal hernia, hydrocele, umbilical hernia, hemangioma, and syndactyly.</p>\n<p class=\"fadeInUp mb-2 animated\"><strong>Senior Resident, 06/2022 - 06/2023</strong><br>Paediatric Surgery Centre And P.G. Institute, Sangli<br>Performed various neonatal and paediatric surgeries under guidance of senior consultants.<br>Managed NICU and PICU for pre-operative and post-operative care.<br>Managed various emergency cases with excellent care.</p>\n<p class=\"fadeInUp mb-2 animated\"><strong>P.G. Resident, 06/2017 - 06/2022</strong><br>Paediatric Surgery Centre And P.G. Institute, Sangli, Maharashtra<br>Worked as a resident in a dedicated 100-bedded paediatric surgery department for 6 years. Efficiently managed patients in surgical NICU and PICU, performed regular as well as emergency duties and night calls as per curriculum guidelines.<br>Observed and assisted various surgeries throughout the tenure.<br>Performed numerous major and minor surgeries with excellent outcomes.</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">DrNB (Paediatric Surgery) – Paediatric Surgery Centre &amp; PG Institute, Sangli</p>\n<p class=\"fadeInUp mb-2 animated\">MBBS – Sri Aurobindo Institute of Medical Sciences, Indore</p>",
-      "opdSchedule": "",
-      "awards": [],
       "departments": [
-        "paediatrics-and-neonatology"
-      ]
+        "maternity-and-obstetrics",
+        "gynaecology"
+      ],
+      "opdSchedule": [
+        {
+          "days": "[TBC: OPD days to confirm]",
+          "time": "10 AM to 5 PM",
+          "type": ""
+        }
+      ],
+      "overview": "<p>Dr. Veronica Yuel is Clinical Head of Obstetrics &amp; Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. She has 25 years of experience in obstetrics and gynaecology, with a focus on gynaecology. She holds MBBS, MD and DNB degrees and leads the centre's women's health team.</p>\n<h4>Area of expertise</h4>\n<p>Gynaecology</p>",
+      "seoTitle": "Dr. Veronica Yuel | Clinical Head, Obstetrics & Gynaecology | Neotia Bhagirathi Raipur",
+      "seoDescription": "Dr. Veronica Yuel, Clinical Head in Obstetrics & Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, MD, DNB. Book a consultation.",
+      "awards": []
     },
     {
       "id": 2,
-      "slug": "dr-bikramjit-das",
-      "name": "Dr. Bikramjit Das",
-      "speciality": "Neonatal Intensivist & Paediatrician",
-      "experience": "15+ years experience",
-      "designation": "15+ years experience",
-      "qualifications": "DM (Neonatology), MD (Paediatrics), MBBS",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/DrBikramjit-list.png",
+      "slug": "dr-ritu-s-haripriya",
+      "name": "Dr. Ritu S Haripriya",
+      "speciality": "Obstetrics & Gynaecology",
+      "designation": "Senior Consultant",
+      "experience": "20 years",
+      "qualifications": "MBBS, DNB",
+      "regNo": "MP [TBC: registration number to confirm]",
+      "image": "/img/doctor-placeholder.svg",
       "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Dr. Bikramjit Das is a highly skilled Neonatologist with advanced training from PGIMER, Chandigarh—one of India’s leading centres for neonatal care. With over a decade of post-MD experience, he specialises in managing Level 3 NICUs, high-risk preterm newborns, neonatal ventilation, and long-term neurodevelopmental follow-up. Known for his dedication, precision, and ethical clinical practice, he leads neonatal units with excellence and teamwork.</p>\n<div class=\"mt-5 mb-4 fadeInUp animated\">\n<h4>Experience</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">MD 2009-2011</p>\n<p class=\"fadeInUp mb-2 animated\">DM 2012-2014</p>\n<p class=\"fadeInUp mb-2 animated\">Chandigarh experience post DM 2015-2016</p>\n<p class=\"fadeInUp mb-2 animated\">Apollo 2016-2017</p>\n<p class=\"fadeInUp mb-2 animated\">Neotia 2017 onwards</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">MBBS – Medical College (Completed 2008)</p>\n<p class=\"fadeInUp mb-2 animated\">MD Paediatrics – PGIMER, Chandigarh (2009–2011)</p>\n<p class=\"fadeInUp mb-2 animated\">DM Neonatology – PGIMER, Chandigarh (2012–2014)</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Key Skills &amp; Expertise</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Neonatal Intensive Care, Advanced ventilation (conventional, HFOV, CPAP, nitric oxide), Surfactant therapy, Management of extreme low birth weight neonates (&lt;1000 g), Neonatal sepsis, shock, jaundice &amp; metabolic emergencies, Postoperative care of neonatal surgical and cardiac cases, Long-term neurodevelopmental follow-up (trained in DASII)</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Procedural Skills</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Neonatal resuscitation (NRP Instructor – National Level), Central line insertion, umbilical line access, parenteral nutrition, Exchange transfusion, Functional echocardiography (workshop-accredited), Neonatal cranial ultrasonography, Neonatal transport, Paediatric Care, PICU management, Paediatric OPD, vaccination, and routine child healthcare, Community health education.</p>",
-      "opdSchedule": "",
-      "awards": [],
       "departments": [
-        "paediatrics-and-neonatology"
-      ]
+        "maternity-and-obstetrics",
+        "gynaecology"
+      ],
+      "opdSchedule": [
+        {
+          "days": "[TBC: OPD days to confirm]",
+          "time": "10 AM to 6 PM",
+          "type": ""
+        }
+      ],
+      "overview": "<p>Dr. Ritu S Haripriya is a Senior Consultant in Obstetrics &amp; Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. She has 20 years of experience, with a focus on obstetrics and pregnancy care. She holds MBBS and DNB degrees.</p>\n<h4>Area of expertise</h4>\n<p>Obstetrics</p>",
+      "seoTitle": "Dr. Ritu S Haripriya | Senior Consultant, Obstetrics & Gynaecology | Neotia Bhagirathi Raipur",
+      "seoDescription": "Dr. Ritu S Haripriya, Senior Consultant in Obstetrics & Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, DNB. Book a consultation.",
+      "awards": []
     },
     {
       "id": 3,
-      "slug": "dr-sayan-banerjee",
-      "name": "Dr. Sayan Banerjee",
-      "speciality": "Paediatric Endocrinologist",
-      "experience": "",
-      "designation": "Specialist",
-      "qualifications": "MBBS, MD Paediatric Medicine, Fellowship (Paediatric Endocrinology), DM (Paediatric Endocrinology)",
-      "regNo": "Reg. No. WBMC 77953",
-      "image": "/upload/fileManager/doctor/dr.sayan.png",
-      "bannerImage": "/upload/fileManager/doctor/dr.sayan.png",
-      "overview": "<div class=\"mb-4\"><h4>Overview</h4></div><p>Dr. Sayan Banerjee is a highly regarded specialist in Paediatric Endocrinologist.</p>",
-      "opdSchedule": "",
-      "awards": [],
+      "slug": "dr-geeta-agrawal",
+      "name": "Dr. Geeta Agrawal",
+      "speciality": "Obstetrics & Gynaecology",
+      "designation": "Consultant",
+      "experience": "17 years",
+      "qualifications": "MBBS, MD",
+      "regNo": "302/2005",
+      "image": "/img/doctor-placeholder.svg",
+      "bannerImage": "",
       "departments": [
-        "paediatrics-and-neonatology"
-      ]
+        "maternity-and-obstetrics",
+        "gynaecology"
+      ],
+      "opdSchedule": [
+        {
+          "days": "[TBC: OPD days to confirm]",
+          "time": "10 AM to 5 PM",
+          "type": ""
+        }
+      ],
+      "overview": "<p>Dr. Geeta Agrawal is a Consultant in Obstetrics &amp; Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. She has 17 years of experience and is a laparoscopic surgeon. She holds MBBS and MD degrees.</p>\n<h4>Area of expertise</h4>\n<p>Laparoscopic surgery</p>",
+      "seoTitle": "Dr. Geeta Agrawal | Consultant, Obstetrics & Gynaecology | Neotia Bhagirathi Raipur",
+      "seoDescription": "Dr. Geeta Agrawal, Consultant in Obstetrics & Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, MD. Book a consultation.",
+      "awards": []
     },
     {
       "id": 4,
-      "slug": "dr-sanjiban-ghosh",
-      "name": "Dr. Sanjiban Ghosh",
-      "speciality": "Paediatric and Foetal Cardiology",
-      "experience": "15+ years experience",
-      "designation": "15+ years experience",
-      "qualifications": "MBBS, MD (Paediatrics), FNB (Paediatrics Cardiology)",
-      "regNo": "Reg. No. WBMC 64608",
-      "image": "/upload/fileManager/test2/DrSanjiban-list.png",
+      "slug": "dr-aanchal-agrawal",
+      "name": "Dr. Aanchal Agrawal",
+      "speciality": "Obstetrics & Gynaecology",
+      "designation": "Consultant",
+      "experience": "7 years",
+      "qualifications": "MBBS, DGO",
+      "regNo": "137/2021",
+      "image": "/img/doctor-placeholder.svg",
       "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Dr. Sanjiban Ghosh is a distinguished Interventional Paediatric and Foetal Cardiologist with over 15 years of experience. Renowned for his diagnostic precision, compassionate care, and expertise in complex structural cardiac interventions, he has played a pivotal role in advancing paediatric cardiac care.</p>\n<!-- <p class=\"fadeInUp animatable mb-2\">\n                            He completed his MBBS from R.G. Kar Medical College and Hospital in 2009, followed by an MD in Pediatrics from Dr. B.C. Roy Post Graduate Institute of Pediatric Sciences in 2014. Driven by a strong interest in pediatric cardiology, he pursued superspecialty training at Apollo Children’s Hospital, Chennai, where he gained extensive experience in managing complex congenital heart diseases, pediatric heart transplantation, percutaneous valve replacement, and fetal cardiac imaging.\n                        </p>\n                        <p class=\"fadeInUp animatable mb-2\">\n                            In 2017, Dr. Ghosh joined Narayana Superspeciality Hospital as a Consultant in Pediatric Cardiology. During his tenure, he played a pivotal role in numerous complex interventions, including preterm PDA closures, transcatheter closure of sinus venosus ASD, percutaneous pulmonary valve implantation, and transcatheter Fontan completion. He was also a key member of the hospital’s pediatric heart transplant team.\n                        </p>\n                        <p class=\"fadeInUp animatable mb-2\">\n                        </p>\n                        <p class=\"fadeInUp animatable\">\n                            A passionate academician, Dr. Ghosh has over 20 publications in indexed journals and is an accredited teacher for the Pediatric Cardiology program under the National Board of Examinations. He has presented extensively at national and international cardiology conferences and was a core committee member of PCSI 2022, the annual conference of the Pediatric Cardiac Society of India.\n                        </p> -->\n<div class=\"mt-5 mb-4 fadeInUp animated\">\n<h4>Experience</h4>\n</div>\n<!-- <p class=\"fadeInUp animatable\">He travelled to Boston Childrens Hospital to spend some time as\n                            he won the best Doctor’s\n                            award In Escorts Heart Institute. </p>\n                        <br>\n                        <p class=\"fadeInUp animatable\">He joined Narayana Hospital as Consultant, Pediatric\n                            Cardiac Surgery. </p> -->\n<p class=\"fadeInUp mb-2 animated\">Dr. Ghosh completed his superspecialty training in Paediatric Cardiology at Apollo Children’s Hospital, Chennai.</p>\n<p class=\"fadeInUp animatable mb-2\">In 2017, he joined Narayana Superspecialty Hospital, as a Consultant Paediatric Cardiologist, performing advanced interventions such as preterm PDA closures, transcatheter sinus venosus ASD closure, percutaneous pulmonary valve implantation, and transcatheter Fontan completion.</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<!-- <p class=\"fadeInUp animatable\">MCH in Cardiac Surgery from GB Pant Hospital, New Delhi. </p>\n                        <br>\n                        <p class=\"fadeInUp animatable\">Pediatric and Congenital heart surgery from Escorts Heart\n                            Institute, New Delhi.</p> -->\n<p class=\"fadeInUp animatable mb-2\">MBBS from R.G. Kar Medical College and Hospital, 2009</p>\n<p class=\"fadeInUp animatable mb-2\">MD (Paediatrics) from Dr. B.C. Roy Post Graduate Institute of Paediatric Sciences, 2014</p>\n<p class=\"fadeInUp animatable\">FNB (Pediatric Cardiology) under National Board of Education from Apollo Children's Hospital, Chennai from 2015-2017</p>",
-      "opdSchedule": "",
-      "awards": [],
       "departments": [
-        "paediatrics-and-neonatology"
-      ]
+        "maternity-and-obstetrics",
+        "gynaecology"
+      ],
+      "opdSchedule": [
+        {
+          "days": "[TBC: OPD days to confirm]",
+          "time": "10 AM to 5 PM",
+          "type": ""
+        }
+      ],
+      "overview": "<p>Dr. Aanchal Agrawal is a Consultant in Obstetrics &amp; Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. She has 7 years of experience in obstetrics and gynaecology. She holds MBBS and DGO qualifications.</p>\n<h4>Area of expertise</h4>\n<p>Obstetrics &amp; Gynaecology</p>",
+      "seoTitle": "Dr. Aanchal Agrawal | Consultant, Obstetrics & Gynaecology | Neotia Bhagirathi Raipur",
+      "seoDescription": "Dr. Aanchal Agrawal, Consultant in Obstetrics & Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, DGO. Book a consultation.",
+      "awards": []
     },
     {
       "id": 5,
-      "slug": "dr-aritra-mukherji",
-      "name": "Dr. Aritra Mukherji",
-      "speciality": "Paediatric and Foetal Cardiology",
-      "experience": "15+ years experience",
-      "designation": "15+ years experience",
-      "qualifications": "MBBS, MD (Paediatrics), FNB (Paediatric Cardiology), FPICS",
-      "regNo": "Reg. No. WBMC 63726",
-      "image": "/upload/fileManager/test2/DrAritra-list.png",
+      "slug": "dr-anuj-gautam",
+      "name": "Dr. Anuj Gautam",
+      "speciality": "Paediatrics & Neonatology",
+      "designation": "Consultant",
+      "experience": "8 years",
+      "qualifications": "MBBS, MD",
+      "regNo": "CGMC 11298/2021",
+      "image": "/img/doctor-placeholder.svg",
       "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp animated\">Dr. Aritra Mukherji is an interventional Paediatric and Foetal Cardiologist with over 15 years of experience in diagnosing and managing congenital and acquired heart diseases in children. With exceptional clinical skills and in-depth knowledge, he is adept at handling complex cardiac conditions in neonates and young infants. Dr. Mukherji is also a dedicated academician, with numerous publications in reputed national and international journals, and his approachable personality makes him highly respected by colleagues, fellows, and patients alike.</p>\n<div class=\"mt-5 mb-4 fadeInUp animated\">\n<h4>Experience</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Completed postgraduate training in Paediatric Medicine at NRS Medical College.</p>\n<p class=\"fadeInUp mb-2 animated\">Undertook specialised training in Paediatric Cardiology at Frontier Lifeline Hospital, Chennai.</p>\n<p class=\"fadeInUp mb-2 animated\">Served at Narayana Superspecialty Hospital, and Medica Superspecialty Hospital.</p>\n<p class=\"fadeInUp mb-2 animated\">Worked internationally at Health City Hospital, Cayman Islands, treating children worldwide and introducing pioneering interventional procedures.</p>\n<p class=\"fadeInUp mb-2 animated\">Awarded Fellowship of the Paediatric &amp; Congenital Interventional Society of North America (FPICS).</p>\n<p class=\"fadeInUp animated\">Returned to India in 2023 and joined Neotia Healthcare, performing rare and advanced paediatric cardiac interventions.</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animated\">Education</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">MBBS from CNMC</p>\n<p class=\"fadeInUp mb-2 animated\">MD (Paediatric Medicine) from NRS Medical College</p>\n<p class=\"fadeInUp mb-2 animated\"><!-- Advanced training in Paediatric Cardiology,  Frontier Lifeline Hospital, Chennai, with expertise in fetal echocardiography and neonatal cardiac interventions --> Fellowship of National Board (FNB) in Paediatric Cardiology</p>\n<p class=\"fadeInUp animated\">FPICS from Paediatric &amp; Congenital Interventional Society of North America</p>",
-      "opdSchedule": "",
-      "awards": [],
       "departments": [
         "paediatrics-and-neonatology"
-      ]
+      ],
+      "opdSchedule": [
+        {
+          "days": "[TBC: OPD days to confirm]",
+          "time": "4 PM to 6 PM",
+          "type": ""
+        }
+      ],
+      "overview": "<p>Dr. Anuj Gautam is a Consultant in Paediatrics at Neotia Bhagirathi Woman and Child Care Centre, Raipur. He has 8 years of experience, with a focus on neonatal and paediatric intensive care (NICU and PICU). He holds MBBS and MD degrees.</p>\n<h4>Area of expertise</h4>\n<p>Neonatal and paediatric intensive care (NICU &amp; PICU)</p>",
+      "seoTitle": "Dr. Anuj Gautam | Consultant, Paediatrics & Neonatology | Neotia Bhagirathi Raipur",
+      "seoDescription": "Dr. Anuj Gautam, Consultant in Paediatrics & Neonatology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, MD. Book a consultation.",
+      "awards": []
     },
     {
       "id": 6,
-      "slug": "dr-nilanjan-dutta",
-      "name": "Dr. Nilanjan Dutta",
-      "speciality": "Paediatric and Congenital Cardiac Surgery",
-      "experience": "15+ years experience",
-      "designation": "15+ years experience",
-      "qualifications": "MBBS, MS, MCH (Cardiovascular and Thoracic Surgery)",
-      "regNo": "Reg. No. WBMC 77889",
-      "image": "/upload/fileManager/test2/DrNilanjan-list.png",
+      "slug": "dr-nikita-agarwal",
+      "name": "Dr. Nikita Agarwal",
+      "speciality": "Paediatrics & Neonatology",
+      "designation": "Consultant",
+      "experience": "6 years [TBC: the form also says 10 years; to confirm]",
+      "qualifications": "MBBS, DNB, DAA",
+      "regNo": "CGMC 7047/2016",
+      "image": "/img/doctor-placeholder.svg",
       "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp animated\">Dr. Nilanjan Dutta is a Paediatric Cardiac Surgeon with over 15 years of experience, specialising in complex and neonatal congenital heart conditions. He is recognised for his expertise in managing intricate heart problems in children and is committed to delivering precise and compassionate surgical care.</p>\n<div class=\"mt-5 mb-4 fadeInUp animated\">\n<h4>Experience</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Dr. Dutta completed his MCh in Cardiac Surgery from GB Pant Hospital, New Delhi, and specialised in Paediatric and Congenital Heart Surgery at Escorts Heart Institute, New Delhi.</p>\n<br>\n<p class=\"fadeInUp animatable mb-2\">He was recognised as the Best Doctor at Escorts Heart Institute and spent time at Boston Children’s Hospital for international exposure.</p>\n<p class=\"fadeInUp animatable\">He joined Narayana Hospital, as a Consultant in Paediatric Cardiac Surgery, treating complex and challenging cardiac cases.</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<p class=\"fadeInUp animatable mb-2\">Completed his MBBS and MS</p>\n<p class=\"fadeInUp animatable mb-2\">MCh in Cardiac Surgery from GB Pant Hospital, New Delhi</p>\n<p class=\"fadeInUp animatable mb-2\">Advanced training in Paediatric and Congenital Heart Surgery from Escorts Heart Institute, New Delhi</p>\n<p class=\"fadeInUp animatable mb-2\">International exposure from Boston Children’s Hospital, USA</p>",
-      "opdSchedule": "",
-      "awards": [],
       "departments": [
         "paediatrics-and-neonatology"
-      ]
+      ],
+      "opdSchedule": [
+        {
+          "days": "[TBC: OPD days to confirm]",
+          "time": "10 AM to 6 PM",
+          "type": ""
+        }
+      ],
+      "overview": "<p>Dr. Nikita Agarwal is a Consultant in Paediatrics at Neotia Bhagirathi Woman and Child Care Centre, Raipur. She cares for newborns, children and adolescents. She holds MBBS, DNB and DAA qualifications.</p>\n<h4>Area of expertise</h4>\n<p>Paediatrics</p>",
+      "seoTitle": "Dr. Nikita Agarwal | Consultant, Paediatrics & Neonatology | Neotia Bhagirathi Raipur",
+      "seoDescription": "Dr. Nikita Agarwal, Consultant in Paediatrics & Neonatology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, DNB, DAA. Book a consultation.",
+      "awards": []
     },
     {
       "id": 7,
-      "slug": "dr-sayandeep-jana",
-      "name": "Dr. Sayandeep Jana",
-      "speciality": "Cardiac Anaesthesia and Critical Care",
-      "experience": "15+ years experience",
-      "designation": "15+ years experience",
-      "qualifications": "MBBS, DNB (Anaesthesia), DrNB (Cardiac Anaesthesia)",
-      "regNo": "Reg. No. WBMC 65546",
-      "image": "/upload/fileManager/test2/DrSayandeep-list.png",
+      "slug": "dr-parul-koumarya",
+      "name": "Dr. Parul Koumarya",
+      "speciality": "Radiology",
+      "designation": "Radiologist",
+      "experience": "6 years",
+      "qualifications": "MBBS, DMRD, DNB (Radiodiagnosis)",
+      "regNo": "6644/2016",
+      "image": "/img/doctor-placeholder.svg",
       "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp animated\">Dr. Sayandeep Jana is an experienced Cardiac Anaesthesiologist from last 8 years and Critical Care specialist with extensive expertise in managing complex cardiac, thoracic, and congenital heart surgeries. A DrNB in Cardiac Anaesthesia from Narayana Health RTIICS, he is skilled in advanced perioperative management, transesophageal echocardiography, ECMO, and critical care ultrasonography. His work combines precision, teamwork, and a deep commitment to patient safety and recovery and ultrasound guided vascular access specially in very low birth weight preterms.</p>\n<div class=\"mt-5 mb-4 fadeInUp animated\">\n<h4>Experience</h4>\n</div>\n<p class=\"fadeInUp animated\">Resident Medical Officer – ICU, Apollo Gleneagles Hospital | 2012 – 2014 Handled medical ICU operations and acute critical care.</p>\n<p class=\"fadeInUp animated\">Junior Consultant - Cardiac Anaesthesia &amp; Critical Care, Narayana Health RTIICS | 2017 – 2022 Assisted in complex cardiac cases, including MICS and cath-lab procedures.</p>\n<p class=\"fadeInUp animated\">Consultant – Cardiac Anaesthesia &amp; Critical Care, Narayana Health RTIICS | 2022 – Mar 2025 Managed anaesthesia for CABG, valve replacements, aortic, and congenital heart surgeries; supervised ECMO and ICU and thoracic care.</p>\n<p class=\"fadeInUp animated\">Consultant – Cardiac Anaesthesia &amp; Critical Care, Neotia Bhagirathi WCCC | Apr 2025 – Present Leading perioperative and critical care management for&nbsp; paediatric cardiac cases.</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animated\">Education</h4>\n</div>\n<p class=\"fadeInUp animated\">DrNB (Cardiac Anaesthesia) – NH RTIICS (2022)</p>\n<p class=\"fadeInUp animatable\">DNB (Anaesthesia) – NH RTIICS (2017)</p>\n<p class=\"fadeInUp animatable\">MBBS – CNMC &amp; Hospital (2009)</p>\n<p class=\"fadeInUp animatable\">Certified in BLS, ACLS, CTLS, Critical Care 4C (ISCCM), and Critical Care Ultrasonography (Winfocus)</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animated\">Memberships</h4>\n</div>\n<p class=\"fadeInUp animated\">Registered with State Medical Council (Reg No. 65546)</p>\n<p class=\"fadeInUp animatable\">Life Member, Indian Association of Cardiovascular and Thoracic Anaesthesiologists (IACTA)</p>",
-      "opdSchedule": "",
-      "awards": [],
       "departments": [],
-      "status": "draft",
-      "hiddenReason": "Round 4: speciality fits none of the four pages"
-    },
-    {
-      "id": 8,
-      "slug": "dr-subhamoy-das",
-      "name": "Dr. Subhamoy Das",
-      "speciality": "Paediatric Gastroenterologist & Hepatologist",
-      "experience": "27+ years experience",
-      "designation": "27+ years experience",
-      "qualifications": "MBBS, MD (Paediatrics), DM (Paediatric Gastroenterology) (PGI-Chandigarh)",
-      "regNo": "Reg. No. WBMC 54674",
-      "image": "/upload/fileManager/test2/DrSubhomoy-list.png",
-      "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp animated\">Dr. Subhamoy Das is a leading Gastroenterologist with over fifteen years of experience and last eight years in managing complex gastrointestinal and liver disorders in children. Trained at PGIMER, Chandigarh, and King’s College Hospital, London, he specialises in diagnostic and therapeutic paediatric endoscopy and transplant hepatology.</p>\n<div class=\"mt-5 mb-4 fadeInUp animatable\">\n<h4>Experience</h4>\n</div>\n<p class=\"fadeInUp animatable\">&nbsp;</p>\n<p class=\"fadeInUp animatable\">Former Senior Consultant, Institute of Gastrosciences and Liver Transplant, Apollo Multispeciality Hospitals <br>– Established the Paediatric Gastroenterology Unit <br>– Faculty for Dr NB Gastroenterology</p>\n<p class=\"fadeInUp animatable\">&nbsp;</p>\n<p class=\"fadeInUp animatable\">Clinical Observer (Paediatric Liver Transplant), King’s College Hospital, London</p>\n<br>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<p class=\"fadeInUp animatable\">DM (Paediatric Gastroenterology) – PGIMER, Chandigarh</p>\n<p class=\"fadeInUp animatable\">&nbsp;</p>\n<p class=\"fadeInUp animatable\">MD (Paediatrics) – PGIMER, Chandigarh</p>\n<p class=\"fadeInUp animatable\">&nbsp;</p>\n<p class=\"fadeInUp animatable\">Ex Clinical Obs (Pediatric Liver), Kings College Hospital, London</p>\n<!--p class=\"fadeInUp animatable\">Senior Residency – PGIMER, Chandigarh</p-->",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 9,
-      "slug": "dr-debapriya-roy",
-      "name": "Dr. Debapriya Roy",
-      "speciality": "Paediatric Neurology",
-      "experience": "8+ years experience",
-      "designation": "8+ years experience",
-      "qualifications": "MBBS, MD (Paediatric Medicine), Postdoctoral Fellowship (Paediatric Neurology)",
-      "regNo": "Reg. No. WBMC 74081",
-      "image": "/upload/fileManager/doctor/DrDebapriya-list.png",
-      "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp animated\">Dr. Debapriya Roy is a dedicated Paediatric Neurologist with extensive training in the diagnosis and management of neurological and developmental disorders in children. A Postdoctoral Fellow in Paediatric Neurology from Christian Medical College, Vellore, she has developed strong expertise in handling complex paediatric neurological conditions, including epilepsy, neurometabolic and neurodegenerative disorders, developmental delay, behavioural problems, and neuromuscular diseases.</p>\n<div class=\"mt-5 mb-4 fadeInUp animatable\">\n<h4>Experience</h4>\n</div>\n<p class=\"fadeInUp animatable\">House Staff (Psychiatric Medicine), Medical College | Jan 2016 – Jan 2017 <br>Conducted psychiatric assessments and collaborated on multidisciplinary management plans for children with neurobehavioural disorders.</p>\n<br>\n<p class=\"fadeInUp animatable\">Junior Resident (Academic), Paediatric Medicine, Medical College | Jan 2017 – Jan 2020 <br>Participated in paediatric clinical teaching and research. <br>Collaborated with multidisciplinary teams to optimise patient outcomes through integrated, evidence-based care. <br>Engaged in preventive and community paediatric initiatives.</p>\n<br>\n<p class=\"fadeInUp animatable\">Senior Resident (Paediatric Medicine), Medical College | Jan 2020 – Jan 2023 <br>Managed inpatient and outpatient paediatric cases with diverse clinical presentations. <br>Collaborated with multidisciplinary teams to optimise patient outcomes through integrated, evidence-based care. <br>Supervised ward rounds, developed care protocols, and guided residents in evidence-based clinical decision-making.</p>\n<br>\n<br>\n<p class=\"fadeInUp animatable\">Postdoctoral Fellow (Paediatric Neurology), Christian Medical College, Vellore | Jan 2023 – Jan 2025 <br>Conducted comprehensive neurological assessments and developed personalised management plans for children with complex neurological disorders. <br>Collaborated with multidisciplinary teams to optimise patient outcomes through integrated, evidence-based care. <br>Led research initiatives in paediatric neurology, with findings presented at national and international conferences. <br>Mentored junior clinicians and researchers, fostering academic and clinical excellence.</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<br>\n<p class=\"fadeInUp animatable\">MBBS – Medical College (2016)</p>\n<br>\n<p class=\"fadeInUp animatable\">MD (Paediatric Medicine) – Medical College (2020)</p>\n<p class=\"fadeInUp animatable\">Postdoctoral Fellowship (Paediatric Neurology) – Christian Medical College, Vellore (2025)</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 10,
-      "slug": "dr-prosun-bera",
-      "name": "Dr. Prosun Bera",
-      "speciality": "IVF Specialist & Laparoscopic Surgeon",
-      "experience": "9+ years experience",
-      "designation": "9+ years experience",
-      "qualifications": "MBBS, MS (O&G), FMAS, DIPMAS, FRM",
-      "regNo": "Reg. No. WBMC 65799",
-      "image": "/upload/fileManager/doctor/DProsun-list.png",
-      "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp animated\">Dr. Prosun Bera is an accomplished IVF Specialist and Laparoscopic Surgeon with over eight years of expertise in advanced reproductive medicine, assisted reproductive technologies (ART), and minimal access surgery. Trained at renowned institutions such as Medical College and VSS Medical College, Odisha, he has extensive experience in managing complex infertility, reproductive endocrinology, and high-risk obstetrics. Combining precision surgical skills with a compassionate, patient-centred approach, Dr. Bera is nationally recognised for his contributions to endoscopic surgery and reproductive ultrasound. He is also deeply involved in academic mentorship, leading national-level workshops and fellowship training programmes in IVF and endoscopy.</p>\n<div class=\"mt-5 mb-4 fadeInUp animatable\">\n<h4>Experience</h4>\n</div>\n<br>\n<p class=\"fadeInUp animatable\">Clinical Director, Indira IVF <br>Led and expanded the clinical IVF and minimal access surgery programmes. <br>Served as Faculty for FNB Reproductive Medicine &amp; Advanced Fellowship in Reproductive Medicine. <br>Conducted national workshops on hysteroscopy, laparoscopy, and reproductive ultrasound.</p>\n<br>\n<p class=\"fadeInUp animatable\">Postgraduate Trainee – VSS Medical College, Odisha | Jul 2012 – Jul 2015</p>\n<br>\n<p class=\"fadeInUp animatable\">Senior Resident – KIMS Medical College, Andhra Pradesh | Aug 2015 – Jan 2016</p>\n<br>\n<p class=\"fadeInUp animatable\">Senior Resident – Indian Railways Hospital | Feb 2016 – Jul 2017</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<br>\n<p class=\"fadeInUp animatable\">MBBS – Medical College (2010)</p>\n<br>\n<p class=\"fadeInUp animatable\">MS (Obstetrics &amp; Gynaecology) – VSS Medical College, Sambalpur, Odisha (2015)</p>\n<br>\n<p class=\"fadeInUp animatable\">Fellowship in Minimal Access Surgery (FMAS) – AMASI, Coimbatore</p>\n<br>\n<p class=\"fadeInUp animatable\">Diploma in Minimal Access Surgery (DIPMAS) – AMASI, Coimbatore</p>\n<br>\n<p class=\"fadeInUp animatable\">Advanced Fellowship in Reproductive Medicine – IFA</p>\n<br>\n<p class=\"fadeInUp animatable\">MRCOG Part 1 – RCOG, London</p>\n<br>\n<p class=\"fadeInUp animatable\">Certified Obstetric Ultrasound Training – ISOUG (UK), FMF India, FOGSI</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "ivf-and-reproductive-medicine"
-      ]
-    },
-    {
-      "id": 11,
-      "slug": "dr-somenath-gorain",
-      "name": "Dr. Somenath Gorain",
-      "speciality": "Paediatrics & Paediatric Intensivist | PICU In-Charge",
-      "experience": "15+ years experience",
-      "designation": "15+ years experience",
-      "qualifications": "IDPCCM (Paediatric Critical Care), MD (Paediatrics), MBBS",
-      "regNo": "Reg. No. WBMC 62757",
-      "image": "/upload/fileManager/doctor/DrSomnathGorian-list.png",
-      "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Dr. Somenath Gorain is a highly skilled Paediatrician and Paediatric Intensivist with extensive experience in critical care, newborn care , vaccination and Paediatric infectious diseases and general paediatrics. He has over 15 years of clinical practice.</p>\n<p class=\"fadeInUp mb-2 animated\">He is known for his expertise in managing complex paediatric emergencies, post-operative cardiac and neurosurgical cases, and neonatal critical care. His clinical leadership is complemented by a strong academic and research background with multiple national presentations and international publications.</p>\n<div class=\"mt-5 mb-4 fadeInUp animated\">\n<h4>Experience</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Apollo Gleneagles Hospital</p>\n<p class=\"fadeInUp animatable\">B.M. Birla Heart Research Centre</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<p class=\"fadeInUp animatable mb-2\">IDPCCM (Paediatric Critical Care): K.R. Hospital &amp; Narayana Hrudayalaya, Bangalore</p>\n<p class=\"fadeInUp animatable mb-2\">MD (Paediatrics): S.C.B Medical College, Cuttack (Utkal University)</p>\n<p class=\"fadeInUp animatable\">MBBS: R.G Kar Medical College &amp; Hospital</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 12,
-      "slug": "dr-chandrani-pal",
-      "name": "Dr. Chandrani Pal",
-      "speciality": "Obstetrics & Gynaecology",
-      "experience": "15+ years experience",
-      "designation": "15+ years experience",
-      "qualifications": "DNB (Obstetrics & Gynaecology), MRCOG(UK), D.G.O. , M.B.B.S.",
-      "regNo": "Reg. No. WBMC 66796",
-      "image": "/upload/fileManager/doctor/DrChandrani-list.png",
-      "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Dr. Chandrani Pal is a skilled Obstetrician and Gynaecologist with extensive experience in managing antenatal care, high-risk pregnancies, and gynaecological disorders. A university topper in her D.G.O. examination from Chittaranjan Seva Sadan, she combines sound clinical judgement with a compassionate approach to patient care. Her work reflects her commitment to delivering evidence-based and ethical medical practice.</p>\n<div class=\"mt-5 mb-4 fadeInUp animated\">\n<h4>Experience</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Internship – R. G. Kar Medical College &amp; Hospital | 2010 – 2011</p>\n<p class=\"fadeInUp mb-2 animated\">House Staff (Paediatric Surgery) – R. G. Kar Medical College &amp; Hospital | 2011 – 2012</p>\n<p class=\"fadeInUp mb-2 animated\">Resident Medical Officer – Narayana Multispeciality Hospital, Barasat | 2012 – 2014</p>\nProvided inpatient and emergency medical care.\n<p class=\"fadeInUp mb-2 animated\">Junior Resident (Obstetrics &amp; Gynaecology) – Chittaranjan Seva Sadan | 2014 – 2016 Assisted in surgeries, deliveries, and infertility management.</p>\n<p class=\"fadeInUp mb-2 animated\">Specialist Medical Officer (Obstetrics &amp; Gynaecology) – Gopiballavpur Super Speciality Hospital, Jhargram | Aug 2016 – Aug 2017</p>\nLed maternal health services and conducted outreach programmes for women’s health.\n<p class=\"fadeInUp mb-2 animated\">Registrar (Obstetrics &amp; Gynaecology) – Narayana Multispeciality Hospital, Barasat | Jan 2017 – Apr 2018 Handled inpatient and outpatient care, labour ward management, and high-risk pregnancy cases.</p>\n<p class=\"fadeInUp mb-2 animated\">Secondary DNB Postgraduate Trainee (Obstetrics &amp; Gynaecology) – Sambhunath Pandit Hospital | 2018 – 2020 Managed obstetric and gynaecological emergencies, assisted in major and minor surgeries, and participated in departmental teaching.</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">DNB (Obstetrics &amp; Gynaecology) – Theory passed (61%), Dec 2019; Practical passed in 2020</p>\n<p class=\"fadeInUp mb-2 animated\">MRCOG (UK) completed on 2023</p>\n<p class=\"fadeInUp mb-2 animated\">D.G.O. (Diploma in Gynaecology &amp; Obstetrics) – Chittaranjan Seva Sadan (2014–2016) University Topper, 69% aggregate</p>\n<p class=\"fadeInUp mb-2 animated\">M.B.B.S. – R. G. Kar Medical College &amp; Hospital (2005–2010) | 68.28%</p>\n<p class=\"fadeInUp mb-2 animated\">Higher Secondary – Lavanhrad Vidyapith (2004) | 87%</p>\n<p class=\"fadeInUp mb-2 animated\">Secondary – Christ Church Girls’ High School (2002) | 90%</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 13,
-      "slug": "dr-indrasish-ray-chaudhuri",
-      "name": "Dr. Indrasish Ray Chaudhuri",
-      "speciality": "Paediatric Neurology",
-      "experience": "9+ years experience",
-      "designation": "9+ years experience",
-      "qualifications": "DM (Paediatric Neurology), MD (Paediatrics), MBBS",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/DrIndrasis-list.png",
-      "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Dr. Indrasish Ray Chaudhuri is an accomplished Paediatric Neurologist specialising in epilepsy, neuroimmunological disorders, neurometabolic conditions, and developmental disorders in children. He completed his DM in Paediatric Neurology at the Amrita Institute of Medical Sciences (AIMS), Kochi, Kerala, and also trained in child psychiatry at the National Institute of Mental Health and Neurosciences (NIMHANS), Bengaluru. He is known for his evidence-based approach, clinical precision and compassionate care.</p>\n<div class=\"mt-5 mb-4 fadeInUp animated\">\n<h4>Experience</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Emergency Medical Officer, NRS Medical College &amp; Hospital | 2017</p>\n<p class=\"fadeInUp mb-2 animated\">Senior Resident – Paediatric Medicine, Chacha Nehru Bal Chikitsalaya, New Delhi | 2021</p>\n<p class=\"fadeInUp mb-2 animated\">Senior Resident – Paediatric Medicine, Institute of Child Health | 2021 – 2022</p>\n<p class=\"fadeInUp mb-2 animated\">Senior Resident – Paediatric Neurology, Amrita Institute of Medical Sciences, Kochi | 2022 – Managing complex paediatric neurological cases; recipient of multiple national and international awards for research presentations.</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">DM (Paediatric Neurology) – Amrita Institute of Medical Sciences, Kochi&nbsp;</p>\n<p class=\"fadeInUp mb-2 animated\">MD (Paediatrics) – University College of Medical Sciences, Delhi</p>\n<p class=\"fadeInUp mb-2 animated\">MBBS – NRS Medical College Certified in MRCPCH, BLS/ALS, Neonatal Resuscitation, and Clinical Research (ICMR–NPTEL)</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 14,
-      "slug": "dr-sumantra-kumar-raut",
-      "name": "Dr. Sumantra Kumar Raut",
-      "speciality": "Paediatric Nephrology",
-      "experience": "15+ years experience",
-      "designation": "15+ years experience",
-      "qualifications": "DM (Paediatric Nephrology), MD (Paediatrics), Fellowship ISPN",
-      "regNo": "Reg. No. WBMC 60720",
-      "image": "/upload/fileManager/doctor/DrSumontraRouth-list.png",
-      "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Dr. Sumantra Kumar Raut is an accomplished Paediatric Nephrologist with over 15 years of experience in Paediatrics and 11 years of specialised experience in Paediatric Nephrology. Trained at AIIMS, New Delhi, he has extensive expertise in diagnosing and managing paediatric renal disorders, including acute and chronic kidney diseases, nephrotic syndrome, congenital and hereditary renal anomalies, and renal replacement therapies such as dialysis and transplant care.</p>\n<div class=\"mt-5 mb-4 fadeInUp animated\">\n<h4>Experience</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\"><strong>Senior Registrar / Specialist – Paediatric Nephrology, AIIMS, New Delhi | Prior to NBWCCC</strong><br>Managed paediatric renal clinics, inpatient care, and dialysis units.<br>Conducted clinical research in paediatric renal disorders.<br>Participated in teaching and training programmes under the Department of Paediatric Nephrology.</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">DM (Paediatric Nephrology) – AIIMS, New Delhi</p>\n<p class=\"fadeInUp mb-2 animated\">MD (Paediatrics) – AIIMS, New Delhi</p>\n<p class=\"fadeInUp mb-2 animated\">Fellowship – ISPN (AIIMS, New Delhi)</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 15,
-      "slug": "dr-sumona-haque",
-      "name": "Dr. Sumona Haque",
-      "speciality": "Maternal Foetal Medicine",
-      "experience": "9+ years experience",
-      "designation": "9+ years experience",
-      "qualifications": "MBBS, DNB (Obstetrics & Gynaecology)",
-      "regNo": "Reg. No. WBMC 72710",
-      "image": "/upload/fileManager/doctor/DrSumonaHaque-list.png",
-      "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Dr. Sumona Haque is a highly skilled Maternal Foetal Medicine specialist with deep expertise in foetal diagnostics, high-risk pregnancy management, prenatal screening, foetal anomalies, and invasive procedures. Internationally trained in Barcelona and certified by the Foetal Medicine Foundation (UK), she brings advanced clinical proficiency in early foetal assessment, Doppler studies, and comprehensive antenatal care.</p>\n<div class=\"mt-5 mb-4 fadeInUp animated\">\n<h4>Experience</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\"><strong>House Staff – Obstetrics &amp; Gynaecology, B.R. Singh Railway Hospital (2010–2011)</strong><br>Assisted in labour room management and routine obstetric examinations.<br>Gained foundational experience in emergency obstetric care.</p>\n<p class=\"fadeInUp mb-2 animated\"><strong>Resident Doctor – Obstetrics &amp; Gynaecology, Apollo Gleneagles Hospital (2011)</strong><br>Managed antenatal, postnatal, and labour ward responsibilities.<br>Assisted in gynaecological procedures and deliveries.</p>\n<p class=\"fadeInUp mb-2 animated\"><strong>DNB Trainee – Obstetrics &amp; Gynaecology, M.R. Bangur Hospital (2011–2012)</strong><br>Performed supervised deliveries, caesarean sections, and emergency procedures.<br>Developed core clinical and surgical OBGYN skills.</p>\n<p class=\"fadeInUp mb-2 animated\"><strong>Senior Resident – Obstetrics &amp; Gynaecology, Sana Nursing Home (2014–2015)</strong><br>Managed high-risk pregnancies and obstetric emergencies.<br>Performed routine and advanced obstetric procedures.</p>\n<p class=\"fadeInUp mb-2 animated\"><strong>Registrar – Obstetrics &amp; Gynaecology, Apollo Gleneagles Hospital (2015–2016)</strong><br>Handled labour room management and gynaecological surgeries.<br>Involved in antenatal ultrasound and perinatal care.</p>\n<p class=\"fadeInUp mb-2 animated\"><strong>Specialised Training – Foetal Medicine, Apollo Gleneagles Hospital &amp; Fetomat (2016–2017)</strong><br>Advanced hands-on training in Foetal ultrasound and Foetal anomaly diagnosis.<br>Exposure to early pregnancy scans, Foetal interventions, and Doppler studies.</p>\n<p class=\"fadeInUp mb-2 animated\"><strong>Junior Consultant – Foetal Medicine, Apollo Multispeciality Hospital (2017–2020)</strong><br>Performed all antenatal scans including NT, Anatomy, Growth, and Targeted scans.<br>Assisted in Foetal procedures and prenatal diagnostic counselling.</p>\n<p class=\"fadeInUp mb-2 animated\"><strong>Consultant – Foetal Medicine, Apollo Multispeciality Hospital (2020–2022)</strong><br>Lead role in foetal imaging, anomaly screening, and complex pregnancy assessment.<br>Managed foetal therapy referrals and multidisciplinary case discussions.</p>\n<p class=\"fadeInUp mb-2 animated\"><strong>Consultant – Maternal Foetal Medicine, Indira IVF (Present)</strong><br>Specialised care for pregnancies conceived through IVF.<br>Expertise in early viability, genetic screening, and high-risk monitoring.</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">International Master in Maternal-Foetal Medicine – Foetal I+D Education Barcelona, University of Barcelona</p>\n<p class=\"fadeInUp mb-2 animated\">DNB (Obstetrics &amp; Gynaecology) – M.R. Bangur Hospital</p>\n<p class=\"fadeInUp mb-2 animated\">MBBS – Sri Siddhartha Medical College, Karnataka</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 16,
-      "slug": "dr-afzal-hussain",
-      "name": "Dr. Afzal Hussain",
-      "speciality": "Paediatrician & Neonatologist",
-      "experience": "15+ years experience",
-      "designation": "15+ years experience",
-      "qualifications": "DCH, DNB (Paediatrics)",
-      "regNo": "Reg. No. WBMC 77953",
-      "image": "/upload/fileManager/doctor/DrAfzalHussain-list.png",
-      "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Dr. Afzal Hussain is a seasoned Paediatrician and Neonatologist with over 15 years of clinical experience in newborn and child healthcare. Renowned for his calm, compassionate approach and strong clinical judgment, he has managed a wide range of neonatal and Paediatric cases, from premature and high-risk newborns to complex childhood illnesses.</p>\n<p class=\"fadeInUp mb-2 animated\">His expertise spans neonatal intensive care, developmental paediatrics, preventive child health, and evidence-based Paediatric medicine, ensuring holistic care for every child under his supervision.</p>\n<div class=\"mt-5 mb-4 fadeInUp animated\">\n<h4>Professional Philosophy</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">\"Every child deserves gentle care, scientific precision, and a reassuring environment. My commitment is to provide newborns and children with safe, compassionate, and comprehensive medical support at every stage.\"</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">DNB (Paediatrics)</p>\n<p class=\"fadeInUp mb-2 animated\">DCH (Diploma in Child Health)</p>\n<p class=\"fadeInUp mb-2 animated\">MBBS</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 17,
-      "slug": "dr-niladri-bose",
-      "name": "Dr. Niladri Bose",
-      "speciality": "Newborn & Child Specialist | Trained in Paediatric Nephrology",
-      "experience": "4+ years experience",
-      "designation": "4+ years experience",
-      "qualifications": "ISPN Fellowship (Paediatric Nephrology), DNB Paediatric, MBBS",
-      "regNo": "Reg. No. WBMC 72734",
-      "image": "/upload/fileManager/doctor/DrNiladri-list.png",
-      "bannerImage": "",
-      "overview": "<div class=\"mb-4\">\n<h4 class=\"fadeInUp animated\">Overview</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Dr. Niladri Bose is a dedicated Paediatrician trained in Paediatric Nephrology, with strong expertise in managing kidney diseases in children. With specialised training from the Institute of Child Health, he excels in advanced renal care—including dialysis, kidney biopsy, and management of complex paediatric renal conditions. He is committed to delivering compassionate, evidence-based care to newborns and children.</p>\n<div class=\"mt-5 mb-4 fadeInUp animated\">\n<h4>Experience</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\"><strong>Academic Senior Resident (Fellowship), Institute of Child Health | Apr 2021 – Mar 2022</strong><br>Managed nephrology ward, PICU, and HDU units. Assisted in academic teaching, clinical audits, and departmental research.</p>\n<p class=\"fadeInUp mb-2 animated\"><strong>Paediatric Dialysis Medical Officer, Institute of Child Health | Apr 2022 – May 2023</strong><br>Conducted Paediatric dialysis sessions and managed acute kidney injury cases. Provided round-the-clock support for critically ill renal patients.</p>\n<p class=\"fadeInUp mb-2 animated\"><strong>Consultant – Paediatric Nephrology, Manipal Hospitals, Mukundapur | Jun 2023 – May 2025</strong><br>Led Paediatric renal OPD and IPD services. Performed and supervised peritoneal dialysis, acute HD access, renal biopsies, and 24-hr ABPM reporting. Worked with multidisciplinary teams for complex renal cases.</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Education</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">ISPN Fellowship in Paediatric Nephrology – Institute of Child Health (2021–2022)</p>\n<p class=\"fadeInUp mb-2 animated\">DNB Paediatrics – NBE, New Delhi (2017–2020)</p>\n<p class=\"fadeInUp mb-2 animated\">MBBS – R.G. Kar Medical College &amp; Hospital (2009–2015)</p>\n<p class=\"fadeInUp mb-2 animated\">Higher Secondary &amp; Secondary – Baranagar Ramakrishna Mission Ashram High School</p>\n<div class=\"mt-5 mb-4\">\n<h4 class=\"fadeInUp animatable\">Skills &amp; Certifications</h4>\n</div>\n<p class=\"fadeInUp mb-2 animated\">Paediatric renal care: dialysis (PD), HD catheter access, kidney biopsy</p>\n<p class=\"fadeInUp mb-2 animated\">Paediatric renal ultrasound screening</p>\n<p class=\"fadeInUp mb-2 animated\">24-hr Ambulatory Blood Pressure Monitoring reporting</p>\n<p class=\"fadeInUp mb-2 animated\">Paediatric Advanced Life Support (IAP)</p>\n<p class=\"fadeInUp mb-2 animated\">Neonatal Resuscitation Program (NNF)</p>\n<p class=\"fadeInUp mb-2 animated\">Post Graduate Program in Paediatric Nutrition – Boston University, USA</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 18,
-      "slug": "dr-sulagna-dutta",
-      "name": "Dr. Sulagna Dutta",
-      "speciality": "Paediatrics & Neonatology",
-      "experience": "9+ years experience",
-      "designation": "9+ years experience",
-      "qualifications": "MBBS(2015), MD - Paediatrics(2019), DM - Neonatology(2025)",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr-sulagna-dutta.png",
-      "bannerImage": "/upload/fileManager/doctor/dr-sulagna-dutta.png",
-      "overview": "<div class=\"mb-4\"><h4>Overview</h4></div><p>Dr. Sulagna Dutta is a highly regarded specialist in Paediatrics & Neonatology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 19,
-      "slug": "dr-ryan-sohail-kaiser",
-      "name": "Dr. Ryan Sohail Kaiser",
-      "speciality": "Paediatric Gastroenterology",
-      "experience": "6+ years experience",
-      "designation": "6+ years experience",
-      "qualifications": "MBBS, MD - Paediatrics, DNB - Paediatrics, FNB - Paediatric Gastroenterology",
-      "regNo": "Reg. No. WBMC 76208",
-      "image": "/upload/fileManager/doctor/dr-rayan-kaisar.png",
-      "bannerImage": "/upload/fileManager/doctor/dr-rayan-kaisar.png",
-      "overview": "<div class=\"mb-4\"><h4>Overview</h4></div><p>Dr. Ryan Sohail Kaiser is a highly regarded specialist in Paediatric Gastroenterology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 45,
-      "name": "Dr. Poonam Guha Vaze",
-      "slug": "dr-poonam-guha-vaze",
-      "speciality": "Paediatric Urology",
-      "qualifications": "MBBS, MS, MCH (Pediatric Surgery), MRCS (Eng)",
-      "experience": "15+ Years Experience",
-      "designation": "Consultant Paediatric Urologist & Paediatric Surgeon",
-      "image": "/upload/fileManager/doctor/dr_poonam.jpg",
-      "about": "Dr. Poonam Guha Vaze is a Consultant Paediatric Urologist and Surgeon. She specializes in minimally invasive paediatric urological procedures, hypospadias reconstruction, vesicoureteric reflux management, and pediatric stone disease.",
-      "opdDays": "Tue, Thu, Sat",
-      "opdTime": "11:00 AM - 02:00 PM",
-      "rating": "4.9",
-      "reviewsCount": 38,
-      "availabilityDays": "Tuesday, Thursday, Saturday",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 46,
-      "slug": "dr-abha-saraf",
-      "name": "Dr. Abha Saraf",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, DGO | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_abha.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_abha.jpg",
-      "overview": "<p>Dr. Abha Saraf is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 47,
-      "slug": "dr-abhijit-ghosh",
-      "name": "Dr. Abhijit Ghosh",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, DGO, MRCOG (London) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_abhijit.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_abhijit.jpg",
-      "overview": "<p>Dr. Abhijit Ghosh is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 48,
-      "slug": "dr-alok-basu",
-      "name": "Dr. Alok Basu",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, FRCOG (London) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_alok.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_alok.jpg",
-      "overview": "<p>Dr. Alok Basu is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 49,
-      "slug": "dr-amitoj-athwal",
-      "name": "Dr. Amitoj Athwal",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, DNB (G&O) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_amitoj.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_amitoj.jpg",
-      "overview": "<p>Dr. Amitoj Athwal is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 50,
-      "slug": "dr-ankita-mandal",
-      "name": "Dr. Ankita Mandal",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, MD (O&G) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_ankita.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_ankita.jpg",
-      "overview": "<p>Dr. Ankita Mandal is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 51,
-      "slug": "dr-avishek-bhadra",
-      "name": "Dr. Avishek Bhadra",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS (Gold MEdalist), MS (Gold Medalist), DNB, MNAMS, MICOG, FIAOG, MRCOG | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_avishek_b.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_avishek_b.jpg",
-      "overview": "<p>Dr. Avishek Bhadra is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 52,
-      "slug": "dr-barun-chakraborty",
-      "name": "Dr. Barun Chakraborty",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, MD ( G & O), FICOG | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_barun_c.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_barun_c.jpg",
-      "overview": "<p>Dr. Barun Chakraborty is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 53,
-      "slug": "dr-bimla-goenka",
-      "name": "Dr. Bimla Goenka",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, DA, DNB (G&O), MNAMS | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_bimla_g.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_bimla_g.jpg",
-      "overview": "<p>Dr. Bimla Goenka is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 54,
-      "slug": "dr-biswajyoti-guha",
-      "name": "Dr. Biswajyoti Guha",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, MD (O&G),MRCOG (London), FICOG | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_biswajyoti_g.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_biswajyoti_g.jpg",
-      "overview": "<p>Dr. Biswajyoti Guha is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 55,
-      "slug": "dr-bratati-bhattacharyya",
-      "name": "Dr. Bratati Bhattacharyya",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, DGO, MD (G&O), FICOG | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_bratati_g.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_bratati_g.jpg",
-      "overview": "<p>Dr. Bratati Bhattacharyya is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 56,
-      "slug": "dr-debalina-brahma",
-      "name": "Dr. Debalina Brahma",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS,DGO | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_devlina_b.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_devlina_b.jpg",
-      "overview": "<p>Dr. Debalina Brahma is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 57,
-      "slug": "dr-dibyendu-banerjee",
-      "name": "Dr. Dibyendu Banerjee",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, DGO, MD, DNB, FICOG, Laproscopic Surgeon & Infertility Specialist | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_dibyendu_b.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_dibyendu_b.jpg",
-      "overview": "<p>Dr. Dibyendu Banerjee is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 58,
-      "slug": "dr-indranil-saha",
-      "name": "Dr. Indranil Saha",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MD, MRCOG (LONDON) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_indranil_s.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_indranil_s.jpg",
-      "overview": "<p>Dr. Indranil Saha is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 59,
-      "slug": "dr-jayeeta-roy-mitra",
-      "name": "Dr. Jayeeta Roy (Mitra)",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "DGO, MS (G&O), FICOG, FMAS | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_joyeta.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_joyeta.jpg",
-      "overview": "<p>Dr. Jayeeta Roy (Mitra) is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 60,
-      "slug": "dr-kasturi-bhaumik",
-      "name": "Dr. Kasturi Bhaumik",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": " | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_kasturi.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_kasturi.jpg",
-      "overview": "<p>Dr. Kasturi Bhaumik is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 61,
-      "slug": "dr-kavita-mandal",
-      "name": "Dr. Kavita Mandal",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, MD (O&G - AIIMS, New Delhi) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_kabita_m.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_kabita_m.jpg",
-      "overview": "<p>Dr. Kavita Mandal is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 62,
-      "slug": "dr-nandini-chakrabarti-bhattacharyya",
-      "name": "Dr. Nandini Chakrabarti Bhattacharyya",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, DGO, DNB (O&G) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_nandini_c_b.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_nandini_c_b.jpg",
-      "overview": "<p>Dr. Nandini Chakrabarti Bhattacharyya is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 63,
-      "slug": "dr-nilabha-bhaduri",
-      "name": "Dr. Nilabha Bhaduri",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, MD (O&G) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_nilabha.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_nilabha.jpg",
-      "overview": "<p>Dr. Nilabha Bhaduri is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 64,
-      "slug": "dr-prajnanika-gurung",
-      "name": "Dr. Prajnanika Gurung",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS (Cal), MD (Obs & Gyn) (AIIMS Delhi), Diploma in Gynaecological Endoscopic Surgery (Germany) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_prajnanika.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_prajnanika.jpg",
-      "overview": "<p>Dr. Prajnanika Gurung is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 65,
-      "slug": "dr-ratnabali-chakravorty",
-      "name": "Dr. Ratnabali Chakravorty",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, DGO, MD (G&O), FICMCH | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_ratnabali.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_ratnabali.jpg",
-      "overview": "<p>Dr. Ratnabali Chakravorty is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 66,
-      "slug": "dr-rupa-sharan-ganguli",
-      "name": "Dr. Rupa Sharan Ganguli",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, MD (PGI-Chandigarh) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_rupasharan.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_rupasharan.jpg",
-      "overview": "<p>Dr. Rupa Sharan Ganguli is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 67,
-      "slug": "dr-sankar-das-mahapatra",
-      "name": "Dr. Sankar Das Mahapatra",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, MS (O&G) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_shankardas.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_shankardas.jpg",
-      "overview": "<p>Dr. Sankar Das Mahapatra is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 68,
-      "slug": "dr-shivanjali-nayak",
-      "name": "Dr. Shivanjali Nayak",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, DNB (OBS & GYNAE), FMAS, FICRS | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_shivanjali.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_shivanjali.jpg",
-      "overview": "<p>Dr. Shivanjali Nayak is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 69,
-      "slug": "dr-shubhra-ghosh-paul",
-      "name": "Dr. Shubhra Ghosh Paul",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": " | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_subhraq_g.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_subhraq_g.jpg",
-      "overview": "<p>Dr. Shubhra Ghosh Paul is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 70,
-      "slug": "dr-subhas-chandra-biswas",
-      "name": "Dr. Subhas Chandra Biswas",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, MD (O&G), FICOG, FIMSA, FMAS | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_subhaschandra.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_subhaschandra.jpg",
-      "overview": "<p>Dr. Subhas Chandra Biswas is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 71,
-      "slug": "dr-suchandra-mukhopadhyay",
-      "name": "Dr. Suchandra Mukhopadhyay",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, DNB (G&O) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_suchandra.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_suchandra.jpg",
-      "overview": "<p>Dr. Suchandra Mukhopadhyay is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 72,
-      "slug": "dr-susmita-deb-majumder",
-      "name": "Dr. Susmita Deb Majumder",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, DGO, MD (O&G) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_susmitadeb.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_susmitadeb.jpg",
-      "overview": "<p>Dr. Susmita Deb Majumder is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 73,
-      "slug": "dr-trina-sengupta",
-      "name": "Dr. Trina Sengupta",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, DGO, DNB | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_trina_s.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_trina_s.jpg",
-      "overview": "<p>Dr. Trina Sengupta is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 74,
-      "slug": "dr-vineeta-kaul-nee-verma",
-      "name": "Dr. Vineeta Kaul nee Verma",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, MD (AIIMS), (O&G) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_vineeta_k.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_vineeta_k.jpg",
-      "overview": "<p>Dr. Vineeta Kaul nee Verma is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 75,
-      "slug": "dr-vinita-khemani",
-      "name": "Dr. Vinita Khemani",
-      "speciality": "Obstetrics & Gynaecology",
-      "designation": "Obstetrics & Gynaecology",
-      "qualifications": "MBBS, DGO, MRCOG (1) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/obsteric/dr_vinita_k.jpg",
-      "bannerImage": "/upload/fileManager/obsteric/dr_vinita_k.jpg",
-      "overview": "<p>Dr. Vinita Khemani is a specialist in Obstetrics & Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 76,
-      "slug": "dr-ajanta-samanta",
-      "name": "Dr. Ajanta Samanta",
-      "speciality": "Obstetrics and Gynaecology",
-      "designation": "Obstetrics and Gynaecology",
-      "qualifications": "MBBS (Hons in Gynaecology and Obstetrics) MS ( Gynaecology and Obstetrics) DNB (Gynaecology and Obstetrics) MRCOG ( UK, London) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr-Ajanta-Samanta.png",
-      "bannerImage": "/upload/fileManager/doctor/dr-Ajanta-Samanta.png",
-      "overview": "<p>Dr. Ajanta Samanta is a specialist in Obstetrics and Gynaecology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "gynaecology",
-        "maternity-and-obstetrics"
-      ]
-    },
-    {
-      "id": 77,
-      "slug": "dr-rima-nandi",
-      "name": "Dr. Rima Nandi",
-      "speciality": "Paediatric Dentistry",
-      "designation": "Paediatric Dentistry",
-      "qualifications": "BDS (HONS), MDS (Paediatric Dentistry), F.A.G.E. | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_rima_nandi.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_rima_nandi.jpg",
-      "overview": "<p>Dr. Rima Nandi is a specialist in Paediatric Dentistry.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 78,
-      "slug": "dr-hriday-de",
-      "name": "Dr. Hriday De",
-      "speciality": "Paediatric Endocrinology",
-      "designation": "Paediatric Endocrinology",
-      "qualifications": "MBBS, MD (Paediatrics), Post Doctoral Fellowship in Paediatric and Adolescent Endocrinology and Diabetes | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_hriday_de.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_hriday_de.jpg",
-      "overview": "<p>Dr. Hriday De is a specialist in Paediatric Endocrinology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 79,
-      "slug": "dr-supratik-bhattacharyya",
-      "name": "Dr. Supratik Bhattacharyya",
-      "speciality": "Endocrinology",
-      "designation": "Endocrinology",
-      "qualifications": "MD, MRCP (UK), FACP (USA), FRCP Edin, MS (Endocrinology & Diabetes) (London), MRCPE Consultant & Diabetologist | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr-supratik-bhatyacharya.png",
-      "bannerImage": "/upload/fileManager/doctor/dr-supratik-bhatyacharya.png",
-      "overview": "<p>Dr. Supratik Bhattacharyya is a specialist in Endocrinology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [],
-      "status": "draft",
-      "hiddenReason": "Round 4: speciality fits none of the four pages"
-    },
-    {
-      "id": 80,
-      "slug": "dr-himanish-roy",
-      "name": "Dr. Himanish Roy",
-      "speciality": "Paediatric Medicine",
-      "designation": "Paediatric Medicine",
-      "qualifications": "MBBS (Cal), DCH (Cal), MD (Cal), DCH (UK), MRCPCH (UK), MRCP (Edinburgh), FRCPCH (Royal College of paediatrics and child health, London) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_himanish.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_himanish.jpg",
-      "overview": "<p>Dr. Himanish Roy is a specialist in Paediatric Medicine.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 81,
-      "slug": "dr-kamalika-das",
-      "name": "Dr. Kamalika Das",
-      "speciality": "Paediatric Medicine",
-      "designation": "Paediatric Medicine",
-      "qualifications": "MBBS, DCH, MRCPCH - Part 1 | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_kamalika.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_kamalika.jpg",
-      "overview": "<p>Dr. Kamalika Das is a specialist in Paediatric Medicine.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 82,
-      "slug": "dr-moupia-chakraborti",
-      "name": "Dr. Moupia Chakraborti",
-      "speciality": "Paediatric Medicine",
-      "designation": "Paediatric Medicine",
-      "qualifications": "MBBS, DCH | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_moupia.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_moupia.jpg",
-      "overview": "<p>Dr. Moupia Chakraborti is a specialist in Paediatric Medicine.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 83,
-      "slug": "dr-niloy-mitra",
-      "name": "Dr. Niloy Mitra",
-      "speciality": "Paediatric Medicine",
-      "designation": "Paediatric Medicine",
-      "qualifications": "MBBS, DCH (Glasgow), DCH (London), MRCPCH (London), FRCPCH (London), CCST (UK) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_niloy.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_niloy.jpg",
-      "overview": "<p>Dr. Niloy Mitra is a specialist in Paediatric Medicine.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 84,
-      "slug": "dr-pavitra-chakravarty",
-      "name": "Dr. Pavitra Chakravarty",
-      "speciality": "Paediatric Medicine",
-      "designation": "Paediatric Medicine",
-      "qualifications": "MBBS, MRCPCH, MRCGP, DCH (UK), FRCPCH (UK) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_pavitra.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_pavitra.jpg",
-      "overview": "<p>Dr. Pavitra Chakravarty is a specialist in Paediatric Medicine.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 85,
-      "slug": "dr-rishikant-bajaj",
-      "name": "Dr. Rishikant Bajaj",
-      "speciality": "Paediatric Medicine",
-      "designation": "Paediatric Medicine",
-      "qualifications": "MBBS, MD (Paed) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_rishikant.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_rishikant.jpg",
-      "overview": "<p>Dr. Rishikant Bajaj is a specialist in Paediatric Medicine.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 86,
-      "slug": "dr-smarajit-maiti",
-      "name": "Dr. Smarajit Maiti",
-      "speciality": "Paediatric Medicine",
-      "designation": "Paediatric Medicine",
-      "qualifications": "MBBS (Cal), DCH (Cal), PGPN (Boston), IIPN (Australia), PGCBD (John Hopkins) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_samarjit.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_samarjit.jpg",
-      "overview": "<p>Dr. Smarajit Maiti is a specialist in Paediatric Medicine.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 87,
-      "slug": "dr-soumitra-dutta",
-      "name": "Dr. Soumitra Dutta",
-      "speciality": "Paediatric Medicine",
-      "designation": "Paediatric Medicine",
-      "qualifications": "MBBS, MRCP (Paeds), DCH (UK) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_soumitra.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_soumitra.jpg",
-      "overview": "<p>Dr. Soumitra Dutta is a specialist in Paediatric Medicine.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 88,
-      "slug": "dr-sudeshna-banerjee",
-      "name": "Dr. Sudeshna Banerjee",
-      "speciality": "Paediatric Medicine",
-      "designation": "Paediatric Medicine",
-      "qualifications": "MBBS, DCH | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_sudeshna_b.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_sudeshna_b.jpg",
-      "overview": "<p>Dr. Sudeshna Banerjee is a specialist in Paediatric Medicine.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 89,
-      "slug": "dr-sudeshna-mallik",
-      "name": "Dr. Sudeshna Mallik",
-      "speciality": "Paediatric Medicine",
-      "designation": "Paediatric Medicine",
-      "qualifications": "MBBS, DCH, DMCW, DNB1, PGPN | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_sudeshna_m.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_sudeshna_m.jpg",
-      "overview": "<p>Dr. Sudeshna Mallik is a specialist in Paediatric Medicine.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 90,
-      "slug": "dr-arijit-chattopadhay",
-      "name": "Dr. Arijit Chattopadhay",
-      "speciality": "Paediatric Neurology",
-      "designation": "Paediatric Neurology",
-      "qualifications": "MBBS, DCH, MD (Paed), MRCP (Paed), MRCPCH, CCST (Pediatric Neurology, UK) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_arijit.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_arijit.jpg",
-      "overview": "<p>Dr. Arijit Chattopadhay is a specialist in Paediatric Neurology.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 91,
-      "slug": "dr-abhishek-nandi",
-      "name": "Dr. Abhishek Nandi",
-      "speciality": "Paediatric Orthopaedics",
-      "designation": "Paediatric Orthopaedics",
-      "qualifications": "MS – Ortho (JIPMER), Fellowship in Paed Ortho (CMC, Vellore), Post-doctoral Fellowship in Paed Ortho (DR. M. G. R. University) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_abhishek.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_abhishek.jpg",
-      "overview": "<p>Dr. Abhishek Nandi is a specialist in Paediatric Orthopaedics.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 92,
-      "slug": "dr-soumya-paik",
-      "name": "Dr. Soumya Paik",
-      "speciality": "Paediatric Orthopaedics",
-      "designation": "Paediatric Orthopaedics",
-      "qualifications": "MBBS, MS(Ortho), DNB, MNAMS, Fellowship in Pediatric Orthopaedics from NUH (Singapore) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_soumya.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_soumya.jpg",
-      "overview": "<p>Dr. Soumya Paik is a specialist in Paediatric Orthopaedics.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 93,
-      "slug": "dr-mayank-dokania",
-      "name": "Dr. Mayank Dokania",
-      "speciality": "Consultant, Paediatric Surgery",
-      "designation": "Consultant, Paediatric Surgery",
-      "qualifications": "MBBS, MS (General Surgery), MCH (Paediatric Surgery) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_dhokania.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_dhokania.jpg",
-      "overview": "<p>Dr. Mayank Dokania is a specialist in Consultant, Paediatric Surgery.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 94,
-      "slug": "dr-rishavdeb-patra",
-      "name": "Dr. Rishavdeb Patra",
-      "speciality": "Paediatric Surgery",
-      "designation": "Paediatric Surgery",
-      "qualifications": "MBBS, MS, M.Ch. | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_rishabdev.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_rishabdev.jpg",
-      "overview": "<p>Dr. Rishavdeb Patra is a specialist in Paediatric Surgery.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 95,
-      "slug": "dr-somak-krishna-biswas",
-      "name": "Dr. Somak Krishna Biswas",
-      "speciality": "Paediatric Surgery",
-      "designation": "Paediatric Surgery",
-      "qualifications": "MBBS, MS (General Surgery), MCH (Paediatric Surgery) | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_somak_k.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_somak_k.jpg",
-      "overview": "<p>Dr. Somak Krishna Biswas is a specialist in Paediatric Surgery.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 96,
-      "slug": "dr-tapanjyoti-banerjee",
-      "name": "Dr. Tapanjyoti Banerjee",
-      "speciality": "Paediatric Surgery",
-      "designation": "Paediatric Surgery",
-      "qualifications": "MBBS, MS, M.Ch (Paediatric Surgery), FMAS | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr_tapanjyoti.jpg",
-      "bannerImage": "/upload/fileManager/doctor/dr_tapanjyoti.jpg",
-      "overview": "<p>Dr. Tapanjyoti Banerjee is a specialist in Paediatric Surgery.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
-    },
-    {
-      "id": 97,
-      "slug": "dr-debalina-karmakar",
-      "name": "Dr. Debalina Karmakar",
-      "speciality": "Paediatric Surgery",
-      "designation": "Paediatric Surgery",
-      "qualifications": "MBBS, DNB – GEN. SURGERY, MRCS, MCh | ",
-      "regNo": "",
-      "image": "/upload/fileManager/doctor/dr-debalina-karmakar.png",
-      "bannerImage": "/upload/fileManager/doctor/dr-debalina-karmakar.png",
-      "overview": "<p>Dr. Debalina Karmakar is a specialist in Paediatric Surgery.</p>",
-      "opdSchedule": "",
-      "awards": [],
-      "departments": [
-        "paediatrics-and-neonatology"
-      ]
+      "opdSchedule": [
+        {
+          "days": "[TBC: OPD days to confirm]",
+          "time": "10 AM to 6 PM",
+          "type": ""
+        }
+      ],
+      "overview": "<p>Dr. Parul Koumarya is a Radiologist at Neotia Bhagirathi Woman and Child Care Centre, Raipur. She has 6 years of experience in radiology and diagnostic imaging. She holds MBBS, DMRD and DNB (Radiodiagnosis) qualifications.</p>\n<h4>Area of expertise</h4>\n<p>Radiology</p>",
+      "seoTitle": "Dr. Parul Koumarya | Radiologist, Radiology | Neotia Bhagirathi Raipur",
+      "seoDescription": "Dr. Parul Koumarya, Radiologist in Radiology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, DMRD, DNB (Radiodiagnosis). Book a consultation.",
+      "awards": []
     }
   ],
   "departments": [

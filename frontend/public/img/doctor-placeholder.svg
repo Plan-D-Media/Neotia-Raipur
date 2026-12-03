@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Doctor photo to follow">
+  <!-- Neutral placeholder avatar until the doctor's photo arrives. No face, no stock photo.
+       Colours are light tints of the brand blue token "brand-blue-1" #0061AE (10% / 24% / 38% on white),
+       solid values because SVG files cannot read CSS variables. Same 4:3 crop as a real photo. -->
+  <rect width="320" height="240" fill="#E5EFF7"/>
+  <g fill="#BDD5EA">
+    <circle cx="160" cy="96" r="44"/>
+    <path d="M160 150c-46 0-78 26-86 64a8 8 0 0 0 7.9 10h156.2a8 8 0 0 0 7.9-10c-8-38-40-64-86-64z"/>
+  </g>
+  <g fill="#9CC0DF">
+    <circle cx="160" cy="96" r="34"/>
+    <path d="M160 158c-38 0-65 21-72 52a6 6 0 0 0 5.9 7.4h132.2a6 6 0 0 0 5.9-7.4c-7-31-34-52-72-52z"/>
+  </g>
+</svg>

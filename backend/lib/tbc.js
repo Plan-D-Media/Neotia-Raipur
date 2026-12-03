@@ -28,8 +28,11 @@ function renderTbc(text, lang = 'en') {
     return out.replace(/\s{2,}/g, ' ');
 }
 
-/** Every [TBC] in a published department's content, SEO fields and FAQs (both languages). */
-function findTbc(departments) {
+/**
+ * Every [TBC] in a published department's content, SEO fields and FAQs (both languages),
+ * and (Round 7) in every published doctor's profile fields.
+ */
+function findTbc(departments, doctors) {
     const found = [];
     const walk = (v, where) => {
         if (typeof v === 'string') { for (const m of v.matchAll(TBC_RE)) found.push({ where, tbc: m[0] }); }
@@ -40,6 +43,12 @@ function findTbc(departments) {
         if (d.status === 'draft') continue;
         for (const k of ['name', 'nameHi', 'tagline', 'taglineSupport', 'taglineHi', 'taglineSupportHi', 'seoTitle', 'seoDescription', 'metaDescription', 'seoTitleHi', 'seoDescriptionHi', 'faqs', 'content']) {
             walk(d[k], `/${d.slug} ${k}`);
+        }
+    }
+    for (const d of doctors || []) {
+        if (d.status === 'draft') continue;
+        for (const k of ['name', 'designation', 'speciality', 'experience', 'qualifications', 'regNo', 'opdSchedule', 'overview', 'seoTitle', 'seoDescription']) {
+            walk(d[k], `/doctor/${d.slug} ${k}`);
         }
     }
     return found;

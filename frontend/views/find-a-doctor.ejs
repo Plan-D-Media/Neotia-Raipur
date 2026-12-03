@@ -413,7 +413,8 @@
                                     <div class="tags" id="initial_srch_div">
                                         <h4>Popular Specialties</h4>
                                         <div class="tag-details">
-                                            <% departments.forEach(dept => { %>
+                                            <%# Round 7: only filters that list at least one doctor (incl. Radiology, which has no speciality page) %>
+                                            <% (typeof doctorFilters !== 'undefined' && doctorFilters ? doctorFilters : departments).forEach(dept => { %>
                                             <span><a href="/find-a-doctor/<%= dept.slug %>"><%= dept.name %></a></span>
                                             <% }); %>
                                         </div>
@@ -453,21 +454,21 @@
                     <div class="col-md-6 col-lg-4 doctor-card-col mb-4" data-name="<%= doctor.name.toLowerCase() %>" data-speciality="<%= (doctor.speciality || '').toLowerCase() %>" data-qual="<%= (doctor.qualifications || doctor.qualification || '').toLowerCase() %>">
                         <div class="sec001-item fadeInUp">
                             <div class="img-doctor">
-                                <img src="<%= doctor.image %>" alt="<%= doctor.name %>" loading="lazy" onerror="this.onerror=null; this.src='/upload/fileManager/test2/DrSanjiban-list.png';">
-                                <h4 class="doctor-name"><%= doctor.name %></h4>
+                                <img src="<%= doctor.image %>" alt="<%= [doctor.name, (doctor.designation || '').trim(), 'Neotia Bhagirathi Raipur'].filter(Boolean).join(', ') %>" loading="lazy" onerror="this.onerror=null; this.src='/img/doctor-placeholder.svg';">
+                                <h4 class="doctor-name notranslate" translate="no"><%= doctor.name %></h4>
                             </div>
                             <div class="doctor-content">
                                 <h5><%= doctor.speciality %></h5>
                                 <% if (doctor.experience) { %>
-                                    <span class="exp-badge"><%= doctor.experience %></span>
+                                    <span class="exp-badge"><%- tbc(doctor.experience) %></span>
                                 <% } else { %>
                                     <span class="exp-badge">15+ years experience</span>
                                 <% } %>
                                 <% if (doctor.qualifications || doctor.qualification) { %>
-                                    <p><%= doctor.qualifications || doctor.qualification %></p>
+                                    <p class="notranslate" translate="no"><%= doctor.qualifications || doctor.qualification %></p>
                                 <% } %>
                                 <% if (doctor.regNo) { %>
-                                    <p><%= doctor.regNo.startsWith('Reg') ? doctor.regNo : 'Reg. No. : ' + doctor.regNo %></p>
+                                    <p class="notranslate" translate="no"><%- tbc(doctor.regNo.startsWith('Reg') ? doctor.regNo : 'Reg. No. : ' + doctor.regNo) %></p>
                                 <% } %>
                                 <a href="/doctor/<%= doctor.slug %>" class="profile-link">View Profile</a>
                             </div>

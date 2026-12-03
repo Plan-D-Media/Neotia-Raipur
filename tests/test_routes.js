@@ -4,7 +4,7 @@ const BASE = 'http://localhost:' + (process.env.PORT || 3000);
 const urls = [
   BASE + '/',
   BASE + '/find-a-doctor',
-  BASE + '/doctor/dr-aritra-mukherji',
+  BASE + '/doctor/dr-veronica-yuel',
   BASE + '/specialities',
   BASE + '/gynaecology',
   BASE + '/paediatrics-and-neonatology',
@@ -38,7 +38,7 @@ async function run() {
   console.log('\n--- TESTING API ENDPOINTS ---');
   // 1. Suggestions
   try {
-    const resSug = await fetch(BASE + '/form-sub/search_suggestions.php?keyword=aritra');
+    const resSug = await fetch(BASE + '/form-sub/search_suggestions.php?keyword=veronica');
     const dataSug = await resSug.json();
     console.log('[API search_suggestions]', dataSug.Doctors.length > 0 ? 'PASS' : 'FAIL', dataSug);
   } catch (err) {
@@ -53,20 +53,21 @@ async function run() {
       body: 'department_id=24##Paediatrics & Neonatology'
     });
     const htmlDoc = await resDoc.text();
-    console.log('[API get_doctors]', htmlDoc.includes('Dr. Aritra Mukherji') ? 'PASS' : 'FAIL', htmlDoc.substring(0, 100));
+    console.log('[API get_doctors]', htmlDoc.includes('Dr. Anuj Gautam') ? 'PASS' : 'FAIL', htmlDoc.substring(0, 100));
   } catch (err) {
     console.error('[API get_doctors error]', err.message);
   }
 
-  // 3. Callback submit
+  // 3. Callback submit (CSRF cookie + header, like the pages' JS — tests/helpers/form-client.js)
   try {
-    const resEnq = await fetch(BASE + '/form-sub/enquiry_submit.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'name=Test+Parent&phone=9876543210&department=General+Paediatrics&message=Checking+facilities'
+    const { createClient } = require('./helpers/form-client');
+    const client = createClient(BASE);
+    await client.visit('/contact');
+    const enq = await client.post('/form-sub/enquiry_submit.php', {
+      name: 'Test Parent', phone: '9876543210', department: 'General Paediatrics',
+      message: 'Checking facilities', nbr_key: client.key('routes'), nbr_tts: '5000'
     });
-    const dataEnq = await resEnq.json();
-    console.log('[API enquiry_submit]', dataEnq.rettype === 'success' ? 'PASS' : 'FAIL', dataEnq);
+    console.log('[API enquiry_submit]', enq.json && enq.json.rettype === 'success' ? 'PASS' : 'FAIL', enq.json);
   } catch (err) {
     console.error('[API enquiry_submit error]', err.message);
   }
@@ -107,9 +108,22 @@ async function run() {
     const res = await fetch(url);
     if (res.status !== 404) { failures++; console.log(`[FAIL ${res.status}] ${url} should be 404`); }
   }
-  // hidden doctors never reach the public site
-  const hiddenDoc = await fetch(`${BASE}/doctor/dr-sayandeep-jana`);
-  if (hiddenDoc.status !== 404) { failures++; console.log(`[FAIL ${hiddenDoc.status}] /doctor/dr-sayandeep-jana (hidden) should be 404`); }
+  // an unknown doctor slug 404s; every archived (pre-Raipur) doctor URL 301s straight to /find-a-doctor (Round 7)
+  const unknownDoc = await fetch(`${BASE}/doctor/dr-does-not-exist`);
+  if (unknownDoc.status !== 404) { failures++; console.log(`[FAIL ${unknownDoc.status}] /doctor/dr-does-not-exist should be 404`); }
+  const path = require('path');
+  const fs = require('fs');
+  let archived = [];
+  try { archived = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'doctors-archive.json'), 'utf8')); } catch (e) { /* no archive yet */ }
+  let archiveFails = 0;
+  for (const d of archived) {
+    const res = await fetch(`${BASE}/doctor/${d.slug}`, { redirect: 'manual' });
+    if (!(res.status === 301 && res.headers.get('location') === '/find-a-doctor')) {
+      archiveFails++; console.log(`[FAIL] /doctor/${d.slug} -> ${res.status} ${res.headers.get('location')} (wanted 301 /find-a-doctor)`);
+    }
+  }
+  failures += archiveFails;
+  console.log(`Archived doctor redirects: ${archived.length} old /doctor/ URLs checked, ${archiveFails} failure(s)`);
   console.log(failures ? `SPECIALITY TESTS: ${failures} failure(s)` : 'SPECIALITY TESTS PASSED');
   if (failures) process.exitCode = 1;
 }

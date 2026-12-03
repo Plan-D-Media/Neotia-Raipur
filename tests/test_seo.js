@@ -5,7 +5,7 @@ const db = require(path.join(__dirname, '..', 'backend', 'database'));
 
 const visible = db.getDepartments().filter(d => d.status !== 'draft').sort((a, b) => a.order - b.order);
 const pages = ['/', '/specialities', '/find-a-doctor', '/book-an-appointment', '/about', '/events', '/contact', '/experience', '/blog', '/faq',
-    '/privacy-and-policies', '/disclaimer', '/search?q=gynacology', '/doctor/dr-chandrani-pal', '/doctor/dr-nitin-vyas',
+    '/privacy-and-policies', '/disclaimer', '/search?q=gynacology', '/doctor/dr-veronica-yuel', '/doctor/dr-parul-koumarya',
     ...visible.map(d => '/' + d.slug)];
 
 const BANNED_PLACES = /kolkata|calcutta|new ?town|rajarhat|west bengal|700156|कोलकाता|न्यू टाउन/i;
@@ -29,7 +29,9 @@ function textOnly(html) {
         const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '';
         const desc = (html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '';
         const h1s = (html.match(/<h1[\s>]/gi) || []).length;
-        const clientCopy = visible.some(d => '/' + d.slug === p && d.content && d.content.version === 3);
+        // Round 5 speciality pages and Round 7 doctor pages carry the client's own meta values, kept word for word
+        const clientCopy = visible.some(d => '/' + d.slug === p && d.content && d.content.version === 3)
+            || (p.startsWith('/doctor/') && db.getDoctors().some(d => '/doctor/' + d.slug === p && d.seoTitle));
         if (clientCopy) {
             // Round 5: SEO title / description are the client's document values, kept word for word (Google shows ~60 / ~155 chars)
             check(`${label} title present, client value (${title.length} chars; > 60 flagged to the client)`, title.length > 0 && title.length <= 110, title);
@@ -78,24 +80,29 @@ function textOnly(html) {
         check(`/${d.slug} department pre-selected`, new RegExp(`value="${d.id}##[^"]*" selected`).test(html));
     }
 
-    // Doctor pre-selection through Quick Booking
-    const q = await (await fetch(BASE + '/book-an-appointment?doctor=dr-chandrani-pal')).text();
-    check('Quick Booking pre-selects the doctor', /value="12##Dr\. Chandrani Pal" selected/.test(q));
-    check('Quick Booking pre-selects the department (Gynaecology, the first of the doctor departments)', /value="25##Gynaecology" selected/.test(q));
-    const dp = await (await fetch(BASE + '/doctor/dr-poonam-guha-vaze')).text();
-    // Round 4: the Availability line is replaced by the OPD timings table (from doctors[].opdSchedule); without data only the policy note shows
+    // Doctor pre-selection through Quick Booking (Round 7 roster)
+    const q = await (await fetch(BASE + '/book-an-appointment?doctor=dr-veronica-yuel')).text();
+    check('Quick Booking pre-selects the doctor', /value="1##Dr\. Veronica Yuel" selected/.test(q));
+    check('Quick Booking pre-selects the department (Maternity & Obstetrics, the first of the doctor departments)', /value="26##Maternity &amp; Obstetrics" selected/.test(q));
+    const dp = await (await fetch(BASE + '/doctor/dr-parul-koumarya')).text();
+    // Round 4: the Availability line is replaced by the OPD timings table (from doctors[].opdSchedule)
     check('Doctor hero: no Availability line, policy note present', !/Availability:/.test(dp) && /Doctor timings and days may vary as per hospital policy\./.test(dp));
-    check('Availability disclaimer present', /Doctor timings and days may vary as per hospital policy\./.test(dp));
-    check('No OPD schedule table', !/OPD Consultation Schedule/.test(dp));
-    // Doctor pages (Round 3): pre-Round-2 structure, pre-selected booking form, no time slots
-    for (const [slug, id, name, heading] of [['dr-bikramjit-das', 2, 'Dr. Bikramjit Das', 'Key Skills'], ['dr-nitin-vyas', 1, 'Dr. Nitin Vyas', 'Education'], ['dr-chandrani-pal', 12, 'Dr. Chandrani Pal', 'Experience']]) {
+    check('Doctor hero: OPD timings table from opdSchedule', /OPD timings/.test(dp));
+    check('No pre-Round-2 OPD schedule section', !/OPD Consultation Schedule/.test(dp));
+    // Doctor pages: structure, pre-selected booking form, no time slots. hasDept / hasRelated: Dr. Parul Koumarya
+    // (Radiology) has no speciality page, so no department pre-selection and no Other Specialists section.
+    for (const [slug, id, name, heading, hasDept] of [
+        ['dr-veronica-yuel', 1, 'Dr. Veronica Yuel', 'Area of expertise', true],
+        ['dr-anuj-gautam', 5, 'Dr. Anuj Gautam', 'Area of expertise', true],
+        ['dr-parul-koumarya', 7, 'Dr. Parul Koumarya', 'Area of expertise', false]]) {
         const h = await (await fetch(BASE + '/doctor/' + slug)).text();
-        check(`/doctor/${slug} Doctor Overview + original section heading`, /Doctor Overview/.test(h) && new RegExp(heading).test(h));
+        check(`/doctor/${slug} Doctor Overview + section heading`, /Doctor Overview/.test(h) && new RegExp(heading).test(h));
         check(`/doctor/${slug} Quick Appointment card with the doctor pre-selected`, /Quick Appointment/.test(h) && new RegExp(`value="${id}##${name.replace('.', '\.')}" selected`).test(h));
-        check(`/doctor/${slug} department pre-selected`, /data-preselect-dept="\d+##[^"]+"/.test(h));
+        check(`/doctor/${slug} department pre-selection ${hasDept ? 'set' : 'empty (no speciality page)'}`, hasDept ? /data-preselect-dept="\d+##[^"]+"/.test(h) : /data-preselect-dept=""/.test(h));
         check(`/doctor/${slug} no banner buttons, no time slots`, !/dr-hero__actions/.test(h) && !/Preferred Time Slot|appointment_time"/.test(h) && !/OPD Consultation Schedule/.test(h));
         check(`/doctor/${slug} policy line`, /Doctor timings and days may vary as per hospital policy\./.test(h));
-        check(`/doctor/${slug} Other Specialists heading`, /Other Specialists in this Department/.test(h));
+        check(`/doctor/${slug} Other Specialists ${hasDept ? 'present' : 'hidden (no colleagues in this field)'}`, hasDept === /Other Specialists in this Department/.test(h));
+        check(`/doctor/${slug} no awards placeholder (content not provided is hidden)`, !/Awards &amp; Accolades|placeholder-frame/.test(h));
     }
     const home = await (await fetch(BASE + '/')).text();
     check('home: video hero', /banner_video\.mp4/.test(home));
