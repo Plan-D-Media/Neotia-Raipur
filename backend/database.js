@@ -433,6 +433,12 @@ class Database {
     return Array.isArray(this.data.careJourney) && this.data.careJourney.length ? this.data.careJourney : [];
   }
 
+  // --- Shared blocks on every Round 8 speciality page (contact, heritage, the key-facts band).
+  // Written by tools/round8/migrate.js from the client's document; empty until that has run.
+  getSharedBlocks() {
+    return (this.data.sharedBlocks && typeof this.data.sharedBlocks === 'object') ? this.data.sharedBlocks : null;
+  }
+
   // --- Homepage care slider (Round 3). Fields: image, imageAlt, imageSide, label, heading, text, ctaText, ctaLink
   getHomeSlides() {
     return Array.isArray(this.data.homeSlides) ? this.data.homeSlides : [];

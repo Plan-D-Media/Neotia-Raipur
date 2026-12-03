@@ -412,6 +412,8 @@ app.use((req, res, next) => {
     res.locals.doctors = db.getDoctors();
     res.locals.siteInfo = db.getSiteInfo();
     res.locals.contact = contactInfo(res.locals.siteInfo);
+    // Round 8: the contact / heritage blocks and the key-facts band shared by the speciality pages
+    res.locals.sharedBlocks = db.getSharedBlocks();
     res.locals.tel = telHref;
     // Public domain for canonical / og:url. Empty = relative links only (Raipur domain not final yet)
     res.locals.siteUrl = (process.env.SITE_URL || res.locals.siteInfo.siteUrl || '').replace(/\/+$/, '');
@@ -898,6 +900,39 @@ app.post('/form-sub/book_appointment_submit.php', upload.none(), security.formPr
         success: true,
         retmessage: 'Appointment booked successfully',
         appointmentId: result.leadId,
+        leadId: result.leadId
+    });
+});
+
+// Round 8: the "Book a consultation" band at the foot of every speciality page (AJAX, one step).
+// Same pipeline as every other lead — CSRF and spam gate, idempotency key, attribution, priority —
+// with its own form_location so the hospital can tell it apart from the hero form.
+app.post('/form-sub/booking_band_submit.php', upload.none(), security.formProtection(), async (req, res) => {
+    const body = req.body || {};
+    const page = pagePathOf(req, body.hlink);
+    const result = await leadPipeline.submitLead('appointment', {
+        name: body.name || '',
+        phone: body.phone || '',
+        email: '',
+        department: splitHash(body.department || '') || 'General',
+        preferred_doctor: splitHash(body.consultant || '') || 'Any Doctor',
+        appointment_date: '',
+        // The band asks for a preference (Morning / Evening), not a clock time
+        appointment_time: body.appointment_time || '',
+        message: '',
+        form_location: formLocationLabel('Booking band', page),
+        page_path: page,
+        idempotency_key: idemKey(body)
+    }, leadMeta(req));
+
+    if (!result.ok) {
+        return res.json({ rettype: 'error', status: 'error', retmessage: result.message || pleaseCallMessage() });
+    }
+    res.json({
+        rettype: 'success',
+        status: 'success',
+        success: true,
+        retmessage: 'Thank you. We will call you to confirm your appointment.',
         leadId: result.leadId
     });
 });

@@ -1,0 +1,101 @@
+{
+  "slug": "gynaecology",
+  "documentHeading": "Gynaecology",
+  "h1": "Gynaecology",
+  "heroLine": "Care for every woman, at every age, from the first period to menopause.",
+  "metaTitle": "Gynaecologist in Raipur | Laparoscopy, PCOS & Fibroid Care | Neotia Bhagirathi",
+  "metaDescription": "Gynaecology care in Raipur for PCOS, fibroids, ovarian cysts, endometriosis and menopause, with laparoscopic and hysteroscopic surgery, at Devendra Nagar.",
+  "buttons": [
+    "Book a consultation",
+    "Call 0771 6515000"
+  ],
+  "intro": {
+    "heading": "Introduction",
+    "paras": [
+      "Many women live with symptoms for years before they ask. Heavy bleeding, pelvic pain, irregular periods or trouble conceiving are all reasons to see a gynaecologist. Our team finds the cause and explains your options, from medicines to surgery, in plain language."
+    ]
+  },
+  "lookAfter": {
+    "heading": "What we look after",
+    "anchor": "conditions",
+    "items": [
+      "Periods that are painful, heavy or irregular",
+      "PCOS",
+      "Fibroids, polyps and ovarian cysts",
+      "Endometriosis",
+      "Pelvic infections (PID)",
+      "Ectopic pregnancy",
+      "Adolescent gynaecology",
+      "Menopause care",
+      "Hysterectomy and myomectomy, when needed",
+      "Day-care procedures"
+    ],
+    "paras": []
+  },
+  "cards": [
+    {
+      "id": "laparoscopy",
+      "heading": "Laparoscopy and hysteroscopy",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "A laparoscope is a thin telescope with a light. Through a small cut, it lets the surgeon see inside the abdomen. A hysteroscope does the same inside the womb, without any cut."
+        },
+        {
+          "type": "list",
+          "text": "To find a cause (diagnostic): looks at the womb, tubes and ovaries to find endometriosis, fibroids, cysts, adhesions or ectopic pregnancy. Hysteroscopy also helps with repeated miscarriage, abnormal bleeding and infertility."
+        },
+        {
+          "type": "list",
+          "text": "To treat (operative): removes cysts, fibroids, polyps and adhesions, opens blocked tubes, and treats endometriosis or ectopic pregnancy. Often the problem is treated in the same sitting as the diagnosis, which can avoid a second surgery."
+        },
+        {
+          "type": "para",
+          "text": "For most patients, keyhole surgery means smaller scars, less pain, a shorter hospital stay and a quicker return to normal life. Your surgeon will tell you if it is right for you."
+        }
+      ]
+    },
+    {
+      "id": "life-stages",
+      "heading": "From the first period to menopause",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "We see girls and women at every stage: first periods and adolescent concerns, pregnancy planning, and the changes of menopause."
+        }
+      ]
+    }
+  ],
+  "facility": {
+    "heading": "Facility & technology",
+    "items": [
+      "Laparoscopy and hysteroscopy facilities",
+      "Operation theatres with anaesthesia support",
+      "Day-care beds"
+    ]
+  },
+  "alert": {
+    "heading": "When to see a gynaecologist",
+    "items": [
+      "Periods that are very heavy, very painful or have stopped",
+      "Bleeding between periods or after menopause",
+      "Pelvic pain that keeps coming back",
+      "Trying for a baby for a year without success"
+    ]
+  },
+  "faqs": [
+    {
+      "question": "Can an unmarried woman or a teenager see a gynaecologist?",
+      "answer": "Yes. Any woman or girl can see a gynaecologist, and your consultation is private."
+    },
+    {
+      "question": "Will I always need an internal examination?",
+      "answer": "No. Your doctor will explain if one is needed and why, and will ask for your consent first."
+    },
+    {
+      "question": "Is laparoscopic surgery right for me?",
+      "answer": "It depends on your condition. Your surgeon will explain whether keyhole surgery is suitable, and its benefits and risks."
+    }
+  ],
+  "doctorsHeading": "Our doctors in Raipur"
+}

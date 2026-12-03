@@ -1,0 +1,60 @@
+<%#
+  Round 8 speciality hero (content version 4), built to brand-assets/Raipur_Maternity_merged_design.html:
+  breadcrumb, H1, the site's working 2-step booking form on the left, the page image on the right.
+
+  Hidden on purpose (the client has not supplied them):
+    - the design's "Consultations open from 10 December" badge (not in the content document)
+    - the WhatsApp link (no number in siteInfo)
+  A page with no image (Fertility care) gets the brand-colour panel instead of the photo.
+
+  Content: departments[].content (version 4) + departments[].heroImage.
+  Styles: public/css/speciality-v4.css — its own sheet, loaded here rather than from partials/header.ejs,
+  so the shared header stays exactly as it is on the rest of the site.
+%>
+<link rel="stylesheet" href="/css/speciality-v4.css?v=8.0">
+<%
+  const c4 = department.content;
+  const heroTitle = c4.h1 || department.name;
+  const heroImg = department.heroImage || '';
+  const heroAlt = department.heroImageAlt || '';
+  const heroW = department.heroImageWidth || 620, heroH = department.heroImageHeight || 538;
+  const heroWebp = typeof webpFor === 'function' ? webpFor(heroImg) : '';
+  const phone = (contact && contact.appointmentDisplay) || '';
+  const phoneHref = phone.replace(/[^0-9+]/g, '');
+%>
+<section class="v4-hero<%= heroImg ? '' : ' v4-hero--no-image' %>" id="specialityHero">
+    <div class="container">
+        <div class="v4-hero__grid">
+            <div class="v4-hero__content">
+                <%- include('../../breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Specialities', url: '/specialities' }, { name: heroTitle }] }) %>
+                <h1 class="v4-hero__title"><%= heroTitle %></h1>
+
+                <div class="v4-hero__card">
+                    <%- include('../../booking-form', { formVariant: 'card', formHlink: '/' + department.slug, showEmail: false, formHeading: 'Book an appointment' }) %>
+                </div>
+
+                <% if (phone) { %>
+                <p class="v4-hero__call">Prefer to talk? <a href="tel:<%= phoneHref %>" class="v4-hero__tel notranslate" translate="no">Call <%= phone %></a></p>
+                <% } %>
+            </div>
+
+            <div class="v4-hero__visual">
+                <span class="v4-hero__block v4-hero__block--blue" aria-hidden="true"></span>
+                <span class="v4-hero__block v4-hero__block--sand" aria-hidden="true"></span>
+                <div class="v4-hero__frame">
+                    <% if (heroImg) { %>
+                    <div class="v4-hero__photo">
+                        <picture>
+                            <% if (heroWebp) { %><source type="image/webp" srcset="<%= heroWebp %>"><% } %>
+                            <img src="<%= heroImg %>" alt="<%= heroAlt %>" width="<%= heroW %>" height="<%= heroH %>" fetchpriority="high" decoding="async">
+                        </picture>
+                    </div>
+                    <% } else { %>
+                    <div class="v4-hero__panel" role="img" aria-label="<%= heroTitle %> at Neotia Bhagirathi Woman and Child Care Centre, Raipur"></div>
+                    <% } %>
+                    <span class="v4-hero__badge" aria-hidden="true"><%- include('../../plus-mnemonic') %></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

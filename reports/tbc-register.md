@@ -1,6 +1,39 @@
-# [TBC] register: facts the client still has to confirm (Round 5)
+# [TBC] register: facts the client still has to confirm
 
-Every `[TBC: …]` in brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx, kept as a gap on the pages (preview mode shows a "To be confirmed" chip; production fails `npm run test:tbc` and warns at start-up until each one is resolved). Nothing was filled in. The IVF meta description's "ART registration no. [TBC]" is removed from the production value and kept as a draft field.
+Gaps are kept as gaps: nothing is ever filled in or guessed. A gap written `[TBC: …]` in the data renders as a
+"To be confirmed" chip, start-up warns, and `npm run test:tbc` fails in production until it is resolved.
+
+## Round 8 — open items on the four rebuilt speciality pages
+
+These come from the approved design and the client's final document
+(brand-assets/Raipur_Department_Pages_Content.docx, 2 Dec 2026). They are **not** on the pages: each one is
+hidden until the client confirms it, so nothing unverified is published.
+
+| # | Item | Where it would go | Why it is not on the page |
+|---|---|---|---|
+| R8-1 | **100 beds / 7 storeys** | Key-facts band | In the design, flagged VERIFY there. Not in the document and not confirmed. The band shows only the two confirmed facts. |
+| R8-2 | **75% women staff** | Key-facts band | In the design, flagged VERIFY there. Not in the document and not confirmed. |
+| R8-3 | **24x7 obstetric & anaesthesia cover** | Maternity "Facility & technology" | In the design, flagged VERIFY. Not in the document. The site also avoids "24x7" claims until staffing is confirmed. |
+| R8-4 | **Emergency number** | Alert box on every page | The design has "Emergency: NUMBER TO CONFIRM". No number supplied, so the emergency line is hidden and 0771 6515000 is never labelled "Emergency". |
+| R8-5 | **WhatsApp number** | Hero, "Prefer to talk?" line | The design offers "or WhatsApp us". No number in `siteInfo`, so the link is hidden. |
+| R8-6 | **Consultation start date** | Hero badge | The design shows "Consultations open from 10 December". Not in the document, so the badge is hidden. |
+| R8-7 | **Hindi content for these four pages** | Whole page, `?lang=hi` | The Round 8 document is English only. The Round 5 Hindi is archived in `departments[].contentArchive.round5`; Hindi now comes from the site's translation fallback. Needs a Hindi version of the new document, or sign-off on the fallback. |
+| R8-8 | **Facility photographs** | Maternity "Facility & technology" | The design keeps a photo slot for real Raipur labour-suite and NICU photographs. None supplied, so the slot is hidden (no placeholder). |
+| R8-9 | **Hero images, Gynaecology & Paediatrics** | Hero | Each page keeps the hero image it already had until the designer's images arrive. `departments[].heroImage` is editable at `/admin/services`, so they can be swapped without code. |
+| R8-10 | **Hero image, Fertility care** | Hero | No image supplied, so the hero shows a neutral brand-colour panel. |
+
+The address pin code is no longer open: the document's shared contact block gives
+"Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001", which is what the pages' contact block shows.
+`siteInfo.address` (used by the footer and /contact) is unchanged and still reads "Mandi Gate, Devendra Nagar, Raipur" —
+see the question in `reports/round-8-progress.md`.
+
+## Round 5 — superseded
+
+The Round 5 items below came from brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx. **Items 1–23 are
+superseded**: Round 8 replaced the content of all four pages with the client's final document, and none of those
+`[TBC]` gaps is rendered any more (the Round 5 copy is archived in `departments[].contentArchive.round5`).
+They are kept here as a record of what the client was asked. The doctor gaps (D1–D9) are **still open** and still
+render as chips.
 
 | # | Page | Section | English | Hindi |
 |---|---|---|---|---|
@@ -49,9 +82,9 @@ appears in a meta title, meta description or JSON-LD.
 Also outstanding for the doctor pages, not shown as chips: all 7 photos (a shared neutral placeholder renders until
 each photo arrives — Dr. Ritu S Haripriya's photo was "received (link in form)" but the file has not reached us).
 
-## Other gaps from the document
+## Other gaps from the Round 5 document (superseded by Round 8 where noted)
 
-- Emergency number: `[TBC: emergency number]` on the Paediatrics and Maternity pages; the emergency pills stay hidden and 0771 6515000 is never labelled "Emergency".
-- Pin code of the address (Mandi Gate, Devendra Nagar, Raipur): not in the document.
-- "Our doctors": the document says "[Directory to be populated …]"; our doctor cards from the data render there until the Raipur roster arrives.
-- Scope: 10 December vs January (which services open when) is not stated on the pages; the dated items are the `[TBC: 24x7 …]` entries above.
+- Emergency number: still open — see R8-4 above.
+- Pin code of the address: **closed** by the Round 8 document (Chhattisgarh 492001).
+- "Our doctors": **closed** — the Raipur roster is in the data and the cards render real doctors with their OPD timings.
+- Scope: 10 December vs January (which services open when) is not stated on the pages — see R8-6.

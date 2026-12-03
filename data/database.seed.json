@@ -2802,288 +2802,182 @@
       "heroImageSide": "right",
       "heroImageWidth": 418,
       "heroImageHeight": 440,
-      "seoTitle": "Paediatrics & Neonatology in Raipur | Neotia Bhagirathi Woman and Child Care Centre",
-      "seoDescription": "Child specialists, newborn care and NICU at Neotia Bhagirathi, Mandi Gate, Devendra Nagar, Raipur. Vaccination, growth checks and care for sick children. Book on 0771 6515000.",
-      "metaDescription": "Child specialists, newborn care and NICU at Neotia Bhagirathi, Mandi Gate, Devendra Nagar, Raipur. Vaccination, growth checks and care for sick children. Book on 0771 6515000.",
+      "seoTitle": "Child Specialist & NICU in Raipur | Paediatrics & Neonatology | Neotia Bhagirathi",
+      "seoDescription": "Paediatricians, NICU and SCBU, vaccination and paediatric specialist clinics for newborns and children at Neotia Bhagirathi, Devendra Nagar, Raipur.",
+      "metaDescription": "Paediatricians, NICU and SCBU, vaccination and paediatric specialist clinics for newborns and children at Neotia Bhagirathi, Devendra Nagar, Raipur.",
       "faqs": [
         {
-          "question": "Which vaccination schedule do you follow?",
-          "answer": "We follow the national immunisation schedule and IAP recommendations. Your paediatrician will give you a vaccination card and tell you the date of the next dose.",
-          "hi": {
-            "question": "आप कौन-सा टीकाकरण शेड्यूल अपनाते हैं?",
-            "answer": "हम राष्ट्रीय टीकाकरण कार्यक्रम और IAP की सिफ़ारिशों का पालन करते हैं। आपके शिशु रोग विशेषज्ञ आपको टीकाकरण कार्ड देंगे और अगली खुराक की तारीख़ बताएँगे।"
-          }
-        },
-        {
           "question": "Can parents be with their baby in the NICU?",
-          "answer": "Yes. We encourage parents to be part of their baby's care, including skin-to-skin care when the baby is stable. [TBC: visiting and stay arrangements.]",
-          "hi": {
-            "question": "क्या माता-पिता NICU में अपने शिशु के साथ रह सकते हैं?",
-            "answer": "हाँ। हम चाहते हैं कि माता-पिता शिशु की देखभाल का हिस्सा बनें — शिशु की हालत स्थिर होने पर कंगारू मदर केयर भी। [TBC: मिलने और रुकने की व्यवस्था]"
-          }
+          "answer": "Yes. Parents are encouraged to visit, hold their baby when it is safe, and help with feeding and skin-to-skin care."
         },
         {
-          "question": "Do I need an appointment for a routine check-up?",
-          "answer": "Appointments help us reduce your waiting time. Call 0771 6515000 or book online. Emergencies are seen without an appointment.",
-          "hi": {
-            "question": "क्या सामान्य चेक-अप के लिए अपॉइंटमेंट ज़रूरी है?",
-            "answer": "अपॉइंटमेंट से आपका इंतज़ार कम होता है। 0771 6515000 पर कॉल करें या ऑनलाइन बुक करें। इमरजेंसी में बिना अपॉइंटमेंट देखा जाता है।"
-          }
+          "question": "Do I need an appointment for a routine check-up or vaccination?",
+          "answer": "Booking ahead saves waiting time. Call 0771 6515000 or book online."
         },
         {
-          "question": "Can my child's paediatrician see the baby right after delivery here?",
-          "answer": "Newborns delivered at the hospital are examined by our paediatric team. [TBC: confirm process.]",
-          "hi": {
-            "question": "क्या यहाँ डिलीवरी के तुरंत बाद शिशु रोग विशेषज्ञ बच्चे को देखते हैं?",
-            "answer": "अस्पताल में जन्मे हर नवजात की जाँच हमारी शिशु रोग टीम करती है। [TBC: प्रक्रिया की पुष्टि करें]"
-          }
+          "question": "Can my child’s paediatrician see the baby after birth?",
+          "answer": "Yes. Babies born here are examined by our paediatric team after birth."
         }
       ],
       "testimonials": [],
       "content": {
-        "version": 3,
-        "source": "brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx (client draft, Part 1 English / Part 2 Hindi)",
-        "importedOn": "2026-11-27",
-        "draft": true,
-        "hero": {
-          "line": "Care for every child, from the first breath onwards.",
-          "support": "Paediatricians, neonatologists and children's nurses in one place, close to the mother's care team."
+        "version": 4,
+        "source": "brand-assets/Raipur_Department_Pages_Content.docx (client final, 2 Dec 2026)",
+        "importedOn": "2026-12-03",
+        "h1": "Paediatrics & Neonatology",
+        "heroLine": "From the first cry to the teenage years, with a NICU in the same building.",
+        "buttons": [
+          "Book a consultation",
+          "Call 0771 6515000"
+        ],
+        "intro": {
+          "heading": "Introduction",
+          "paras": [
+            "Children are not small adults. Our paediatricians and neonatologists look after newborns, infants, children and teenagers, and take time to explain things to parents."
+          ]
         },
-        "sections": [
+        "lookAfter": {
+          "heading": "What we look after",
+          "anchor": "",
+          "items": [
+            "Newborn care, including the NICU and SCBU",
+            "Breastfeeding and newborn support",
+            "Vaccination and growth monitoring",
+            "Coughs, fevers, infections and everyday illness",
+            "Paediatric surgery",
+            "Paediatric specialist clinics",
+            "Parenting classes and counselling"
+          ]
+        },
+        "cards": [
           {
-            "kind": "intro",
-            "heading": "Introduction",
-            "paras": [
-              "A child's health needs change fast — from the first hours of life to the first day of school and beyond. Our Paediatrics & Neonatology department looks after newborns, infants, children and adolescents under one roof, in the same building as the maternity team. That means a newborn who needs extra support can be seen by a neonatologist within the hospital, without the family having to move between hospitals.",
-              "We explain what we find in plain language, involve parents in every decision, and keep your child's records so each visit builds on the last."
-            ]
-          },
-          {
-            "kind": "services",
-            "heading": "What we look after",
-            "groups": [
+            "id": "nicu",
+            "heading": "NICU and SCBU",
+            "blocks": [
               {
-                "title": "Newborn care and NICU",
-                "items": [
-                  {
-                    "text": "Care of healthy newborns from birth, including the first examination and feeding support",
-                    "icon": "/upload/service-icons/Neonatal-care.png"
-                  },
-                  {
-                    "text": "Neonatal Intensive Care Unit (NICU) [TBC: level and number of beds] for premature and unwell newborns",
-                    "icon": "/img/nicu.png"
-                  },
-                  {
-                    "text": "Care for low birth weight babies and babies born before term",
-                    "icon": "/upload/service-icons/low-birth.png"
-                  },
-                  {
-                    "text": "Newborn jaundice assessment and phototherapy",
-                    "icon": "/upload/service-icons/Neonatal-care.png"
-                  },
-                  {
-                    "text": "Kangaroo mother care (skin-to-skin care) and breastfeeding support",
-                    "icon": "/upload/service-icons/lactation.png"
-                  },
-                  {
-                    "text": "Newborn screening [TBC: which screens — e.g. hearing, metabolic]",
-                    "icon": "/upload/service-icons/Neonatal-care.png"
-                  }
-                ]
+                "type": "para",
+                "text": "Some babies need extra care in their first days. Our Neonatal Intensive Care Unit (NICU) looks after newborns who are born early, are unwell or need breathing support. Babies who are more stable are cared for in the Special Care Baby Unit (SCBU), with warmers, phototherapy and close monitoring."
               },
               {
-                "title": "Children and adolescents",
-                "items": [
-                  {
-                    "text": "Fever, cough, cold, stomach infections and other common childhood illnesses",
-                    "icon": "/upload/service-icons/general-paediatric.png"
-                  },
-                  {
-                    "text": "Vaccination as per the national immunisation schedule and Indian Academy of Paediatrics (IAP) recommendations",
-                    "icon": "/img/vaccination.png"
-                  },
-                  {
-                    "text": "Growth, nutrition and developmental check-ups",
-                    "icon": "/upload/service-icons/Paediatrics-care.png"
-                  },
-                  {
-                    "text": "Asthma and allergy care",
-                    "icon": "/upload/service-icons/pulmonology.png"
-                  },
-                  {
-                    "text": "Paediatric emergency care [TBC: 24x7 from which date]",
-                    "icon": "/upload/service-icons/physiotherapy.png"
-                  },
-                  {
-                    "text": "Specialist clinics [TBC: e.g. paediatric surgery, neurology — list only those with a doctor on the panel]",
-                    "icon": "/img/surgery.png"
-                  }
-                ]
+                "type": "para",
+                "text": "What the NICU has:"
+              },
+              {
+                "type": "list",
+                "text": "Continuous multi-parameter monitoring"
+              },
+              {
+                "type": "list",
+                "text": "Open and closed incubators"
+              },
+              {
+                "type": "list",
+                "text": "High-frequency neonatal ventilators (HFOV) and nasal CPAP"
+              },
+              {
+                "type": "list",
+                "text": "Blood gas analyser"
+              },
+              {
+                "type": "list",
+                "text": "Digital syringe and infusion pumps"
+              },
+              {
+                "type": "list",
+                "text": "Piped medical gases"
+              },
+              {
+                "type": "list",
+                "text": "LED phototherapy"
               }
             ]
           },
           {
-            "kind": "highlight",
-            "heading": "What parents can expect",
-            "paras": [
-              "If your baby needs the NICU, you will not be handed a form and asked to wait outside. Someone from the team will tell you what is happening, why, and what comes next — and when your baby is stable, you will be encouraged to hold them. Older children get a waiting area that is meant for them, not an adult ward with a few toys in the corner. And because your child's records stay with us from birth, the doctor you see at age four already knows what happened at four days."
+            "id": "specialists",
+            "heading": "Paediatric specialist clinics",
+            "blocks": [
+              {
+                "type": "para",
+                "text": "When a child needs more than a general paediatrician, our specialists see them in the same building:"
+              },
+              {
+                "type": "list",
+                "text": "Paediatric endocrinology (growth, thyroid, diabetes)"
+              },
+              {
+                "type": "list",
+                "text": "Paediatric cardiology"
+              },
+              {
+                "type": "list",
+                "text": "Paediatric neurology"
+              },
+              {
+                "type": "list",
+                "text": "Paediatric haematology"
+              },
+              {
+                "type": "list",
+                "text": "Paediatric surgery"
+              },
+              {
+                "type": "list",
+                "text": "Plastic and reconstructive surgery"
+              },
+              {
+                "type": "list",
+                "text": "Clinical psychology and counselling"
+              }
             ]
           },
           {
-            "kind": "alert",
-            "heading": "When to see a paediatrician promptly",
-            "lead": "See a doctor without delay if your child:",
-            "items": [
-              "Is under 3 months old and has a fever",
-              "Has difficulty breathing, or is breathing very fast",
-              "Is not feeding, or is unusually drowsy or difficult to wake",
-              "Has a fit (convulsion)",
-              "Is a newborn whose skin or eyes turn yellow in the first day, or whose yellowness is spreading"
-            ],
-            "tail": "For any emergency, call [TBC: emergency number] or come to the hospital."
-          },
-          {
-            "kind": "faqs",
-            "heading": "Frequently asked questions"
-          },
-          {
-            "kind": "doctors",
-            "heading": "Our doctors",
-            "placeholder": "[Directory to be populated: Name · Qualification · Specialty · Registration No. · OPD days and timings]",
-            "note": ""
-          },
-          {
-            "kind": "book",
-            "heading": "Book a consultation",
-            "text": "Call 0771 6515000 · Book online [link] · Neotia Bhagirathi Woman and Child Care Centre, Mandi Gate, Devendra Nagar, Raipur"
-          },
-          {
-            "kind": "footer",
-            "heading": "",
-            "text": "Information on this page is general and does not replace a consultation with a doctor. Treatment is decided by the treating doctor after examination."
+            "id": "vaccination",
+            "heading": "Vaccination and growth",
+            "blocks": [
+              {
+                "type": "para",
+                "text": "We keep your child’s vaccinations on schedule, track growth at every visit and answer feeding and development questions as they come up."
+              }
+            ]
           }
         ],
-        "hi": {
-          "name": "शिशु एवं नवजात रोग विभाग",
-          "title": "शिशु एवं नवजात रोग विभाग (Paediatrics & Neonatology)",
-          "hero": {
-            "line": "पहली साँस से ही, हर बच्चे की देखभाल।",
-            "support": "शिशु रोग विशेषज्ञ, नवजात विशेषज्ञ और बच्चों की नर्सें — एक ही जगह, माँ की देखभाल करने वाली टीम के पास।"
-          },
-          "sections": [
-            {
-              "kind": "intro",
-              "heading": "परिचय",
-              "paras": [
-                "बच्चे की सेहत की ज़रूरतें बहुत जल्दी बदलती हैं — जन्म के पहले घंटों से लेकर स्कूल के पहले दिन और उसके बाद भी। हमारा शिशु एवं नवजात रोग विभाग नवजात शिशुओं, छोटे बच्चों, बड़े बच्चों और किशोरों की देखभाल एक ही छत के नीचे करता है, उसी भवन में जहाँ प्रसूति टीम है। इसका मतलब है कि अगर किसी नवजात को अतिरिक्त देखभाल की ज़रूरत हो, तो नवजात विशेषज्ञ अस्पताल में ही उसे देख सकते हैं — परिवार को एक अस्पताल से दूसरे अस्पताल नहीं भागना पड़ता।",
-                "हम जाँच में जो पाते हैं, उसे आसान भाषा में समझाते हैं, हर फ़ैसले में माता-पिता को साथ रखते हैं, और बच्चे का रिकॉर्ड संभालकर रखते हैं ताकि हर विज़िट पिछली विज़िट से जुड़ी रहे।"
-              ]
-            },
-            {
-              "kind": "services",
-              "heading": "हम किन बातों का ध्यान रखते हैं",
-              "groups": [
-                {
-                  "title": "नवजात देखभाल और NICU",
-                  "items": [
-                    {
-                      "text": "जन्म से ही स्वस्थ नवजात की देखभाल, पहली जाँच और दूध पिलाने में मदद",
-                      "icon": "/upload/service-icons/Neonatal-care.png"
-                    },
-                    {
-                      "text": "समय से पहले जन्मे और बीमार नवजात शिशुओं के लिए नवजात गहन चिकित्सा इकाई (NICU) [TBC: लेवल और बेड की संख्या]",
-                      "icon": "/img/nicu.png"
-                    },
-                    {
-                      "text": "कम वज़न वाले और समय से पहले जन्मे शिशुओं की देखभाल",
-                      "icon": "/upload/service-icons/low-birth.png"
-                    },
-                    {
-                      "text": "नवजात पीलिया की जाँच और फ़ोटोथेरेपी",
-                      "icon": "/upload/service-icons/Neonatal-care.png"
-                    },
-                    {
-                      "text": "कंगारू मदर केयर (माँ की त्वचा से त्वचा का स्पर्श) और स्तनपान में सहायता",
-                      "icon": "/upload/service-icons/lactation.png"
-                    },
-                    {
-                      "text": "नवजात स्क्रीनिंग [TBC: कौन-सी जाँचें — जैसे सुनने की जाँच, मेटाबॉलिक जाँच]",
-                      "icon": "/upload/service-icons/Neonatal-care.png"
-                    }
-                  ]
-                },
-                {
-                  "title": "बच्चे और किशोर",
-                  "items": [
-                    {
-                      "text": "बुखार, खाँसी-ज़ुकाम, पेट का संक्रमण और बच्चों की अन्य आम बीमारियाँ",
-                      "icon": "/upload/service-icons/general-paediatric.png"
-                    },
-                    {
-                      "text": "राष्ट्रीय टीकाकरण कार्यक्रम और इंडियन एकेडमी ऑफ़ पीडियाट्रिक्स (IAP) की सिफ़ारिशों के अनुसार टीकाकरण",
-                      "icon": "/img/vaccination.png"
-                    },
-                    {
-                      "text": "ग्रोथ, पोषण और विकास (डेवलपमेंट) की जाँच",
-                      "icon": "/upload/service-icons/Paediatrics-care.png"
-                    },
-                    {
-                      "text": "अस्थमा और एलर्जी का इलाज",
-                      "icon": "/upload/service-icons/pulmonology.png"
-                    },
-                    {
-                      "text": "बच्चों की इमरजेंसी देखभाल [TBC: 24x7 किस तारीख़ से]",
-                      "icon": "/upload/service-icons/physiotherapy.png"
-                    },
-                    {
-                      "text": "विशेष क्लिनिक [TBC: जैसे बाल शल्य चिकित्सा, न्यूरोलॉजी — केवल वही जिनके डॉक्टर पैनल पर हों]",
-                      "icon": "/img/surgery.png"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "highlight",
-              "heading": "माता-पिता क्या उम्मीद कर सकते हैं",
-              "paras": [
-                "अगर आपके बच्चे को NICU में रखना पड़े, तो आपको सिर्फ़ एक फ़ॉर्म थमाकर बाहर इंतज़ार करने को नहीं कहा जाएगा। टीम का कोई सदस्य आपको बताएगा कि क्या हो रहा है, क्यों हो रहा है और आगे क्या होगा — और बच्चे की हालत संभलते ही आपको उसे गोद में लेने के लिए कहा जाएगा। बड़े बच्चों के लिए ऐसी जगह है जो सच में उनके लिए बनी है, सिर्फ़ कोने में रखे कुछ खिलौने नहीं। और जन्म से ही बच्चे का रिकॉर्ड हमारे पास रहता है, इसलिए चार साल की उम्र में देखने वाले डॉक्टर को पता होता है कि चार दिन की उम्र में क्या हुआ था।"
-              ]
-            },
-            {
-              "kind": "alert",
-              "heading": "कब तुरंत डॉक्टर को दिखाएँ",
-              "lead": "अगर आपका बच्चा —",
-              "items": [
-                "3 महीने से छोटा है और उसे बुखार है",
-                "साँस लेने में तकलीफ़ है या बहुत तेज़ साँस ले रहा है",
-                "दूध नहीं पी रहा, या असामान्य रूप से सुस्त है और जगाने पर भी नहीं जाग रहा",
-                "उसे झटके (दौरे) आ रहे हैं",
-                "नवजात है और पहले ही दिन उसकी त्वचा या आँखें पीली हो गई हैं, या पीलापन बढ़ रहा है"
-              ],
-              "tail": "— तो बिना देर किए डॉक्टर को दिखाएँ। इमरजेंसी में [TBC: इमरजेंसी नंबर] पर कॉल करें या सीधे अस्पताल आएँ।"
-            },
-            {
-              "kind": "faqs",
-              "heading": "अक्सर पूछे जाने वाले सवाल"
-            },
-            {
-              "kind": "doctors",
-              "heading": "हमारे डॉक्टर",
-              "placeholder": "[डायरेक्टरी: नाम · योग्यता · विशेषज्ञता · रजिस्ट्रेशन नंबर · OPD दिन और समय]",
-              "note": ""
-            },
-            {
-              "kind": "book",
-              "heading": "अपॉइंटमेंट लें",
-              "text": "कॉल करें 0771 6515000 · ऑनलाइन बुक करें [लिंक] · नेओटिया भागीरथी वुमन एंड चाइल्ड केयर सेंटर, मंडी गेट, देवेंद्र नगर, रायपुर"
-            },
-            {
-              "kind": "footer",
-              "heading": "",
-              "text": "इस पेज की जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है। इलाज का निर्णय जाँच के बाद इलाज करने वाले डॉक्टर द्वारा लिया जाता है।"
-            }
+        "facility": null,
+        "alert": {
+          "heading": "When to see a paediatrician promptly",
+          "items": [
+            "Fever in a baby under three months",
+            "Fast or difficult breathing",
+            "Not feeding, or fewer wet nappies than usual",
+            "Unusual drowsiness, a fit, or a rash that does not fade when pressed",
+            "Yellowness of the skin that is spreading"
           ]
+        },
+        "jumpLinks": [
+          {
+            "href": "#nicu",
+            "label": "NICU and SCBU"
+          },
+          {
+            "href": "#specialists",
+            "label": "Paediatric specialist clinics"
+          },
+          {
+            "href": "#vaccination",
+            "label": "Vaccination and growth"
+          },
+          {
+            "href": "#faqs",
+            "label": "FAQs"
+          },
+          {
+            "href": "#doctors",
+            "label": "Doctors"
+          }
+        ],
+        "book": {
+          "heading": "Book a consultation",
+          "buttonLabel": "Book a consultation",
+          "anyDoctorLabel": "Any available paediatrics doctor"
         }
       },
       "layoutVariant": "",
@@ -3402,15 +3296,305 @@
         "round4": {
           "sourceUrl": "https://guwahati.neotiahospital.com/paediatric",
           "importedOn": "2026-11-27"
+        },
+        "round5": {
+          "round": 5,
+          "archivedOn": "2026-12-03",
+          "note": "Round 5 content (the client's NBWCCC_Raipur_Department_Pages_EN_HI.docx draft, English + Hindi) and its [TBC] gaps. Superseded by the Round 8 document. Not rendered.",
+          "tagline": "Care for every child, from the first breath onwards.",
+          "taglineSupport": "Paediatricians, neonatologists and children's nurses in one place, close to the mother's care team.",
+          "seoTitle": "Paediatrics & Neonatology in Raipur | Neotia Bhagirathi Woman and Child Care Centre",
+          "seoDescription": "Child specialists, newborn care and NICU at Neotia Bhagirathi, Mandi Gate, Devendra Nagar, Raipur. Vaccination, growth checks and care for sick children. Book on 0771 6515000.",
+          "metaDescription": "Child specialists, newborn care and NICU at Neotia Bhagirathi, Mandi Gate, Devendra Nagar, Raipur. Vaccination, growth checks and care for sick children. Book on 0771 6515000.",
+          "nameHi": "शिशु एवं नवजात रोग विभाग",
+          "taglineHi": "पहली साँस से ही, हर बच्चे की देखभाल।",
+          "taglineSupportHi": "शिशु रोग विशेषज्ञ, नवजात विशेषज्ञ और बच्चों की नर्सें — एक ही जगह, माँ की देखभाल करने वाली टीम के पास।",
+          "seoTitleHi": "रायपुर में शिशु रोग विशेषज्ञ और नवजात देखभाल | नेओटिया भागीरथी वुमन एंड चाइल्ड केयर सेंटर",
+          "seoDescriptionHi": "मंडी गेट, देवेंद्र नगर, रायपुर में बच्चों के डॉक्टर, नवजात देखभाल और NICU। टीकाकरण, ग्रोथ चेक-अप और बीमार बच्चों का इलाज। अपॉइंटमेंट: 0771 6515000",
+          "faqs": [
+            {
+              "question": "Which vaccination schedule do you follow?",
+              "answer": "We follow the national immunisation schedule and IAP recommendations. Your paediatrician will give you a vaccination card and tell you the date of the next dose.",
+              "hi": {
+                "question": "आप कौन-सा टीकाकरण शेड्यूल अपनाते हैं?",
+                "answer": "हम राष्ट्रीय टीकाकरण कार्यक्रम और IAP की सिफ़ारिशों का पालन करते हैं। आपके शिशु रोग विशेषज्ञ आपको टीकाकरण कार्ड देंगे और अगली खुराक की तारीख़ बताएँगे।"
+              }
+            },
+            {
+              "question": "Can parents be with their baby in the NICU?",
+              "answer": "Yes. We encourage parents to be part of their baby's care, including skin-to-skin care when the baby is stable. [TBC: visiting and stay arrangements.]",
+              "hi": {
+                "question": "क्या माता-पिता NICU में अपने शिशु के साथ रह सकते हैं?",
+                "answer": "हाँ। हम चाहते हैं कि माता-पिता शिशु की देखभाल का हिस्सा बनें — शिशु की हालत स्थिर होने पर कंगारू मदर केयर भी। [TBC: मिलने और रुकने की व्यवस्था]"
+              }
+            },
+            {
+              "question": "Do I need an appointment for a routine check-up?",
+              "answer": "Appointments help us reduce your waiting time. Call 0771 6515000 or book online. Emergencies are seen without an appointment.",
+              "hi": {
+                "question": "क्या सामान्य चेक-अप के लिए अपॉइंटमेंट ज़रूरी है?",
+                "answer": "अपॉइंटमेंट से आपका इंतज़ार कम होता है। 0771 6515000 पर कॉल करें या ऑनलाइन बुक करें। इमरजेंसी में बिना अपॉइंटमेंट देखा जाता है।"
+              }
+            },
+            {
+              "question": "Can my child's paediatrician see the baby right after delivery here?",
+              "answer": "Newborns delivered at the hospital are examined by our paediatric team. [TBC: confirm process.]",
+              "hi": {
+                "question": "क्या यहाँ डिलीवरी के तुरंत बाद शिशु रोग विशेषज्ञ बच्चे को देखते हैं?",
+                "answer": "अस्पताल में जन्मे हर नवजात की जाँच हमारी शिशु रोग टीम करती है। [TBC: प्रक्रिया की पुष्टि करें]"
+              }
+            }
+          ],
+          "content": {
+            "version": 3,
+            "source": "brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx (client draft, Part 1 English / Part 2 Hindi)",
+            "importedOn": "2026-11-27",
+            "draft": true,
+            "hero": {
+              "line": "Care for every child, from the first breath onwards.",
+              "support": "Paediatricians, neonatologists and children's nurses in one place, close to the mother's care team."
+            },
+            "sections": [
+              {
+                "kind": "intro",
+                "heading": "Introduction",
+                "paras": [
+                  "A child's health needs change fast — from the first hours of life to the first day of school and beyond. Our Paediatrics & Neonatology department looks after newborns, infants, children and adolescents under one roof, in the same building as the maternity team. That means a newborn who needs extra support can be seen by a neonatologist within the hospital, without the family having to move between hospitals.",
+                  "We explain what we find in plain language, involve parents in every decision, and keep your child's records so each visit builds on the last."
+                ]
+              },
+              {
+                "kind": "services",
+                "heading": "What we look after",
+                "groups": [
+                  {
+                    "title": "Newborn care and NICU",
+                    "items": [
+                      {
+                        "text": "Care of healthy newborns from birth, including the first examination and feeding support",
+                        "icon": "/upload/service-icons/Neonatal-care.png"
+                      },
+                      {
+                        "text": "Neonatal Intensive Care Unit (NICU) [TBC: level and number of beds] for premature and unwell newborns",
+                        "icon": "/img/nicu.png"
+                      },
+                      {
+                        "text": "Care for low birth weight babies and babies born before term",
+                        "icon": "/upload/service-icons/low-birth.png"
+                      },
+                      {
+                        "text": "Newborn jaundice assessment and phototherapy",
+                        "icon": "/upload/service-icons/Neonatal-care.png"
+                      },
+                      {
+                        "text": "Kangaroo mother care (skin-to-skin care) and breastfeeding support",
+                        "icon": "/upload/service-icons/lactation.png"
+                      },
+                      {
+                        "text": "Newborn screening [TBC: which screens — e.g. hearing, metabolic]",
+                        "icon": "/upload/service-icons/Neonatal-care.png"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Children and adolescents",
+                    "items": [
+                      {
+                        "text": "Fever, cough, cold, stomach infections and other common childhood illnesses",
+                        "icon": "/upload/service-icons/general-paediatric.png"
+                      },
+                      {
+                        "text": "Vaccination as per the national immunisation schedule and Indian Academy of Paediatrics (IAP) recommendations",
+                        "icon": "/img/vaccination.png"
+                      },
+                      {
+                        "text": "Growth, nutrition and developmental check-ups",
+                        "icon": "/upload/service-icons/Paediatrics-care.png"
+                      },
+                      {
+                        "text": "Asthma and allergy care",
+                        "icon": "/upload/service-icons/pulmonology.png"
+                      },
+                      {
+                        "text": "Paediatric emergency care [TBC: 24x7 from which date]",
+                        "icon": "/upload/service-icons/physiotherapy.png"
+                      },
+                      {
+                        "text": "Specialist clinics [TBC: e.g. paediatric surgery, neurology — list only those with a doctor on the panel]",
+                        "icon": "/img/surgery.png"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "highlight",
+                "heading": "What parents can expect",
+                "paras": [
+                  "If your baby needs the NICU, you will not be handed a form and asked to wait outside. Someone from the team will tell you what is happening, why, and what comes next — and when your baby is stable, you will be encouraged to hold them. Older children get a waiting area that is meant for them, not an adult ward with a few toys in the corner. And because your child's records stay with us from birth, the doctor you see at age four already knows what happened at four days."
+                ]
+              },
+              {
+                "kind": "alert",
+                "heading": "When to see a paediatrician promptly",
+                "lead": "See a doctor without delay if your child:",
+                "items": [
+                  "Is under 3 months old and has a fever",
+                  "Has difficulty breathing, or is breathing very fast",
+                  "Is not feeding, or is unusually drowsy or difficult to wake",
+                  "Has a fit (convulsion)",
+                  "Is a newborn whose skin or eyes turn yellow in the first day, or whose yellowness is spreading"
+                ],
+                "tail": "For any emergency, call [TBC: emergency number] or come to the hospital."
+              },
+              {
+                "kind": "faqs",
+                "heading": "Frequently asked questions"
+              },
+              {
+                "kind": "doctors",
+                "heading": "Our doctors",
+                "placeholder": "[Directory to be populated: Name · Qualification · Specialty · Registration No. · OPD days and timings]",
+                "note": ""
+              },
+              {
+                "kind": "book",
+                "heading": "Book a consultation",
+                "text": "Call 0771 6515000 · Book online [link] · Neotia Bhagirathi Woman and Child Care Centre, Mandi Gate, Devendra Nagar, Raipur"
+              },
+              {
+                "kind": "footer",
+                "heading": "",
+                "text": "Information on this page is general and does not replace a consultation with a doctor. Treatment is decided by the treating doctor after examination."
+              }
+            ],
+            "hi": {
+              "name": "शिशु एवं नवजात रोग विभाग",
+              "title": "शिशु एवं नवजात रोग विभाग (Paediatrics & Neonatology)",
+              "hero": {
+                "line": "पहली साँस से ही, हर बच्चे की देखभाल।",
+                "support": "शिशु रोग विशेषज्ञ, नवजात विशेषज्ञ और बच्चों की नर्सें — एक ही जगह, माँ की देखभाल करने वाली टीम के पास।"
+              },
+              "sections": [
+                {
+                  "kind": "intro",
+                  "heading": "परिचय",
+                  "paras": [
+                    "बच्चे की सेहत की ज़रूरतें बहुत जल्दी बदलती हैं — जन्म के पहले घंटों से लेकर स्कूल के पहले दिन और उसके बाद भी। हमारा शिशु एवं नवजात रोग विभाग नवजात शिशुओं, छोटे बच्चों, बड़े बच्चों और किशोरों की देखभाल एक ही छत के नीचे करता है, उसी भवन में जहाँ प्रसूति टीम है। इसका मतलब है कि अगर किसी नवजात को अतिरिक्त देखभाल की ज़रूरत हो, तो नवजात विशेषज्ञ अस्पताल में ही उसे देख सकते हैं — परिवार को एक अस्पताल से दूसरे अस्पताल नहीं भागना पड़ता।",
+                    "हम जाँच में जो पाते हैं, उसे आसान भाषा में समझाते हैं, हर फ़ैसले में माता-पिता को साथ रखते हैं, और बच्चे का रिकॉर्ड संभालकर रखते हैं ताकि हर विज़िट पिछली विज़िट से जुड़ी रहे।"
+                  ]
+                },
+                {
+                  "kind": "services",
+                  "heading": "हम किन बातों का ध्यान रखते हैं",
+                  "groups": [
+                    {
+                      "title": "नवजात देखभाल और NICU",
+                      "items": [
+                        {
+                          "text": "जन्म से ही स्वस्थ नवजात की देखभाल, पहली जाँच और दूध पिलाने में मदद",
+                          "icon": "/upload/service-icons/Neonatal-care.png"
+                        },
+                        {
+                          "text": "समय से पहले जन्मे और बीमार नवजात शिशुओं के लिए नवजात गहन चिकित्सा इकाई (NICU) [TBC: लेवल और बेड की संख्या]",
+                          "icon": "/img/nicu.png"
+                        },
+                        {
+                          "text": "कम वज़न वाले और समय से पहले जन्मे शिशुओं की देखभाल",
+                          "icon": "/upload/service-icons/low-birth.png"
+                        },
+                        {
+                          "text": "नवजात पीलिया की जाँच और फ़ोटोथेरेपी",
+                          "icon": "/upload/service-icons/Neonatal-care.png"
+                        },
+                        {
+                          "text": "कंगारू मदर केयर (माँ की त्वचा से त्वचा का स्पर्श) और स्तनपान में सहायता",
+                          "icon": "/upload/service-icons/lactation.png"
+                        },
+                        {
+                          "text": "नवजात स्क्रीनिंग [TBC: कौन-सी जाँचें — जैसे सुनने की जाँच, मेटाबॉलिक जाँच]",
+                          "icon": "/upload/service-icons/Neonatal-care.png"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "बच्चे और किशोर",
+                      "items": [
+                        {
+                          "text": "बुखार, खाँसी-ज़ुकाम, पेट का संक्रमण और बच्चों की अन्य आम बीमारियाँ",
+                          "icon": "/upload/service-icons/general-paediatric.png"
+                        },
+                        {
+                          "text": "राष्ट्रीय टीकाकरण कार्यक्रम और इंडियन एकेडमी ऑफ़ पीडियाट्रिक्स (IAP) की सिफ़ारिशों के अनुसार टीकाकरण",
+                          "icon": "/img/vaccination.png"
+                        },
+                        {
+                          "text": "ग्रोथ, पोषण और विकास (डेवलपमेंट) की जाँच",
+                          "icon": "/upload/service-icons/Paediatrics-care.png"
+                        },
+                        {
+                          "text": "अस्थमा और एलर्जी का इलाज",
+                          "icon": "/upload/service-icons/pulmonology.png"
+                        },
+                        {
+                          "text": "बच्चों की इमरजेंसी देखभाल [TBC: 24x7 किस तारीख़ से]",
+                          "icon": "/upload/service-icons/physiotherapy.png"
+                        },
+                        {
+                          "text": "विशेष क्लिनिक [TBC: जैसे बाल शल्य चिकित्सा, न्यूरोलॉजी — केवल वही जिनके डॉक्टर पैनल पर हों]",
+                          "icon": "/img/surgery.png"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "highlight",
+                  "heading": "माता-पिता क्या उम्मीद कर सकते हैं",
+                  "paras": [
+                    "अगर आपके बच्चे को NICU में रखना पड़े, तो आपको सिर्फ़ एक फ़ॉर्म थमाकर बाहर इंतज़ार करने को नहीं कहा जाएगा। टीम का कोई सदस्य आपको बताएगा कि क्या हो रहा है, क्यों हो रहा है और आगे क्या होगा — और बच्चे की हालत संभलते ही आपको उसे गोद में लेने के लिए कहा जाएगा। बड़े बच्चों के लिए ऐसी जगह है जो सच में उनके लिए बनी है, सिर्फ़ कोने में रखे कुछ खिलौने नहीं। और जन्म से ही बच्चे का रिकॉर्ड हमारे पास रहता है, इसलिए चार साल की उम्र में देखने वाले डॉक्टर को पता होता है कि चार दिन की उम्र में क्या हुआ था।"
+                  ]
+                },
+                {
+                  "kind": "alert",
+                  "heading": "कब तुरंत डॉक्टर को दिखाएँ",
+                  "lead": "अगर आपका बच्चा —",
+                  "items": [
+                    "3 महीने से छोटा है और उसे बुखार है",
+                    "साँस लेने में तकलीफ़ है या बहुत तेज़ साँस ले रहा है",
+                    "दूध नहीं पी रहा, या असामान्य रूप से सुस्त है और जगाने पर भी नहीं जाग रहा",
+                    "उसे झटके (दौरे) आ रहे हैं",
+                    "नवजात है और पहले ही दिन उसकी त्वचा या आँखें पीली हो गई हैं, या पीलापन बढ़ रहा है"
+                  ],
+                  "tail": "— तो बिना देर किए डॉक्टर को दिखाएँ। इमरजेंसी में [TBC: इमरजेंसी नंबर] पर कॉल करें या सीधे अस्पताल आएँ।"
+                },
+                {
+                  "kind": "faqs",
+                  "heading": "अक्सर पूछे जाने वाले सवाल"
+                },
+                {
+                  "kind": "doctors",
+                  "heading": "हमारे डॉक्टर",
+                  "placeholder": "[डायरेक्टरी: नाम · योग्यता · विशेषज्ञता · रजिस्ट्रेशन नंबर · OPD दिन और समय]",
+                  "note": ""
+                },
+                {
+                  "kind": "book",
+                  "heading": "अपॉइंटमेंट लें",
+                  "text": "कॉल करें 0771 6515000 · ऑनलाइन बुक करें [लिंक] · नेओटिया भागीरथी वुमन एंड चाइल्ड केयर सेंटर, मंडी गेट, देवेंद्र नगर, रायपुर"
+                },
+                {
+                  "kind": "footer",
+                  "heading": "",
+                  "text": "इस पेज की जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है। इलाज का निर्णय जाँच के बाद इलाज करने वाले डॉक्टर द्वारा लिया जाता है।"
+                }
+              ]
+            }
+          }
         }
       },
-      "nameHi": "शिशु एवं नवजात रोग विभाग",
       "taglineSupport": "Paediatricians, neonatologists and children's nurses in one place, close to the mother's care team.",
-      "taglineHi": "पहली साँस से ही, हर बच्चे की देखभाल।",
-      "taglineSupportHi": "शिशु रोग विशेषज्ञ, नवजात विशेषज्ञ और बच्चों की नर्सें — एक ही जगह, माँ की देखभाल करने वाली टीम के पास।",
       "seoDescriptionDraft": "Child specialists, newborn care and NICU at Neotia Bhagirathi, Mandi Gate, Devendra Nagar, Raipur. Vaccination, growth checks and care for sick children. Book on 0771 6515000.",
-      "seoTitleHi": "रायपुर में शिशु रोग विशेषज्ञ और नवजात देखभाल | नेओटिया भागीरथी वुमन एंड चाइल्ड केयर सेंटर",
-      "seoDescriptionHi": "मंडी गेट, देवेंद्र नगर, रायपुर में बच्चों के डॉक्टर, नवजात देखभाल और NICU। टीकाकरण, ग्रोथ चेक-अप और बीमार बच्चों का इलाज। अपॉइंटमेंट: 0771 6515000",
       "seoDescriptionDraftHi": "मंडी गेट, देवेंद्र नगर, रायपुर में बच्चों के डॉक्टर, नवजात देखभाल और NICU। टीकाकरण, ग्रोथ चेक-अप और बीमार बच्चों का इलाज। अपॉइंटमेंट: 0771 6515000",
       "round5": {
         "source": "brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx (client draft, Part 1 English / Part 2 Hindi)",
@@ -3433,270 +3617,137 @@
       "heroImageSide": "right",
       "heroImageWidth": 372,
       "heroImageHeight": 514,
-      "seoTitle": "Gynaecology in Raipur | Women's Health | Neotia Bhagirathi Woman and Child Care Centre",
-      "seoDescription": "Gynaecologists for periods, PCOS, fibroids, menopause, contraception and gynaecological surgery at Neotia Bhagirathi, Devendra Nagar, Raipur. Book on 0771 6515000.",
-      "metaDescription": "Gynaecologists for periods, PCOS, fibroids, menopause, contraception and gynaecological surgery at Neotia Bhagirathi, Devendra Nagar, Raipur. Book on 0771 6515000.",
+      "seoTitle": "Gynaecologist in Raipur | Laparoscopy, PCOS & Fibroid Care | Neotia Bhagirathi",
+      "seoDescription": "Gynaecology care in Raipur for PCOS, fibroids, ovarian cysts, endometriosis and menopause, with laparoscopic and hysteroscopic surgery, at Devendra Nagar.",
+      "metaDescription": "Gynaecology care in Raipur for PCOS, fibroids, ovarian cysts, endometriosis and menopause, with laparoscopic and hysteroscopic surgery, at Devendra Nagar.",
       "faqs": [
         {
           "question": "Can an unmarried woman or a teenager see a gynaecologist?",
-          "answer": "Yes. Gynaecology is for every woman, whether or not she is married. Teenagers can come with a parent.",
-          "hi": {
-            "question": "क्या अविवाहित महिला या किशोरी स्त्री रोग विशेषज्ञ से मिल सकती है?",
-            "answer": "हाँ। स्त्री रोग देखभाल हर महिला के लिए है, चाहे वह विवाहित हो या नहीं। किशोरियाँ माता-पिता के साथ आ सकती हैं।"
-          }
+          "answer": "Yes. Any woman or girl can see a gynaecologist, and your consultation is private."
         },
         {
           "question": "Will I always need an internal examination?",
-          "answer": "No. The doctor will explain whether an examination is needed and why, and will ask for your consent first.",
-          "hi": {
-            "question": "क्या हर बार अंदरूनी जाँच (इंटरनल एग्ज़ाम) ज़रूरी है?",
-            "answer": "नहीं। डॉक्टर बताएँगे कि जाँच की ज़रूरत है या नहीं और क्यों, और पहले आपकी सहमति लेंगे।"
-          }
+          "answer": "No. Your doctor will explain if one is needed and why, and will ask for your consent first."
         },
         {
           "question": "Is laparoscopic surgery right for me?",
-          "answer": "It depends on your condition. Your surgeon will discuss whether keyhole surgery suits you, along with its benefits and risks.",
-          "hi": {
-            "question": "क्या लेप्रोस्कोपिक सर्जरी मेरे लिए सही है?",
-            "answer": "यह आपकी स्थिति पर निर्भर करता है। आपके सर्जन बताएँगे कि यह आपके लिए उपयुक्त है या नहीं, और इसके फ़ायदे व जोखिम क्या हैं।"
-          }
-        },
-        {
-          "question": "Do you have female gynaecologists?",
-          "answer": "[TBC: confirm panel.]",
-          "hi": {
-            "question": "क्या महिला स्त्री रोग विशेषज्ञ उपलब्ध हैं?",
-            "answer": "[TBC: पैनल की पुष्टि करें]"
-          }
+          "answer": "It depends on your condition. Your surgeon will explain whether keyhole surgery is suitable, and its benefits and risks."
         }
       ],
       "testimonials": [],
       "content": {
-        "version": 3,
-        "source": "brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx (client draft, Part 1 English / Part 2 Hindi)",
-        "importedOn": "2026-11-27",
-        "draft": true,
-        "hero": {
-          "line": "Care for every woman, at every age.",
-          "support": "From a teenager's first period question to care after menopause — gynaecologists who listen first."
+        "version": 4,
+        "source": "brand-assets/Raipur_Department_Pages_Content.docx (client final, 2 Dec 2026)",
+        "importedOn": "2026-12-03",
+        "h1": "Gynaecology",
+        "heroLine": "Care for every woman, at every age, from the first period to menopause.",
+        "buttons": [
+          "Book a consultation",
+          "Call 0771 6515000"
+        ],
+        "intro": {
+          "heading": "Introduction",
+          "paras": [
+            "Many women live with symptoms for years before they ask. Heavy bleeding, pelvic pain, irregular periods or trouble conceiving are all reasons to see a gynaecologist. Our team finds the cause and explains your options, from medicines to surgery, in plain language."
+          ]
         },
-        "sections": [
+        "lookAfter": {
+          "heading": "What we look after",
+          "anchor": "conditions",
+          "items": [
+            "Periods that are painful, heavy or irregular",
+            "PCOS",
+            "Fibroids, polyps and ovarian cysts",
+            "Endometriosis",
+            "Pelvic infections (PID)",
+            "Ectopic pregnancy",
+            "Adolescent gynaecology",
+            "Menopause care",
+            "Hysterectomy and myomectomy, when needed",
+            "Day-care procedures"
+          ]
+        },
+        "cards": [
           {
-            "kind": "intro",
-            "heading": "Introduction",
-            "paras": [
-              "Many women put off a gynaecology visit because a problem feels private, or \"normal\", or not urgent enough. Our gynaecology team sees women of every age in a private, unhurried consultation. We explain the cause, the options and what each option involves, so that you decide with full information.",
-              "If you need surgery, the gynaecology, anaesthesia and nursing teams work in the same hospital, and your follow-up is with the doctor who treated you."
-            ]
-          },
-          {
-            "kind": "services",
-            "heading": "What we look after",
-            "groups": [
+            "id": "laparoscopy",
+            "heading": "Laparoscopy and hysteroscopy",
+            "blocks": [
               {
-                "title": "",
-                "items": [
-                  {
-                    "text": "Irregular, painful or heavy periods",
-                    "icon": "/upload/service-icons/about-icon-3.webp"
-                  },
-                  {
-                    "text": "PCOS / PCOD and hormonal problems",
-                    "icon": "/upload/service-icons/ovarian-cyst.png"
-                  },
-                  {
-                    "text": "Fibroids, ovarian cysts and endometriosis",
-                    "icon": "/upload/service-icons/endometriosis.png"
-                  },
-                  {
-                    "text": "White discharge, infections and pelvic pain",
-                    "icon": "/upload/service-icons/about-icon-2.webp"
-                  },
-                  {
-                    "text": "Adolescent gynaecology — a first consultation for girls and their parents",
-                    "icon": "/upload/service-icons/about-icon-1.webp"
-                  },
-                  {
-                    "text": "Contraception and family planning advice",
-                    "icon": "/upload/service-icons/about-icon-7.webp"
-                  },
-                  {
-                    "text": "Menopause care — hot flushes, sleep, bone health",
-                    "icon": "/upload/service-icons/about-icon-5.webp"
-                  },
-                  {
-                    "text": "Cervical cancer screening (Pap smear / HPV test) and HPV vaccination",
-                    "icon": "/img/vaccination.png"
-                  },
-                  {
-                    "text": "Initial evaluation for couples who are finding it difficult to conceive",
-                    "icon": "/upload/service-icons/infertility.png"
-                  },
-                  {
-                    "text": "Laparoscopic (keyhole) and hysteroscopic surgery [TBC: confirm availability and surgeons]",
-                    "icon": "/upload/service-icons/laparoscopy.png"
-                  },
-                  {
-                    "text": "Urinary leakage and pelvic floor problems [TBC]",
-                    "icon": "/upload/service-icons/abdominal-surgery.png"
-                  }
-                ]
+                "type": "para",
+                "text": "A laparoscope is a thin telescope with a light. Through a small cut, it lets the surgeon see inside the abdomen. A hysteroscope does the same inside the womb, without any cut."
+              },
+              {
+                "type": "list",
+                "text": "To find a cause (diagnostic): looks at the womb, tubes and ovaries to find endometriosis, fibroids, cysts, adhesions or ectopic pregnancy. Hysteroscopy also helps with repeated miscarriage, abnormal bleeding and infertility."
+              },
+              {
+                "type": "list",
+                "text": "To treat (operative): removes cysts, fibroids, polyps and adhesions, opens blocked tubes, and treats endometriosis or ectopic pregnancy. Often the problem is treated in the same sitting as the diagnosis, which can avoid a second surgery."
+              },
+              {
+                "type": "para",
+                "text": "For most patients, keyhole surgery means smaller scars, less pain, a shorter hospital stay and a quicker return to normal life. Your surgeon will tell you if it is right for you."
               }
             ]
           },
           {
-            "kind": "highlight",
-            "heading": "What a visit here feels like",
-            "paras": [
-              "You will be seen in a closed room, not behind a curtain. You can bring your mother, your sister or no one at all. If a scan or a blood test is needed, it is done in the same building, often the same day [TBC], so you are not sent across the city with a slip of paper. And if you need surgery, the doctor who examined you will usually be the one who operates, and the one you see afterwards."
+            "id": "life-stages",
+            "heading": "From the first period to menopause",
+            "blocks": [
+              {
+                "type": "para",
+                "text": "We see girls and women at every stage: first periods and adolescent concerns, pregnancy planning, and the changes of menopause."
+              }
             ]
-          },
-          {
-            "kind": "alert",
-            "heading": "When to see a gynaecologist",
-            "lead": "Book a consultation if you have:",
-            "items": [
-              "Periods that have become much heavier, longer or more painful than usual",
-              "Bleeding between periods, after intercourse, or after menopause",
-              "No period for three months or more, without pregnancy",
-              "Pelvic pain that keeps coming back",
-              "Difficulty conceiving after a year of trying (or six months, if you are over 35)"
-            ],
-            "tail": "Women aged 30 and above should have regular cervical screening, as advised by their doctor."
-          },
-          {
-            "kind": "faqs",
-            "heading": "Frequently asked questions"
-          },
-          {
-            "kind": "doctors",
-            "heading": "Our doctors",
-            "placeholder": "[Directory: Name · Qualification · Specialty · Registration No. · OPD days and timings]",
-            "note": ""
-          },
-          {
-            "kind": "book",
-            "heading": "Book a consultation",
-            "text": "Call 0771 6515000 · Book online [link] · Mandi Gate, Devendra Nagar, Raipur"
-          },
-          {
-            "kind": "footer",
-            "heading": "",
-            "text": "Information on this page is general and does not replace a consultation with a doctor. Treatment is decided by the treating doctor after examination."
           }
         ],
-        "hi": {
-          "name": "स्त्री रोग विभाग",
-          "title": "स्त्री रोग विभाग (Gynaecology)",
-          "hero": {
-            "line": "हर उम्र में, हर महिला की देखभाल।",
-            "support": "किशोरी के पहले पीरियड के सवाल से लेकर मेनोपॉज़ के बाद की देखभाल तक — ऐसे डॉक्टर जो पहले आपकी बात सुनते हैं।"
-          },
-          "sections": [
-            {
-              "kind": "intro",
-              "heading": "परिचय",
-              "paras": [
-                "बहुत-सी महिलाएँ स्त्री रोग विशेषज्ञ के पास जाना टाल देती हैं, क्योंकि समस्या निजी लगती है, या \"आम बात\" लगती है, या उतनी ज़रूरी नहीं लगती। हमारी टीम हर उम्र की महिलाओं को निजी और बिना जल्दबाज़ी वाले परामर्श में देखती है। हम कारण, विकल्प और हर विकल्प में क्या शामिल है — यह सब समझाते हैं, ताकि आप पूरी जानकारी के साथ फ़ैसला लें।",
-                "अगर सर्जरी की ज़रूरत हो, तो स्त्री रोग, एनेस्थीसिया और नर्सिंग टीम एक ही अस्पताल में काम करती हैं, और फ़ॉलो-अप उसी डॉक्टर के साथ होता है जिन्होंने आपका इलाज किया।"
-              ]
-            },
-            {
-              "kind": "services",
-              "heading": "हम किन बातों का ध्यान रखते हैं",
-              "groups": [
-                {
-                  "title": "",
-                  "items": [
-                    {
-                      "text": "अनियमित, दर्दनाक या ज़्यादा ब्लीडिंग वाले पीरियड्स",
-                      "icon": "/upload/service-icons/about-icon-3.webp"
-                    },
-                    {
-                      "text": "PCOS / PCOD और हार्मोन से जुड़ी समस्याएँ",
-                      "icon": "/upload/service-icons/ovarian-cyst.png"
-                    },
-                    {
-                      "text": "फाइब्रॉइड, ओवेरियन सिस्ट और एंडोमेट्रियोसिस",
-                      "icon": "/upload/service-icons/endometriosis.png"
-                    },
-                    {
-                      "text": "सफ़ेद पानी, संक्रमण और पेडू में दर्द",
-                      "icon": "/upload/service-icons/about-icon-2.webp"
-                    },
-                    {
-                      "text": "किशोरियों की स्त्री रोग देखभाल — बेटियों और उनके माता-पिता के लिए पहला परामर्श",
-                      "icon": "/upload/service-icons/about-icon-1.webp"
-                    },
-                    {
-                      "text": "गर्भनिरोध और परिवार नियोजन सलाह",
-                      "icon": "/upload/service-icons/about-icon-7.webp"
-                    },
-                    {
-                      "text": "मेनोपॉज़ के दौरान देखभाल — हॉट फ़्लैशेज़, नींद, हड्डियों की सेहत",
-                      "icon": "/upload/service-icons/about-icon-5.webp"
-                    },
-                    {
-                      "text": "सर्वाइकल कैंसर स्क्रीनिंग (पैप स्मीयर / HPV टेस्ट) और HPV टीकाकरण",
-                      "icon": "/img/vaccination.png"
-                    },
-                    {
-                      "text": "गर्भधारण में कठिनाई वाले दंपतियों की शुरुआती जाँच",
-                      "icon": "/upload/service-icons/infertility.png"
-                    },
-                    {
-                      "text": "लेप्रोस्कोपिक (दूरबीन से) और हिस्टेरोस्कोपिक सर्जरी [TBC: सुविधा और सर्जन की पुष्टि]",
-                      "icon": "/upload/service-icons/laparoscopy.png"
-                    },
-                    {
-                      "text": "पेशाब रिसना और पेल्विक फ़्लोर की समस्याएँ [TBC]",
-                      "icon": "/upload/service-icons/abdominal-surgery.png"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "highlight",
-              "heading": "यहाँ आना कैसा लगेगा",
-              "paras": [
-                "आपकी जाँच पर्दे के पीछे नहीं, बंद कमरे में होगी। साथ में माँ, बहन या किसी को भी लाना आपकी मर्ज़ी है। अगर स्कैन या ख़ून की जाँच चाहिए, तो वह इसी भवन में, अक्सर उसी दिन हो जाती है [TBC] — आपको पर्ची लेकर शहर के दूसरे कोने में नहीं जाना पड़ता। और अगर ऑपरेशन की ज़रूरत हो, तो आमतौर पर जिन डॉक्टर ने आपकी जाँच की, वही ऑपरेशन करेंगे और बाद में वही आपसे मिलेंगे।"
-              ]
-            },
-            {
-              "kind": "alert",
-              "heading": "कब स्त्री रोग विशेषज्ञ से मिलें",
-              "lead": "अपॉइंटमेंट लें, अगर —",
-              "items": [
-                "पीरियड्स पहले से बहुत ज़्यादा, लंबे या दर्दनाक हो गए हैं",
-                "दो पीरियड्स के बीच, संबंध के बाद, या मेनोपॉज़ के बाद ब्लीडिंग हो रही है",
-                "बिना गर्भावस्था के तीन महीने या ज़्यादा से पीरियड नहीं आया",
-                "पेडू में दर्द बार-बार होता है",
-                "एक साल की कोशिश के बाद भी गर्भधारण नहीं हो रहा (35 वर्ष से अधिक उम्र हो तो छह महीने बाद)"
-              ],
-              "tail": "30 वर्ष और उससे अधिक उम्र की महिलाओं को डॉक्टर की सलाह के अनुसार नियमित रूप से सर्वाइकल स्क्रीनिंग करवानी चाहिए।"
-            },
-            {
-              "kind": "faqs",
-              "heading": "अक्सर पूछे जाने वाले सवाल"
-            },
-            {
-              "kind": "doctors",
-              "heading": "हमारे डॉक्टर",
-              "placeholder": "[डायरेक्टरी: नाम · योग्यता · विशेषज्ञता · रजिस्ट्रेशन नंबर · OPD दिन और समय]",
-              "note": ""
-            },
-            {
-              "kind": "book",
-              "heading": "अपॉइंटमेंट लें",
-              "text": "कॉल करें 0771 6515000 · ऑनलाइन बुक करें [लिंक] · मंडी गेट, देवेंद्र नगर, रायपुर"
-            },
-            {
-              "kind": "footer",
-              "heading": "",
-              "text": "इस पेज की जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है। इलाज का निर्णय जाँच के बाद इलाज करने वाले डॉक्टर द्वारा लिया जाता है।"
-            }
+        "facility": {
+          "heading": "Facility & technology",
+          "items": [
+            "Laparoscopy and hysteroscopy facilities",
+            "Operation theatres with anaesthesia support",
+            "Day-care beds"
           ]
+        },
+        "alert": {
+          "heading": "When to see a gynaecologist",
+          "items": [
+            "Periods that are very heavy, very painful or have stopped",
+            "Bleeding between periods or after menopause",
+            "Pelvic pain that keeps coming back",
+            "Trying for a baby for a year without success"
+          ]
+        },
+        "jumpLinks": [
+          {
+            "href": "#conditions",
+            "label": "What we look after"
+          },
+          {
+            "href": "#laparoscopy",
+            "label": "Laparoscopy and hysteroscopy"
+          },
+          {
+            "href": "#life-stages",
+            "label": "From the first period to menopause"
+          },
+          {
+            "href": "#facility",
+            "label": "Facility"
+          },
+          {
+            "href": "#faqs",
+            "label": "FAQs"
+          },
+          {
+            "href": "#doctors",
+            "label": "Doctors"
+          }
+        ],
+        "book": {
+          "heading": "Book a consultation",
+          "buttonLabel": "Book a consultation",
+          "anyDoctorLabel": "Any available gynaecology doctor"
         }
       },
       "layoutVariant": "",
@@ -3990,15 +4041,287 @@
         "round4": {
           "sourceUrl": "https://guwahati.neotiahospital.com/gynaecology",
           "importedOn": "2026-11-27"
+        },
+        "round5": {
+          "round": 5,
+          "archivedOn": "2026-12-03",
+          "note": "Round 5 content (the client's NBWCCC_Raipur_Department_Pages_EN_HI.docx draft, English + Hindi) and its [TBC] gaps. Superseded by the Round 8 document. Not rendered.",
+          "tagline": "Care for every woman, at every age.",
+          "taglineSupport": "From a teenager's first period question to care after menopause — gynaecologists who listen first.",
+          "seoTitle": "Gynaecology in Raipur | Women's Health | Neotia Bhagirathi Woman and Child Care Centre",
+          "seoDescription": "Gynaecologists for periods, PCOS, fibroids, menopause, contraception and gynaecological surgery at Neotia Bhagirathi, Devendra Nagar, Raipur. Book on 0771 6515000.",
+          "metaDescription": "Gynaecologists for periods, PCOS, fibroids, menopause, contraception and gynaecological surgery at Neotia Bhagirathi, Devendra Nagar, Raipur. Book on 0771 6515000.",
+          "nameHi": "स्त्री रोग विभाग",
+          "taglineHi": "हर उम्र में, हर महिला की देखभाल।",
+          "taglineSupportHi": "किशोरी के पहले पीरियड के सवाल से लेकर मेनोपॉज़ के बाद की देखभाल तक — ऐसे डॉक्टर जो पहले आपकी बात सुनते हैं।",
+          "seoTitleHi": "रायपुर में स्त्री रोग विशेषज्ञ | महिला स्वास्थ्य | नेओटिया भागीरथी वुमन एंड चाइल्ड केयर सेंटर",
+          "seoDescriptionHi": "पीरियड्स की समस्या, PCOS, फाइब्रॉइड, मेनोपॉज़, गर्भनिरोध और स्त्री रोग सर्जरी — नेओटिया भागीरथी, देवेंद्र नगर, रायपुर। अपॉइंटमेंट: 0771 6515000",
+          "faqs": [
+            {
+              "question": "Can an unmarried woman or a teenager see a gynaecologist?",
+              "answer": "Yes. Gynaecology is for every woman, whether or not she is married. Teenagers can come with a parent.",
+              "hi": {
+                "question": "क्या अविवाहित महिला या किशोरी स्त्री रोग विशेषज्ञ से मिल सकती है?",
+                "answer": "हाँ। स्त्री रोग देखभाल हर महिला के लिए है, चाहे वह विवाहित हो या नहीं। किशोरियाँ माता-पिता के साथ आ सकती हैं।"
+              }
+            },
+            {
+              "question": "Will I always need an internal examination?",
+              "answer": "No. The doctor will explain whether an examination is needed and why, and will ask for your consent first.",
+              "hi": {
+                "question": "क्या हर बार अंदरूनी जाँच (इंटरनल एग्ज़ाम) ज़रूरी है?",
+                "answer": "नहीं। डॉक्टर बताएँगे कि जाँच की ज़रूरत है या नहीं और क्यों, और पहले आपकी सहमति लेंगे।"
+              }
+            },
+            {
+              "question": "Is laparoscopic surgery right for me?",
+              "answer": "It depends on your condition. Your surgeon will discuss whether keyhole surgery suits you, along with its benefits and risks.",
+              "hi": {
+                "question": "क्या लेप्रोस्कोपिक सर्जरी मेरे लिए सही है?",
+                "answer": "यह आपकी स्थिति पर निर्भर करता है। आपके सर्जन बताएँगे कि यह आपके लिए उपयुक्त है या नहीं, और इसके फ़ायदे व जोखिम क्या हैं।"
+              }
+            },
+            {
+              "question": "Do you have female gynaecologists?",
+              "answer": "[TBC: confirm panel.]",
+              "hi": {
+                "question": "क्या महिला स्त्री रोग विशेषज्ञ उपलब्ध हैं?",
+                "answer": "[TBC: पैनल की पुष्टि करें]"
+              }
+            }
+          ],
+          "content": {
+            "version": 3,
+            "source": "brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx (client draft, Part 1 English / Part 2 Hindi)",
+            "importedOn": "2026-11-27",
+            "draft": true,
+            "hero": {
+              "line": "Care for every woman, at every age.",
+              "support": "From a teenager's first period question to care after menopause — gynaecologists who listen first."
+            },
+            "sections": [
+              {
+                "kind": "intro",
+                "heading": "Introduction",
+                "paras": [
+                  "Many women put off a gynaecology visit because a problem feels private, or \"normal\", or not urgent enough. Our gynaecology team sees women of every age in a private, unhurried consultation. We explain the cause, the options and what each option involves, so that you decide with full information.",
+                  "If you need surgery, the gynaecology, anaesthesia and nursing teams work in the same hospital, and your follow-up is with the doctor who treated you."
+                ]
+              },
+              {
+                "kind": "services",
+                "heading": "What we look after",
+                "groups": [
+                  {
+                    "title": "",
+                    "items": [
+                      {
+                        "text": "Irregular, painful or heavy periods",
+                        "icon": "/upload/service-icons/about-icon-3.webp"
+                      },
+                      {
+                        "text": "PCOS / PCOD and hormonal problems",
+                        "icon": "/upload/service-icons/ovarian-cyst.png"
+                      },
+                      {
+                        "text": "Fibroids, ovarian cysts and endometriosis",
+                        "icon": "/upload/service-icons/endometriosis.png"
+                      },
+                      {
+                        "text": "White discharge, infections and pelvic pain",
+                        "icon": "/upload/service-icons/about-icon-2.webp"
+                      },
+                      {
+                        "text": "Adolescent gynaecology — a first consultation for girls and their parents",
+                        "icon": "/upload/service-icons/about-icon-1.webp"
+                      },
+                      {
+                        "text": "Contraception and family planning advice",
+                        "icon": "/upload/service-icons/about-icon-7.webp"
+                      },
+                      {
+                        "text": "Menopause care — hot flushes, sleep, bone health",
+                        "icon": "/upload/service-icons/about-icon-5.webp"
+                      },
+                      {
+                        "text": "Cervical cancer screening (Pap smear / HPV test) and HPV vaccination",
+                        "icon": "/img/vaccination.png"
+                      },
+                      {
+                        "text": "Initial evaluation for couples who are finding it difficult to conceive",
+                        "icon": "/upload/service-icons/infertility.png"
+                      },
+                      {
+                        "text": "Laparoscopic (keyhole) and hysteroscopic surgery [TBC: confirm availability and surgeons]",
+                        "icon": "/upload/service-icons/laparoscopy.png"
+                      },
+                      {
+                        "text": "Urinary leakage and pelvic floor problems [TBC]",
+                        "icon": "/upload/service-icons/abdominal-surgery.png"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "highlight",
+                "heading": "What a visit here feels like",
+                "paras": [
+                  "You will be seen in a closed room, not behind a curtain. You can bring your mother, your sister or no one at all. If a scan or a blood test is needed, it is done in the same building, often the same day [TBC], so you are not sent across the city with a slip of paper. And if you need surgery, the doctor who examined you will usually be the one who operates, and the one you see afterwards."
+                ]
+              },
+              {
+                "kind": "alert",
+                "heading": "When to see a gynaecologist",
+                "lead": "Book a consultation if you have:",
+                "items": [
+                  "Periods that have become much heavier, longer or more painful than usual",
+                  "Bleeding between periods, after intercourse, or after menopause",
+                  "No period for three months or more, without pregnancy",
+                  "Pelvic pain that keeps coming back",
+                  "Difficulty conceiving after a year of trying (or six months, if you are over 35)"
+                ],
+                "tail": "Women aged 30 and above should have regular cervical screening, as advised by their doctor."
+              },
+              {
+                "kind": "faqs",
+                "heading": "Frequently asked questions"
+              },
+              {
+                "kind": "doctors",
+                "heading": "Our doctors",
+                "placeholder": "[Directory: Name · Qualification · Specialty · Registration No. · OPD days and timings]",
+                "note": ""
+              },
+              {
+                "kind": "book",
+                "heading": "Book a consultation",
+                "text": "Call 0771 6515000 · Book online [link] · Mandi Gate, Devendra Nagar, Raipur"
+              },
+              {
+                "kind": "footer",
+                "heading": "",
+                "text": "Information on this page is general and does not replace a consultation with a doctor. Treatment is decided by the treating doctor after examination."
+              }
+            ],
+            "hi": {
+              "name": "स्त्री रोग विभाग",
+              "title": "स्त्री रोग विभाग (Gynaecology)",
+              "hero": {
+                "line": "हर उम्र में, हर महिला की देखभाल।",
+                "support": "किशोरी के पहले पीरियड के सवाल से लेकर मेनोपॉज़ के बाद की देखभाल तक — ऐसे डॉक्टर जो पहले आपकी बात सुनते हैं।"
+              },
+              "sections": [
+                {
+                  "kind": "intro",
+                  "heading": "परिचय",
+                  "paras": [
+                    "बहुत-सी महिलाएँ स्त्री रोग विशेषज्ञ के पास जाना टाल देती हैं, क्योंकि समस्या निजी लगती है, या \"आम बात\" लगती है, या उतनी ज़रूरी नहीं लगती। हमारी टीम हर उम्र की महिलाओं को निजी और बिना जल्दबाज़ी वाले परामर्श में देखती है। हम कारण, विकल्प और हर विकल्प में क्या शामिल है — यह सब समझाते हैं, ताकि आप पूरी जानकारी के साथ फ़ैसला लें।",
+                    "अगर सर्जरी की ज़रूरत हो, तो स्त्री रोग, एनेस्थीसिया और नर्सिंग टीम एक ही अस्पताल में काम करती हैं, और फ़ॉलो-अप उसी डॉक्टर के साथ होता है जिन्होंने आपका इलाज किया।"
+                  ]
+                },
+                {
+                  "kind": "services",
+                  "heading": "हम किन बातों का ध्यान रखते हैं",
+                  "groups": [
+                    {
+                      "title": "",
+                      "items": [
+                        {
+                          "text": "अनियमित, दर्दनाक या ज़्यादा ब्लीडिंग वाले पीरियड्स",
+                          "icon": "/upload/service-icons/about-icon-3.webp"
+                        },
+                        {
+                          "text": "PCOS / PCOD और हार्मोन से जुड़ी समस्याएँ",
+                          "icon": "/upload/service-icons/ovarian-cyst.png"
+                        },
+                        {
+                          "text": "फाइब्रॉइड, ओवेरियन सिस्ट और एंडोमेट्रियोसिस",
+                          "icon": "/upload/service-icons/endometriosis.png"
+                        },
+                        {
+                          "text": "सफ़ेद पानी, संक्रमण और पेडू में दर्द",
+                          "icon": "/upload/service-icons/about-icon-2.webp"
+                        },
+                        {
+                          "text": "किशोरियों की स्त्री रोग देखभाल — बेटियों और उनके माता-पिता के लिए पहला परामर्श",
+                          "icon": "/upload/service-icons/about-icon-1.webp"
+                        },
+                        {
+                          "text": "गर्भनिरोध और परिवार नियोजन सलाह",
+                          "icon": "/upload/service-icons/about-icon-7.webp"
+                        },
+                        {
+                          "text": "मेनोपॉज़ के दौरान देखभाल — हॉट फ़्लैशेज़, नींद, हड्डियों की सेहत",
+                          "icon": "/upload/service-icons/about-icon-5.webp"
+                        },
+                        {
+                          "text": "सर्वाइकल कैंसर स्क्रीनिंग (पैप स्मीयर / HPV टेस्ट) और HPV टीकाकरण",
+                          "icon": "/img/vaccination.png"
+                        },
+                        {
+                          "text": "गर्भधारण में कठिनाई वाले दंपतियों की शुरुआती जाँच",
+                          "icon": "/upload/service-icons/infertility.png"
+                        },
+                        {
+                          "text": "लेप्रोस्कोपिक (दूरबीन से) और हिस्टेरोस्कोपिक सर्जरी [TBC: सुविधा और सर्जन की पुष्टि]",
+                          "icon": "/upload/service-icons/laparoscopy.png"
+                        },
+                        {
+                          "text": "पेशाब रिसना और पेल्विक फ़्लोर की समस्याएँ [TBC]",
+                          "icon": "/upload/service-icons/abdominal-surgery.png"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "highlight",
+                  "heading": "यहाँ आना कैसा लगेगा",
+                  "paras": [
+                    "आपकी जाँच पर्दे के पीछे नहीं, बंद कमरे में होगी। साथ में माँ, बहन या किसी को भी लाना आपकी मर्ज़ी है। अगर स्कैन या ख़ून की जाँच चाहिए, तो वह इसी भवन में, अक्सर उसी दिन हो जाती है [TBC] — आपको पर्ची लेकर शहर के दूसरे कोने में नहीं जाना पड़ता। और अगर ऑपरेशन की ज़रूरत हो, तो आमतौर पर जिन डॉक्टर ने आपकी जाँच की, वही ऑपरेशन करेंगे और बाद में वही आपसे मिलेंगे।"
+                  ]
+                },
+                {
+                  "kind": "alert",
+                  "heading": "कब स्त्री रोग विशेषज्ञ से मिलें",
+                  "lead": "अपॉइंटमेंट लें, अगर —",
+                  "items": [
+                    "पीरियड्स पहले से बहुत ज़्यादा, लंबे या दर्दनाक हो गए हैं",
+                    "दो पीरियड्स के बीच, संबंध के बाद, या मेनोपॉज़ के बाद ब्लीडिंग हो रही है",
+                    "बिना गर्भावस्था के तीन महीने या ज़्यादा से पीरियड नहीं आया",
+                    "पेडू में दर्द बार-बार होता है",
+                    "एक साल की कोशिश के बाद भी गर्भधारण नहीं हो रहा (35 वर्ष से अधिक उम्र हो तो छह महीने बाद)"
+                  ],
+                  "tail": "30 वर्ष और उससे अधिक उम्र की महिलाओं को डॉक्टर की सलाह के अनुसार नियमित रूप से सर्वाइकल स्क्रीनिंग करवानी चाहिए।"
+                },
+                {
+                  "kind": "faqs",
+                  "heading": "अक्सर पूछे जाने वाले सवाल"
+                },
+                {
+                  "kind": "doctors",
+                  "heading": "हमारे डॉक्टर",
+                  "placeholder": "[डायरेक्टरी: नाम · योग्यता · विशेषज्ञता · रजिस्ट्रेशन नंबर · OPD दिन और समय]",
+                  "note": ""
+                },
+                {
+                  "kind": "book",
+                  "heading": "अपॉइंटमेंट लें",
+                  "text": "कॉल करें 0771 6515000 · ऑनलाइन बुक करें [लिंक] · मंडी गेट, देवेंद्र नगर, रायपुर"
+                },
+                {
+                  "kind": "footer",
+                  "heading": "",
+                  "text": "इस पेज की जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है। इलाज का निर्णय जाँच के बाद इलाज करने वाले डॉक्टर द्वारा लिया जाता है।"
+                }
+              ]
+            }
+          }
         }
       },
-      "nameHi": "स्त्री रोग विभाग",
       "taglineSupport": "From a teenager's first period question to care after menopause — gynaecologists who listen first.",
-      "taglineHi": "हर उम्र में, हर महिला की देखभाल।",
-      "taglineSupportHi": "किशोरी के पहले पीरियड के सवाल से लेकर मेनोपॉज़ के बाद की देखभाल तक — ऐसे डॉक्टर जो पहले आपकी बात सुनते हैं।",
       "seoDescriptionDraft": "Gynaecologists for periods, PCOS, fibroids, menopause, contraception and gynaecological surgery at Neotia Bhagirathi, Devendra Nagar, Raipur. Book on 0771 6515000.",
-      "seoTitleHi": "रायपुर में स्त्री रोग विशेषज्ञ | महिला स्वास्थ्य | नेओटिया भागीरथी वुमन एंड चाइल्ड केयर सेंटर",
-      "seoDescriptionHi": "पीरियड्स की समस्या, PCOS, फाइब्रॉइड, मेनोपॉज़, गर्भनिरोध और स्त्री रोग सर्जरी — नेओटिया भागीरथी, देवेंद्र नगर, रायपुर। अपॉइंटमेंट: 0771 6515000",
       "seoDescriptionDraftHi": "पीरियड्स की समस्या, PCOS, फाइब्रॉइड, मेनोपॉज़, गर्भनिरोध और स्त्री रोग सर्जरी — नेओटिया भागीरथी, देवेंद्र नगर, रायपुर। अपॉइंटमेंट: 0771 6515000",
       "round5": {
         "source": "brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx (client draft, Part 1 English / Part 2 Hindi)",
@@ -4017,336 +4340,215 @@
       "menuIcon": "/img/foetal.png",
       "icon": "/img/foetal.png",
       "tagline": "Your khushkhabri deserves care that feels like good news.",
-      "heroImage": "/upload/fileManager/banner/foetal-medicine-ban.png",
+      "heroImage": "/img/maternity-hero.jpg",
       "heroImageSide": "right",
-      "heroImageWidth": 446,
-      "heroImageHeight": 440,
-      "seoTitle": "Maternity Hospital & Pregnancy Care in Raipur | Neotia Bhagirathi Woman and Child Care Centre",
-      "seoDescription": "Pregnancy care, scans, high-risk pregnancy, normal and caesarean delivery, and newborn care in one hospital at Mandi Gate, Devendra Nagar, Raipur. Book on 0771 6515000.",
-      "metaDescription": "Pregnancy care, scans, high-risk pregnancy, normal and caesarean delivery, and newborn care in one hospital at Mandi Gate, Devendra Nagar, Raipur. Book on 0771 6515000.",
+      "heroImageWidth": 620,
+      "heroImageHeight": 538,
+      "seoTitle": "Maternity Hospital in Raipur | Pregnancy & Delivery Care | Neotia Bhagirathi",
+      "seoDescription": "Pregnancy care, high-risk pregnancy, painless delivery and NICU in the same building at Neotia Bhagirathi Woman and Child Care Centre, Devendra Nagar, Raipur.",
+      "metaDescription": "Pregnancy care, high-risk pregnancy, painless delivery and NICU in the same building at Neotia Bhagirathi Woman and Child Care Centre, Devendra Nagar, Raipur.",
       "faqs": [
         {
           "question": "When should I have my first pregnancy visit?",
-          "answer": "As soon as you know you are pregnant. The first visit includes a check-up, tests and a plan for the coming months.",
-          "hi": {
-            "question": "पहली जाँच कब करवानी चाहिए?",
-            "answer": "जैसे ही पता चले कि आप गर्भवती हैं। पहली विज़िट में जाँच, टेस्ट और आने वाले महीनों की योजना बनती है।"
-          }
+          "answer": "As soon as you know you are pregnant, ideally within the first two to three months."
         },
         {
-          "question": "How many check-ups will I need?",
-          "answer": "Your obstetrician will set a schedule for you. The World Health Organization recommends at least eight antenatal contacts during pregnancy; high-risk pregnancies may need more.",
-          "hi": {
-            "question": "कितनी बार चेक-अप के लिए आना होगा?",
-            "answer": "आपकी डॉक्टर आपके लिए शेड्यूल तय करेंगी। विश्व स्वास्थ्य संगठन (WHO) गर्भावस्था में कम से कम आठ बार जाँच की सलाह देता है; हाई-रिस्क प्रेग्नेंसी में ज़्यादा बार आना पड़ सकता है।"
-          }
+          "question": "Do you offer painless delivery?",
+          "answer": "Yes, for mothers who are suitable for it. Your doctor will discuss it with you during your pregnancy."
+        },
+        {
+          "question": "Is there a NICU in the same building?",
+          "answer": "Yes. Newborns who need intensive care are looked after by our neonatal team without moving to another hospital."
         },
         {
           "question": "Can you tell us whether it is a boy or a girl?",
-          "answer": "No. Determining or disclosing the sex of the foetus is prohibited under the PC&PNDT Act and is not done at this hospital.",
-          "hi": {
-            "question": "क्या आप बता सकते हैं कि लड़का है या लड़की?",
-            "answer": "नहीं। गर्भ में लिंग की जाँच या उसकी जानकारी देना PC&PNDT अधिनियम के तहत अपराध है, और यह इस अस्पताल में नहीं किया जाता।"
-          }
+          "answer": "No. Sex determination is prohibited under the PC&PNDT Act and is not done at this centre."
         },
         {
           "question": "Will I have a normal delivery or a caesarean?",
-          "answer": "We support normal delivery wherever it is safe for mother and baby. A caesarean is advised only when your doctor finds it medically necessary, and the reason will be explained to you.",
-          "hi": {
-            "question": "नॉर्मल होगी या ऑपरेशन से?",
-            "answer": "जहाँ माँ और बच्चे दोनों के लिए सुरक्षित हो, वहाँ हम नॉर्मल डिलीवरी का साथ देते हैं। सिज़ेरियन की सलाह तभी दी जाती है जब डॉक्टर इसे ज़रूरी समझें — और इसका कारण आपको साफ़-साफ़ बताया जाएगा।"
-          }
-        },
-        {
-          "question": "Can my husband or mother stay with me?",
-          "answer": "[TBC: birth companion and attendant policy.]",
-          "hi": {
-            "question": "क्या पति या माँ साथ रह सकते हैं?",
-            "answer": "[TBC: बर्थ कम्पैनियन और अटेंडेंट की नीति]"
-          }
+          "answer": "Most women can plan for a normal delivery. Your doctor will recommend a caesarean only if it is safer for you or your baby, and will explain why."
         }
       ],
       "testimonials": [],
       "content": {
-        "version": 3,
-        "source": "brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx (client draft, Part 1 English / Part 2 Hindi)",
-        "importedOn": "2026-11-27",
-        "draft": true,
-        "hero": {
-          "line": "Your khushkhabri deserves care that feels like good news.",
-          "support": "Obstetricians, labour-room nurses and newborn specialists — with you from the first visit to the first weeks at home."
+        "version": 4,
+        "source": "brand-assets/Raipur_Department_Pages_Content.docx (client final, 2 Dec 2026)",
+        "importedOn": "2026-12-03",
+        "h1": "Maternity & Obstetrics",
+        "heroLine": "Your khushkhabri deserves care that feels like good news. Obstetricians, anaesthetists and newborn specialists, with you from the first visit to the first weeks at home.",
+        "buttons": [
+          "Book a consultation",
+          "Call 0771 6515000"
+        ],
+        "intro": {
+          "heading": "Introduction",
+          "paras": [
+            "The moment a family hears khushkhabri, questions begin. Which scans, which tests, which foods, which hospital. Our maternity team answers them one visit at a time, in plain language, and plans the delivery with you rather than for you.",
+            "Obstetricians, anaesthetists, paediatricians and the NICU work together in the same building, so if either of you needs extra care, it is close by."
+          ]
         },
-        "sections": [
+        "lookAfter": {
+          "heading": "What we look after",
+          "anchor": "",
+          "items": [
+            "Pregnancy care from the first visit to delivery",
+            "High-risk pregnancy care",
+            "Foetal medicine, pregnancy scans and foetal echo",
+            "Normal and caesarean delivery",
+            "Painless delivery (epidural), for eligible mothers",
+            "Antenatal (parent craft) classes",
+            "Breastfeeding and newborn support",
+            "Care after delivery"
+          ]
+        },
+        "cards": [
           {
-            "kind": "intro",
-            "heading": "Introduction",
-            "paras": [
-              "The moment a family hears khushkhabri, questions begin. Which scans, which tests, which foods, which hospital. Our maternity team answers them one visit at a time, in plain language, and plans the delivery with you rather than for you.",
-              "Mother and baby are cared for in the same building: obstetricians, anaesthetists, paediatricians and the NICU [TBC: level] work together, so if either of you needs extra care, it is close at hand."
-            ]
-          },
-          {
-            "kind": "services",
-            "heading": "What we look after",
-            "groups": [
+            "id": "antenatal-care",
+            "heading": "Before and during pregnancy",
+            "blocks": [
               {
-                "title": "Before and during pregnancy",
-                "items": [
-                  {
-                    "text": "Pre-pregnancy check-ups and advice",
-                    "icon": "/upload/service-icons/about-icon-8.webp"
-                  },
-                  {
-                    "text": "Regular antenatal check-ups with a planned visit schedule",
-                    "icon": "/upload/service-icons/high-risk-service.webp"
-                  },
-                  {
-                    "text": "Pregnancy scans, including dating and anomaly scans (we do not determine or disclose the sex of the baby)",
-                    "icon": "/upload/service-icons/about-icon-10.webp"
-                  },
-                  {
-                    "text": "Screening for diabetes in pregnancy, anaemia and high blood pressure",
-                    "icon": "/upload/service-icons/about-icon-4.webp"
-                  },
-                  {
-                    "text": "High-risk pregnancy care — for example high blood pressure, diabetes, twins, or a previous caesarean",
-                    "icon": "/upload/service-icons/high-risk-service.webp"
-                  },
-                  {
-                    "text": "Nutrition, exercise and birth-preparation sessions [TBC: format]",
-                    "icon": "/upload/service-icons/Lamaze-Class.png"
-                  }
-                ]
+                "type": "para",
+                "text": "At each visit your doctor checks your health and your baby’s growth. The first visit includes your health history, an examination, the tests you need and your expected date of delivery. Regular visits are a good time to ask any questions or share any worries about your pregnancy."
               },
               {
-                "title": "Delivery",
-                "items": [
-                  {
-                    "text": "Normal (vaginal) delivery",
-                    "icon": "/upload/service-icons/nl-dl-service.webp"
-                  },
-                  {
-                    "text": "Assisted delivery when needed",
-                    "icon": "/upload/service-icons/Assisted-service.webp"
-                  },
-                  {
-                    "text": "Caesarean delivery when it is medically necessary",
-                    "icon": "/upload/service-icons/Cesarean-sevice.webp"
-                  },
-                  {
-                    "text": "Labour pain relief, including epidural [TBC: 24x7 anaesthetist availability]",
-                    "icon": "/upload/service-icons/about-icon-4.webp"
-                  },
-                  {
-                    "text": "Birth companion — a family member of your choice with you in labour [TBC: policy]",
-                    "icon": ""
-                  }
-                ]
-              },
-              {
-                "title": "After delivery",
-                "items": [
-                  {
-                    "text": "Care for the mother after a normal or caesarean delivery",
-                    "icon": "/upload/service-icons/Cesarean-sevice.webp"
-                  },
-                  {
-                    "text": "Breastfeeding and lactation support",
-                    "icon": "/upload/service-icons/lactation.png"
-                  },
-                  {
-                    "text": "Newborn examination by our paediatric team, and NICU care if needed",
-                    "icon": "/img/nicu.png"
-                  },
-                  {
-                    "text": "Postnatal check-ups and family-planning advice",
-                    "icon": "/upload/service-icons/about-icon-7.webp"
-                  }
-                ]
+                "type": "para",
+                "text": "Planning a pregnancy? A visit before you conceive helps you start healthy."
               }
             ]
           },
           {
-            "kind": "highlight",
-            "heading": "What will feel different",
-            "paras": [
-              "At every visit, someone will tell you where things stand and what happens next — not just hand you a report. The team that sees your first scan is the team that checks on you after delivery. And once your baby arrives, the same hospital's paediatricians take over from there, so you are not starting again with strangers in the most tired weeks of your life."
+            "id": "high-risk",
+            "heading": "High-risk pregnancy",
+            "blocks": [
+              {
+                "type": "para",
+                "text": "Some pregnancies need closer watching from the start. Our obstetricians plan extra check-ups and scans when a mother:"
+              },
+              {
+                "type": "list",
+                "text": "is pregnant later in life"
+              },
+              {
+                "type": "list",
+                "text": "is overweight or underweight"
+              },
+              {
+                "type": "list",
+                "text": "has had a miscarriage or stillbirth before"
+              },
+              {
+                "type": "list",
+                "text": "has high blood pressure, diabetes or another condition from before pregnancy"
+              },
+              {
+                "type": "list",
+                "text": "develops gestational diabetes or high blood pressure during pregnancy"
+              },
+              {
+                "type": "para",
+                "text": "The NICU is in the same building, so if your baby needs extra care after birth, it is close by."
+              }
             ]
           },
           {
-            "kind": "alert",
-            "heading": "When to come to hospital without waiting",
-            "lead": "Call us or come in straight away if you have:",
-            "items": [
-              "Bleeding from the vagina",
-              "Leaking of water",
-              "Your baby moving less than usual",
-              "Severe headache, blurred vision, or swelling of the face and hands",
-              "Fever, or pain while passing urine",
-              "Regular, painful contractions before 37 weeks"
+            "id": "painless-delivery",
+            "heading": "Painless delivery",
+            "blocks": [
+              {
+                "type": "para",
+                "text": "An epidural can ease labour pain while you stay awake and able to take part in your baby’s birth. It is your choice, not a requirement, and not every mother is suitable. Your obstetrician and anaesthetist will talk you through the benefits and risks during your pregnancy, so you can decide before labour begins."
+              }
+            ]
+          },
+          {
+            "id": "foetal-medicine",
+            "heading": "Foetal medicine and pregnancy scans",
+            "blocks": [
+              {
+                "type": "para",
+                "text": "Obstetric ultrasound and foetal echo let your doctor check your baby’s growth, heart and wellbeing at each stage. If a scan shows something that needs a closer look, our foetal medicine team explains what it means and what happens next."
+              }
             ],
-            "tail": "Emergency: [TBC: number] · Hospital: 0771 6515000"
+            "note": "Sex determination of the foetus is not done at this centre. It is prohibited under the PC&PNDT Act."
           },
           {
-            "kind": "faqs",
-            "heading": "Frequently asked questions"
+            "id": "classes",
+            "heading": "Antenatal classes",
+            "blocks": [
+              {
+                "type": "para",
+                "text": "Our parent craft classes help you get ready for birth and the first weeks at home: diet and nutrition, safe exercise, breathing for labour, breastfeeding and newborn care. Ask at your visit for the next batch."
+              }
+            ]
           },
           {
-            "kind": "doctors",
-            "heading": "Our doctors",
-            "placeholder": "[Directory: Name · Qualification · Specialty · Registration No. · OPD days and timings]",
-            "note": ""
-          },
-          {
-            "kind": "book",
-            "heading": "Book a consultation",
-            "text": "Call 0771 6515000 · Book online [link] · Mandi Gate, Devendra Nagar, Raipur"
-          },
-          {
-            "kind": "footer",
-            "heading": "",
-            "text": "Sex determination of the foetus is not done at this hospital and is a punishable offence under the PC&PNDT Act, 1994. Information on this page is general and does not replace a consultation with a doctor."
+            "id": "",
+            "heading": "After delivery",
+            "blocks": [
+              {
+                "type": "para",
+                "text": "Our nurses help you with breastfeeding, newborn care and your own recovery before you go home, and your doctor sees you again for your postnatal check-up."
+              }
+            ]
           }
         ],
-        "hi": {
-          "name": "प्रसूति एवं गर्भावस्था देखभाल",
-          "title": "प्रसूति एवं गर्भावस्था देखभाल (Maternity & Obstetrics)",
-          "hero": {
-            "line": "ख़ुशख़बरी आपके घर आई है। अस्पताल में भी वैसा ही लगना चाहिए।",
-            "support": "पहली जाँच से लेकर घर लौटने के बाद के पहले हफ़्तों तक — डॉक्टर, लेबर रूम की नर्सें और बच्चों के डॉक्टर, सब आपके साथ।"
-          },
-          "sections": [
-            {
-              "kind": "intro",
-              "heading": "परिचय",
-              "paras": [
-                "जिस दिन घर में ख़ुशख़बरी आती है, उसी दिन से सवाल भी शुरू हो जाते हैं। कौन-सी जाँच कब होगी, क्या खाना है, कितना आराम करना है, डिलीवरी कहाँ होगी। घर में हर कोई कुछ न कुछ सलाह देता है। हमारी टीम इन सवालों का जवाब एक-एक विज़िट में, सीधी भाषा में देती है, और डिलीवरी की योजना आपके साथ बैठकर बनाती है।",
-                "माँ और बच्चे दोनों की देखभाल एक ही भवन में होती है। स्त्री रोग विशेषज्ञ, एनेस्थेटिस्ट, शिशु रोग विशेषज्ञ और NICU [TBC: लेवल] यहीं हैं — अगर किसी को अतिरिक्त देखभाल चाहिए, तो वह पास में ही है।"
-              ]
-            },
-            {
-              "kind": "services",
-              "heading": "हम किन बातों का ध्यान रखते हैं",
-              "groups": [
-                {
-                  "title": "गर्भावस्था से पहले और दौरान",
-                  "items": [
-                    {
-                      "text": "गर्भधारण से पहले की जाँच और सलाह",
-                      "icon": "/upload/service-icons/about-icon-8.webp"
-                    },
-                    {
-                      "text": "तय शेड्यूल के साथ नियमित एंटेनेटल चेक-अप",
-                      "icon": "/upload/service-icons/high-risk-service.webp"
-                    },
-                    {
-                      "text": "गर्भावस्था के स्कैन — डेटिंग और एनॉमली स्कैन सहित (यहाँ गर्भ में लिंग की जाँच या जानकारी नहीं दी जाती)",
-                      "icon": "/upload/service-icons/about-icon-10.webp"
-                    },
-                    {
-                      "text": "गर्भावस्था में डायबिटीज़, ख़ून की कमी और हाई ब्लड प्रेशर की जाँच",
-                      "icon": "/upload/service-icons/about-icon-4.webp"
-                    },
-                    {
-                      "text": "हाई-रिस्क प्रेग्नेंसी की देखभाल — जैसे बीपी, शुगर, जुड़वाँ बच्चे, या पहले हुआ सिज़ेरियन",
-                      "icon": "/upload/service-icons/high-risk-service.webp"
-                    },
-                    {
-                      "text": "खान-पान, व्यायाम और डिलीवरी की तैयारी पर बातचीत [TBC: फ़ॉर्मेट]",
-                      "icon": "/upload/service-icons/Lamaze-Class.png"
-                    }
-                  ]
-                },
-                {
-                  "title": "डिलीवरी",
-                  "items": [
-                    {
-                      "text": "नॉर्मल डिलीवरी",
-                      "icon": "/upload/service-icons/nl-dl-service.webp"
-                    },
-                    {
-                      "text": "ज़रूरत होने पर असिस्टेड डिलीवरी",
-                      "icon": "/upload/service-icons/Assisted-service.webp"
-                    },
-                    {
-                      "text": "डॉक्टरी कारण होने पर सिज़ेरियन डिलीवरी",
-                      "icon": "/upload/service-icons/Cesarean-sevice.webp"
-                    },
-                    {
-                      "text": "प्रसव पीड़ा कम करने के विकल्प, एपिड्यूरल सहित [TBC: 24x7 एनेस्थेटिस्ट]",
-                      "icon": "/upload/service-icons/about-icon-4.webp"
-                    },
-                    {
-                      "text": "लेबर के दौरान परिवार की एक सदस्य आपके साथ [TBC: नीति]",
-                      "icon": ""
-                    }
-                  ]
-                },
-                {
-                  "title": "डिलीवरी के बाद",
-                  "items": [
-                    {
-                      "text": "नॉर्मल या सिज़ेरियन के बाद माँ की देखभाल",
-                      "icon": "/upload/service-icons/Cesarean-sevice.webp"
-                    },
-                    {
-                      "text": "स्तनपान में मदद",
-                      "icon": "/upload/service-icons/lactation.png"
-                    },
-                    {
-                      "text": "शिशु रोग टीम द्वारा नवजात की जाँच, और ज़रूरत हो तो NICU",
-                      "icon": "/img/nicu.png"
-                    },
-                    {
-                      "text": "डिलीवरी के बाद की जाँच और परिवार नियोजन की सलाह",
-                      "icon": "/upload/service-icons/about-icon-7.webp"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "highlight",
-              "heading": "यहाँ क्या अलग लगेगा",
-              "paras": [
-                "हर विज़िट पर आपको बताया जाएगा कि अब तक क्या हुआ और आगे क्या होगा। जिस टीम ने पहला स्कैन देखा, वही डिलीवरी के बाद की जाँच भी करेगी। और बच्चे के आने के बाद उसकी देखभाल इसी अस्पताल के शिशु रोग विशेषज्ञ आगे बढ़ाएँगे।"
-              ]
-            },
-            {
-              "kind": "alert",
-              "heading": "इन हालात में इंतज़ार न करें",
-              "lead": "अगर इनमें से कुछ भी हो, तो तुरंत कॉल करें या अस्पताल आएँ:",
-              "items": [
-                "योनि से ख़ून आना",
-                "पानी रिसना",
-                "बच्चे की हलचल रोज़ से कम लगना",
-                "तेज़ सिरदर्द, धुंधला दिखना, या चेहरे और हाथों पर सूजन",
-                "बुखार, या पेशाब में जलन",
-                "37 हफ़्ते से पहले नियमित, दर्दनाक संकुचन (लेबर पेन)"
-              ],
-              "tail": "इमरजेंसी: [TBC: नंबर] · अस्पताल: 0771 6515000"
-            },
-            {
-              "kind": "faqs",
-              "heading": "अक्सर पूछे जाने वाले सवाल"
-            },
-            {
-              "kind": "doctors",
-              "heading": "हमारे डॉक्टर",
-              "placeholder": "[डायरेक्टरी: नाम · योग्यता · विशेषज्ञता · रजिस्ट्रेशन नंबर · OPD दिन और समय]",
-              "note": ""
-            },
-            {
-              "kind": "book",
-              "heading": "अपॉइंटमेंट लें",
-              "text": "कॉल करें 0771 6515000 · ऑनलाइन बुक करें [लिंक] · मंडी गेट, देवेंद्र नगर, रायपुर"
-            },
-            {
-              "kind": "footer",
-              "heading": "",
-              "text": "इस अस्पताल में भ्रूण के लिंग की जाँच नहीं की जाती। यह PC&PNDT अधिनियम, 1994 के तहत दंडनीय अपराध है। इस पेज की जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है।"
-            }
+        "facility": {
+          "heading": "Facility & technology",
+          "items": [
+            "Labour and delivery suites",
+            "Obstetric ultrasound and foetal echo",
+            "Epidural pain relief for eligible mothers",
+            "NICU and Special Care Baby Unit (SCBU) in the same building",
+            "Advanced incubators and newborn warmers"
           ]
+        },
+        "alert": {
+          "heading": "When to come to hospital without waiting",
+          "items": [
+            "Bleeding or fluid leaking from the vagina",
+            "Severe headache, blurred vision or sudden swelling of the face and hands",
+            "Your baby moving less than usual",
+            "Severe abdominal pain, fits or high fever"
+          ]
+        },
+        "jumpLinks": [
+          {
+            "href": "#antenatal-care",
+            "label": "Before and during pregnancy"
+          },
+          {
+            "href": "#high-risk",
+            "label": "High-risk pregnancy"
+          },
+          {
+            "href": "#painless-delivery",
+            "label": "Painless delivery"
+          },
+          {
+            "href": "#foetal-medicine",
+            "label": "Foetal medicine and pregnancy scans"
+          },
+          {
+            "href": "#classes",
+            "label": "Antenatal classes"
+          },
+          {
+            "href": "#facility",
+            "label": "Facility"
+          },
+          {
+            "href": "#faqs",
+            "label": "FAQs"
+          },
+          {
+            "href": "#doctors",
+            "label": "Doctors"
+          }
+        ],
+        "book": {
+          "heading": "Book a consultation",
+          "buttonLabel": "Book a consultation",
+          "anyDoctorLabel": "Any available maternity doctor"
         }
       },
       "layoutVariant": "",
@@ -4626,22 +4828,357 @@
         "round4": {
           "sourceUrl": "https://guwahati.neotiahospital.com/maternity-and-obstetric",
           "importedOn": "2026-11-27"
+        },
+        "round5": {
+          "round": 5,
+          "archivedOn": "2026-12-03",
+          "note": "Round 5 content (the client's NBWCCC_Raipur_Department_Pages_EN_HI.docx draft, English + Hindi) and its [TBC] gaps. Superseded by the Round 8 document. Not rendered.",
+          "tagline": "Your khushkhabri deserves care that feels like good news.",
+          "taglineSupport": "Obstetricians, labour-room nurses and newborn specialists — with you from the first visit to the first weeks at home.",
+          "seoTitle": "Maternity Hospital & Pregnancy Care in Raipur | Neotia Bhagirathi Woman and Child Care Centre",
+          "seoDescription": "Pregnancy care, scans, high-risk pregnancy, normal and caesarean delivery, and newborn care in one hospital at Mandi Gate, Devendra Nagar, Raipur. Book on 0771 6515000.",
+          "metaDescription": "Pregnancy care, scans, high-risk pregnancy, normal and caesarean delivery, and newborn care in one hospital at Mandi Gate, Devendra Nagar, Raipur. Book on 0771 6515000.",
+          "nameHi": "प्रसूति एवं गर्भावस्था देखभाल",
+          "taglineHi": "ख़ुशख़बरी आपके घर आई है। अस्पताल में भी वैसा ही लगना चाहिए।",
+          "taglineSupportHi": "पहली जाँच से लेकर घर लौटने के बाद के पहले हफ़्तों तक — डॉक्टर, लेबर रूम की नर्सें और बच्चों के डॉक्टर, सब आपके साथ।",
+          "seoTitleHi": "रायपुर में मैटर्निटी हॉस्पिटल और गर्भावस्था की देखभाल | नेओटिया भागीरथी",
+          "seoDescriptionHi": "गर्भावस्था की जाँच, सोनोग्राफ़ी, हाई-रिस्क प्रेग्नेंसी, नॉर्मल और सिज़ेरियन डिलीवरी, और नवजात की देखभाल — एक ही अस्पताल में। मंडी गेट, देवेंद्र नगर, रायपुर। 0771 6515000",
+          "faqs": [
+            {
+              "question": "When should I have my first pregnancy visit?",
+              "answer": "As soon as you know you are pregnant. The first visit includes a check-up, tests and a plan for the coming months.",
+              "hi": {
+                "question": "पहली जाँच कब करवानी चाहिए?",
+                "answer": "जैसे ही पता चले कि आप गर्भवती हैं। पहली विज़िट में जाँच, टेस्ट और आने वाले महीनों की योजना बनती है।"
+              }
+            },
+            {
+              "question": "How many check-ups will I need?",
+              "answer": "Your obstetrician will set a schedule for you. The World Health Organization recommends at least eight antenatal contacts during pregnancy; high-risk pregnancies may need more.",
+              "hi": {
+                "question": "कितनी बार चेक-अप के लिए आना होगा?",
+                "answer": "आपकी डॉक्टर आपके लिए शेड्यूल तय करेंगी। विश्व स्वास्थ्य संगठन (WHO) गर्भावस्था में कम से कम आठ बार जाँच की सलाह देता है; हाई-रिस्क प्रेग्नेंसी में ज़्यादा बार आना पड़ सकता है।"
+              }
+            },
+            {
+              "question": "Can you tell us whether it is a boy or a girl?",
+              "answer": "No. Determining or disclosing the sex of the foetus is prohibited under the PC&PNDT Act and is not done at this hospital.",
+              "hi": {
+                "question": "क्या आप बता सकते हैं कि लड़का है या लड़की?",
+                "answer": "नहीं। गर्भ में लिंग की जाँच या उसकी जानकारी देना PC&PNDT अधिनियम के तहत अपराध है, और यह इस अस्पताल में नहीं किया जाता।"
+              }
+            },
+            {
+              "question": "Will I have a normal delivery or a caesarean?",
+              "answer": "We support normal delivery wherever it is safe for mother and baby. A caesarean is advised only when your doctor finds it medically necessary, and the reason will be explained to you.",
+              "hi": {
+                "question": "नॉर्मल होगी या ऑपरेशन से?",
+                "answer": "जहाँ माँ और बच्चे दोनों के लिए सुरक्षित हो, वहाँ हम नॉर्मल डिलीवरी का साथ देते हैं। सिज़ेरियन की सलाह तभी दी जाती है जब डॉक्टर इसे ज़रूरी समझें — और इसका कारण आपको साफ़-साफ़ बताया जाएगा।"
+              }
+            },
+            {
+              "question": "Can my husband or mother stay with me?",
+              "answer": "[TBC: birth companion and attendant policy.]",
+              "hi": {
+                "question": "क्या पति या माँ साथ रह सकते हैं?",
+                "answer": "[TBC: बर्थ कम्पैनियन और अटेंडेंट की नीति]"
+              }
+            }
+          ],
+          "content": {
+            "version": 3,
+            "source": "brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx (client draft, Part 1 English / Part 2 Hindi)",
+            "importedOn": "2026-11-27",
+            "draft": true,
+            "hero": {
+              "line": "Your khushkhabri deserves care that feels like good news.",
+              "support": "Obstetricians, labour-room nurses and newborn specialists — with you from the first visit to the first weeks at home."
+            },
+            "sections": [
+              {
+                "kind": "intro",
+                "heading": "Introduction",
+                "paras": [
+                  "The moment a family hears khushkhabri, questions begin. Which scans, which tests, which foods, which hospital. Our maternity team answers them one visit at a time, in plain language, and plans the delivery with you rather than for you.",
+                  "Mother and baby are cared for in the same building: obstetricians, anaesthetists, paediatricians and the NICU [TBC: level] work together, so if either of you needs extra care, it is close at hand."
+                ]
+              },
+              {
+                "kind": "services",
+                "heading": "What we look after",
+                "groups": [
+                  {
+                    "title": "Before and during pregnancy",
+                    "items": [
+                      {
+                        "text": "Pre-pregnancy check-ups and advice",
+                        "icon": "/upload/service-icons/about-icon-8.webp"
+                      },
+                      {
+                        "text": "Regular antenatal check-ups with a planned visit schedule",
+                        "icon": "/upload/service-icons/high-risk-service.webp"
+                      },
+                      {
+                        "text": "Pregnancy scans, including dating and anomaly scans (we do not determine or disclose the sex of the baby)",
+                        "icon": "/upload/service-icons/about-icon-10.webp"
+                      },
+                      {
+                        "text": "Screening for diabetes in pregnancy, anaemia and high blood pressure",
+                        "icon": "/upload/service-icons/about-icon-4.webp"
+                      },
+                      {
+                        "text": "High-risk pregnancy care — for example high blood pressure, diabetes, twins, or a previous caesarean",
+                        "icon": "/upload/service-icons/high-risk-service.webp"
+                      },
+                      {
+                        "text": "Nutrition, exercise and birth-preparation sessions [TBC: format]",
+                        "icon": "/upload/service-icons/Lamaze-Class.png"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Delivery",
+                    "items": [
+                      {
+                        "text": "Normal (vaginal) delivery",
+                        "icon": "/upload/service-icons/nl-dl-service.webp"
+                      },
+                      {
+                        "text": "Assisted delivery when needed",
+                        "icon": "/upload/service-icons/Assisted-service.webp"
+                      },
+                      {
+                        "text": "Caesarean delivery when it is medically necessary",
+                        "icon": "/upload/service-icons/Cesarean-sevice.webp"
+                      },
+                      {
+                        "text": "Labour pain relief, including epidural [TBC: 24x7 anaesthetist availability]",
+                        "icon": "/upload/service-icons/about-icon-4.webp"
+                      },
+                      {
+                        "text": "Birth companion — a family member of your choice with you in labour [TBC: policy]",
+                        "icon": ""
+                      }
+                    ]
+                  },
+                  {
+                    "title": "After delivery",
+                    "items": [
+                      {
+                        "text": "Care for the mother after a normal or caesarean delivery",
+                        "icon": "/upload/service-icons/Cesarean-sevice.webp"
+                      },
+                      {
+                        "text": "Breastfeeding and lactation support",
+                        "icon": "/upload/service-icons/lactation.png"
+                      },
+                      {
+                        "text": "Newborn examination by our paediatric team, and NICU care if needed",
+                        "icon": "/img/nicu.png"
+                      },
+                      {
+                        "text": "Postnatal check-ups and family-planning advice",
+                        "icon": "/upload/service-icons/about-icon-7.webp"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "highlight",
+                "heading": "What will feel different",
+                "paras": [
+                  "At every visit, someone will tell you where things stand and what happens next — not just hand you a report. The team that sees your first scan is the team that checks on you after delivery. And once your baby arrives, the same hospital's paediatricians take over from there, so you are not starting again with strangers in the most tired weeks of your life."
+                ]
+              },
+              {
+                "kind": "alert",
+                "heading": "When to come to hospital without waiting",
+                "lead": "Call us or come in straight away if you have:",
+                "items": [
+                  "Bleeding from the vagina",
+                  "Leaking of water",
+                  "Your baby moving less than usual",
+                  "Severe headache, blurred vision, or swelling of the face and hands",
+                  "Fever, or pain while passing urine",
+                  "Regular, painful contractions before 37 weeks"
+                ],
+                "tail": "Emergency: [TBC: number] · Hospital: 0771 6515000"
+              },
+              {
+                "kind": "faqs",
+                "heading": "Frequently asked questions"
+              },
+              {
+                "kind": "doctors",
+                "heading": "Our doctors",
+                "placeholder": "[Directory: Name · Qualification · Specialty · Registration No. · OPD days and timings]",
+                "note": ""
+              },
+              {
+                "kind": "book",
+                "heading": "Book a consultation",
+                "text": "Call 0771 6515000 · Book online [link] · Mandi Gate, Devendra Nagar, Raipur"
+              },
+              {
+                "kind": "footer",
+                "heading": "",
+                "text": "Sex determination of the foetus is not done at this hospital and is a punishable offence under the PC&PNDT Act, 1994. Information on this page is general and does not replace a consultation with a doctor."
+              }
+            ],
+            "hi": {
+              "name": "प्रसूति एवं गर्भावस्था देखभाल",
+              "title": "प्रसूति एवं गर्भावस्था देखभाल (Maternity & Obstetrics)",
+              "hero": {
+                "line": "ख़ुशख़बरी आपके घर आई है। अस्पताल में भी वैसा ही लगना चाहिए।",
+                "support": "पहली जाँच से लेकर घर लौटने के बाद के पहले हफ़्तों तक — डॉक्टर, लेबर रूम की नर्सें और बच्चों के डॉक्टर, सब आपके साथ।"
+              },
+              "sections": [
+                {
+                  "kind": "intro",
+                  "heading": "परिचय",
+                  "paras": [
+                    "जिस दिन घर में ख़ुशख़बरी आती है, उसी दिन से सवाल भी शुरू हो जाते हैं। कौन-सी जाँच कब होगी, क्या खाना है, कितना आराम करना है, डिलीवरी कहाँ होगी। घर में हर कोई कुछ न कुछ सलाह देता है। हमारी टीम इन सवालों का जवाब एक-एक विज़िट में, सीधी भाषा में देती है, और डिलीवरी की योजना आपके साथ बैठकर बनाती है।",
+                    "माँ और बच्चे दोनों की देखभाल एक ही भवन में होती है। स्त्री रोग विशेषज्ञ, एनेस्थेटिस्ट, शिशु रोग विशेषज्ञ और NICU [TBC: लेवल] यहीं हैं — अगर किसी को अतिरिक्त देखभाल चाहिए, तो वह पास में ही है।"
+                  ]
+                },
+                {
+                  "kind": "services",
+                  "heading": "हम किन बातों का ध्यान रखते हैं",
+                  "groups": [
+                    {
+                      "title": "गर्भावस्था से पहले और दौरान",
+                      "items": [
+                        {
+                          "text": "गर्भधारण से पहले की जाँच और सलाह",
+                          "icon": "/upload/service-icons/about-icon-8.webp"
+                        },
+                        {
+                          "text": "तय शेड्यूल के साथ नियमित एंटेनेटल चेक-अप",
+                          "icon": "/upload/service-icons/high-risk-service.webp"
+                        },
+                        {
+                          "text": "गर्भावस्था के स्कैन — डेटिंग और एनॉमली स्कैन सहित (यहाँ गर्भ में लिंग की जाँच या जानकारी नहीं दी जाती)",
+                          "icon": "/upload/service-icons/about-icon-10.webp"
+                        },
+                        {
+                          "text": "गर्भावस्था में डायबिटीज़, ख़ून की कमी और हाई ब्लड प्रेशर की जाँच",
+                          "icon": "/upload/service-icons/about-icon-4.webp"
+                        },
+                        {
+                          "text": "हाई-रिस्क प्रेग्नेंसी की देखभाल — जैसे बीपी, शुगर, जुड़वाँ बच्चे, या पहले हुआ सिज़ेरियन",
+                          "icon": "/upload/service-icons/high-risk-service.webp"
+                        },
+                        {
+                          "text": "खान-पान, व्यायाम और डिलीवरी की तैयारी पर बातचीत [TBC: फ़ॉर्मेट]",
+                          "icon": "/upload/service-icons/Lamaze-Class.png"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "डिलीवरी",
+                      "items": [
+                        {
+                          "text": "नॉर्मल डिलीवरी",
+                          "icon": "/upload/service-icons/nl-dl-service.webp"
+                        },
+                        {
+                          "text": "ज़रूरत होने पर असिस्टेड डिलीवरी",
+                          "icon": "/upload/service-icons/Assisted-service.webp"
+                        },
+                        {
+                          "text": "डॉक्टरी कारण होने पर सिज़ेरियन डिलीवरी",
+                          "icon": "/upload/service-icons/Cesarean-sevice.webp"
+                        },
+                        {
+                          "text": "प्रसव पीड़ा कम करने के विकल्प, एपिड्यूरल सहित [TBC: 24x7 एनेस्थेटिस्ट]",
+                          "icon": "/upload/service-icons/about-icon-4.webp"
+                        },
+                        {
+                          "text": "लेबर के दौरान परिवार की एक सदस्य आपके साथ [TBC: नीति]",
+                          "icon": ""
+                        }
+                      ]
+                    },
+                    {
+                      "title": "डिलीवरी के बाद",
+                      "items": [
+                        {
+                          "text": "नॉर्मल या सिज़ेरियन के बाद माँ की देखभाल",
+                          "icon": "/upload/service-icons/Cesarean-sevice.webp"
+                        },
+                        {
+                          "text": "स्तनपान में मदद",
+                          "icon": "/upload/service-icons/lactation.png"
+                        },
+                        {
+                          "text": "शिशु रोग टीम द्वारा नवजात की जाँच, और ज़रूरत हो तो NICU",
+                          "icon": "/img/nicu.png"
+                        },
+                        {
+                          "text": "डिलीवरी के बाद की जाँच और परिवार नियोजन की सलाह",
+                          "icon": "/upload/service-icons/about-icon-7.webp"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "highlight",
+                  "heading": "यहाँ क्या अलग लगेगा",
+                  "paras": [
+                    "हर विज़िट पर आपको बताया जाएगा कि अब तक क्या हुआ और आगे क्या होगा। जिस टीम ने पहला स्कैन देखा, वही डिलीवरी के बाद की जाँच भी करेगी। और बच्चे के आने के बाद उसकी देखभाल इसी अस्पताल के शिशु रोग विशेषज्ञ आगे बढ़ाएँगे।"
+                  ]
+                },
+                {
+                  "kind": "alert",
+                  "heading": "इन हालात में इंतज़ार न करें",
+                  "lead": "अगर इनमें से कुछ भी हो, तो तुरंत कॉल करें या अस्पताल आएँ:",
+                  "items": [
+                    "योनि से ख़ून आना",
+                    "पानी रिसना",
+                    "बच्चे की हलचल रोज़ से कम लगना",
+                    "तेज़ सिरदर्द, धुंधला दिखना, या चेहरे और हाथों पर सूजन",
+                    "बुखार, या पेशाब में जलन",
+                    "37 हफ़्ते से पहले नियमित, दर्दनाक संकुचन (लेबर पेन)"
+                  ],
+                  "tail": "इमरजेंसी: [TBC: नंबर] · अस्पताल: 0771 6515000"
+                },
+                {
+                  "kind": "faqs",
+                  "heading": "अक्सर पूछे जाने वाले सवाल"
+                },
+                {
+                  "kind": "doctors",
+                  "heading": "हमारे डॉक्टर",
+                  "placeholder": "[डायरेक्टरी: नाम · योग्यता · विशेषज्ञता · रजिस्ट्रेशन नंबर · OPD दिन और समय]",
+                  "note": ""
+                },
+                {
+                  "kind": "book",
+                  "heading": "अपॉइंटमेंट लें",
+                  "text": "कॉल करें 0771 6515000 · ऑनलाइन बुक करें [लिंक] · मंडी गेट, देवेंद्र नगर, रायपुर"
+                },
+                {
+                  "kind": "footer",
+                  "heading": "",
+                  "text": "इस अस्पताल में भ्रूण के लिंग की जाँच नहीं की जाती। यह PC&PNDT अधिनियम, 1994 के तहत दंडनीय अपराध है। इस पेज की जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है।"
+                }
+              ]
+            }
+          }
         }
       },
-      "nameHi": "प्रसूति एवं गर्भावस्था देखभाल",
       "taglineSupport": "Obstetricians, labour-room nurses and newborn specialists — with you from the first visit to the first weeks at home.",
-      "taglineHi": "ख़ुशख़बरी आपके घर आई है। अस्पताल में भी वैसा ही लगना चाहिए।",
-      "taglineSupportHi": "पहली जाँच से लेकर घर लौटने के बाद के पहले हफ़्तों तक — डॉक्टर, लेबर रूम की नर्सें और बच्चों के डॉक्टर, सब आपके साथ।",
       "seoDescriptionDraft": "Pregnancy care, scans, high-risk pregnancy, normal and caesarean delivery, and newborn care in one hospital at Mandi Gate, Devendra Nagar, Raipur. Book on 0771 6515000.",
-      "seoTitleHi": "रायपुर में मैटर्निटी हॉस्पिटल और गर्भावस्था की देखभाल | नेओटिया भागीरथी",
-      "seoDescriptionHi": "गर्भावस्था की जाँच, सोनोग्राफ़ी, हाई-रिस्क प्रेग्नेंसी, नॉर्मल और सिज़ेरियन डिलीवरी, और नवजात की देखभाल — एक ही अस्पताल में। मंडी गेट, देवेंद्र नगर, रायपुर। 0771 6515000",
       "seoDescriptionDraftHi": "गर्भावस्था की जाँच, सोनोग्राफ़ी, हाई-रिस्क प्रेग्नेंसी, नॉर्मल और सिज़ेरियन डिलीवरी, और नवजात की देखभाल — एक ही अस्पताल में। मंडी गेट, देवेंद्र नगर, रायपुर। 0771 6515000",
       "round5": {
         "source": "brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx (client draft, Part 1 English / Part 2 Hindi)",
         "importedOn": "2026-11-27",
         "wordCount": 574,
         "pairing": []
-      }
+      },
+      "heroImageAlt": "Mother holding her newborn close"
     },
     {
       "id": 27,
@@ -4653,266 +5190,48 @@
       "menuIcon": "/img/IVF.png",
       "icon": "/img/IVF.png",
       "tagline": "When it is taking longer than you hoped.",
-      "heroImage": "/upload/fileManager/test2/Splbanner10-img.png",
+      "heroImage": "",
       "heroImageSide": "right",
       "heroImageWidth": 552,
       "heroImageHeight": 503,
-      "seoTitle": "IVF & Fertility Treatment in Raipur | Neotia Bhagirathi Woman and Child Care Centre",
-      "seoDescription": "Fertility evaluation for both partners, IUI, IVF and counselling at Neotia Bhagirathi, Devendra Nagar, Raipur. Book on 0771 6515000.",
-      "metaDescription": "Fertility evaluation for both partners, IUI, IVF and counselling at Neotia Bhagirathi, Devendra Nagar, Raipur. Book on 0771 6515000.",
-      "faqs": [
-        {
-          "question": "Does a fertility evaluation mean we will need IVF?",
-          "answer": "No. Many couples are helped by simpler steps. IVF is advised only when the evaluation shows it is the right option.",
-          "hi": {
-            "question": "क्या फ़र्टिलिटी जाँच का मतलब है कि IVF करना ही पड़ेगा?",
-            "answer": "नहीं। बहुत से दंपतियों को सरल इलाज से ही मदद मिल जाती है। IVF की सलाह तभी दी जाती है जब जाँच में वही सही विकल्प दिखे।"
-          }
-        },
-        {
-          "question": "Should my husband be tested too?",
-          "answer": "Yes. A semen analysis is a simple test, and it is part of every first evaluation.",
-          "hi": {
-            "question": "क्या पति की जाँच भी ज़रूरी है?",
-            "answer": "हाँ। सीमेन एनालिसिस एक आसान जाँच है, और यह हर पहली जाँच का हिस्सा है।"
-          }
-        },
-        {
-          "question": "What is your success rate?",
-          "answer": "Any honest answer depends on age, the cause of infertility and the treatment chosen. Your doctor will explain what the chances look like in your case, rather than quote a general figure.",
-          "hi": {
-            "question": "आपका सक्सेस रेट क्या है?",
-            "answer": "ईमानदार जवाब उम्र, कारण और चुने गए इलाज पर निर्भर करता है। कोई आम आँकड़ा बताने के बजाय, आपके डॉक्टर आपकी स्थिति में संभावना समझाएँगे।"
-          }
-        },
-        {
-          "question": "Is there an age limit?",
-          "answer": "Under the ART (Regulation) Act, 2021, ART services are available to women aged 21 to 50 and men aged 21 to 55.",
-          "hi": {
-            "question": "क्या उम्र की कोई सीमा है?",
-            "answer": "ART (विनियमन) अधिनियम, 2021 के अनुसार ART सेवाएँ 21 से 50 वर्ष की महिलाओं और 21 से 55 वर्ष के पुरुषों के लिए हैं।"
-          }
-        },
-        {
-          "question": "Can you help us choose the sex of the baby?",
-          "answer": "No. Sex selection is prohibited by law and is never offered.",
-          "hi": {
-            "question": "क्या आप बच्चे का लिंग चुनने में मदद कर सकते हैं?",
-            "answer": "नहीं। लिंग चयन कानूनन प्रतिबंधित है और यह कभी नहीं किया जाता।"
-          }
-        }
-      ],
+      "seoTitle": "Fertility Care in Raipur | Neotia Bhagirathi",
+      "seoDescription": "Fertility consultations for couples in Raipur at Neotia Bhagirathi Woman and Child Care Centre, Devendra Nagar.",
+      "metaDescription": "Fertility consultations for couples in Raipur at Neotia Bhagirathi Woman and Child Care Centre, Devendra Nagar.",
+      "faqs": [],
       "testimonials": [],
       "content": {
-        "version": 3,
-        "source": "brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx (client draft, Part 1 English / Part 2 Hindi)",
-        "importedOn": "2026-11-27",
-        "draft": true,
-        "hero": {
-          "line": "When it is taking longer than you hoped.",
-          "support": "A fertility team that starts by understanding both of you, explains every option honestly, and goes at a pace you are comfortable with."
-        },
-        "sections": [
-          {
-            "kind": "intro",
-            "heading": "Introduction",
-            "paras": [
-              "Trying for a baby month after month, without news, is hard. It is harder when relatives keep asking, and when every clinic seems to promise a result. We will not promise you one. What we will do is find out, as clearly as we can, why it has not happened yet, and tell you what each option involves — the steps, the time, the cost, and the realistic chances in your situation.",
-              "Fertility is a question for both partners, not only the woman. That is why the first consultation looks at both of you. Many couples need simpler treatment than they fear; some need IVF. Either way, the decision stays with you."
-            ]
-          },
-          {
-            "kind": "services",
-            "heading": "What we look after",
-            "groups": [
-              {
-                "title": "",
-                "items": [
-                  {
-                    "text": "Fertility evaluation for both partners — history, hormone tests, scans and semen analysis",
-                    "icon": "/upload/service-icons/infertility.png"
-                  },
-                  {
-                    "text": "Ovulation tracking and ovulation induction",
-                    "icon": "/upload/service-icons/ovarian-cyst.png"
-                  },
-                  {
-                    "text": "Intrauterine insemination (IUI)",
-                    "icon": "/img/IVF.png"
-                  },
-                  {
-                    "text": "In vitro fertilisation (IVF) [TBC: only if Level 2 registration]",
-                    "icon": "/img/IVF.png"
-                  },
-                  {
-                    "text": "ICSI [TBC: only if Level 2 registration]",
-                    "icon": "/img/IVF.png"
-                  },
-                  {
-                    "text": "Embryo freezing [TBC]",
-                    "icon": "/img/IVF.png"
-                  },
-                  {
-                    "text": "Care for conditions that affect fertility, such as PCOS, endometriosis, fibroids and blocked tubes, with our gynaecology team",
-                    "icon": "/upload/service-icons/ovarian-cyst.png"
-                  },
-                  {
-                    "text": "Counselling before, during and after treatment",
-                    "icon": "/upload/service-icons/about-icon-1.webp"
-                  },
-                  {
-                    "text": "Pregnancy care after fertility treatment, continuing with our maternity team in the same hospital",
-                    "icon": "/upload/service-icons/high-risk-service.webp"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "kind": "highlight",
-            "heading": "Why couples may find it easier here",
-            "paras": [
-              "If treatment works, you do not start again with strangers. Your pregnancy care, your delivery and your baby's first check-ups all happen in the same hospital, with teams who already know your history. That continuity matters most to couples who have waited the longest."
-            ]
-          },
-          {
-            "kind": "alert",
-            "heading": "When to see a fertility specialist",
-            "lead": "",
-            "items": [
-              "You have been trying for a year without pregnancy",
-              "You are 35 or older and have been trying for six months",
-              "Periods are very irregular or absent",
-              "You have known PCOS, endometriosis, or past pelvic infection or surgery",
-              "You have had more than one miscarriage"
-            ],
-            "tail": ""
-          },
-          {
-            "kind": "faqs",
-            "heading": "Frequently asked questions"
-          },
-          {
-            "kind": "doctors",
-            "heading": "Our doctors",
-            "placeholder": "[Directory: Name · Qualification · Specialty · Registration No. · OPD days] · ART Clinic Registration No.: [TBC]",
-            "note": "ART Clinic Registration No.: [TBC]"
-          },
-          {
-            "kind": "book",
-            "heading": "Book a consultation",
-            "text": "Call 0771 6515000 · Book online [link] · Mandi Gate, Devendra Nagar, Raipur"
-          },
-          {
-            "kind": "footer",
-            "heading": "",
-            "text": "ART services are provided in accordance with the ART (Regulation) Act, 2021. Sex selection is prohibited. Outcomes of fertility treatment vary from person to person and cannot be guaranteed."
-          }
+        "version": 4,
+        "source": "brand-assets/Raipur_Department_Pages_Content.docx (client final, 2 Dec 2026)",
+        "importedOn": "2026-12-03",
+        "h1": "Fertility care",
+        "heroLine": "Trying for a baby? Talk to us.",
+        "buttons": [
+          "Book a fertility consultation",
+          "Call 0771 6515000"
         ],
-        "hi": {
-          "name": "IVF एवं प्रजनन चिकित्सा",
-          "title": "IVF एवं प्रजनन चिकित्सा (IVF & Reproductive Medicine)",
-          "hero": {
-            "line": "जब इंतज़ार सोचा था उससे लंबा हो जाए।",
-            "support": "एक ऐसी टीम, जो पहले आप दोनों को समझती है, हर विकल्प ईमानदारी से बताती है, और आपकी रफ़्तार से आगे बढ़ती है।"
-          },
-          "sections": [
-            {
-              "kind": "intro",
-              "heading": "परिचय",
-              "paras": [
-                "हर महीने उम्मीद करना और कोई ख़बर न आना — यह आसान नहीं होता। और मुश्किल तब हो जाता है जब रिश्तेदार बार-बार पूछते हैं, और हर क्लिनिक नतीजे का वादा करता दिखता है। हम ऐसा कोई वादा नहीं करेंगे। हम इतना ज़रूर करेंगे कि जितना साफ़ हो सके, उतना साफ़ पता लगाएँ कि अब तक क्यों नहीं हुआ, और हर विकल्प के बारे में बताएँ — क्या-क्या कदम होंगे, कितना समय लगेगा, कितना ख़र्च होगा, और आपकी स्थिति में सफ़लता की वास्तविक संभावना क्या है।",
-                "गर्भधारण सिर्फ़ महिला का सवाल नहीं है, पति-पत्नी दोनों का है। इसीलिए पहले परामर्श में दोनों की जाँच होती है। बहुत से दंपतियों को उतने बड़े इलाज की ज़रूरत नहीं पड़ती जितना वे डरते हैं; कुछ को IVF की ज़रूरत होती है। दोनों ही स्थितियों में फ़ैसला आपका ही रहता है।"
-              ]
-            },
-            {
-              "kind": "services",
-              "heading": "हम किन बातों का ध्यान रखते हैं",
-              "groups": [
-                {
-                  "title": "",
-                  "items": [
-                    {
-                      "text": "पति-पत्नी दोनों की फ़र्टिलिटी जाँच — हिस्ट्री, हार्मोन टेस्ट, स्कैन और सीमेन एनालिसिस",
-                      "icon": "/upload/service-icons/infertility.png"
-                    },
-                    {
-                      "text": "ओवुलेशन ट्रैकिंग और ओवुलेशन इंडक्शन",
-                      "icon": "/upload/service-icons/ovarian-cyst.png"
-                    },
-                    {
-                      "text": "इंट्रायूटेराइन इनसेमिनेशन (IUI)",
-                      "icon": "/img/IVF.png"
-                    },
-                    {
-                      "text": "इन विट्रो फ़र्टिलाइज़ेशन (IVF) [TBC: केवल लेवल 2 रजिस्ट्रेशन होने पर]",
-                      "icon": "/img/IVF.png"
-                    },
-                    {
-                      "text": "ICSI [TBC: केवल लेवल 2 रजिस्ट्रेशन होने पर]",
-                      "icon": "/img/IVF.png"
-                    },
-                    {
-                      "text": "भ्रूण संरक्षण (एम्ब्रियो फ़्रीज़िंग) [TBC]",
-                      "icon": "/img/IVF.png"
-                    },
-                    {
-                      "text": "PCOS, एंडोमेट्रियोसिस, फाइब्रॉइड और बंद ट्यूब जैसी समस्याओं का इलाज, स्त्री रोग टीम के साथ",
-                      "icon": "/upload/service-icons/ovarian-cyst.png"
-                    },
-                    {
-                      "text": "इलाज से पहले, दौरान और बाद में काउंसलिंग",
-                      "icon": "/upload/service-icons/about-icon-1.webp"
-                    },
-                    {
-                      "text": "फ़र्टिलिटी इलाज के बाद गर्भावस्था की देखभाल, इसी अस्पताल की प्रसूति टीम के साथ",
-                      "icon": "/upload/service-icons/high-risk-service.webp"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "highlight",
-              "heading": "यहाँ क्यों आसान लग सकता है",
-              "paras": [
-                "अगर इलाज सफ़ल होता है, तो आपको नए लोगों के साथ शुरुआत नहीं करनी पड़ती। गर्भावस्था की देखभाल, डिलीवरी और बच्चे की पहली जाँच — सब इसी अस्पताल में, उन टीमों के साथ जो आपकी पूरी हिस्ट्री जानती हैं। जिन दंपतियों ने सबसे लंबा इंतज़ार किया है, उनके लिए यह बहुत मायने रखता है।"
-              ]
-            },
-            {
-              "kind": "alert",
-              "heading": "कब फ़र्टिलिटी विशेषज्ञ से मिलें",
-              "lead": "",
-              "items": [
-                "एक साल की कोशिश के बाद भी गर्भधारण नहीं हुआ",
-                "आपकी उम्र 35 वर्ष या अधिक है और छह महीने से कोशिश कर रही हैं",
-                "पीरियड्स बहुत अनियमित हैं या आते ही नहीं",
-                "PCOS, एंडोमेट्रियोसिस, या पहले पेडू का संक्रमण या ऑपरेशन हुआ है",
-                "एक से ज़्यादा बार गर्भपात हुआ है"
-              ],
-              "tail": ""
-            },
-            {
-              "kind": "faqs",
-              "heading": "अक्सर पूछे जाने वाले सवाल"
-            },
-            {
-              "kind": "doctors",
-              "heading": "हमारे डॉक्टर",
-              "placeholder": "[डायरेक्टरी: नाम · योग्यता · विशेषज्ञता · रजिस्ट्रेशन नंबर · OPD दिन] · ART क्लिनिक रजिस्ट्रेशन नं.: [TBC]",
-              "note": "ART क्लिनिक रजिस्ट्रेशन नं.: [TBC]"
-            },
-            {
-              "kind": "book",
-              "heading": "अपॉइंटमेंट लें",
-              "text": "कॉल करें 0771 6515000 · ऑनलाइन बुक करें [लिंक] · मंडी गेट, देवेंद्र नगर, रायपुर"
-            },
-            {
-              "kind": "footer",
-              "heading": "",
-              "text": "ART सेवाएँ ART (विनियमन) अधिनियम, 2021 के अनुसार दी जाती हैं। लिंग चयन प्रतिबंधित है। फ़र्टिलिटी इलाज के परिणाम हर व्यक्ति में अलग होते हैं और इनकी गारंटी नहीं दी जा सकती।"
-            }
+        "intro": {
+          "heading": "Introduction",
+          "paras": [
+            "If you have been trying for a baby for a year (or six months if you are over 35), talk to us. Our gynaecologists start with simple tests for both partners and explain what they show."
           ]
+        },
+        "lookAfter": {
+          "heading": "How we start",
+          "anchor": "",
+          "items": [
+            "Simple tests for both partners",
+            "A clear explanation of the results",
+            "Hysteroscopy or laparoscopy to find and treat causes such as blocked tubes, fibroids, polyps or endometriosis"
+          ]
+        },
+        "cards": [],
+        "facility": null,
+        "alert": null,
+        "jumpLinks": [],
+        "book": {
+          "heading": "Book a fertility consultation",
+          "buttonLabel": "Book a fertility consultation",
+          "anyDoctorLabel": "Any available doctor"
         }
       },
       "layoutVariant": "",
@@ -5120,22 +5439,287 @@
         "round4": {
           "sourceUrl": "https://guwahati.neotiahospital.com/ivf-and-reproductive-medicine",
           "importedOn": "2026-11-27"
+        },
+        "round5": {
+          "round": 5,
+          "archivedOn": "2026-12-03",
+          "note": "Round 5 content (the client's NBWCCC_Raipur_Department_Pages_EN_HI.docx draft, English + Hindi) and its [TBC] gaps. Superseded by the Round 8 document. Not rendered.",
+          "tagline": "When it is taking longer than you hoped.",
+          "taglineSupport": "A fertility team that starts by understanding both of you, explains every option honestly, and goes at a pace you are comfortable with.",
+          "seoTitle": "IVF & Fertility Treatment in Raipur | Neotia Bhagirathi Woman and Child Care Centre",
+          "seoDescription": "Fertility evaluation for both partners, IUI, IVF and counselling at Neotia Bhagirathi, Devendra Nagar, Raipur. Book on 0771 6515000.",
+          "metaDescription": "Fertility evaluation for both partners, IUI, IVF and counselling at Neotia Bhagirathi, Devendra Nagar, Raipur. Book on 0771 6515000.",
+          "nameHi": "IVF एवं प्रजनन चिकित्सा",
+          "taglineHi": "जब इंतज़ार सोचा था उससे लंबा हो जाए।",
+          "taglineSupportHi": "एक ऐसी टीम, जो पहले आप दोनों को समझती है, हर विकल्प ईमानदारी से बताती है, और आपकी रफ़्तार से आगे बढ़ती है।",
+          "seoTitleHi": "रायपुर में IVF और फ़र्टिलिटी इलाज | नेओटिया भागीरथी वुमन एंड चाइल्ड केयर सेंटर",
+          "seoDescriptionHi": "पति-पत्नी दोनों की फ़र्टिलिटी जाँच, IUI, IVF और काउंसलिंग — नेओटिया भागीरथी, देवेंद्र नगर, रायपुर। 0771 6515000",
+          "faqs": [
+            {
+              "question": "Does a fertility evaluation mean we will need IVF?",
+              "answer": "No. Many couples are helped by simpler steps. IVF is advised only when the evaluation shows it is the right option.",
+              "hi": {
+                "question": "क्या फ़र्टिलिटी जाँच का मतलब है कि IVF करना ही पड़ेगा?",
+                "answer": "नहीं। बहुत से दंपतियों को सरल इलाज से ही मदद मिल जाती है। IVF की सलाह तभी दी जाती है जब जाँच में वही सही विकल्प दिखे।"
+              }
+            },
+            {
+              "question": "Should my husband be tested too?",
+              "answer": "Yes. A semen analysis is a simple test, and it is part of every first evaluation.",
+              "hi": {
+                "question": "क्या पति की जाँच भी ज़रूरी है?",
+                "answer": "हाँ। सीमेन एनालिसिस एक आसान जाँच है, और यह हर पहली जाँच का हिस्सा है।"
+              }
+            },
+            {
+              "question": "What is your success rate?",
+              "answer": "Any honest answer depends on age, the cause of infertility and the treatment chosen. Your doctor will explain what the chances look like in your case, rather than quote a general figure.",
+              "hi": {
+                "question": "आपका सक्सेस रेट क्या है?",
+                "answer": "ईमानदार जवाब उम्र, कारण और चुने गए इलाज पर निर्भर करता है। कोई आम आँकड़ा बताने के बजाय, आपके डॉक्टर आपकी स्थिति में संभावना समझाएँगे।"
+              }
+            },
+            {
+              "question": "Is there an age limit?",
+              "answer": "Under the ART (Regulation) Act, 2021, ART services are available to women aged 21 to 50 and men aged 21 to 55.",
+              "hi": {
+                "question": "क्या उम्र की कोई सीमा है?",
+                "answer": "ART (विनियमन) अधिनियम, 2021 के अनुसार ART सेवाएँ 21 से 50 वर्ष की महिलाओं और 21 से 55 वर्ष के पुरुषों के लिए हैं।"
+              }
+            },
+            {
+              "question": "Can you help us choose the sex of the baby?",
+              "answer": "No. Sex selection is prohibited by law and is never offered.",
+              "hi": {
+                "question": "क्या आप बच्चे का लिंग चुनने में मदद कर सकते हैं?",
+                "answer": "नहीं। लिंग चयन कानूनन प्रतिबंधित है और यह कभी नहीं किया जाता।"
+              }
+            }
+          ],
+          "content": {
+            "version": 3,
+            "source": "brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx (client draft, Part 1 English / Part 2 Hindi)",
+            "importedOn": "2026-11-27",
+            "draft": true,
+            "hero": {
+              "line": "When it is taking longer than you hoped.",
+              "support": "A fertility team that starts by understanding both of you, explains every option honestly, and goes at a pace you are comfortable with."
+            },
+            "sections": [
+              {
+                "kind": "intro",
+                "heading": "Introduction",
+                "paras": [
+                  "Trying for a baby month after month, without news, is hard. It is harder when relatives keep asking, and when every clinic seems to promise a result. We will not promise you one. What we will do is find out, as clearly as we can, why it has not happened yet, and tell you what each option involves — the steps, the time, the cost, and the realistic chances in your situation.",
+                  "Fertility is a question for both partners, not only the woman. That is why the first consultation looks at both of you. Many couples need simpler treatment than they fear; some need IVF. Either way, the decision stays with you."
+                ]
+              },
+              {
+                "kind": "services",
+                "heading": "What we look after",
+                "groups": [
+                  {
+                    "title": "",
+                    "items": [
+                      {
+                        "text": "Fertility evaluation for both partners — history, hormone tests, scans and semen analysis",
+                        "icon": "/upload/service-icons/infertility.png"
+                      },
+                      {
+                        "text": "Ovulation tracking and ovulation induction",
+                        "icon": "/upload/service-icons/ovarian-cyst.png"
+                      },
+                      {
+                        "text": "Intrauterine insemination (IUI)",
+                        "icon": "/img/IVF.png"
+                      },
+                      {
+                        "text": "In vitro fertilisation (IVF) [TBC: only if Level 2 registration]",
+                        "icon": "/img/IVF.png"
+                      },
+                      {
+                        "text": "ICSI [TBC: only if Level 2 registration]",
+                        "icon": "/img/IVF.png"
+                      },
+                      {
+                        "text": "Embryo freezing [TBC]",
+                        "icon": "/img/IVF.png"
+                      },
+                      {
+                        "text": "Care for conditions that affect fertility, such as PCOS, endometriosis, fibroids and blocked tubes, with our gynaecology team",
+                        "icon": "/upload/service-icons/ovarian-cyst.png"
+                      },
+                      {
+                        "text": "Counselling before, during and after treatment",
+                        "icon": "/upload/service-icons/about-icon-1.webp"
+                      },
+                      {
+                        "text": "Pregnancy care after fertility treatment, continuing with our maternity team in the same hospital",
+                        "icon": "/upload/service-icons/high-risk-service.webp"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "highlight",
+                "heading": "Why couples may find it easier here",
+                "paras": [
+                  "If treatment works, you do not start again with strangers. Your pregnancy care, your delivery and your baby's first check-ups all happen in the same hospital, with teams who already know your history. That continuity matters most to couples who have waited the longest."
+                ]
+              },
+              {
+                "kind": "alert",
+                "heading": "When to see a fertility specialist",
+                "lead": "",
+                "items": [
+                  "You have been trying for a year without pregnancy",
+                  "You are 35 or older and have been trying for six months",
+                  "Periods are very irregular or absent",
+                  "You have known PCOS, endometriosis, or past pelvic infection or surgery",
+                  "You have had more than one miscarriage"
+                ],
+                "tail": ""
+              },
+              {
+                "kind": "faqs",
+                "heading": "Frequently asked questions"
+              },
+              {
+                "kind": "doctors",
+                "heading": "Our doctors",
+                "placeholder": "[Directory: Name · Qualification · Specialty · Registration No. · OPD days] · ART Clinic Registration No.: [TBC]",
+                "note": "ART Clinic Registration No.: [TBC]"
+              },
+              {
+                "kind": "book",
+                "heading": "Book a consultation",
+                "text": "Call 0771 6515000 · Book online [link] · Mandi Gate, Devendra Nagar, Raipur"
+              },
+              {
+                "kind": "footer",
+                "heading": "",
+                "text": "ART services are provided in accordance with the ART (Regulation) Act, 2021. Sex selection is prohibited. Outcomes of fertility treatment vary from person to person and cannot be guaranteed."
+              }
+            ],
+            "hi": {
+              "name": "IVF एवं प्रजनन चिकित्सा",
+              "title": "IVF एवं प्रजनन चिकित्सा (IVF & Reproductive Medicine)",
+              "hero": {
+                "line": "जब इंतज़ार सोचा था उससे लंबा हो जाए।",
+                "support": "एक ऐसी टीम, जो पहले आप दोनों को समझती है, हर विकल्प ईमानदारी से बताती है, और आपकी रफ़्तार से आगे बढ़ती है।"
+              },
+              "sections": [
+                {
+                  "kind": "intro",
+                  "heading": "परिचय",
+                  "paras": [
+                    "हर महीने उम्मीद करना और कोई ख़बर न आना — यह आसान नहीं होता। और मुश्किल तब हो जाता है जब रिश्तेदार बार-बार पूछते हैं, और हर क्लिनिक नतीजे का वादा करता दिखता है। हम ऐसा कोई वादा नहीं करेंगे। हम इतना ज़रूर करेंगे कि जितना साफ़ हो सके, उतना साफ़ पता लगाएँ कि अब तक क्यों नहीं हुआ, और हर विकल्प के बारे में बताएँ — क्या-क्या कदम होंगे, कितना समय लगेगा, कितना ख़र्च होगा, और आपकी स्थिति में सफ़लता की वास्तविक संभावना क्या है।",
+                    "गर्भधारण सिर्फ़ महिला का सवाल नहीं है, पति-पत्नी दोनों का है। इसीलिए पहले परामर्श में दोनों की जाँच होती है। बहुत से दंपतियों को उतने बड़े इलाज की ज़रूरत नहीं पड़ती जितना वे डरते हैं; कुछ को IVF की ज़रूरत होती है। दोनों ही स्थितियों में फ़ैसला आपका ही रहता है।"
+                  ]
+                },
+                {
+                  "kind": "services",
+                  "heading": "हम किन बातों का ध्यान रखते हैं",
+                  "groups": [
+                    {
+                      "title": "",
+                      "items": [
+                        {
+                          "text": "पति-पत्नी दोनों की फ़र्टिलिटी जाँच — हिस्ट्री, हार्मोन टेस्ट, स्कैन और सीमेन एनालिसिस",
+                          "icon": "/upload/service-icons/infertility.png"
+                        },
+                        {
+                          "text": "ओवुलेशन ट्रैकिंग और ओवुलेशन इंडक्शन",
+                          "icon": "/upload/service-icons/ovarian-cyst.png"
+                        },
+                        {
+                          "text": "इंट्रायूटेराइन इनसेमिनेशन (IUI)",
+                          "icon": "/img/IVF.png"
+                        },
+                        {
+                          "text": "इन विट्रो फ़र्टिलाइज़ेशन (IVF) [TBC: केवल लेवल 2 रजिस्ट्रेशन होने पर]",
+                          "icon": "/img/IVF.png"
+                        },
+                        {
+                          "text": "ICSI [TBC: केवल लेवल 2 रजिस्ट्रेशन होने पर]",
+                          "icon": "/img/IVF.png"
+                        },
+                        {
+                          "text": "भ्रूण संरक्षण (एम्ब्रियो फ़्रीज़िंग) [TBC]",
+                          "icon": "/img/IVF.png"
+                        },
+                        {
+                          "text": "PCOS, एंडोमेट्रियोसिस, फाइब्रॉइड और बंद ट्यूब जैसी समस्याओं का इलाज, स्त्री रोग टीम के साथ",
+                          "icon": "/upload/service-icons/ovarian-cyst.png"
+                        },
+                        {
+                          "text": "इलाज से पहले, दौरान और बाद में काउंसलिंग",
+                          "icon": "/upload/service-icons/about-icon-1.webp"
+                        },
+                        {
+                          "text": "फ़र्टिलिटी इलाज के बाद गर्भावस्था की देखभाल, इसी अस्पताल की प्रसूति टीम के साथ",
+                          "icon": "/upload/service-icons/high-risk-service.webp"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "highlight",
+                  "heading": "यहाँ क्यों आसान लग सकता है",
+                  "paras": [
+                    "अगर इलाज सफ़ल होता है, तो आपको नए लोगों के साथ शुरुआत नहीं करनी पड़ती। गर्भावस्था की देखभाल, डिलीवरी और बच्चे की पहली जाँच — सब इसी अस्पताल में, उन टीमों के साथ जो आपकी पूरी हिस्ट्री जानती हैं। जिन दंपतियों ने सबसे लंबा इंतज़ार किया है, उनके लिए यह बहुत मायने रखता है।"
+                  ]
+                },
+                {
+                  "kind": "alert",
+                  "heading": "कब फ़र्टिलिटी विशेषज्ञ से मिलें",
+                  "lead": "",
+                  "items": [
+                    "एक साल की कोशिश के बाद भी गर्भधारण नहीं हुआ",
+                    "आपकी उम्र 35 वर्ष या अधिक है और छह महीने से कोशिश कर रही हैं",
+                    "पीरियड्स बहुत अनियमित हैं या आते ही नहीं",
+                    "PCOS, एंडोमेट्रियोसिस, या पहले पेडू का संक्रमण या ऑपरेशन हुआ है",
+                    "एक से ज़्यादा बार गर्भपात हुआ है"
+                  ],
+                  "tail": ""
+                },
+                {
+                  "kind": "faqs",
+                  "heading": "अक्सर पूछे जाने वाले सवाल"
+                },
+                {
+                  "kind": "doctors",
+                  "heading": "हमारे डॉक्टर",
+                  "placeholder": "[डायरेक्टरी: नाम · योग्यता · विशेषज्ञता · रजिस्ट्रेशन नंबर · OPD दिन] · ART क्लिनिक रजिस्ट्रेशन नं.: [TBC]",
+                  "note": "ART क्लिनिक रजिस्ट्रेशन नं.: [TBC]"
+                },
+                {
+                  "kind": "book",
+                  "heading": "अपॉइंटमेंट लें",
+                  "text": "कॉल करें 0771 6515000 · ऑनलाइन बुक करें [लिंक] · मंडी गेट, देवेंद्र नगर, रायपुर"
+                },
+                {
+                  "kind": "footer",
+                  "heading": "",
+                  "text": "ART सेवाएँ ART (विनियमन) अधिनियम, 2021 के अनुसार दी जाती हैं। लिंग चयन प्रतिबंधित है। फ़र्टिलिटी इलाज के परिणाम हर व्यक्ति में अलग होते हैं और इनकी गारंटी नहीं दी जा सकती।"
+                }
+              ]
+            }
+          }
         }
       },
-      "nameHi": "IVF एवं प्रजनन चिकित्सा",
       "taglineSupport": "A fertility team that starts by understanding both of you, explains every option honestly, and goes at a pace you are comfortable with.",
-      "taglineHi": "जब इंतज़ार सोचा था उससे लंबा हो जाए।",
-      "taglineSupportHi": "एक ऐसी टीम, जो पहले आप दोनों को समझती है, हर विकल्प ईमानदारी से बताती है, और आपकी रफ़्तार से आगे बढ़ती है।",
       "seoDescriptionDraft": "Fertility evaluation for both partners, IUI, IVF and counselling at Neotia Bhagirathi, Devendra Nagar, Raipur. ART registration no. [TBC]. Book on 0771 6515000.",
-      "seoTitleHi": "रायपुर में IVF और फ़र्टिलिटी इलाज | नेओटिया भागीरथी वुमन एंड चाइल्ड केयर सेंटर",
-      "seoDescriptionHi": "पति-पत्नी दोनों की फ़र्टिलिटी जाँच, IUI, IVF और काउंसलिंग — नेओटिया भागीरथी, देवेंद्र नगर, रायपुर। 0771 6515000",
       "seoDescriptionDraftHi": "पति-पत्नी दोनों की फ़र्टिलिटी जाँच, IUI, IVF और काउंसलिंग — नेओटिया भागीरथी, देवेंद्र नगर, रायपुर। ART रजिस्ट्रेशन नं. [TBC]। 0771 6515000",
       "round5": {
         "source": "brand-assets/NBWCCC_Raipur_Department_Pages_EN_HI.docx (client draft, Part 1 English / Part 2 Hindi)",
         "importedOn": "2026-11-27",
         "wordCount": 517,
         "pairing": []
-      }
+      },
+      "heroImageAlt": ""
     }
   ],
   "blogs": [
@@ -6959,5 +7543,35 @@
       "ctaText": "Explore Child Care",
       "ctaLink": "/paediatrics-and-neonatology"
     }
-  ]
+  ],
+  "sharedBlocks": {
+    "source": "brand-assets/Raipur_Department_Pages_Content.docx (client final, 2 Dec 2026) — \"Shared blocks\"",
+    "importedOn": "2026-12-03",
+    "keyFacts": [
+      {
+        "title": "NICU in the same building",
+        "note": "Newborn intensive care"
+      },
+      {
+        "title": "Since 2002",
+        "note": "Neotia Bhagirathi, Kolkata"
+      }
+    ],
+    "contact": {
+      "heading": "Contact",
+      "items": [
+        "Neotia Bhagirathi Woman and Child Care Centre, Raipur",
+        "Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001",
+        "Appointments: 0771 6515000",
+        "Email: connect.nbwcccrpr@neotiahealthcare.com",
+        "A unit of Ambuja Neotia Healthcare Venture Limited · CIN U85110WB2007PLC113081"
+      ]
+    },
+    "heritage": {
+      "heading": "Our heritage",
+      "paras": [
+        "Our journey began at Rawdon Street, Kolkata, in 2002, with a commitment to caring for women and children. Through our hospitals in Kolkata, Siliguri and Guwahati, we have brought together medical expertise, thoughtful facilities and compassionate care. Now, this journey reaches Raipur."
+      ]
+    }
+  }
 }

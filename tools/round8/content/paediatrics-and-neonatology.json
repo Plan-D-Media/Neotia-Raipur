@@ -1,0 +1,150 @@
+{
+  "slug": "paediatrics-and-neonatology",
+  "documentHeading": "Paediatrics & Neonatology",
+  "h1": "Paediatrics & Neonatology",
+  "heroLine": "From the first cry to the teenage years, with a NICU in the same building.",
+  "metaTitle": "Child Specialist & NICU in Raipur | Paediatrics & Neonatology | Neotia Bhagirathi",
+  "metaDescription": "Paediatricians, NICU and SCBU, vaccination and paediatric specialist clinics for newborns and children at Neotia Bhagirathi, Devendra Nagar, Raipur.",
+  "buttons": [
+    "Book a consultation",
+    "Call 0771 6515000"
+  ],
+  "intro": {
+    "heading": "Introduction",
+    "paras": [
+      "Children are not small adults. Our paediatricians and neonatologists look after newborns, infants, children and teenagers, and take time to explain things to parents."
+    ]
+  },
+  "lookAfter": {
+    "heading": "What we look after",
+    "anchor": "",
+    "items": [
+      "Newborn care, including the NICU and SCBU",
+      "Breastfeeding and newborn support",
+      "Vaccination and growth monitoring",
+      "Coughs, fevers, infections and everyday illness",
+      "Paediatric surgery",
+      "Paediatric specialist clinics",
+      "Parenting classes and counselling"
+    ],
+    "paras": []
+  },
+  "cards": [
+    {
+      "id": "nicu",
+      "heading": "NICU and SCBU",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Some babies need extra care in their first days. Our Neonatal Intensive Care Unit (NICU) looks after newborns who are born early, are unwell or need breathing support. Babies who are more stable are cared for in the Special Care Baby Unit (SCBU), with warmers, phototherapy and close monitoring."
+        },
+        {
+          "type": "para",
+          "text": "What the NICU has:"
+        },
+        {
+          "type": "list",
+          "text": "Continuous multi-parameter monitoring"
+        },
+        {
+          "type": "list",
+          "text": "Open and closed incubators"
+        },
+        {
+          "type": "list",
+          "text": "High-frequency neonatal ventilators (HFOV) and nasal CPAP"
+        },
+        {
+          "type": "list",
+          "text": "Blood gas analyser"
+        },
+        {
+          "type": "list",
+          "text": "Digital syringe and infusion pumps"
+        },
+        {
+          "type": "list",
+          "text": "Piped medical gases"
+        },
+        {
+          "type": "list",
+          "text": "LED phototherapy"
+        }
+      ]
+    },
+    {
+      "id": "specialists",
+      "heading": "Paediatric specialist clinics",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "When a child needs more than a general paediatrician, our specialists see them in the same building:"
+        },
+        {
+          "type": "list",
+          "text": "Paediatric endocrinology (growth, thyroid, diabetes)"
+        },
+        {
+          "type": "list",
+          "text": "Paediatric cardiology"
+        },
+        {
+          "type": "list",
+          "text": "Paediatric neurology"
+        },
+        {
+          "type": "list",
+          "text": "Paediatric haematology"
+        },
+        {
+          "type": "list",
+          "text": "Paediatric surgery"
+        },
+        {
+          "type": "list",
+          "text": "Plastic and reconstructive surgery"
+        },
+        {
+          "type": "list",
+          "text": "Clinical psychology and counselling"
+        }
+      ]
+    },
+    {
+      "id": "vaccination",
+      "heading": "Vaccination and growth",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "We keep your child’s vaccinations on schedule, track growth at every visit and answer feeding and development questions as they come up."
+        }
+      ]
+    }
+  ],
+  "facility": null,
+  "alert": {
+    "heading": "When to see a paediatrician promptly",
+    "items": [
+      "Fever in a baby under three months",
+      "Fast or difficult breathing",
+      "Not feeding, or fewer wet nappies than usual",
+      "Unusual drowsiness, a fit, or a rash that does not fade when pressed",
+      "Yellowness of the skin that is spreading"
+    ]
+  },
+  "faqs": [
+    {
+      "question": "Can parents be with their baby in the NICU?",
+      "answer": "Yes. Parents are encouraged to visit, hold their baby when it is safe, and help with feeding and skin-to-skin care."
+    },
+    {
+      "question": "Do I need an appointment for a routine check-up or vaccination?",
+      "answer": "Booking ahead saves waiting time. Call 0771 6515000 or book online."
+    },
+    {
+      "question": "Can my child’s paediatrician see the baby after birth?",
+      "answer": "Yes. Babies born here are examined by our paediatric team after birth."
+    }
+  ],
+  "doctorsHeading": "Our doctors in Raipur"
+}

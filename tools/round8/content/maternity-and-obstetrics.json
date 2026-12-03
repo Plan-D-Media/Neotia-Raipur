@@ -1,0 +1,170 @@
+{
+  "slug": "maternity-and-obstetrics",
+  "documentHeading": "Maternity & Obstetrics",
+  "h1": "Maternity & Obstetrics",
+  "heroLine": "Your khushkhabri deserves care that feels like good news. Obstetricians, anaesthetists and newborn specialists, with you from the first visit to the first weeks at home.",
+  "metaTitle": "Maternity Hospital in Raipur | Pregnancy & Delivery Care | Neotia Bhagirathi",
+  "metaDescription": "Pregnancy care, high-risk pregnancy, painless delivery and NICU in the same building at Neotia Bhagirathi Woman and Child Care Centre, Devendra Nagar, Raipur.",
+  "buttons": [
+    "Book a consultation",
+    "Call 0771 6515000"
+  ],
+  "intro": {
+    "heading": "Introduction",
+    "paras": [
+      "The moment a family hears khushkhabri, questions begin. Which scans, which tests, which foods, which hospital. Our maternity team answers them one visit at a time, in plain language, and plans the delivery with you rather than for you.",
+      "Obstetricians, anaesthetists, paediatricians and the NICU work together in the same building, so if either of you needs extra care, it is close by."
+    ]
+  },
+  "lookAfter": {
+    "heading": "What we look after",
+    "anchor": "",
+    "items": [
+      "Pregnancy care from the first visit to delivery",
+      "High-risk pregnancy care",
+      "Foetal medicine, pregnancy scans and foetal echo",
+      "Normal and caesarean delivery",
+      "Painless delivery (epidural), for eligible mothers",
+      "Antenatal (parent craft) classes",
+      "Breastfeeding and newborn support",
+      "Care after delivery"
+    ],
+    "paras": []
+  },
+  "cards": [
+    {
+      "id": "antenatal-care",
+      "heading": "Before and during pregnancy",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "At each visit your doctor checks your health and your baby’s growth. The first visit includes your health history, an examination, the tests you need and your expected date of delivery. Regular visits are a good time to ask any questions or share any worries about your pregnancy."
+        },
+        {
+          "type": "para",
+          "text": "Planning a pregnancy? A visit before you conceive helps you start healthy."
+        }
+      ]
+    },
+    {
+      "id": "high-risk",
+      "heading": "High-risk pregnancy",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Some pregnancies need closer watching from the start. Our obstetricians plan extra check-ups and scans when a mother:"
+        },
+        {
+          "type": "list",
+          "text": "is pregnant later in life"
+        },
+        {
+          "type": "list",
+          "text": "is overweight or underweight"
+        },
+        {
+          "type": "list",
+          "text": "has had a miscarriage or stillbirth before"
+        },
+        {
+          "type": "list",
+          "text": "has high blood pressure, diabetes or another condition from before pregnancy"
+        },
+        {
+          "type": "list",
+          "text": "develops gestational diabetes or high blood pressure during pregnancy"
+        },
+        {
+          "type": "para",
+          "text": "The NICU is in the same building, so if your baby needs extra care after birth, it is close by."
+        }
+      ]
+    },
+    {
+      "id": "painless-delivery",
+      "heading": "Painless delivery",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "An epidural can ease labour pain while you stay awake and able to take part in your baby’s birth. It is your choice, not a requirement, and not every mother is suitable. Your obstetrician and anaesthetist will talk you through the benefits and risks during your pregnancy, so you can decide before labour begins."
+        }
+      ]
+    },
+    {
+      "id": "foetal-medicine",
+      "heading": "Foetal medicine and pregnancy scans",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Obstetric ultrasound and foetal echo let your doctor check your baby’s growth, heart and wellbeing at each stage. If a scan shows something that needs a closer look, our foetal medicine team explains what it means and what happens next."
+        },
+        {
+          "type": "para",
+          "text": "Sex determination of the foetus is not done at this centre. It is prohibited under the PC&PNDT Act."
+        }
+      ]
+    },
+    {
+      "id": "classes",
+      "heading": "Antenatal classes",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Our parent craft classes help you get ready for birth and the first weeks at home: diet and nutrition, safe exercise, breathing for labour, breastfeeding and newborn care. Ask at your visit for the next batch."
+        }
+      ]
+    },
+    {
+      "id": "",
+      "heading": "After delivery",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Our nurses help you with breastfeeding, newborn care and your own recovery before you go home, and your doctor sees you again for your postnatal check-up."
+        }
+      ]
+    }
+  ],
+  "facility": {
+    "heading": "Facility & technology",
+    "items": [
+      "Labour and delivery suites",
+      "Obstetric ultrasound and foetal echo",
+      "Epidural pain relief for eligible mothers",
+      "NICU and Special Care Baby Unit (SCBU) in the same building",
+      "Advanced incubators and newborn warmers"
+    ]
+  },
+  "alert": {
+    "heading": "When to come to hospital without waiting",
+    "items": [
+      "Bleeding or fluid leaking from the vagina",
+      "Severe headache, blurred vision or sudden swelling of the face and hands",
+      "Your baby moving less than usual",
+      "Severe abdominal pain, fits or high fever"
+    ]
+  },
+  "faqs": [
+    {
+      "question": "When should I have my first pregnancy visit?",
+      "answer": "As soon as you know you are pregnant, ideally within the first two to three months."
+    },
+    {
+      "question": "Do you offer painless delivery?",
+      "answer": "Yes, for mothers who are suitable for it. Your doctor will discuss it with you during your pregnancy."
+    },
+    {
+      "question": "Is there a NICU in the same building?",
+      "answer": "Yes. Newborns who need intensive care are looked after by our neonatal team without moving to another hospital."
+    },
+    {
+      "question": "Can you tell us whether it is a boy or a girl?",
+      "answer": "No. Sex determination is prohibited under the PC&PNDT Act and is not done at this centre."
+    },
+    {
+      "question": "Will I have a normal delivery or a caesarean?",
+      "answer": "Most women can plan for a normal delivery. Your doctor will recommend a caesarean only if it is safer for you or your baby, and will explain why."
+    }
+  ],
+  "doctorsHeading": "Our doctors in Raipur"
+}
