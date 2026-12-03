@@ -1,0 +1,300 @@
+<%#
+  Round 8 speciality page body (content version 4), in the order of
+  brand-assets/Raipur_Maternity_merged_design.html:
+
+    3  "On this page" jump links        content.jumpLinks        (hidden under 3 links)
+    4  Key facts band                   sharedBlocks.keyFacts
+    5  Introduction + What we look after content.intro / content.lookAfter
+    6  How we care for you (card grid)  content.cards
+    7  Facility & technology + alert    content.facility / content.alert
+    8  FAQs + Our doctors in Raipur     departments[].faqs / specialityDoctors
+    9  Booking band                     content.book  -> /form-sub/booking_band_submit.php
+   10  Contact + Our heritage           sharedBlocks.contact / sharedBlocks.heritage
+
+  Every section renders only when the document has content for it: no placeholders.
+  All words come from brand-assets/Raipur_Department_Pages_Content.docx. Styles: public/css/speciality-v4.css.
+%>
+<%
+  const c4 = department.content;
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const facts = (typeof sharedBlocks !== 'undefined' && sharedBlocks && sharedBlocks.keyFacts) || [];
+  const shared = (typeof sharedBlocks !== 'undefined' && sharedBlocks) || null;
+  const docs = (typeof specialityDoctors !== 'undefined' && Array.isArray(specialityDoctors)) ? specialityDoctors : [];
+  const faqs = (department.faqs || []).filter(f => f && f.question && f.answer);
+  const phone = (contact && contact.appointmentDisplay) || '';
+  const phoneHref = phone.replace(/[^0-9+]/g, '');
+  const jump = c4.jumpLinks || [];
+
+  // The hero line opens the Introduction: the first sentence is the lead, the rest follows it.
+  // The split is typographic only — the client's sentence is reproduced in full, in order.
+  const line = String(c4.heroLine || '');
+  const cut = line.indexOf('. ');
+  const leadText = cut > -1 ? line.slice(0, cut + 1) : line;
+  const leadRest = cut > -1 ? line.slice(cut + 2) : '';
+
+  // "Appointments: 0771 6515000" / "Email: x@y" -> the number and the address become links.
+  function linkContact(item) {
+    const s = esc(item);
+    const tel = s.match(/(\+?[\d][\d\s-]{6,})\s*$/);
+    if (tel) {
+      const href = tel[1].replace(/[^0-9+]/g, '');
+      return s.slice(0, tel.index) + `<a href="tel:${href}" class="notranslate" translate="no">${tel[1].trim()}</a>`;
+    }
+    const mail = s.match(/([^\s:]+@[^\s]+)\s*$/);
+    if (mail) return s.slice(0, mail.index) + `<a href="mailto:${mail[1]}" class="notranslate" translate="no">${mail[1]}</a>`;
+    return s;
+  }
+%>
+
+<%# 3. On this page %>
+<% if (jump.length >= 3) { %>
+<nav class="v4-jump" aria-label="On this page">
+    <div class="container">
+        <h2 class="v4-jump__title">On this page</h2>
+        <ul class="v4-jump__row" role="list">
+            <% jump.forEach(l => { %>
+            <li><a class="v4-jump__link" href="<%= l.href %>"><%= l.label %></a></li>
+            <% }); %>
+        </ul>
+    </div>
+</nav>
+<% } %>
+
+<%# 4. Key facts %>
+<% if (facts.length) { %>
+<section class="v4-facts" aria-label="Key facts">
+    <div class="container">
+        <ul class="v4-facts__grid" role="list">
+            <% facts.forEach(f => { %>
+            <li class="v4-facts__item"><b class="v4-facts__title"><%= f.title %></b><span class="v4-facts__note"><%= f.note %></span></li>
+            <% }); %>
+        </ul>
+    </div>
+</section>
+<% } %>
+
+<%# 5. Introduction + What we look after %>
+<% if (c4.intro || c4.lookAfter) { %>
+<section class="v4-section v4-intro" id="overview" aria-labelledby="introTitle">
+    <div class="container">
+        <div class="v4-two-col">
+            <% if (c4.intro) { %>
+            <div class="v4-intro__text">
+                <h2 class="v4-h2" id="introTitle"><span class="v4-rule" aria-hidden="true"></span><%= c4.intro.heading %></h2>
+                <% if (leadText) { %><p class="v4-lead"><%= leadText %></p><% } %>
+                <% if (leadRest) { %><p class="v4-lead-rest"><%= leadRest %></p><% } %>
+                <% c4.intro.paras.forEach(p => { %><p class="v4-para"><%= p %></p><% }); %>
+            </div>
+            <% } %>
+            <% if (c4.lookAfter && c4.lookAfter.items.length) { %>
+            <div class="v4-look"<% if (c4.lookAfter.anchor) { %> id="<%= c4.lookAfter.anchor %>"<% } %>>
+                <h2 class="v4-h2" id="lookAfterTitle"><span class="v4-rule" aria-hidden="true"></span><%= c4.lookAfter.heading %></h2>
+                <ul class="v4-check" role="list" aria-labelledby="lookAfterTitle">
+                    <% c4.lookAfter.items.forEach(item => { %>
+                    <li class="v4-check__item"><span class="v4-dot" aria-hidden="true"></span><%= item %></li>
+                    <% }); %>
+                </ul>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<%# 6. How we care for you %>
+<% if ((c4.cards || []).length) { %>
+<section class="v4-section v4-cards-section" id="care" aria-labelledby="careTitle">
+    <div class="container">
+        <h2 class="v4-h2" id="careTitle"><span class="v4-rule" aria-hidden="true"></span>How we care for you</h2>
+        <div class="v4-cards">
+            <% c4.cards.forEach((card, i) => { const hid = 'cardTitle' + i; %>
+            <article class="v4-card"<% if (card.id) { %> id="<%= card.id %>"<% } %> aria-labelledby="<%= hid %>">
+                <h3 class="v4-card__title" id="<%= hid %>"><%= card.heading %></h3>
+                <%
+                  // Keep the document's order: runs of bullets become one list, prose stays as paragraphs.
+                  const blocks = card.blocks || []; let i2 = 0;
+                  while (i2 < blocks.length) {
+                    if (blocks[i2].type === 'list') {
+                      const items = []; while (i2 < blocks.length && blocks[i2].type === 'list') { items.push(blocks[i2].text); i2++; }
+                %>
+                <ul class="v4-card__list" role="list"><% items.forEach(t => { %><li><%= t %></li><% }); %></ul>
+                <%  } else { %>
+                <p class="v4-card__text"><%= blocks[i2].text %></p>
+                <%    i2++;
+                    }
+                  }
+                %>
+                <% if (card.note) { %>
+                <p class="v4-note notranslate" translate="no"><%= card.note %></p>
+                <% } %>
+            </article>
+            <% }); %>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<%# 7. Facility & technology + the alert box %>
+<% if (c4.facility || c4.alert) { %>
+<section class="v4-section v4-facility-section" id="facility" aria-labelledby="<%= c4.facility ? 'facilityTitle' : 'alertTitle' %>">
+    <div class="container">
+        <div class="<%= c4.facility ? 'v4-two-col' : 'v4-one-col' %>">
+            <% if (c4.facility) { %>
+            <div>
+                <h2 class="v4-h2" id="facilityTitle"><span class="v4-rule" aria-hidden="true"></span><%= c4.facility.heading %></h2>
+                <ul class="v4-check" role="list" aria-labelledby="facilityTitle">
+                    <% c4.facility.items.forEach(item => { %>
+                    <li class="v4-check__item"><span class="v4-dot" aria-hidden="true"></span><%= item %></li>
+                    <% }); %>
+                </ul>
+            </div>
+            <% } %>
+            <% if (c4.alert) { %>
+            <aside class="v4-alert" aria-labelledby="alertTitle">
+                <h2 class="v4-alert__title" id="alertTitle"><%= c4.alert.heading %></h2>
+                <ul class="v4-alert__list" role="list">
+                    <% c4.alert.items.forEach(item => { %><li><%= item %></li><% }); %>
+                </ul>
+            </aside>
+            <% } %>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<%# 8. FAQs + Our doctors in Raipur %>
+<% if (faqs.length || docs.length) { %>
+<section class="v4-section v4-faq-section" aria-label="Questions and doctors">
+    <div class="container">
+        <div class="<%= faqs.length && docs.length ? 'v4-two-col' : 'v4-one-col' %>">
+            <% if (faqs.length) { %>
+            <div id="faqs">
+                <h2 class="v4-h2" id="specialityFaqsTitle"><span class="v4-rule" aria-hidden="true"></span>Frequently asked questions</h2>
+                <div class="faq-accordion v4-faqs" data-faq-accordion>
+                    <% faqs.forEach((faq, i) => { %>
+                    <div class="faq-accordion-item">
+                        <h3 class="faq-accordion-heading">
+                            <button type="button" class="faq-accordion-button" id="faqButton<%= i %>" aria-expanded="false" aria-controls="faqPanel<%= i %>">
+                                <span><%= faq.question %></span>
+                                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-accordion-panel" id="faqPanel<%= i %>" role="region" aria-labelledby="faqButton<%= i %>" hidden>
+                            <p><%= faq.answer %></p>
+                        </div>
+                    </div>
+                    <% }); %>
+                </div>
+            </div>
+            <% } %>
+
+            <% if (docs.length) { %>
+            <div id="doctors">
+                <h2 class="v4-h2" id="doctorsTitle"><span class="v4-rule" aria-hidden="true"></span>Our doctors in Raipur</h2>
+                <ul class="v4-docs" role="list">
+                    <% docs.forEach(doc => {
+                         const opd = Array.isArray(doc.opdSchedule) ? doc.opdSchedule.filter(s => s && (s.days || s.time)) : [];
+                    %>
+                    <li class="v4-doc">
+                        <span class="v4-doc__photo" aria-hidden="true">
+                            <% if (doc.image) { %><img src="<%= doc.image %>" alt="" width="64" height="64" loading="lazy" decoding="async"><% } %>
+                        </span>
+                        <span class="v4-doc__body">
+                            <a class="v4-doc__name notranslate" translate="no" href="/doctor/<%= doc.slug %>"><%= doc.name %></a>
+                            <% if (doc.designation || doc.qualifications) { %>
+                            <span class="v4-doc__meta"><%= [doc.designation, doc.qualifications].filter(Boolean).join(' · ') %></span>
+                            <% } %>
+                            <% opd.forEach(s => { %>
+                            <span class="v4-doc__opd">OPD: <%- tbc([s.days, s.time].filter(Boolean).join(', ')) %></span>
+                            <% }); %>
+                        </span>
+                    </li>
+                    <% }); %>
+                </ul>
+                <a href="/find-a-doctor/<%= department.slug %>" class="v4-doc__all">View all doctors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</section>
+<% if (faqs.length) { %>
+<script type="application/ld+json"><%- ld({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } }))
+}) %></script>
+<% } %>
+<% } %>
+
+<%# 9. Booking band — goes through the Round 6 lead pipeline (CSRF, idempotency, attribution, priority) %>
+<section class="v4-book" id="book" aria-labelledby="bookTitle">
+    <div class="container">
+        <div class="v4-book__grid">
+            <div class="v4-book__text">
+                <h2 class="v4-book__title" id="bookTitle"><%= c4.book.heading %></h2>
+                <p class="v4-book__line">Choose a day and we will call to confirm your time.<% if (phone) { %> Prefer to talk? Call <a href="tel:<%= phoneHref %>" class="notranslate" translate="no"><%= phone %></a>.<% } %></p>
+            </div>
+            <form class="v4-book__form" id="bookingBandForm" action="/form-sub/booking_band_submit.php" method="post" novalidate aria-labelledby="bookTitle">
+                <div class="v4-book__field">
+                    <label for="band_name">Patient name</label>
+                    <input type="text" id="band_name" name="name" autocomplete="name" required>
+                </div>
+                <div class="v4-book__field">
+                    <label for="band_mobile">Mobile (10 digits)</label>
+                    <input type="tel" id="band_mobile" name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required>
+                </div>
+                <div class="v4-book__field">
+                    <label for="band_doctor">Doctor</label>
+                    <select id="band_doctor" name="consultant">
+                        <option value="Any Doctor"><%= c4.book.anyDoctorLabel %></option>
+                        <% docs.forEach(doc => { %>
+                        <option value="<%= doc.id %>##<%= doc.name %>"><%= doc.name %></option>
+                        <% }); %>
+                    </select>
+                </div>
+                <div class="v4-book__field">
+                    <label for="band_day">Preferred day</label>
+                    <select id="band_day" name="appointment_time">
+                        <option value="Morning">Morning</option>
+                        <option value="Evening">Evening</option>
+                    </select>
+                </div>
+                <div class="v4-book__consent">
+                    <input type="checkbox" id="band_consent" name="consent" value="yes" required>
+                    <label for="band_consent">I agree to be contacted about my appointment. <a href="/privacy-and-policies">Privacy policy</a></label>
+                </div>
+                <input type="hidden" name="department" value="<%= department.id %>##<%= department.name %>">
+                <input type="hidden" name="hlink" value="/<%= department.slug %>">
+                <input type="hidden" name="csrf_token" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+                <p class="v4-book__message" id="bandMessage" role="status" aria-live="polite"></p>
+                <button type="submit" class="v4-book__submit">Request appointment</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<%# 10. Contact + Our heritage (client requirement; the design has no slot for it) %>
+<% if (shared && (shared.contact || shared.heritage)) { %>
+<section class="v4-section v4-shared" aria-label="Contact and heritage">
+    <div class="container">
+        <div class="v4-two-col">
+            <% if (shared.contact && shared.contact.items.length) { %>
+            <div class="v4-shared__card">
+                <h2 class="v4-h2" id="contactBlockTitle"><span class="v4-rule" aria-hidden="true"></span><%= shared.contact.heading %></h2>
+                <ul class="v4-shared__list" role="list" aria-labelledby="contactBlockTitle">
+                    <% shared.contact.items.forEach(item => { %><li><%- linkContact(item) %></li><% }); %>
+                </ul>
+            </div>
+            <% } %>
+            <% if (shared.heritage && shared.heritage.paras.length) { %>
+            <div class="v4-shared__card">
+                <h2 class="v4-h2" id="heritageTitle"><span class="v4-rule" aria-hidden="true"></span><%= shared.heritage.heading %></h2>
+                <% shared.heritage.paras.forEach(p => { %><p class="v4-para"><%= p %></p><% }); %>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<script src="/js/speciality-v4.js?v=8.0" defer></script>

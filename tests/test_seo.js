@@ -8,7 +8,11 @@ const pages = ['/', '/specialities', '/find-a-doctor', '/book-an-appointment', '
     '/privacy-and-policies', '/disclaimer', '/search?q=gynacology', '/doctor/dr-veronica-yuel', '/doctor/dr-parul-koumarya',
     ...visible.map(d => '/' + d.slug)];
 
+// Round 8: the client's own copy names Kolkata as heritage ("Since 2002 · Neotia Bhagirathi, Kolkata"
+// in the key-facts band, and the "Our heritage" paragraph). Those two blocks are cut out of the text
+// before this check, so a Kolkata address or contact detail anywhere else still fails.
 const BANNED_PLACES = /kolkata|calcutta|new ?town|rajarhat|west bengal|700156|कोलकाता|न्यू टाउन/i;
+const HERITAGE_BLOCKS = [/<section class="v4-facts"[\s\S]*?<\/section>/g, /<section class="v4-section v4-shared"[\s\S]*?<\/section>/g];
 const BANNED_CLAIMS = /\b(NABH|24\/7|24x7|instant confirmation|best-in-class(?! healthcare facilities)|world-class|state-of-the-art|cutting-edge|success rate)\b/i;
 
 let failures = 0, passed = 0;
@@ -29,8 +33,8 @@ function textOnly(html) {
         const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '';
         const desc = (html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '';
         const h1s = (html.match(/<h1[\s>]/gi) || []).length;
-        // Round 5 speciality pages and Round 7 doctor pages carry the client's own meta values, kept word for word
-        const clientCopy = visible.some(d => '/' + d.slug === p && d.content && d.content.version === 3)
+        // Round 5 and Round 8 speciality pages and Round 7 doctor pages carry the client's own meta values, kept word for word
+        const clientCopy = visible.some(d => '/' + d.slug === p && d.content && d.content.version >= 3)
             || (p.startsWith('/doctor/') && db.getDoctors().some(d => '/doctor/' + d.slug === p && d.seoTitle));
         if (clientCopy) {
             // Round 5: SEO title / description are the client's document values, kept word for word (Google shows ~60 / ~155 chars)
@@ -50,8 +54,10 @@ function textOnly(html) {
         check(`${label} has BreadcrumbList`, parsed.some(o => o['@type'] === 'BreadcrumbList'));
 
         // No old-location words, no claims, no testimonials section, no time slots
+        let placeHtml = html;
+        for (const block of HERITAGE_BLOCKS) placeHtml = placeHtml.replace(block, ' ');
         const text = textOnly(html);
-        const banned = text.match(BANNED_PLACES);
+        const banned = textOnly(placeHtml).match(BANNED_PLACES);
         check(`${label} no Kolkata / New Town words`, !banned, banned && banned[0]);
         // Restored original client copy (Round 3) is reviewed in reports/claims-to-review.md, not failed here
         const restoredSlug = p.replace(/^\//, '').split('?')[0];
@@ -60,7 +66,12 @@ function textOnly(html) {
         const claim = text.replace(/What is your success rate\?/g, '').match(BANNED_CLAIMS);
         check(`${label} no claim words${restored ? ' (restored copy: listed in reports/claims-to-review.md)' : ''}`, restored || !claim, claim && claim[0]);
         check(`${label} no testimonials section`, !/speciality-testimonials|testimonial-slider/.test(html));
-        check(`${label} no time slots`, !/Preferred Time Slot|appointment_time"/.test(html));
+        // No clock-time slot picker anywhere. Round 8's booking band asks for a Morning / Evening
+        // preference (the approved design), which is carried in the same appointment_time field —
+        // that one select is allowed; a time input or a "Preferred Time Slot" list is not.
+        const bandDay = /<select id="band_day" name="appointment_time">\s*<option value="Morning">Morning<\/option>\s*<option value="Evening">Evening<\/option>\s*<\/select>/;
+        const slotHtml = html.replace(bandDay, ' ');
+        check(`${label} no time slots`, !/Preferred Time Slot|appointment_time"|type="time"/.test(slotHtml));
         check(`${label} no Montserrat font`, !/Montserrat/i.test(html));
         check(`${label} logo only on white (no white logo)`, !/logo-white/.test(html));
     }
@@ -69,14 +80,22 @@ function textOnly(html) {
     for (const d of visible) {
         const html = await (await fetch(BASE + '/' + d.slug)).text();
         const forms = (html.match(/id="book-appointment-form-step-1"/g) || []).length;
+        const v4 = !!(d.content && d.content.version === 4);
         check(`/${d.slug} booking form appears once`, forms === 1, String(forms));
-        check(`/${d.slug} hero present`, /class="sp-hero /.test(html));
-        const order = (d.content && d.content.version === 3)
-            ? ['id="overview"', 'id="services"', 'id="highlight"', 'id="urgent"', 'id="faqs"', 'id="doctors"', 'class="cta-band cta-band--v3', 'class="v3-legal"'].map(k => html.indexOf(k))   // Round 5: document order
-            : ['id="overview"', 'id="care"', 'id="journey"', 'id="faqs"', 'class="cta-band"'].map(k => html.indexOf(k));
+        check(`/${d.slug} hero present`, (v4 ? /class="v4-hero/ : /class="sp-hero /).test(html));
+        const order = v4
+            // Round 8: the approved design's order — hero, jump links, key facts, intro + what we look
+            // after, cards, facility + alert, FAQs + doctors, booking band, contact + heritage
+            ? ['class="v4-hero', 'class="v4-facts"', 'id="overview"', 'id="care"', 'id="facility"', 'id="faqs"', 'id="doctors"', 'class="v4-book"', 'class="v4-section v4-shared"'].map(k => html.indexOf(k))
+            : (d.content && d.content.version === 3)
+                ? ['id="overview"', 'id="services"', 'id="highlight"', 'id="urgent"', 'id="faqs"', 'id="doctors"', 'class="cta-band cta-band--v3', 'class="v3-legal"'].map(k => html.indexOf(k))   // Round 5: document order
+                : ['id="overview"', 'id="care"', 'id="journey"', 'id="faqs"', 'class="cta-band"'].map(k => html.indexOf(k));
         const seen = order.filter(i => i !== -1);
-        check(`/${d.slug} sections in order`, seen.every((v, i, a) => i === 0 || v > a[i - 1]), order.join(','));
-        check(`/${d.slug} FAQPage + MedicalWebPage`, /"@type":"FAQPage"/.test(html) && /"@type":"MedicalWebPage"/.test(html));
+        check(`/${d.slug} sections in order (${seen.length} of ${order.length} present)`, seen.length >= 4 && seen.every((v, i, a) => i === 0 || v > a[i - 1]), order.join(','));
+        // A page the document gives no FAQs for (Fertility care) has no FAQPage block, by design
+        const wantsFaq = (d.faqs || []).some(f => f && f.question && f.answer);
+        check(`/${d.slug} ${wantsFaq ? 'FAQPage + ' : 'no FAQPage (no FAQs in the document), '}MedicalWebPage`,
+            /"@type":"MedicalWebPage"/.test(html) && wantsFaq === /"@type":"FAQPage"/.test(html));
         check(`/${d.slug} department pre-selected`, new RegExp(`value="${d.id}##[^"]*" selected`).test(html));
     }
 

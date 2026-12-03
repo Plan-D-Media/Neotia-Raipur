@@ -1,27 +1,38 @@
 <%#
   Shared speciality page template (Part D6): hero with merged booking form + the fixed section order.
   Rendered by server.js for every visible department (content in data/database.json departments[]).
-  Partials: partials/speciality/hero.ejs, partials/speciality/sections.ejs, partials/booking-form.ejs, partials/doctor-card.ejs.
-  Alternative layout for comparison: views/speciality-alt.ejs (?layout=alt on Obstetrics only).
+
+  Round 8 (content version 4): the client's final document on the approved design —
+  partials/speciality/v4/hero.ejs + partials/speciality/v4/body.ejs.
+  Earlier versions keep partials/speciality/hero.ejs + partials/speciality/sections.ejs.
 %>
 <%
-  // Round 5: the client's Hindi SEO fields when the page is viewed in Hindi (content version 3)
-  const pageHi = currentLang === 'hi' && department.content && department.content.version === 3 && department.content.hi;
-  const pageName = pageHi && department.nameHi ? department.nameHi : department.name;
+  const v4 = !!(department.content && department.content.version === 4);
+  // Round 5: the client's Hindi SEO fields when the page is viewed in Hindi (content version 3).
+  // Round 8 pages are English only: Hindi comes from the site's translation fallback.
+  const pageHi = !v4 && currentLang === 'hi' && department.content && department.content.version === 3 && department.content.hi;
+  const pageName = v4 ? (department.content.h1 || department.name) : (pageHi && department.nameHi ? department.nameHi : department.name);
   const pageTitle = (pageHi && department.seoTitleHi) || department.seoTitle || (department.name + ' in Raipur | Neotia Bhagirathi');
   const pageDescription = (pageHi && department.seoDescriptionHi) || department.seoDescription || department.metaDescription || (department.name + ' at Neotia Bhagirathi Woman and Child Care Centre, Raipur. Book an appointment.');
 %>
 <%- include('partials/header', {
     title: pageTitle,
     description: pageDescription,
-    bodyClass: 'speciality-page'
+    bodyClass: v4 ? 'speciality-page speciality-page--v4' : 'speciality-page'
 }) %>
-<script src="/js/i18n-content.js?v=1.0"></script>
+<% if (!v4) { %><script src="/js/i18n-content.js?v=1.0"></script><% } %>
 
+<% if (v4) { %>
+<%- include('partials/speciality/v4/hero') %>
+<main id="main">
+<%- include('partials/speciality/v4/body') %>
+</main>
+<% } else { %>
 <%- include('partials/speciality/hero') %>
 <main id="main">
 <%- include('partials/speciality/sections') %>
 </main>
+<% } %>
 
 <script type="application/ld+json"><%- ld({
     '@context': 'https://schema.org',

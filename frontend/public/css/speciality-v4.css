@@ -1,0 +1,161 @@
+/* ==========================================================================
+   12. Round 8 — speciality pages on the approved design (content version 4)
+   Source: brand-assets/Raipur_Maternity_merged_design.html, mapped onto the brand tokens:
+     design dark blue #164a9c -> --brand-blue-1-tint-2   design orange #f7941d -> --brand-orange
+     design body #10213f/#33476b -> --grey-900/--grey-700   design greys -> --grey-100/200/bg
+   The design's Hind / Mukta faces are NOT used: headings and body are the brand face
+   (Zen Maru Gothic 400/700, Brand Manual). Views: partials/speciality/v4/*.ejs
+   ========================================================================== */
+
+/* 12.1 Page shell ---------------------------------------------------------- */
+.speciality-page--v4 { color: var(--grey-900); }
+.speciality-page--v4 .v4-section { padding: 56px 0; border-bottom: 1px solid var(--grey-100); }
+.v4-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 48px; align-items: start; }
+.v4-one-col { display: grid; grid-template-columns: minmax(0, 1fr); }
+.v4-h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-family: var(--font-brand); font-size: 30px; font-weight: 700; line-height: 1.15; color: var(--brand-blue-1-tint-2); }
+.v4-h2:focus-visible, .v4-card__title:focus-visible { outline: 3px solid var(--brand-blue-1); outline-offset: 4px; }
+.v4-rule { flex: none; width: 28px; height: 3px; background: var(--brand-orange); }
+.v4-para { margin: 0 0 14px; font-size: 16.5px; line-height: 1.6; color: var(--grey-700); }
+.v4-para:last-child { margin-bottom: 0; }
+
+/* 12.2 Hero: booking form left, page image right -------------------------- */
+.v4-hero { background: var(--grey-bg); position: relative; overflow: hidden; }
+.v4-hero__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px; align-items: center; padding: 28px 0 48px; }
+.v4-hero__title { margin: 14px 0 22px; font-family: var(--font-brand); font-weight: 700; font-size: 44px; line-height: 1.1; color: var(--brand-blue-1-tint-2); }
+.v4-hero__card { max-width: 520px; }
+.v4-hero__call { margin: 14px 0 0; font-size: 15px; color: var(--grey-700); }
+.v4-hero__tel { color: var(--brand-blue-1-tint-2); font-weight: 700; }
+.v4-hero .crumbs { font-size: 14px; }
+.v4-hero__visual { position: relative; min-height: 480px; display: flex; align-items: center; justify-content: center; }
+.v4-hero__block { position: absolute; border-radius: 6px; }
+.v4-hero__block--blue { right: 0; top: 0; width: 62%; height: 72%; background: rgba(var(--brand-blue-1-rgb), 0.12); }
+.v4-hero__block--sand { left: 4%; bottom: 0; width: 46%; height: 52%; background: rgba(var(--brand-orange-rgb), 0.16); }
+.v4-hero__frame { position: relative; width: 86%; max-width: 520px; }
+.v4-hero__photo { border-radius: 18px 18px 56px 18px; overflow: hidden; box-shadow: 0 30px 60px -34px rgba(var(--brand-blue-2-rgb), 0.6); }
+.v4-hero__photo img { width: 100%; height: auto; aspect-ratio: 620 / 538; object-fit: cover; display: block; }
+.v4-hero__panel { border-radius: 18px 18px 56px 18px; aspect-ratio: 620 / 538; background: linear-gradient(140deg, var(--brand-blue-1) 0%, var(--brand-blue-2-tint-3) 100%); box-shadow: 0 30px 60px -34px rgba(var(--brand-blue-2-rgb), 0.6); }
+.v4-hero__badge { position: absolute; right: -24px; bottom: -24px; width: 128px; height: 128px; border-radius: 28px; background: var(--white); border: 8px solid var(--grey-bg); box-shadow: 0 20px 36px -18px rgba(var(--brand-blue-2-rgb), 0.45); display: flex; align-items: center; justify-content: center; }
+.v4-hero__badge .plus-mnemonic { width: 64px; height: 64px; }
+.v4-hero--no-image .v4-hero__block { display: none; }
+
+/* The sticky-header offset for anchor jumps is already handled by the dynamic
+   html { scroll-padding-top } that public/js/action-bar.js keeps in sync with the real header and
+   action-bar heights. brand.css also puts scroll-margin-top on every [id]; on these pages the two
+   stack and push the heading roughly 200px too far down, so the margin is cleared here and the
+   scroll padding alone does the work. */
+.speciality-page--v4 [id] { scroll-margin-top: 0; }
+
+/* 12.3 "On this page" ------------------------------------------------------ */
+.v4-jump { background: var(--white); border-bottom: 1px solid var(--grey-100); }
+.v4-jump__title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Desktop and tablet: the pills wrap so none is clipped. Mobile keeps the design's scroll row. */
+.v4-jump__row { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 14px 0; }
+.v4-jump__row li { flex: none; }
+.v4-jump__link { display: inline-block; border: 1px solid var(--grey-300); border-radius: 99px; padding: 9px 16px; font-size: 14px; font-weight: 700; color: var(--brand-blue-1-tint-2); text-decoration: none; white-space: nowrap; background: var(--white); }
+.v4-jump__link:hover, .v4-jump__link:focus-visible { background: var(--brand-blue-1-tint-2); border-color: var(--brand-blue-1-tint-2); color: var(--white); }
+
+/* 12.4 Key facts band ------------------------------------------------------ */
+.v4-facts { background: var(--brand-blue-1-tint-2); color: var(--white); }
+.v4-facts__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); list-style: none; margin: 0; padding: 0; }
+.v4-facts__item { padding: 18px 24px 18px 0; border-right: 1px solid rgba(var(--white-rgb), 0.2); font-size: 14px; }
+.v4-facts__item:last-child { border-right: 0; }
+.v4-facts__title { display: block; font-family: var(--font-brand); font-weight: 700; font-size: 21px; line-height: 1.2; color: var(--white); }
+.v4-facts__note { color: rgba(var(--white-rgb), 0.92); }
+
+/* 12.5 Introduction + checklists ------------------------------------------- */
+.v4-lead { margin: 0 0 6px; font-family: var(--font-brand); font-size: 20px; font-weight: 700; line-height: 1.35; color: var(--brand-blue-1-tint-2); }
+.v4-lead-rest { margin: 0 0 18px; font-size: 16.5px; line-height: 1.6; color: var(--grey-700); }
+.v4-check { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 20px; }
+.v4-check__item { display: flex; gap: 10px; align-items: center; padding: 11px 14px; border: 1px solid var(--grey-200); border-radius: 10px; font-size: 15px; line-height: 1.45; color: var(--grey-800); background: var(--white); }
+.v4-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-orange); }
+
+/* 12.6 How we care for you ------------------------------------------------- */
+.v4-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; align-items: stretch; }
+.v4-card { border: 1px solid var(--grey-200); border-radius: 14px; padding: 20px; background: var(--white); display: flex; flex-direction: column; }
+.v4-card__title { margin: 0 0 8px; font-family: var(--font-brand); font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--brand-blue-1-tint-2); }
+.v4-card__text { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; color: var(--grey-700); }
+.v4-card__text:last-child { margin-bottom: 0; }
+.v4-card__list { margin: 0 0 10px; padding-left: 1.1em; font-size: 14.5px; line-height: 1.6; color: var(--grey-700); display: flex; flex-direction: column; gap: 4px; }
+.v4-card__list:last-child { margin-bottom: 0; }
+.v4-note { margin: 12px 0 0; background: rgba(var(--brand-blue-1-rgb), 0.06); border: 1px dashed rgba(var(--brand-blue-1-rgb), 0.45); border-radius: 8px; padding: 10px 14px; font-size: 14px; line-height: 1.5; color: var(--brand-blue-2-tint-3); }
+
+/* 12.7 Facility + alert box ------------------------------------------------ */
+.v4-alert { background: rgba(var(--ui-error-rgb), 0.05); border: 1px solid rgba(var(--ui-error-rgb), 0.3); border-radius: 14px; padding: 22px 24px; }
+.v4-alert__title { margin: 0 0 10px; font-family: var(--font-brand); font-size: 20px; font-weight: 700; line-height: 1.25; color: var(--ui-error); }
+.v4-alert__list { margin: 0; padding-left: 1.1em; font-size: 15px; line-height: 1.55; color: var(--grey-800); display: flex; flex-direction: column; gap: 4px; }
+
+/* 12.8 FAQs + doctors ------------------------------------------------------ */
+.v4-faqs { margin-top: 4px; }
+.v4-docs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.v4-doc { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; border: 1px solid var(--grey-200); border-radius: 14px; padding: 14px; background: var(--white); }
+.v4-doc__photo { width: 64px; height: 64px; border-radius: 12px; background: rgba(var(--brand-blue-1-rgb), 0.12); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.v4-doc__photo img { width: 100%; height: 100%; object-fit: cover; }
+.v4-doc__body { min-width: 0; }
+.v4-doc__name { display: block; font-family: var(--font-brand); font-size: 17px; font-weight: 700; color: var(--brand-blue-1-tint-2); text-decoration: none; }
+.v4-doc__name:hover, .v4-doc__name:focus-visible { text-decoration: underline; }
+.v4-doc__meta { display: block; color: var(--grey-700); font-size: 14px; line-height: 1.45; }
+.v4-doc__opd { display: inline-block; margin-top: 5px; background: rgba(var(--ui-success-rgb), 0.1); color: #1B5E20; border-radius: 6px; padding: 2px 8px; font-size: 12.5px; font-weight: 700; }
+.v4-doc__all { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 700; color: var(--brand-blue-1-tint-2); text-decoration: none; }
+.v4-doc__all:hover, .v4-doc__all:focus-visible { text-decoration: underline; }
+
+/* 12.9 Booking band -------------------------------------------------------- */
+.v4-book { background: var(--brand-blue-1-tint-2); color: var(--white); }
+.v4-book__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px; align-items: center; padding: 48px 0; }
+.v4-book__title { margin: 0 0 8px; font-family: var(--font-brand); font-size: 32px; font-weight: 700; line-height: 1.15; color: var(--white); }
+.v4-book__line { margin: 0; color: rgba(var(--white-rgb), 0.92); font-size: 16.5px; max-width: 46ch; }
+.v4-book__line a { color: var(--white); font-weight: 700; }
+.v4-book__form { background: var(--white); color: var(--grey-900); border-radius: 14px; padding: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.v4-book__field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.v4-book__field label { font-size: 13px; font-weight: 700; color: var(--grey-700); }
+.v4-book__field input, .v4-book__field select { height: 44px; border: 1px solid var(--grey-300); border-radius: 9px; padding: 0 12px; font: inherit; font-size: 14.5px; color: var(--grey-900); background: var(--white); }
+.v4-book__field input:focus, .v4-book__field select:focus { outline: 0; border-color: var(--brand-blue-1); box-shadow: 0 0 0 3px rgba(var(--brand-blue-1-rgb), 0.2); }
+.v4-book__consent { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--grey-700); }
+.v4-book__consent input { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.v4-book__consent a { color: var(--brand-blue-1-tint-2); }
+.v4-book__message { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+.v4-book__message:empty { display: none; }
+.v4-book__message.is-error { color: var(--ui-error); font-weight: 700; }
+.v4-book__message.is-success { color: #1B5E20; font-weight: 700; }
+.v4-book__submit { grid-column: 1 / -1; min-height: 46px; border: 0; border-radius: 99px; background: var(--brand-orange); color: var(--grey-900); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.v4-book__submit:hover:not(:disabled) { background: var(--brand-orange-tint-1); }
+.v4-book__submit:disabled { opacity: 0.7; cursor: default; }
+
+/* 12.10 Contact + heritage ------------------------------------------------- */
+.v4-shared { border-bottom: 0; }
+.v4-shared__card { border: 1px solid var(--grey-200); border-radius: 14px; padding: 24px; background: var(--white); height: 100%; }
+.v4-shared__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: var(--grey-700); }
+.v4-shared__list a { color: var(--brand-blue-1-tint-2); font-weight: 700; }
+
+/* 12.11 Responsive --------------------------------------------------------- */
+@media (max-width: 991px) {
+    .speciality-page--v4 .v4-section { padding: 44px 0; }
+    .v4-hero__grid { padding: 20px 0 36px; gap: 32px; }
+    .v4-hero__title { font-size: 34px; }
+    .v4-hero__card { max-width: none; }
+    .v4-hero__visual { min-height: 0; order: 2; }
+    .v4-hero__frame { width: 100%; max-width: 420px; margin: 0 auto; }
+    .v4-hero__badge { width: 96px; height: 96px; right: -12px; bottom: -12px; border-width: 6px; }
+    .v4-hero__badge .plus-mnemonic { width: 48px; height: 48px; }
+    .v4-two-col { gap: 32px; }
+    .v4-h2 { font-size: 25px; }
+    .v4-book__title { font-size: 27px; }
+    .v4-book__grid { padding: 36px 0; gap: 24px; }
+}
+@media (max-width: 767px) {
+    .speciality-page--v4 .v4-section { padding: 36px 0; }
+    .v4-hero__title { font-size: 28px; }
+    .v4-h2 { font-size: 22px; gap: 10px; }
+    .v4-rule { width: 22px; }
+    .v4-lead { font-size: 18px; }
+    .v4-para, .v4-lead-rest { font-size: 15.5px; }
+    .v4-check { grid-template-columns: minmax(0, 1fr); }
+    .v4-cards { grid-template-columns: minmax(0, 1fr); }
+    .v4-facts__item { padding: 14px 0; border-right: 0; border-bottom: 1px solid rgba(var(--white-rgb), 0.2); }
+    .v4-facts__item:last-child { border-bottom: 0; }
+    .v4-book__form { padding: 18px; grid-template-columns: minmax(0, 1fr); }
+    .v4-book__title { font-size: 24px; }
+    .v4-shared__card { padding: 18px; }
+    .v4-alert { padding: 18px; }
+    .v4-jump__row { padding: 12px 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+    .v4-jump__row::after { content: ""; flex: none; width: 4px; }
+}

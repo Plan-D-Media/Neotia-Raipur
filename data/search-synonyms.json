@@ -477,7 +477,29 @@
       "urinary leakage",
       "स्त्री रोग विशेषज्ञ",
       "पीरियड्स",
-      "मेनोपॉज़"
+      "मेनोपॉज़",
+      "pelvic infection",
+      "pelvic inflammatory disease",
+      "pid",
+      "ectopic pregnancy",
+      "polyps",
+      "uterine polyps",
+      "myomectomy",
+      "hysterectomy",
+      "day care procedure",
+      "day care surgery",
+      "keyhole surgery",
+      "diagnostic laparoscopy",
+      "operative laparoscopy",
+      "blocked tubes",
+      "adhesions",
+      "heavy bleeding",
+      "painful periods",
+      "bleeding after menopause",
+      "bleeding between periods",
+      "pelvic pain",
+      "ovarian cysts",
+      "first period"
     ],
     "ivf-and-reproductive-medicine": [
       "fertility",
@@ -521,7 +543,16 @@
       "embryo freezing",
       "fertility evaluation",
       "प्रजनन चिकित्सा",
-      "फ़र्टिलिटी"
+      "फ़र्टिलिटी",
+      "fertility care",
+      "fertility consultation",
+      "trying for a baby",
+      "blocked tubes",
+      "tests for both partners",
+      "male fertility",
+      "hysteroscopy for infertility",
+      "laparoscopy for infertility",
+      "fertility tests"
     ],
     "paediatrics-and-neonatology": [
       "paediatrician",
@@ -690,7 +721,31 @@
       "शिशु रोग",
       "नवजात रोग",
       "शिशु रोग विशेषज्ञ",
-      "नवजात विशेषज्ञ"
+      "नवजात विशेषज्ञ",
+      "scbu",
+      "special care baby unit",
+      "cpap",
+      "nasal cpap",
+      "hfov",
+      "neonatal ventilator",
+      "blood gas analyser",
+      "infusion pump",
+      "led phototherapy",
+      "growth monitoring",
+      "paediatric endocrinology",
+      "paediatric cardiology",
+      "paediatric haematology",
+      "clinical psychology",
+      "child counselling",
+      "parenting class",
+      "breathing difficulty",
+      "fast breathing",
+      "wet nappies",
+      "not feeding",
+      "drowsy baby",
+      "rash that does not fade",
+      "fever in a newborn",
+      "specialist clinic for children"
     ],
     "maternity-and-obstetrics": [
       "obstetrician",
@@ -796,7 +851,36 @@
       "postnatal check",
       "गर्भावस्था देखभाल",
       "प्रसूति एवं गर्भावस्था",
-      "मैटर्निटी"
+      "मैटर्निटी",
+      "parent craft",
+      "parent craft class",
+      "parentcraft",
+      "antenatal class",
+      "antenatal classes",
+      "birth preparation",
+      "breathing for labour",
+      "gestational diabetes",
+      "diabetes in pregnancy",
+      "high blood pressure in pregnancy",
+      "pre eclampsia",
+      "preeclampsia",
+      "miscarriage",
+      "stillbirth",
+      "pre pregnancy check up",
+      "planning a pregnancy",
+      "pregnancy planning",
+      "first pregnancy visit",
+      "expected date of delivery",
+      "edd",
+      "baby movements",
+      "reduced foetal movements",
+      "epidural anaesthesia",
+      "painless birth",
+      "labour pain relief",
+      "postnatal check up",
+      "newborn warmer",
+      "scbu",
+      "special care baby unit"
     ]
   },
   "aliases": {
@@ -921,7 +1005,12 @@
       "Obstetrics and Gynaecology",
       "Gynaecology and Obstetrics",
       "Women's Health",
-      "Gynae-Onco"
+      "Gynae-Onco",
+      "Laparoscopy",
+      "Hysteroscopy",
+      "PCOS",
+      "Fibroids",
+      "Endometriosis"
     ],
     "ivf-and-reproductive-medicine": [
       "IVF",
@@ -933,7 +1022,8 @@
       "ART",
       "IVF & Reproductive Medicine",
       "IVF and Reproductive Medicine",
-      "Fertility treatment"
+      "Fertility treatment",
+      "Fertility care"
     ],
     "paediatrics-and-neonatology": [
       "Paediatric",
@@ -956,7 +1046,8 @@
       "Paediatrics & Neonatology",
       "Paediatrics and Neonatology",
       "Neonatal care",
-      "Newborn care"
+      "Newborn care",
+      "Growth monitoring"
     ],
     "maternity-and-obstetrics": [
       "Maternity",
@@ -974,9 +1065,13 @@
       "Birthing",
       "Maternity and Obstetrics",
       "Pregnancy care",
-      "Maternity hospital"
+      "Maternity hospital",
+      "Epidural",
+      "Painless delivery",
+      "Antenatal care"
     ]
   },
   "_round4": "Round 4: the four speciality pages (paediatric, gynaecology, maternity-and-obstetric, ivf-and-reproductive-medicine) took over the old terms; the old keys are kept for reference and are not indexed while those departments are draft. Diagnostics and emergency terms moved to the Contact page aliases in lib/search/index.js.",
-  "_round5": "Round 5: paediatric -> paediatrics-and-neonatology and maternity-and-obstetric -> maternity-and-obstetrics (names Paediatrics & Neonatology, Maternity & Obstetrics); terms from the client's Raipur pages added (neonatology, khushkhabri, …)."
+  "_round5": "Round 5: paediatric -> paediatrics-and-neonatology and maternity-and-obstetric -> maternity-and-obstetrics (names Paediatrics & Neonatology, Maternity & Obstetrics); terms from the client's Raipur pages added (neonatology, khushkhabri, …).",
+  "_round8": "Round 8: terms from the client's final department-page document (laparoscopy, hysteroscopy, PCOS, fibroids, endometriosis, NICU/SCBU, vaccination, fertility, epidural, painless delivery and the lay phrasings around them). Nothing was removed."
 }
