@@ -31,69 +31,95 @@
       .map(r => ({ days: String(r.days || r.day || '').trim(), time: String(r.time || r.timings || r.timing || '').trim(), type: String(r.type || r.opdType || r.opd_type || '').trim() }))
       .filter(r => r.days || r.time || r.type);
 %>
-<section class="dr-hero dr-hero--blue" id="doctor-banner">
-    <div class="dr-hero__device dr-hero__device--a" aria-hidden="true"><%- include('partials/plus-mnemonic') %></div>
-    <div class="dr-hero__device dr-hero__device--b" aria-hidden="true"><%- include('partials/plus-mnemonic') %></div>
-    <div class="container">
-        <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Find a Doctor', url: '/find-a-doctor' }, { name: doctor.name }], light: true }) %>
-        <div class="dr-hero__grid">
-            <div class="dr-hero__photo-wrap">
-                <div class="dr-frame">
-                    <span class="dr-frame__plus" aria-hidden="true"><%- include('partials/plus-mnemonic') %></span>
-                    <img class="dr-hero__photo" src="<%= photo %>" alt="<%= [doctor.name, designation, 'Neotia Bhagirathi Raipur'].filter(Boolean).join(', ') %>" width="360" height="270" fetchpriority="high" decoding="async" onerror="this.src='/img/doctor-placeholder.svg'">
-                </div>
+<%# Round 9: hero rebuilt to the client's design export (brand-assets/reference/"Neotia Raipur - Doctor
+    Profile Hero.html"): crumb row, then photo | details | form on desktop, stacking at 1240 / 760 / 400 px
+    (brand.css 11.2). Every line of text comes from the doctor data; the booking form partial is unchanged,
+    so fields, validation, CSRF and the lead pipeline behave exactly as before. %>
+<section class="dh" id="doctor-banner">
+    <div class="dh-deco" aria-hidden="true"></div>
+    <div class="dh-wrap">
+        <div class="dh-crumb"><%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Find a Doctor', url: '/find-a-doctor' }, { name: doctor.name }], light: true }) %></div>
+
+        <%# Photo composition from the reference: dark back panel, the cut-out bottom-aligned, two gold shapes
+            in front. A doctor without a real photo keeps the same composition with the neutral silhouette
+            placeholder in place of the photo - one template for all doctors. %>
+        <% const hasRealPhoto = photo && photo !== '/img/doctor-placeholder.svg'; %>
+        <% const photoBase = hasRealPhoto ? photo.replace(/\.(png|jpe?g)$/i, '') : ''; %>
+        <% const photoWebp = hasRealPhoto ? webpFor(photo) : ''; %>
+        <% const photo480Webp = hasRealPhoto ? webpFor(photoBase + '-480.png') : ''; %>
+        <div class="dh-photo<%= hasRealPhoto ? '' : ' dh-photo--placeholder' %>">
+            <div class="dh-photo-back" aria-hidden="true"></div>
+            <picture class="dh-photo-picture">
+                <% if (photoWebp) { %><source type="image/webp" srcset="<%= photo480Webp ? photo480Webp + ' 480w, ' : '' %><%= photoWebp %> 900w" sizes="(max-width: 760px) 94vw, 530px"><% } %>
+                <img class="dh-photo-img" src="<%= photo %>"<% if (hasRealPhoto) { %><% if (photo480Webp) { %> srcset="<%= photoBase %>-480.png 480w, <%= photo %> 900w" sizes="(max-width: 760px) 94vw, 530px"<% } %> width="900" height="900"<% } else { %> width="320" height="240"<% } %> alt="<%= [doctor.name, designation, doctor.speciality, 'Neotia Bhagirathi Raipur'].filter(Boolean).join(', ') %>" fetchpriority="high" decoding="async">
+            </picture>
+            <div class="dh-photo-front" aria-hidden="true"></div>
+            <div class="dh-photo-front2" aria-hidden="true"></div>
+        </div>
+
+        <div class="dh-details">
+            <div>
+                <h1 class="dh-name notranslate" translate="no"><%= doctor.name %></h1>
+                <p class="dh-spec"><%= doctor.speciality %></p>
+                <div class="dh-underline" aria-hidden="true"></div>
             </div>
-            <div class="dr-hero__info">
-                <h1 class="dr-hero__name notranslate" translate="no"><%= doctor.name %></h1>
-                <p class="dr-hero__spec"><%= doctor.speciality %></p>
-                <div class="gapline" aria-hidden="true"></div>
-                <% if (showDesignation) { %><p class="dr-hero__designation"><%= designation %></p><% } %>
-                <p class="dr-hero__qual notranslate" translate="no"><%= doctor.qualifications || 'Consultant Specialist' %></p>
+            <div class="dh-lines">
+                <% if (showDesignation) { %><p><%= designation %></p><% } %>
+                <p class="notranslate" translate="no"><%= doctor.qualifications || 'Consultant Specialist' %></p>
+            </div>
 
-                <%# Round 7: a doctor on more than one speciality page links to each of them from the one Speciality tile %>
-                <% const deptLinks = (doctor.departments || []).map(s => departments.find(d => d.slug === s)).filter(Boolean); %>
-                <% const tiles = [
-                    experience ? { label: 'Experience', value: experience, icon: 'fa-regular fa-clock' } : null,
-                    regNo ? { label: 'Registration', value: regNo, icon: 'fa-regular fa-id-card', notranslate: true } : null,
-                    { label: 'Speciality', value: department ? department.name : doctor.speciality, icon: 'fa-solid fa-stethoscope', href: department ? '/' + department.slug : '', links: deptLinks.length > 1 ? deptLinks.map(d => ({ name: d.name, href: '/' + d.slug })) : null },
-                    profile.languages ? { label: 'Languages', value: profile.languages, icon: 'fa-solid fa-language' } : null
-                ].filter(Boolean); %>
-                <ul class="dr-tiles" role="list">
-                    <% tiles.forEach(t => { %>
-                    <li class="dr-tile">
-                        <p class="dr-tile__label"><i class="<%= t.icon %>" aria-hidden="true"></i> <%= t.label %></p>
-                        <p class="dr-tile__value<%= t.notranslate ? ' notranslate' : '' %>"<%- t.notranslate ? ' translate="no"' : '' %>><% if (t.links) { %><% t.links.forEach((l, i) => { %><%= i ? ' · ' : '' %><a href="<%= l.href %>"><%= l.name %></a><% }); %><% } else if (t.href) { %><a href="<%= t.href %>"><%= t.value %></a><% } else { %><%- tbc(t.value) %><% } %></p>
-                    </li>
-                    <% }); %>
-                </ul>
+            <%# Round 7 behaviour kept: a doctor on more than one speciality page links to each from the Speciality card %>
+            <% const deptLinks = (doctor.departments || []).map(s => departments.find(d => d.slug === s)).filter(Boolean); %>
+            <% const tiles = [
+                experience ? { label: 'Experience', value: experience, icon: 'fa-regular fa-clock' } : null,
+                regNo ? { label: 'Registration', value: regNo, icon: 'fa-regular fa-id-card', notranslate: true } : null,
+                { label: 'Speciality', value: department ? department.name : doctor.speciality, icon: 'fa-solid fa-stethoscope', href: department ? '/' + department.slug : '', links: deptLinks.length > 1 ? deptLinks.map(d => ({ name: d.name, href: '/' + d.slug })) : null },
+                profile.languages ? { label: 'Languages', value: profile.languages, icon: 'fa-solid fa-language' } : null
+            ].filter(Boolean); %>
+            <div class="dh-cards">
+                <% tiles.forEach(t => { %>
+                <div class="dh-card<%= t.label === 'Speciality' ? ' dh-card--wide' : '' %>">
+                    <p class="dh-card__label"><i class="<%= t.icon %>" aria-hidden="true"></i> <%= t.label %></p>
+                    <p class="dh-card__value<%= t.notranslate ? ' notranslate' : '' %>"<%- t.notranslate ? ' translate="no"' : '' %>><% if (t.links) { %><% t.links.forEach((l, i) => { %><%= i ? ' · ' : '' %><a href="<%= l.href %>"><%= l.name %></a><% }); %><% } else if (t.href) { %><a href="<%= t.href %>"><%= t.value %></a><% } else { %><%- tbc(t.value) %><% } %></p>
+                </div>
+                <% }); %>
+            </div>
 
-                <% if (opdRows.length) { %>
-                <div class="dr-opd" aria-labelledby="opdTitle">
-                    <h2 class="dr-opd__title" id="opdTitle"><i class="fa-regular fa-clock" aria-hidden="true"></i> OPD timings</h2>
-                    <table class="dr-opd__table">
-                        <thead><tr><th scope="col">Days</th><th scope="col">Timings</th><th scope="col">OPD type</th><th scope="col"><span class="visually-hidden">Book</span></th></tr></thead>
+            <% if (opdRows.length) { %>
+            <div class="dh-opdbox">
+                <h2 class="dh-opdbox__title" id="opdTitle"><i class="fa-regular fa-clock" aria-hidden="true"></i> OPD timings</h2>
+                <div class="dh-opd-scroll">
+                    <table class="dh-opd" aria-labelledby="opdTitle">
+                        <% const hasTypes = opdRows.some(r => r.type); %>
+                        <thead><tr><th scope="col">Days</th><th scope="col">Timings</th><% if (hasTypes) { %><th scope="col">OPD type</th><% } %><th scope="col"><span class="visually-hidden">Book</span></th></tr></thead>
                         <tbody>
                             <% opdRows.forEach(r => { %>
                             <%# days still to be confirmed render as the existing "To be confirmed" chip (lib/tbc.js) %>
-                            <tr><td><%- tbc(r.days) %></td><td><%= r.time %></td><td><%= r.type %></td><td><a href="#book_sectio" class="btn btn-brand-primary btn-sm" data-booking-link aria-label="Book an appointment with <%= doctor.name %><% const daysLabel = r.days.replace(/\[TBC[^\]]*\]/g, '').trim(); %><%= daysLabel ? ', ' + daysLabel : '' %>">Book</a></td></tr>
+                            <tr>
+                                <td data-label="Days"><%- tbc(r.days) %></td>
+                                <td data-label="Timings"><%= r.time %></td>
+                                <% if (hasTypes) { %><td data-label="OPD type"><% if (r.type) { %><span class="dh-opd-pill"><%= r.type %></span><% } %></td><% } %>
+                                <td data-label=""><a href="#book_sectio" class="btn btn-brand-primary btn-sm" data-booking-link aria-label="Book an appointment with <%= doctor.name %><% const daysLabel = r.days.replace(/\[TBC[^\]]*\]/g, '').trim(); %><%= daysLabel ? ', ' + daysLabel : '' %>">Book</a></td>
+                            </tr>
                             <% }); %>
                         </tbody>
                     </table>
                 </div>
-                <% } %>
-                <p class="dr-note"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> <span>Doctor timings and days may vary as per hospital policy.</span></p>
             </div>
-            <div class="dr-hero__form">
-                <h2 class="dr-quick__heading">Quick Appointment</h2>
-                <p class="dr-quick__text">Book your consultation with <%= doctor.name %> online<%= contact.opd ? ' or call our OPD desk directly' : '' %>.</p>
-                <div class="sp-hero__card dr-quick">
-                    <%# Round 7: the client's "Call 0771 6515000" CTA — the OPD line falls back to the hospital number %>
-                    <% const callNumber = contact.opd || contact.appointmentDisplay || ''; const callTel = contact.opd || contact.appointment || ''; %>
-                    <% if (callNumber) { %>
-                    <p class="dr-quick__opd"><small>Call</small><a href="tel:<%= tel(callTel) %>"><i class="fas fa-phone-alt me-1" aria-hidden="true"></i> <%= callNumber %></a></p>
-                    <% } %>
-                    <%- include('partials/booking-form', { formVariant: 'card', formHlink: '/doctor/' + doctor.slug, showEmail: false, formHeading: '' }) %>
-                </div>
+            <% } %>
+            <p class="dh-note"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> <span>Doctor timings and days may vary as per hospital policy.</span></p>
+        </div>
+
+        <div class="dh-form-col">
+            <h2 class="dh-form-h">Quick Appointment</h2>
+            <p class="dh-form-sub">Book your consultation with <%= doctor.name %> online.</p>
+            <%# Round 7 behaviour kept: the client's "Call 0771 6515000" CTA - OPD line falls back to the hospital number %>
+            <% const callNumber = contact.opd || contact.appointmentDisplay || ''; const callTel = contact.opd || contact.appointment || ''; %>
+            <% if (callNumber) { %>
+            <div class="dh-call"><small>Call</small><a href="tel:<%= tel(callTel) %>"><i class="fas fa-phone-alt" aria-hidden="true"></i> <%= callNumber %></a></div>
+            <% } %>
+            <div class="dh-form-shell">
+                <%- include('partials/booking-form', { formVariant: 'card', formHlink: '/doctor/' + doctor.slug, showEmail: false, formHeading: '' }) %>
             </div>
         </div>
     </div>

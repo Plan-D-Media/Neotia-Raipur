@@ -1719,59 +1719,173 @@ footer .social-icons a:hover, footer .social-icons a:focus-visible { background:
     .dc-card__actions .btn, .sec001-item .profile-link, .result-card .btn-sm { font-size: 16px; }
 }
 
-/* 11.2 Doctor page hero: blue band, mnemonic shapes, larger photo, OPD timings card -------------------------- */
-.dr-hero--blue { background: linear-gradient(135deg, var(--brand-blue-2) 0%, var(--brand-blue-1) 100%); color: var(--white); padding: 24px 0 var(--space-block); overflow: hidden; }
-.dr-hero--blue .dr-hero__device { position: absolute; pointer-events: none; }
-.dr-hero--blue .dr-hero__device--a { width: 520px; right: -120px; top: -160px; }
-.dr-hero--blue .dr-hero__device--b { width: 300px; left: -110px; bottom: -120px; }
-/* lighter blue and orange tints, clearly readable on the band (the full logo never goes on blue) */
-.dr-hero--blue .dr-hero__device .plus-mnemonic polygon:nth-child(1) { fill: var(--brand-blue-1); fill-opacity: 0.75; }
-.dr-hero--blue .dr-hero__device .plus-mnemonic polygon:nth-child(2) { fill: var(--brand-blue-1-tint-1); fill-opacity: 0.55; }
-.dr-hero--blue .dr-hero__device .plus-mnemonic polygon:nth-child(3) { fill: var(--brand-orange-tint-1); fill-opacity: 0.8; }
-.dr-hero--blue .dr-hero__device--b .plus-mnemonic polygon { fill-opacity: 0.45; }
-.dr-hero--blue .crumbs, .dr-hero--blue .crumbs a, .dr-hero--blue .crumbs li, .dr-hero--blue .crumbs span { color: rgba(var(--white-rgb), 0.9); }
-.dr-hero--blue .crumbs a:hover { color: var(--white); }
-.dr-hero--blue .dr-hero__grid { grid-template-columns: 360px minmax(0, 1fr) minmax(320px, 420px); gap: 36px; }
-.dr-hero--blue .dr-frame { width: 360px; height: auto; }
-.dr-hero--blue .dr-hero__photo { width: 360px; max-width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 24px; border: 5px solid var(--white); object-fit: cover; object-position: top center; box-shadow: 0 16px 40px rgba(var(--brand-blue-2-tint-3-rgb), 0.35); }
-.dr-hero--blue .dr-frame__plus { width: 110px; height: 110px; right: -26px; bottom: -22px; opacity: 1; filter: drop-shadow(0 6px 14px rgba(var(--brand-blue-2-tint-3-rgb), 0.35)); }
-.dr-hero--blue .dr-hero__name { color: var(--white); font-size: 36px; }
-.dr-hero--blue .dr-hero__spec { color: var(--brand-orange-tint-3); font-size: 20px; }
-.dr-hero--blue .dr-hero__designation { color: rgba(var(--white-rgb), 0.9); font-size: 16px; }
-.dr-hero--blue .dr-hero__qual { color: rgba(var(--white-rgb), 0.9); font-size: 16px; }
-.dr-hero--blue .gapline { background: var(--brand-orange-tint-3); }
-.dr-hero--blue .dr-tile { background: var(--white); border-color: var(--white); }
-.dr-opd { background: var(--white); color: var(--grey-900); border-radius: 14px; padding: 14px 16px 10px; margin: 4px 0 12px; box-shadow: var(--shadow-card); }
-.dr-opd__title { font-size: 17px; font-weight: 700; color: var(--brand-blue-2); margin: 0 0 8px; }
-.dr-opd__title i { color: var(--brand-orange); margin-right: 4px; }
-.dr-opd__table { width: 100%; border-collapse: collapse; font-size: 15px; }
-.dr-opd__table th { text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--grey-600); font-weight: 700; padding: 4px 8px 6px 0; border-bottom: 1px solid var(--grey-100); }
-.dr-opd__table td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--grey-100); vertical-align: middle; color: var(--grey-900); }
-.dr-opd__table tr:last-child td { border-bottom: 0; }
-.dr-opd__table td:last-child { text-align: right; padding-right: 0; }
-.dr-opd__table .btn-sm { font-size: 15px; font-weight: 700; padding: 6px 14px; }
-.dr-note { display: flex; gap: 10px; align-items: flex-start; font-size: 17px; line-height: 1.4; color: var(--white); margin: 0 0 16px; }
-.dr-note i { color: var(--brand-orange-tint-3); font-size: 19px; margin-top: 2px; }
-.dr-quick__heading { color: var(--white); font-size: 24px; font-weight: 700; margin: 0 0 4px; }
-.dr-hero--blue .dr-quick__text { color: rgba(var(--white-rgb), 0.92); font-size: 15px; margin: 0 0 12px; }
-.dr-hero--blue .dr-quick { background: var(--white); }
-@media (max-width: 1199px) {
-    .dr-hero--blue .dr-hero__grid { grid-template-columns: 280px minmax(0, 1fr); }
-    .dr-hero--blue .dr-frame, .dr-hero--blue .dr-hero__photo { width: 280px; }
-    .dr-hero--blue .dr-frame__plus { width: 90px; height: 90px; right: -16px; bottom: -18px; }
+/* 11.2 Doctor page hero (Round 9): rebuilt to the client's design export
+   brand-assets/reference/"Neotia Raipur - Doctor Profile Hero.html". Layout, proportions, shapes and the
+   1240 / 760 / 400 breakpoints are copied from the export; every rule is scoped to .dh so nothing outside
+   the hero changes. --brand-orange matches the export's #F7941D; the other export colours have no token
+   equivalent, so they are declared once here as .dh custom properties (Round 9 brief). The export's font
+   is Outfit - not loaded; the site stays on --font-brand. ------------------------------------------------ */
+.dh {
+    /* clip, not hidden: hidden makes .dh a scroll container, which would defeat the Round 10 sticky photo;
+       clip only clips the decorative shapes (hidden kept first as the fallback for older browsers) */
+    position: relative; overflow: hidden; overflow: clip; background: var(--dh-bg); color: var(--white);
+    /* reference palette (no matching brand token) */
+    --dh-bg: #0E5BA8;        /* hero blue, between brand blue 1 and 2 */
+    --dh-panel: #0A4787;     /* photo back panel */
+    --dh-gold: #C9963A;      /* gold shapes */
+    --dh-accent: #FFC72C;    /* speciality line, underline, link hover */
+    --dh-ink: #0B2E59;       /* dark text on white */
+    --dh-ink-soft: #3A5A80;  /* card labels, table heads */
+    --dh-ink-mute: #5A6B80;  /* secondary text on light panels */
+    --dh-dot: #9AA8B8;       /* inactive step ring */
+    --dh-line: #E3E8EF;      /* table rule */
+    --dh-border: #C9D2DD;    /* input border */
+    --dh-shell: #F2F3F5;     /* light panel grey */
 }
-@media (max-width: 767px) {
-    .dr-hero--blue .dr-hero__grid { grid-template-columns: 1fr; }
-    .dr-hero--blue .dr-frame { width: 100%; max-width: 320px; }
-    .dr-hero--blue .dr-hero__photo { width: 100%; max-width: 320px; border-radius: 20px; }
-    .dr-hero--blue .dr-frame__plus { width: 76px; height: 76px; right: -10px; bottom: -14px; }
-    .dr-hero--blue .dr-hero__name { font-size: 28px; }
-    .dr-hero--blue .dr-hero__device--a { width: 300px; right: -120px; top: -90px; }
-    .dr-opd__table, .dr-opd__table thead, .dr-opd__table tbody, .dr-opd__table tr, .dr-opd__table td { display: block; }
-    .dr-opd__table thead { position: absolute; left: -9999px; }
-    .dr-opd__table tr { padding: 8px 0; border-bottom: 1px solid var(--grey-100); }
-    .dr-opd__table td { border: 0; padding: 2px 0; }
-    .dr-opd__table td:last-child { text-align: left; padding-top: 6px; }
+.dh a { color: var(--white); text-decoration: none; }
+.dh a:hover { color: var(--dh-accent); }
+.dh a:focus-visible, .dh .btn:focus-visible, .dh button:focus-visible { outline: 3px solid var(--dh-accent); outline-offset: 2px; }
+.dh-deco { position: absolute; top: 0; right: 0; width: 34%; height: 300px; background: var(--dh-gold); clip-path: polygon(0 0, 100% 0, 100% 100%, 92% 100%, 92% 0, 44% 0, 86% 100%, 0 100%); }
+.dh-wrap { position: relative; max-width: 1440px; margin: 0 auto; padding: 0 max(40px, env(safe-area-inset-right)) 48px max(40px, env(safe-area-inset-left)); display: grid; grid-template-columns: minmax(340px, 440px) minmax(340px, 380px) minmax(380px, 450px); column-gap: 48px; justify-content: center; align-items: center; grid-template-rows: auto auto; grid-template-areas: "crumb crumb crumb" "photo details form"; }
+.dh-crumb { grid-area: crumb; padding-top: 22px; font-size: 17px; }
+.dh-crumb .crumbs { margin: 0; }
+/* Photo composition: back panel behind the upper body, cut-out bottom-aligned, gold shapes in front */
+.dh-photo { grid-area: photo; position: relative; align-self: end; margin-bottom: 32px; width: 100%; aspect-ratio: 1 / 1; min-width: 0; }
+.dh-photo-back { position: absolute; right: -5%; bottom: 0; width: 55%; aspect-ratio: 3 / 4.4; background: var(--dh-panel); }
+.dh-photo-picture { position: absolute; left: -10%; bottom: 0; width: 120%; aspect-ratio: 1 / 1; }
+.dh-photo-img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; }
+.dh-photo-front { position: absolute; left: -10%; bottom: 0; width: 72%; aspect-ratio: 4 / 1; background: var(--dh-gold); clip-path: polygon(0 0, 70% 0, 100% 100%, 0 100%); }
+.dh-photo-front2 { position: absolute; right: -10%; bottom: 0; width: 36%; aspect-ratio: 2 / 1; background: var(--dh-gold); }
+/* A doctor still on the neutral silhouette placeholder keeps the same composition, with the placeholder
+   sized like a photo block (its own 4:3 frame, no bleed) instead of the full-bleed cut-out geometry */
+.dh-photo--placeholder .dh-photo-picture { left: 4%; width: 78%; aspect-ratio: 4 / 3; }
+/* 11.2a Desktop photo pinning (Round 10): in the 3-column layout the photo column is position: sticky -
+   on load it sits at the top of its column just below the fixed header + action bar (the live
+   --header-height / --action-bar-height variables that action-bar.js maintains), stays pinned while the
+   details and form scroll past, and releases bottom-aligned at the end of its grid row, never past the
+   hero. The 1 / 1.2 aspect makes the (invisible) box start exactly at the cut-out's top edge: the picture
+   is 120% of the width, bottom-anchored, so it rises 0.2 x width above the square box; every layer stays
+   bottom-anchored, so nothing moves visually. The width cap keeps the whole composition inside the
+   viewport while pinned, shapes in proportion. On viewports under 601px tall pinning stays off. */
+@media (min-width: 1241px) and (min-height: 601px) {
+    .dh-photo {
+        position: sticky;
+        top: calc(var(--header-height) + var(--action-bar-height) + 16px);
+        align-self: start;
+        aspect-ratio: 1 / 1.2;
+        width: min(100%, calc((100vh - var(--header-height) - var(--action-bar-height) - 48px) / 1.2));
+    }
+    /* the placeholder composition is shorter - its tallest layer is the back panel, 55% wide at 3:4.4,
+       so 0.81 x the width - so its box matches that height and the silhouette sits at the column top */
+    .dh-photo--placeholder { aspect-ratio: 1 / 0.81; }
+}
+/* Details column */
+.dh-details { grid-area: details; align-self: end; padding: 32px 0; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.dh-name { margin: 0; font-size: 48px; font-weight: 600; line-height: 1.1; color: var(--white); overflow-wrap: break-word; }
+.dh-spec { margin: 10px 0 0; font-size: 26px; font-weight: 600; color: var(--dh-accent); overflow-wrap: break-word; }
+.dh-underline { width: 70px; height: 4px; background: var(--dh-accent); margin-top: 14px; border-radius: 2px; }
+.dh-lines { font-size: 20px; font-weight: 300; line-height: 1.75; }
+.dh-lines p { margin: 0; overflow-wrap: break-word; }
+.dh-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.dh-card { background: var(--white); border-radius: 16px; padding: 18px; color: var(--dh-ink); min-width: 0; }
+.dh-card--wide { grid-column: 1 / -1; }
+.dh-card__label { margin: 0; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dh-ink-soft); display: flex; gap: 8px; align-items: center; }
+.dh-card__label i { color: var(--brand-orange); }
+.dh-card__value { margin: 10px 0 0; font-size: 18px; font-weight: 500; line-height: 1.4; overflow-wrap: break-word; }
+.dh-card__value a { color: var(--dh-bg); }
+.dh-card__value a:hover { color: var(--dh-bg); text-decoration: underline; }
+.dh-card__value a:focus-visible { outline-color: var(--dh-bg); }
+/* OPD timings box */
+.dh-opdbox { background: var(--white); border-radius: 16px; padding: 20px; color: var(--dh-ink); }
+.dh-opdbox__title { margin: 0; font-size: 21px; font-weight: 500; color: var(--dh-bg); display: flex; gap: 10px; align-items: center; }
+.dh-opdbox__title i { color: var(--brand-orange); }
+.dh-opd-scroll { overflow-x: auto; }
+.dh-opd { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 15px; }
+.dh-opd thead tr { border-bottom: 1px solid var(--dh-line); }
+.dh-opd th { padding: 8px 12px 8px 0; font-weight: 500; font-size: 13px; letter-spacing: 0.05em; text-align: left; text-transform: uppercase; color: var(--dh-ink-soft); white-space: nowrap; }
+.dh-opd td { padding: 12px 12px 12px 0; vertical-align: middle; }
+.dh-opd td[data-label="Timings"] { white-space: nowrap; }
+.dh-opd td:last-child { padding-right: 0; text-align: right; }
+.dh-opd-pill { background: var(--brand-orange); color: #1A1A1A; border-radius: 999px; padding: 4px 12px; font-size: 13px; white-space: nowrap; }
+/* Client requirement from 25 Nov, kept under the OPD box */
+.dh-note { margin: 0; display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 300; color: rgba(var(--white-rgb), 0.92); }
+.dh-note i { color: var(--dh-accent); margin-top: 3px; }
+/* Form column: heading, call box, white shell around the unchanged booking-form partial */
+.dh-form-col { grid-area: form; padding: 32px 0; min-width: 0; }
+.dh-form-h { margin: 0; font-size: 30px; font-weight: 600; color: var(--white); }
+.dh-form-sub { margin: 8px 0 18px; font-size: 18px; font-weight: 300; }
+.dh-call { background: var(--dh-shell); padding: 14px 16px; color: var(--dh-ink); }
+.dh-call small { display: block; font-size: 14px; color: var(--dh-ink-mute); }
+.dh-call a { display: inline-flex; gap: 10px; align-items: center; margin-top: 2px; min-height: 44px; font-size: 20px; font-weight: 500; color: var(--dh-bg); }
+.dh-call a:hover { color: var(--dh-bg); text-decoration: underline; }
+.dh-call a:focus-visible { outline-color: var(--dh-bg); }
+.dh-call a i { color: var(--dh-bg); }
+.dh-form-shell { background: var(--white); padding: 26px 26px 30px; color: var(--dh-ink); }
+/* Restyle the shared booking form to the export, inside the hero only (markup untouched) */
+.dh-form-shell .bk-form--card { background: transparent; border-radius: 0; box-shadow: none; padding: 0; }
+.dh-form-shell .bk-steps { margin: 0 0 26px; gap: 10px 12px; flex-wrap: wrap; }
+.dh-form-shell .bk-step { font-size: 16px; color: var(--dh-ink-mute); gap: 10px; font-weight: 400; }
+.dh-form-shell .bk-step .step-dot { width: 34px; height: 34px; border: 1.5px solid var(--dh-dot); background: transparent; font-size: 14px; font-weight: 500; color: var(--dh-ink-mute); }
+.dh-form-shell .bk-step + .bk-step::before { width: 32px; background: var(--dh-border); }
+.dh-form-shell .bk-step.active { color: var(--dh-ink); font-weight: 500; }
+.dh-form-shell .bk-step.active .step-dot { border: 2px solid var(--dh-bg); color: var(--dh-bg); }
+.dh-form-shell .bk-step.done { color: var(--dh-bg); }
+.dh-form-shell .bk-step.done .step-dot { background: var(--dh-bg); border-color: var(--dh-bg); color: var(--white); }
+.dh-form-shell .booking-step .appointment-form { background: var(--dh-shell); border-radius: 14px; padding: 30px 32px; display: flex; flex-direction: column; gap: 22px; }
+.dh-form-shell .bk-grid { gap: 22px; grid-template-columns: 1fr; }
+.dh-form-shell .bk-field label { font-size: 16px; font-weight: 500; color: var(--dh-ink); margin-bottom: 10px; }
+.dh-form-shell .bk-field .form-control, .dh-form-shell .bk-field .form-select { height: 54px; border-radius: 12px; border: 1px solid var(--dh-border); background: var(--white); font-size: 16px; color: var(--dh-ink); padding: 0 16px; width: 100%; }
+.dh-form-shell .bk-actions { margin-top: 0; }
+.dh-form-shell .bk-submit { min-height: 56px; padding: 0 56px; border: none; border-radius: 999px; background: var(--brand-orange); color: var(--dh-ink); font-size: 18px; font-weight: 500; }
+.dh-form-shell .bk-submit:hover, .dh-form-shell .bk-submit:focus-visible { background: var(--brand-orange-tint-1); color: var(--dh-ink); }
+.dh-form-shell .btn-brand-outline { min-height: 48px; }
+/* Tap targets on touch screens: the OPD Book chip grows to 44px */
+@media (pointer: coarse) {
+    .dh .btn-brand-primary.btn-sm { min-height: 44px; padding: 8px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dh *, .dh *::before, .dh *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+/* Tablet (reference breakpoint): photo + details side by side, form below */
+@media (max-width: 1240px) {
+    .dh-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; justify-content: stretch; grid-template-rows: auto auto auto; grid-template-areas: "crumb crumb" "photo details" "form form"; }
+    .dh-photo { width: 100%; max-width: 420px; justify-self: center; margin-bottom: 40px; }
+    .dh-details { padding-bottom: 40px; }
+    .dh-form-col { padding-top: 40px; max-width: 760px; width: 100%; justify-self: center; }
+    .dh-deco { width: 40%; height: 220px; }
+}
+/* Mobile (reference breakpoint): single column */
+@media (max-width: 760px) {
+    .dh-wrap { padding: 0 max(20px, env(safe-area-inset-right)) 40px max(20px, env(safe-area-inset-left)); grid-template-columns: minmax(0, 1fr); grid-template-areas: "crumb" "photo" "details" "form"; }
+    .dh-crumb { font-size: 14px; padding-top: 16px; }
+    .dh-photo { max-width: 380px; justify-self: start; align-self: start; margin-top: 12px; margin-bottom: 0; }
+    .dh-photo-picture { left: 0; width: 100%; }
+    .dh-photo-back { right: 4%; width: 46%; }
+    .dh-photo-front { left: 0; width: 60%; }
+    .dh-photo-front2 { right: 0; width: 30%; }
+    .dh-details { align-self: start; padding: 28px 0 8px; }
+    .dh-name { font-size: 34px; }
+    .dh-spec { font-size: 21px; }
+    .dh-form-col { padding: 32px 0 40px; }
+    .dh-form-h { font-size: 26px; }
+    .dh-form-shell { padding: 22px 18px 24px; }
+    .dh-form-shell .booking-step .appointment-form { padding: 22px 18px; }
+    .dh-form-shell .bk-actions--end { justify-content: stretch; }
+    .dh-form-shell .bk-actions--end .bk-submit { width: 100%; }
+    .dh-deco { width: 46%; height: 120px; }
+}
+/* Small phones (reference breakpoint): cards stack, OPD table becomes label/value rows */
+@media (max-width: 400px) {
+    .dh-cards { grid-template-columns: 1fr; }
+    .dh-name { font-size: 30px; }
+    .dh-opd { margin-top: 10px; }
+    .dh-opd thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .dh-opd, .dh-opd tbody, .dh-opd tr, .dh-opd td { display: block; }
+    .dh-opd td { padding: 5px 0; }
+    .dh-opd td:last-child { text-align: left; padding-top: 8px; }
+    .dh-opd td:empty { display: none; }
+    .dh-opd td[data-label]:not([data-label=""])::before { content: attr(data-label); display: block; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--dh-ink-soft); margin-bottom: 2px; }
+    .dh-opd tr + tr { border-top: 1px solid var(--dh-line); margin-top: 12px; padding-top: 10px; }
 }
 
 /* 11.3 Speciality content v2 (Guwahati-sourced pages) ------------------------------------------------------ */

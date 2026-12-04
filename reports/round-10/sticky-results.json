@@ -1,0 +1,170 @@
+[
+ {
+  "browser": "chromium",
+  "size": "1440x900",
+  "page": "ritu",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "size": "1440x900",
+  "page": "veronica",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "size": "1366x768",
+  "page": "ritu",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "size": "1366x768",
+  "page": "veronica",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "size": "1536x864",
+  "page": "ritu",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "size": "1536x864",
+  "page": "veronica",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "size": "1920x1080",
+  "page": "ritu",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "size": "1920x1080",
+  "page": "veronica",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "size": "1440x900",
+  "page": "ritu",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "size": "1440x900",
+  "page": "veronica",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "size": "1366x768",
+  "page": "ritu",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "size": "1366x768",
+  "page": "veronica",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "size": "1536x864",
+  "page": "ritu",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "size": "1536x864",
+  "page": "veronica",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "size": "1920x1080",
+  "page": "ritu",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "size": "1920x1080",
+  "page": "veronica",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "size": "1440x900",
+  "page": "ritu",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "size": "1440x900",
+  "page": "veronica",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "size": "1366x768",
+  "page": "ritu",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "size": "1366x768",
+  "page": "veronica",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "size": "1536x864",
+  "page": "ritu",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "size": "1536x864",
+  "page": "veronica",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "size": "1920x1080",
+  "page": "ritu",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "size": "1920x1080",
+  "page": "veronica",
+  "ok": true,
+  "issues": []
+ }
+]
