@@ -1,0 +1,94 @@
+[
+ {
+  "browser": "chromium",
+  "page": "ritu",
+  "size": "1440x900",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "page": "ritu",
+  "size": "390x844",
+  "ok": false,
+  "issues": [
+   "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+  ]
+ },
+ {
+  "browser": "chromium",
+  "page": "veronica",
+  "size": "1440x900",
+  "ok": false,
+  "issues": [
+   "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+  ]
+ },
+ {
+  "browser": "chromium",
+  "page": "veronica",
+  "size": "390x844",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "page": "ritu",
+  "size": "1440x900",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "page": "ritu",
+  "size": "390x844",
+  "ok": false,
+  "issues": [
+   "console: Failed to load resource: Failure when receiving data from the peer"
+  ]
+ },
+ {
+  "browser": "webkit",
+  "page": "veronica",
+  "size": "1440x900",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "page": "veronica",
+  "size": "390x844",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "page": "ritu",
+  "size": "1440x900",
+  "ok": false,
+  "issues": [
+   "Page.goto: Timeout 90000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3000/doctor/dr-ritu-s-haripriya\", wai"
+  ]
+ },
+ {
+  "browser": "firefox",
+  "page": "ritu",
+  "size": "390x844",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "page": "veronica",
+  "size": "1440x900",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "page": "veronica",
+  "size": "390x844",
+  "ok": true,
+  "issues": []
+ }
+]

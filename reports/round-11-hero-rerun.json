@@ -1,0 +1,32 @@
+[
+ {
+  "browser": "chromium",
+  "page": "ritu",
+  "size": "390x844",
+  "ok": false,
+  "issues": [
+   "console: Failed to load resource: net::ERR_TIMED_OUT"
+  ]
+ },
+ {
+  "browser": "chromium",
+  "page": "veronica",
+  "size": "1440x900",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "page": "ritu",
+  "size": "390x844",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "page": "ritu",
+  "size": "1440x900",
+  "ok": true,
+  "issues": []
+ }
+]

@@ -1,0 +1,250 @@
+[
+ {
+  "browser": "chromium",
+  "page": "/paediatrics-and-neonatology?lang=hi",
+  "state": {
+   "loader": true,
+   "api": true,
+   "combo": false,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "chromium",
+  "page": "/gynaecology?lang=hi",
+  "state": {
+   "loader": true,
+   "api": true,
+   "combo": true,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "chromium",
+  "page": "/maternity-and-obstetrics?lang=hi",
+  "state": {
+   "loader": true,
+   "api": false,
+   "combo": false,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "chromium",
+  "page": "/ivf-and-reproductive-medicine?lang=hi",
+  "state": {
+   "loader": true,
+   "api": false,
+   "combo": false,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "chromium",
+  "page": "/doctor/dr-ritu-s-haripriya?lang=hi",
+  "state": {
+   "loader": true,
+   "api": false,
+   "combo": false,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "webkit",
+  "page": "/paediatrics-and-neonatology?lang=hi",
+  "state": {
+   "loader": true,
+   "api": true,
+   "combo": false,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [
+   "Failed to load resource: Timeout was reached",
+   "Failed to load resource: Timeout was reached"
+  ],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "webkit",
+  "page": "/gynaecology?lang=hi",
+  "state": {
+   "loader": true,
+   "api": false,
+   "combo": false,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [
+   "Failed to load resource: Timeout was reached",
+   "Failed to load resource: Timeout was reached",
+   "Failed to load resource: Timeout was reached",
+   "Failed to load resource: Timeout was reached"
+  ],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "webkit",
+  "page": "/maternity-and-obstetrics?lang=hi",
+  "state": {
+   "loader": true,
+   "api": false,
+   "combo": false,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "webkit",
+  "page": "/ivf-and-reproductive-medicine?lang=hi",
+  "state": {
+   "loader": true,
+   "api": true,
+   "combo": false,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "webkit",
+  "page": "/doctor/dr-ritu-s-haripriya?lang=hi",
+  "state": {
+   "loader": true,
+   "api": false,
+   "combo": false,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "firefox",
+  "page": "/paediatrics-and-neonatology?lang=hi",
+  "state": {
+   "loader": true,
+   "api": true,
+   "combo": true,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "firefox",
+  "page": "/gynaecology?lang=hi",
+  "state": {
+   "loader": true,
+   "api": false,
+   "combo": false,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "firefox",
+  "page": "/maternity-and-obstetrics?lang=hi",
+  "state": {
+   "loader": true,
+   "api": true,
+   "combo": false,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "firefox",
+  "page": "/ivf-and-reproductive-medicine?lang=hi",
+  "state": {
+   "loader": true,
+   "api": true,
+   "combo": false,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [],
+  "hosts": [
+   "\\1"
+  ]
+ },
+ {
+  "browser": "firefox",
+  "page": "/doctor/dr-ritu-s-haripriya?lang=hi",
+  "state": {
+   "loader": true,
+   "api": true,
+   "combo": true,
+   "devanagari": true,
+   "sample": "अपॉइंटमेंट"
+  },
+  "csp_errors": [],
+  "other_errors": [],
+  "hosts": [
+   "\\1"
+  ]
+ }
+]
