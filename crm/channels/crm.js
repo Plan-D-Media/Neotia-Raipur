@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const testGuard = require('./test-guard');
 
 const env = name => (process.env[name] || '').trim();
 const MAP_FILE = path.join(__dirname, '..', 'config', 'crm-field-map.json');
@@ -75,6 +76,8 @@ function authHeaders(body) {
 /** Deliver one lead to the CRM. 10-second timeout; throws to retry. */
 async function attempt(lead) {
     if (!isEnabled()) throw new Error('CRM is disabled (CRM_ENABLED=false)');
+    // Hard lock: an automated test never reaches a real CRM, whatever .env holds (crm/channels/test-guard.js)
+    testGuard.assertNotLive('CRM', env('CRM_URL'));
     const body = JSON.stringify(mapLead(lead));
     const res = await fetch(env('CRM_URL'), {
         method: 'POST',

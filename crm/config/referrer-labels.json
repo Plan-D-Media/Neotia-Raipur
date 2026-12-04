@@ -1,0 +1,53 @@
+{
+  "comment": "Round 8: the plain-English label shown in the Google Sheet's Referrer column, built from the attribution the pipeline already stores (source, medium, gclid, fbclid, referrer). Rules are tried top to bottom and the FIRST match wins, so put the paid rules above the organic ones. Read by crm/channels/referrer-label.js. Source and medium are matched lower-cased; the patterns are anchored regular expressions. Nothing here changes what is stored in the database or shown in the admin — those keep the full Source / Medium / Campaign / Term / Content.",
+  "rules": [
+    {
+      "label": "Google Ads",
+      "when": { "hasClickId": "gclid" }
+    },
+    {
+      "label": "Google Ads",
+      "when": { "source": "^google$", "medium": "^(cpc|ppc|paid|paid_search|paidsearch|display|sem)$" }
+    },
+    {
+      "label": "Facebook / Instagram Ads",
+      "when": { "hasClickId": "fbclid" }
+    },
+    {
+      "label": "Facebook / Instagram Ads",
+      "when": { "source": "^(facebook|instagram|meta|fb|ig)$", "medium": "^(paid_social|paidsocial|cpc|ppc|paid|display)$" }
+    },
+    {
+      "label": "Google – organic",
+      "when": { "source": "^google$", "medium": "^organic$" }
+    },
+    {
+      "label": "Bing – organic",
+      "when": { "source": "^bing$", "medium": "^organic$" }
+    },
+    {
+      "label": "Facebook / Instagram",
+      "when": { "source": "^(facebook|instagram|meta|fb|ig)$" }
+    },
+    {
+      "label": "ChatGPT",
+      "when": { "source": "^chatgpt$" }
+    },
+    {
+      "label": "Perplexity",
+      "when": { "source": "^perplexity$" }
+    },
+    {
+      "label": "Gemini",
+      "when": { "source": "^gemini$" }
+    },
+    {
+      "label": "Direct",
+      "when": { "source": "^direct$" }
+    }
+  ],
+  "fallback": {
+    "comment": "Anything else: the referring website's domain, without a leading www. If there is no referrer, the derived source is used, and if there is neither, the cell is left blank rather than guessed.",
+    "use": "referrerDomain"
+  }
+}

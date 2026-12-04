@@ -61,7 +61,12 @@ function startServer({ port = 3100, appsScriptUrl = '', appsScriptSecret = '', e
         IP_HASH_PEPPER: 'test-pepper',
         NODE_ENV: 'development',
         PREVIEW_MODE: 'false',
-        ...extraEnv
+        ...extraEnv,
+        // Not overridable by a caller or by .env: the child must never reach a live Apps Script,
+        // CRM or email, even on the fallback path with the database down. See crm/channels/test-guard.js
+        // and the Round 8 note in tests/test_delivery_isolation.js.
+        NBR_TEST_MODE: 'true',
+        CRM_ENABLED: 'false'
     };
     const child = spawn(process.execPath, ['server.js'], { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'] });
     let output = '';
