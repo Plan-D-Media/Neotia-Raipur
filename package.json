@@ -5,7 +5,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "npm run test:routes && npm run test:admin && npm run test:cms && npm run test:i18n && npm run test:booking && npm run test:leads && npm run test:pipeline && npm run test:concurrency && npm run test:leads-security && npm run test:search && npm run test:search:fuzzy && npm run test:seo && npm run test:tbc",
+    "test": "node tests/run-all.js",
+    "test:isolation": "node tests/test_delivery_isolation.js",
+    "test:sheet": "node tests/test_sheet_layout.js",
     "test:routes": "node tests/test_routes.js",
     "test:admin": "node tests/test_admin.js",
     "test:cms": "node tests/test_cms_pages.js",

@@ -4,6 +4,11 @@
  * timestamp, the 302-redirect answer, duplicate skipping, formula-injection prefixing —
  * so the whole delivery pipeline can be tested without ever calling real Google.
  *
+ * Round 8: it also enforces the sheet's 21-column layout the way the real script does — it maps
+ * the incoming row onto HEADERS, blanks the six staff columns, and records any header the website
+ * sent that the sheet does not have (state.unknownColumns). A test can therefore catch a row
+ * builder that drifts from the script's header row.
+ *
  * Failure injection (per channel) via POST /__config:
  *   { fail: { sheet: 'http500' | 'reset' | 'badjson' | 'quota' | 'flaky' | null, email: …, fallback: … },
  *     emailQuota: <number> }
@@ -13,13 +18,24 @@
 const http = require('http');
 const crypto = require('crypto');
 
+// The same header row as crm/apps-script/lead-hub.gs. Kept here literally, not imported from the
+// server code, so a change on one side and not the other shows up as a test failure.
+const HEADERS = [
+    'Timestamp (IST)', 'Lead ID', 'Priority', 'Name', 'Phone', 'Concern', 'Duration',
+    'Preferred Doctor', 'Form Location', 'GCLID', 'FBCLID', 'Landing Page', 'Referrer',
+    'Device', 'Status', 'Called?', 'Outcome', 'Notes', 'Reminder 1', 'Reminder 2', 'Reminder 3'
+];
+const WEBSITE_COLUMNS = 15; // Timestamp (IST) … Status; the rest belong to the staff
+
 function start({ port = 0, secret = 'test-apps-script-secret' } = {}) {
     const state = freshState();
     const pending = new Map(); // redirect id -> JSON string
 
     function freshState() {
         return {
-            rows: [],            // appended sheet rows (objects)
+            rows: [],            // appended sheet rows (objects, keyed by header)
+            rowValues: [],       // the same rows as ordered 21-cell arrays, as the sheet stores them
+            unknownColumns: [],  // headers the website sent that the sheet does not have
             emailLog: [],        // lead ids emailed
             alerts: [],
             fallback: [],        // { key, record, sheetDelivered, emailDelivered, imported }
@@ -132,11 +148,23 @@ function start({ port = 0, secret = 'test-apps-script-secret' } = {}) {
             case 'sheet': {
                 const leadId = String(data.leadId || '');
                 if (maybeFail('sheet', leadId, res)) return;
+                // duplicate check by Lead ID, exactly as the script does (column B)
                 const existing = state.rows.findIndex(r => r['Lead ID'] === leadId);
                 if (existing !== -1) return answer(res, { ok: true, duplicate: true, row: existing + 2 });
+
+                const sent = data.row || {};
+                for (const key of Object.keys(sent)) {
+                    if (!HEADERS.includes(key) && !state.unknownColumns.includes(key)) state.unknownColumns.push(key);
+                }
+                // map onto the header row; the staff columns are always appended blank
                 const row = {};
-                for (const [k, v] of Object.entries(data.row || {})) row[k] = sanitizeCell(v);
+                const values = HEADERS.map((h, i) => {
+                    const v = i >= WEBSITE_COLUMNS ? '' : sanitizeCell(sent[h] !== undefined ? sent[h] : '');
+                    row[h] = v;
+                    return v;
+                });
                 state.rows.push(row);
+                state.rowValues.push(values);
                 return answer(res, { ok: true, row: state.rows.length + 1 });
             }
             case 'email': {
@@ -196,4 +224,4 @@ function start({ port = 0, secret = 'test-apps-script-secret' } = {}) {
     });
 }
 
-module.exports = { start };
+module.exports = { start, HEADERS, WEBSITE_COLUMNS };

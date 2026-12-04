@@ -38,6 +38,19 @@ async function main() {
         let s = await hubState();
         check('sheet got exactly 1 row', s.rows.length === 1, `rows=${s.rows.length}`);
         check('sheet row has human labels + Status New', s.rows[0]['Preferred Doctor'] === 'No preference' && s.rows[0]['Status'] === 'New', JSON.stringify({ doc: s.rows[0]['Preferred Doctor'], st: s.rows[0]['Status'] }));
+        // Round 8: the 21-column layout, end to end through the hub
+        const SHEET_HEADERS = require('./helpers/mock-apps-script').HEADERS;
+        check('sheet row is 21 cells in the agreed order',
+            s.rowValues[0].length === 21 && JSON.stringify(Object.keys(s.rows[0])) === JSON.stringify(SHEET_HEADERS),
+            `${s.rowValues[0].length} cells`);
+        check('the website sent no column the sheet does not have',
+            s.unknownColumns.length === 0, s.unknownColumns.join(', '));
+        check('Source / Medium / Campaign / Term / Content are not in the sheet',
+            ['Source', 'Medium', 'Campaign', 'Term / Ad', 'Content'].every(c => !(c in s.rows[0])));
+        check('the six staff columns arrive blank',
+            SHEET_HEADERS.slice(15).every(h => s.rows[0][h] === ''), JSON.stringify(SHEET_HEADERS.slice(15).map(h => s.rows[0][h])));
+        check('Referrer is a plain-English label, not a URL',
+            !/^https?:/i.test(s.rows[0]['Referrer'] || ''), s.rows[0]['Referrer']);
         check('email sent exactly once', s.emailLog.length === 1, `emails=${s.emailLog.length}`);
         let d1 = (await db.query(`SELECT d.channel, d.status FROM leads.lead_deliveries d JOIN leads.leads l ON l.id = d.lead_uuid WHERE l.idempotency_key = $1`, [k1])).rows;
         check('deliveries: sheet+email delivered, crm skipped',

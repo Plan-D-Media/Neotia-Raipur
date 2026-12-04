@@ -19,15 +19,27 @@
 
 var MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
 
-// The exact header row, in exactly this order. Columns 1-20 are written by the website;
+// The exact header row, in exactly this order. Columns 1-15 are written by the website;
 // Called?, Outcome, Notes and the Reminders belong to the staff and are never touched.
+//
+// Round 8: 21 columns, down from 26. Source, Medium, Campaign, Term / Ad and Content were removed
+// from the sheet — "Referrer" now carries a plain-English label ("Google Ads", "Google – organic",
+// "Facebook / Instagram", "ChatGPT", "Direct", or the referring site's domain) that the website
+// builds. Every one of those fields is still stored in the database and shown in the admin.
+//
+//   A  Timestamp (IST)   H  Preferred Doctor   O  Status        <- dropdown
+//   B  Lead ID           I  Form Location      P  Called?       <- dropdown
+//   C  Priority          J  GCLID              Q  Outcome       <- dropdown
+//   D  Name              K  FBCLID             R  Notes
+//   E  Phone             L  Landing Page       S  Reminder 1    <- date
+//   F  Concern           M  Referrer           T  Reminder 2    <- date
+//   G  Duration          N  Device             U  Reminder 3    <- date
 var HEADERS = [
   'Timestamp (IST)', 'Lead ID', 'Priority', 'Name', 'Phone', 'Concern', 'Duration',
-  'Preferred Doctor', 'Form Location', 'Source', 'Medium', 'Campaign', 'Term / Ad', 'Content',
-  'GCLID', 'FBCLID', 'Landing Page', 'Referrer', 'Device', 'Status', 'Called?', 'Outcome',
-  'Notes', 'Reminder 1', 'Reminder 2', 'Reminder 3'
+  'Preferred Doctor', 'Form Location', 'GCLID', 'FBCLID', 'Landing Page', 'Referrer',
+  'Device', 'Status', 'Called?', 'Outcome', 'Notes', 'Reminder 1', 'Reminder 2', 'Reminder 3'
 ];
-var WEBSITE_COLUMNS = 20; // Timestamp … Status
+var WEBSITE_COLUMNS = 15; // Timestamp (IST) … Status
 
 var STATUS_OPTIONS = ['New', 'Contacted', 'Appointment Booked', 'Not Reachable', 'Not Interested', 'Duplicate', 'Spam'];
 var CALLED_OPTIONS = ['Yes', 'No'];
@@ -138,8 +150,8 @@ function findLeadRow(sheet, leadId) {
 function actionEmail(d) {
   var leadId = String(d.leadId || '');
   if (!leadId) return { ok: false, error: 'leadId missing' };
-  var to = prop('LEAD_EMAIL_TO');
-  if (!to) return { ok: false, error: 'LEAD_EMAIL_TO not set in Script Properties' };
+  var recipients = recipientList('LEAD_EMAIL_TO');
+  if (!recipients.length) return { ok: false, error: 'LEAD_EMAIL_TO not set in Script Properties' };
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -155,7 +167,6 @@ function actionEmail(d) {
       }
     }
 
-    var recipients = to.split(',').map(function (s) { return s.trim(); }).filter(String);
     var subject = '[' + (d.priority || 'Normal') + '] New lead – ' + (d.name || '') +
       (d.concern ? ' – ' + truncate(d.concern, 60) : '') + ' – ' + leadId;
 
@@ -342,10 +353,10 @@ function actionFallbackAck(d) {
 // ---------------------------------------------------------------------------
 
 function actionAlert(d) {
-  var to = prop('ALERT_EMAIL_TO');
-  if (!to) return { ok: false, error: 'ALERT_EMAIL_TO not set in Script Properties' };
+  var recipients = recipientList('ALERT_EMAIL_TO');
+  if (!recipients.length) return { ok: false, error: 'ALERT_EMAIL_TO not set in Script Properties' };
   MailApp.sendEmail({
-    to: to,
+    to: recipients.join(','),
     subject: '[Neotia Raipur website] Lead system alert',
     name: 'Neotia Raipur Website Leads',
     body: String(d.message || 'Alert (no message)').slice(0, 1000)
@@ -354,8 +365,14 @@ function actionAlert(d) {
 }
 
 // ---------------------------------------------------------------------------
-// setupSheet() — run ONCE by hand on the existing sheet. Never overwrites data:
-// if the header row differs from the expected 26 columns it stops and reports.
+// setupSheet() — run by hand on the sheet. Never overwrites lead data: if the header row
+// differs from the expected 21 columns it stops and reports, changing nothing.
+//
+// Round 8: the columns moved (Status was T, it is now O; the reminders were X-Z, they are now
+// S-U). Dropdowns, date validation and conditional formatting all remember the cells they were
+// put on, so the OLD rules would still be sitting on the old positions — a Status dropdown
+// stranded on "Notes", priority colours on an empty column. This now wipes every data validation
+// and conditional-formatting rule on the leads tab first, then applies them to the new positions.
 // ---------------------------------------------------------------------------
 
 function setupSheet() {
@@ -378,8 +395,8 @@ function setupSheet() {
       if (current[j]) diffs.push('column ' + (j + 1) + ': unexpected extra column "' + current[j] + '"');
     }
     if (diffs.length) {
-      throw new Error('setupSheet stopped — the header row does not match the expected 26 columns. ' +
-        'Nothing was changed. Differences: ' + diffs.join('; '));
+      throw new Error('setupSheet stopped — the header row does not match the expected ' + HEADERS.length +
+        ' columns. Nothing was changed. Differences: ' + diffs.join('; '));
     }
   }
 
@@ -391,25 +408,28 @@ function setupSheet() {
   var maxRows = sheet.getMaxRows();
   var dataRows = Math.max(maxRows - 1, 1);
 
-  // dropdowns
-  setDropdown(sheet, dataRows, colOf('Status'), STATUS_OPTIONS);
-  setDropdown(sheet, dataRows, colOf('Called?'), CALLED_OPTIONS);
-  setDropdown(sheet, dataRows, colOf('Outcome'), OUTCOME_OPTIONS);
+  // --- clear the OLD rules first ------------------------------------------------------------
+  // They were attached to the pre-Round-8 column positions. Clearing is safe: data validation and
+  // conditional formatting hold no data, and the cell VALUES are not touched.
+  sheet.getRange(1, 1, maxRows, sheet.getMaxColumns()).clearDataValidations();
+  sheet.setConditionalFormatRules([]);
+  Logger.log('setupSheet: cleared all data validation and conditional formatting on "' + sheet.getName() + '"');
 
-  // date validation on the reminder columns
+  // --- dropdowns, at the Round 8 positions ----------------------------------------------------
+  setDropdown(sheet, dataRows, colOf('Status'), STATUS_OPTIONS);    // O
+  setDropdown(sheet, dataRows, colOf('Called?'), CALLED_OPTIONS);   // P
+  setDropdown(sheet, dataRows, colOf('Outcome'), OUTCOME_OPTIONS);  // Q
+
+  // date validation on the reminder columns (S-U)
   ['Reminder 1', 'Reminder 2', 'Reminder 3'].forEach(function (h) {
     var rule = SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(false)
       .setHelpText('Enter a date').build();
     sheet.getRange(2, colOf(h), dataRows, 1).setDataValidation(rule);
   });
 
-  // conditional formatting on Priority
+  // conditional formatting on Priority (C). Every rule was cleared above, so nothing stacks.
   var priorityRange = sheet.getRange(2, colOf('Priority'), dataRows, 1);
-  var fmtRules = sheet.getConditionalFormatRules().filter(function (r) {
-    // drop earlier Round-6 rules on the priority column so reruns don't stack duplicates
-    var ranges = r.getRanges();
-    return !(ranges.length === 1 && ranges[0].getColumn() === colOf('Priority'));
-  });
+  var fmtRules = [];
   fmtRules.push(
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('High').setBackground('#F8D7DA').setFontColor('#842029').setRanges([priorityRange]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Low').setBackground('#ECECEC').setRanges([priorityRange]).build(),
@@ -421,7 +441,9 @@ function setupSheet() {
   hiddenTab(FALLBACK_TAB, ['Key', 'Record JSON', 'Sheet delivered', 'Email delivered', 'Received at', 'Imported']);
   hiddenTab(EMAIL_LOG_TAB, ['Lead ID', 'Sent at', 'Recipients']);
 
-  Logger.log('setupSheet complete: header verified/protected, dropdowns + date validation + priority colours set, hidden tabs ready.');
+  Logger.log('setupSheet complete: ' + HEADERS.length + '-column header verified/protected; old validation and ' +
+    'formatting cleared; Status (O), Called? (P), Outcome (Q), Reminders (S-U) and Priority colours (C) ' +
+    'applied at the Round 8 positions; hidden tabs ready.');
 }
 
 // ---------------------------------------------------------------------------
@@ -430,6 +452,23 @@ function setupSheet() {
 
 function prop(name) {
   return (PropertiesService.getScriptProperties().getProperty(name) || '').trim();
+}
+
+/**
+ * A Script Property holding e-mail addresses -> a clean array.
+ * Split on commas (and semicolons, which people type by habit), trim the spaces around each
+ * address, drop the empties a trailing comma leaves behind, and remove duplicates.
+ * "a@x.com , b@y.com,," -> ['a@x.com', 'b@y.com']
+ */
+function recipientList(name) {
+  var seen = {};
+  return prop(name).split(/[,;]/)
+    .map(function (s) { return s.trim(); })
+    .filter(function (s) {
+      if (!s || seen[s.toLowerCase()]) return false;
+      seen[s.toLowerCase()] = true;
+      return true;
+    });
 }
 
 function jsonOut(obj) {

@@ -1,10 +1,16 @@
 /*
  * Round 6 channel: Google Sheet row via the Apps Script lead hub (action=sheet).
- * The server builds the exact 26-column row content here — the script only appends it —
- * with human labels, never codes. The script skips the append when the Lead ID already
- * exists (returns duplicate:true), so a retry can never produce two rows.
+ * The server builds the exact row content here — the script only appends it — with human labels,
+ * never codes. The script skips the append when the Lead ID already exists (returns
+ * duplicate:true), so a retry can never produce two rows.
+ *
+ * Round 8: the sheet is 21 columns, not 26. Source, Medium, Campaign, Term / Ad and Content are
+ * gone from the SHEET; the hospital reads one plain-English "Referrer" column instead
+ * (crm/channels/referrer-label.js, rules in crm/config/referrer-labels.json). All five fields are
+ * still stored in PostgreSQL in full and still shown in the admin — only the sheet is simpler.
  */
 const appsScript = require('./apps-script-client');
+const referrerLabel = require('./referrer-label');
 
 function istTimestamp(date) {
     // "29 Nov 2026, 09:36 PM" in Asia/Kolkata
@@ -34,10 +40,17 @@ function doctorLabel(value) {
 }
 
 /**
- * The website fills Timestamp (IST) … Device and Status = "New".
- * Called? / Outcome / Notes / Reminder 1-3 belong to the staff and are sent blank
- * (the script never writes into them on an existing row — it only ever appends).
+ * The 21 columns of the sheet, in order. The website fills columns 1-15
+ * (Timestamp (IST) … Status); Called?, Outcome, Notes and Reminder 1-3 belong to the staff and
+ * are sent blank (the script never writes into them on an existing row — it only ever appends).
  */
+const SHEET_HEADERS = [
+    'Timestamp (IST)', 'Lead ID', 'Priority', 'Name', 'Phone', 'Concern', 'Duration',
+    'Preferred Doctor', 'Form Location', 'GCLID', 'FBCLID', 'Landing Page', 'Referrer',
+    'Device', 'Status', 'Called?', 'Outcome', 'Notes', 'Reminder 1', 'Reminder 2', 'Reminder 3'
+];
+const WEBSITE_COLUMNS = 15; // Timestamp (IST) … Status
+
 function buildRow(lead) {
     return {
         'Timestamp (IST)': istTimestamp(lead.created_at),
@@ -49,15 +62,11 @@ function buildRow(lead) {
         'Duration': lead.duration || '',
         'Preferred Doctor': doctorLabel(lead.preferred_doctor),
         'Form Location': lead.form_location,
-        'Source': lead.source,
-        'Medium': lead.medium,
-        'Campaign': lead.campaign || '',
-        'Term / Ad': lead.utm_term || '',
-        'Content': lead.utm_content || '',
         'GCLID': lead.gclid || '',
         'FBCLID': lead.fbclid || '',
         'Landing Page': lead.landing_page || '',
-        'Referrer': lead.referrer || '',
+        // Round 8: a plain-English source label, not the raw referring URL
+        'Referrer': referrerLabel.labelFor(lead),
         'Device': cap(lead.device),
         'Status': 'New'
     };
@@ -69,4 +78,8 @@ async function attempt(lead) {
     return res.duplicate ? `row ${res.row || '?'} (already present)` : `row ${res.row || '?'}`;
 }
 
-module.exports = { attempt, buildRow, istTimestamp, prettyPhone, isConfigured: appsScript.isConfigured };
+module.exports = {
+    attempt, buildRow, istTimestamp, prettyPhone, doctorLabel,
+    SHEET_HEADERS, WEBSITE_COLUMNS,
+    isConfigured: appsScript.isConfigured
+};

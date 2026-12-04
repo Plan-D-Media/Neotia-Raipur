@@ -1,0 +1,99 @@
+/*
+ * `npm test` — run every suite in order, print a summary, exit with the right code.
+ *
+ *     npm test                 run all, report, exit 1 if anything failed
+ *     npm test -- --bail       stop at the first failing suite
+ *     npm test -- --only=seo,tbc   run just those suites
+ *
+ * Why this exists (Round 8): `npm test` used to be fourteen `npm run test:x` calls chained with
+ * `&&`. On Windows every link spawns another npm, and npm spawns a shell, so one `npm test` built
+ * a tower of ~28 extra processes. That chain stalled here with no output and no test process
+ * alive, while each suite passed when run directly. It is also slow and it hides which suite
+ * failed behind npm's own error noise.
+ *
+ * This runner spawns each suite as a plain `node tests/<file>.js` child, one at a time, with the
+ * output going straight to the terminal. No shell, no nested npm, nothing to quote — so it
+ * behaves the same on Windows, macOS and Linux — and the exit code is this file's own.
+ *
+ * A suite is "expected to fail" when failing is its job: test:tbc fails in production mode by
+ * design, while [TBC] gaps are open, and passes in preview. It is still run and still reported;
+ * it just does not by itself make the run red. Anything else failing does.
+ */
+const { spawnSync } = require('child_process');
+const path = require('path');
+
+const SUITES = [
+    // isolation runs first: if a test could reach a live Apps Script, nothing else should start
+    { name: 'isolation', file: 'test_delivery_isolation.js', what: 'no test can call a live Apps Script / CRM / email' },
+    { name: 'sheet', file: 'test_sheet_layout.js', what: 'the 21-column Google Sheet layout and the Referrer labels' },
+    { name: 'routes', file: 'test_routes.js', what: 'every public route, the redirects, the enquiry endpoint' },
+    { name: 'admin', file: 'test_admin.js', what: 'the admin CMS' },
+    { name: 'cms', file: 'test_cms_pages.js', what: 'the page manager' },
+    { name: 'i18n', file: 'test_i18n.js', what: 'the language matrix' },
+    { name: 'booking', file: 'test_booking_flow.js', what: 'the booking forms end to end' },
+    { name: 'leads', file: 'test_lead_flow.js', what: 'lead capture into PostgreSQL' },
+    { name: 'pipeline', file: 'test_lead_pipeline.js', what: 'save-first delivery, retries, fallback' },
+    { name: 'concurrency', file: 'test_lead_concurrency.js', what: '200 concurrent leads, no duplicates' },
+    { name: 'leads-security', file: 'test_lead_security.js', what: 'CSRF, spam, lockout, no PII in logs' },
+    { name: 'search', file: 'test_search.js', what: 'search behaviour and synonyms' },
+    { name: 'search:fuzzy', file: 'test_search_fuzzy.js', what: 'fuzzy-search accuracy targets' },
+    { name: 'seo', file: 'test_seo.js', what: 'titles, JSON-LD, section order, content rules' },
+    {
+        name: 'tbc', file: 'test_tbc.js', what: '[TBC] gaps render as chips; production must not ship with any',
+        expectedToFail: true,
+        note: 'fails in production mode by design while gaps are open (see reports/tbc-register.md); passes in preview'
+    }
+];
+
+const args = process.argv.slice(2);
+const bail = args.includes('--bail');
+const onlyArg = args.find(a => a.startsWith('--only='));
+const only = onlyArg ? onlyArg.slice('--only='.length).split(',').map(s => s.trim()).filter(Boolean) : null;
+const suites = only ? SUITES.filter(s => only.includes(s.name)) : SUITES;
+
+if (only && suites.length !== only.length) {
+    const missing = only.filter(n => !SUITES.some(s => s.name === n));
+    console.error(`Unknown suite(s): ${missing.join(', ')}`);
+    console.error(`Available: ${SUITES.map(s => s.name).join(', ')}`);
+    process.exit(2);
+}
+
+const started = Date.now();
+const results = [];
+
+for (const suite of suites) {
+    const line = `  ${suite.name} — ${suite.what}`;
+    console.log(`\n${'='.repeat(78)}\n${line}\n${'='.repeat(78)}`);
+    const t0 = Date.now();
+    const run = spawnSync(process.execPath, [path.join(__dirname, suite.file)], {
+        cwd: path.join(__dirname, '..'),
+        stdio: 'inherit',
+        env: process.env
+    });
+    const seconds = ((Date.now() - t0) / 1000).toFixed(1);
+    const code = run.status === null ? 1 : run.status;
+    const ok = code === 0;
+    results.push({ ...suite, ok, code, seconds, signal: run.signal });
+    if (run.error) console.error(`  (could not start: ${run.error.message})`);
+    if (!ok && bail && !suite.expectedToFail) break;
+}
+
+const pad = n => String(n).padEnd(16);
+console.log(`\n${'='.repeat(78)}\n  SUMMARY  (${((Date.now() - started) / 1000).toFixed(1)}s)\n${'='.repeat(78)}`);
+for (const r of results) {
+    const state = r.ok ? 'PASS' : (r.expectedToFail ? 'FAIL (expected)' : 'FAIL');
+    console.log(`  ${pad(r.name)} ${state.padEnd(16)} ${r.seconds}s${r.ok || !r.note ? '' : '   ' + r.note}`);
+}
+const skipped = suites.length - results.length;
+if (skipped) console.log(`  ${skipped} suite(s) not run (--bail stopped the run)`);
+
+const realFailures = results.filter(r => !r.ok && !r.expectedToFail);
+const expectedFailures = results.filter(r => !r.ok && r.expectedToFail);
+console.log();
+if (realFailures.length) {
+    console.log(`FAILED: ${realFailures.map(r => r.name).join(', ')}`);
+} else {
+    console.log(`All ${results.filter(r => r.ok).length} suite(s) passed` +
+        (expectedFailures.length ? `; ${expectedFailures.map(r => r.name).join(', ')} failed as designed` : ''));
+}
+process.exit(realFailures.length ? 1 : 0);

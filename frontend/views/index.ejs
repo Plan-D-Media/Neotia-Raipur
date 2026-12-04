@@ -301,9 +301,16 @@
     url: (typeof origin !== 'undefined' ? origin : '') + '/',
     logo: (typeof origin !== 'undefined' ? origin : '') + '/img/neotia-raipur-logo.svg',
     parentOrganization: { '@type': 'Organization', name: siteInfo.parentOrg },
+    // Round 8: the address carries a pin code ("… Raipur, Chhattisgarh 492001"), so the postcode,
+    // the city and the state go in their own PostalAddress fields, not inside streetAddress.
     ...(siteInfo.address && !/to be confirmed/i.test(siteInfo.address) ? { address: { '@type': 'PostalAddress',
-        streetAddress: siteInfo.address.split(', ').filter(p => !/Neotia|Centre/.test(p) && !/^Raipur/.test(p)).join(', '),
-        addressLocality: 'Raipur', addressRegion: 'Chhattisgarh', addressCountry: 'IN' } } : {}),
+        streetAddress: siteInfo.address.split(', ')
+            .map(p => p.trim())
+            .filter(p => p && !/Neotia|Centre/i.test(p) && !/^Raipur$/i.test(p) && !/^Chhattisgarh\b/i.test(p))
+            .join(', '),
+        addressLocality: 'Raipur', addressRegion: 'Chhattisgarh',
+        ...((siteInfo.address.match(/\b(\d{6})\b/) || [])[1] ? { postalCode: siteInfo.address.match(/\b(\d{6})\b/)[1] } : {}),
+        addressCountry: 'IN' } } : {}),
     ...(contact.appointment ? { telephone: '+91 ' + contact.appointment.replace(/^0/, '') } : {}),
     medicalSpecialty: departments.map(d => d.name),
     ...(contact.social.length ? { sameAs: contact.social.map(s => s.url) } : {})

@@ -58,18 +58,35 @@ async function run() {
     console.error('[API get_doctors error]', err.message);
   }
 
-  // 3. Callback submit (CSRF cookie + header, like the pages' JS — tests/helpers/form-client.js)
-  try {
+  // 3. Enquiry submit. Round 8: this runs against a server this suite starts itself (test database,
+  // no Apps Script, NBR_TEST_MODE=true), never against the shared server on :3000. Posting a lead to
+  // the developer's own server used to reach the client's live Google Sheet whenever the database was
+  // down, because that server is started from .env. See tests/test_delivery_isolation.js.
+  {
+    const { startServer, migrateAndWipeTestDb, backupJsonDb, restoreJsonDb } = require('./helpers/test-harness');
     const { createClient } = require('./helpers/form-client');
-    const client = createClient(BASE);
-    await client.visit('/contact');
-    const enq = await client.post('/form-sub/enquiry_submit.php', {
-      name: 'Test Parent', phone: '9876543210', department: 'General Paediatrics',
-      message: 'Checking facilities', nbr_key: client.key('routes'), nbr_tts: '5000'
-    });
-    console.log('[API enquiry_submit]', enq.json && enq.json.rettype === 'success' ? 'PASS' : 'FAIL', enq.json);
-  } catch (err) {
-    console.error('[API enquiry_submit error]', err.message);
+    let server = null;
+    try {
+      await migrateAndWipeTestDb();
+      backupJsonDb();
+      server = startServer({ port: 3131 });
+      await server.ready;
+      const client = createClient(server.base);
+      await client.visit('/contact');
+      const enq = await client.post('/form-sub/enquiry_submit.php', {
+        name: 'Test Parent', phone: '9876543210', department: 'General Paediatrics',
+        message: 'Checking facilities', nbr_key: client.key('routes'), nbr_tts: '5000'
+      });
+      const ok = enq.json && enq.json.rettype === 'success';
+      console.log('[API enquiry_submit]', ok ? 'PASS' : 'FAIL', enq.json);
+      if (!ok) process.exitCode = 1;
+    } catch (err) {
+      console.error('[API enquiry_submit error]', err.message);
+      process.exitCode = 1;
+    } finally {
+      if (server) await server.stop();
+      restoreJsonDb();
+    }
   }
 
   console.log(`\nTests Completed: ${passed}/${urls.length} pages returned 200 OK.`);

@@ -2797,7 +2797,7 @@
       "status": "published",
       "menuIcon": "/upload/fileManager/icon/medicine.png",
       "icon": "/upload/fileManager/icon/medicine.png",
-      "tagline": "Care for every child, from the first breath onwards.",
+      "tagline": "From the first cry to the teenage years, with a NICU in the same building.",
       "heroImage": "/upload/fileManager/banner/paediatric-medicine-ban.png",
       "heroImageSide": "right",
       "heroImageWidth": 418,
@@ -3612,7 +3612,7 @@
       "status": "published",
       "menuIcon": "/img/gyno.png",
       "icon": "/img/gyno.png",
-      "tagline": "Care for every woman, at every age.",
+      "tagline": "Care for every woman, at every age, from the first period to menopause.",
       "heroImage": "/upload/fileManager/test2/Splbanner9-img.png",
       "heroImageSide": "right",
       "heroImageWidth": 372,
@@ -5189,7 +5189,7 @@
       "status": "published",
       "menuIcon": "/img/IVF.png",
       "icon": "/img/IVF.png",
-      "tagline": "When it is taking longer than you hoped.",
+      "tagline": "Trying for a baby? Talk to us.",
       "heroImage": "",
       "heroImageSide": "right",
       "heroImageWidth": 552,
@@ -6398,7 +6398,7 @@
     "diagnosticsNumber": "",
     "whatsappNumber": "",
     "email": "",
-    "address": "Neotia Bhagirathi Woman and Child Care Centre, Mandi Gate, Devendra Nagar, Raipur",
+    "address": "Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001",
     "socialLinks": {
       "instagram": "",
       "facebook": "",
@@ -6415,7 +6415,7 @@
     "heroImageAlt": "A doctor reassuring a pregnant woman during a consultation",
     "heroImageWidth": 446,
     "heroImageHeight": 440,
-    "addressNote": "Pin code to be confirmed by the client (Round 5)"
+    "addressNote": ""
   },
   "admins": [],
   "pages": [
