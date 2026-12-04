@@ -30,13 +30,20 @@ function applySecurity(app, { isProduction = false } = {}) {
             useDefaults: false,
             directives: {
                 'default-src': ["'self'"],
-                // legacy templates rely on inline <script>; foreign origins stay blocked
-                'script-src': ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://www.google.com', 'https://www.gstatic.com'],
-                'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com'],
+                // legacy templates rely on inline <script>; foreign origins stay blocked.
+                // The Google Translate widget (the Hindi fallback, loaded by i18n.js) needs:
+                // its loader on translate.google.com, its main script and XHR API on
+                // translate.googleapis.com / translate-pa.googleapis.com, and its stylesheet
+                // on www.gstatic.com. Its images are covered by img-src https:.
+                'script-src': ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://www.google.com', 'https://www.gstatic.com', 'https://translate.google.com', 'https://translate.googleapis.com', 'https://translate-pa.googleapis.com'],
+                'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://www.gstatic.com', 'https://translate.googleapis.com'],
                 'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com', 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com'],
-                'img-src': ["'self'", 'data:', 'https:'],
-                'connect-src': ["'self'", 'https://www.google.com'],
-                'frame-src': ['https://www.google.com', 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://challenges.cloudflare.com'],
+                // scheme-less translate.google.com: the widget's gen204 logging beacon follows the
+                // page scheme, so plain-http dev would otherwise log a CSP error (https: covers production)
+                'img-src': ["'self'", 'data:', 'https:', 'translate.google.com'],
+                'connect-src': ["'self'", 'https://www.google.com', 'https://translate.googleapis.com', 'https://translate-pa.googleapis.com', 'https://translate.google.com'],
+                // 'self': the Translate widget frames the page itself while translating
+                'frame-src': ["'self'", 'https://www.google.com', 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://challenges.cloudflare.com', 'https://translate.google.com', 'https://translate.googleapis.com'],
                 'frame-ancestors': ["'none'"],
                 'object-src': ["'none'"],
                 'base-uri': ["'self'"],
