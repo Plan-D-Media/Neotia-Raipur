@@ -21,29 +21,21 @@
 <section class="banner-sec" id="home-banner">
     <div class="banner-area">
         <%# Round 16: the poster (first frame of the compressed film, 61 KB WebP) is the LCP
-            and is preloaded from <head>. The 1.9 MB video only downloads after window.load,
-            on viewports over 1024 px, on a good connection, and never under
-            prefers-reduced-motion — phones get the poster alone. %>
-        <div class="banner-video" aria-hidden="true"><video muted="" loop="" playsinline="" poster="<%- asset('/img/home-banner-1920.webp') %>" data-video-src="<%- asset('/img/banner_video.mp4') %>" preload="none" style="width: 100%; object-fit: cover;" aria-hidden="true"></video></div>
+            and is preloaded from <head>. The 1.9 MB film autoplays on every device (client
+            requirement), but only starts downloading after window.load, so first paint and
+            LCP never wait for it. %>
+        <div class="banner-video" aria-hidden="true"><video autoplay="" muted="" loop="" playsinline="" poster="<%- asset('/img/home-banner-1920.webp') %>" data-video-src="<%- asset('/img/banner_video.mp4') %>" preload="none" style="width: 100%; object-fit: cover;" aria-hidden="true"></video></div>
         <script>
         (function () {
             var v = document.querySelector('#home-banner video');
             if (!v) return;
-            function wanted() {
-                if (window.innerWidth <= 1024) return false;
-                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-                var c = navigator.connection;
-                if (c && (c.saveData || /(slow-2g|2g|3g)/.test(c.effectiveType || ''))) return false;
-                return true;
-            }
             function start() {
-                if (!wanted()) return;
                 v.src = v.getAttribute('data-video-src');
                 var p = v.play();
                 if (p && p.catch) p.catch(function () { /* poster stays */ });
             }
-            if (document.readyState === 'complete') setTimeout(start, 150);
-            else window.addEventListener('load', function () { setTimeout(start, 150); });
+            if (document.readyState === 'complete') setTimeout(start, 100);
+            else window.addEventListener('load', function () { setTimeout(start, 100); });
         })();
         </script>
         <div class="banner-overley">
