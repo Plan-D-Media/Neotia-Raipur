@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node tests/run-all.js",
+    "smoke": "node tools/smoke.js",
+    "perf": "node tools/perf-budget.js",
     "test:isolation": "node tests/test_delivery_isolation.js",
     "test:sheet": "node tests/test_sheet_layout.js",
     "test:routes": "node tests/test_routes.js",
@@ -45,6 +47,7 @@
     "node-cron": "4.6.0",
     "nodemailer": "^10.5.0",
     "pg": "8.23.1",
+    "sharp": "^0.35.6",
     "zod": "4.6.7"
   }
 }

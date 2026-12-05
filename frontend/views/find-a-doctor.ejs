@@ -5,7 +5,10 @@
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Find a Doctor' }], ldOnly: true }) %>
 
-<link rel="stylesheet" href="/css/inner_style.css">
+<%# Round 16: the banner is this page's LCP — fetch the right variant alongside the CSS %>
+<link rel="preload" as="image" href="<%- asset('/img/doctor_girl_banner_mob.webp') %>" media="(max-width: 600px)" fetchpriority="high">
+<link rel="preload" as="image" href="<%- asset('/img/doctor_girl_banner_desk.webp') %>" media="(min-width: 601px)" fetchpriority="high">
+<link rel="stylesheet" href="<%- asset('/css/inner_style.css') %>">
 
 <style>
 /* Transparent header sitting naturally over banner, matching live site */
@@ -384,8 +387,10 @@
 <!-- Banner Section -->
 <section class="banner-sec" id="doctor-list-banner">
     <div class="banner-area">
-        <img src="/img/doctor_girl_banner_desk.png" alt="Find a doctor banner" class="img-fluid home-banner-img dask-view">
-        <img src="/img/doctor_girl_banner_mob.png" alt="Find a doctor banner" class="img-fluid home-banner-img mob-view">
+        <%# Round 16: same two-img structure (the overlay's flow depends on it), but WebP
+            files - 43 KB together instead of 883 KB of PNG. %>
+        <img src="<%- asset('/img/doctor_girl_banner_desk.webp') %>" alt="Find a doctor banner" class="img-fluid home-banner-img dask-view" width="1600" height="720" fetchpriority="high" decoding="async">
+        <img src="<%- asset('/img/doctor_girl_banner_mob.webp') %>" alt="Find a doctor banner" class="img-fluid home-banner-img mob-view" width="768" height="800" fetchpriority="high" decoding="async">
         
         <div class="banner-overley">
             <div class="container">
@@ -454,10 +459,13 @@
                     <div class="col-md-6 col-lg-4 doctor-card-col mb-4" data-name="<%= doctor.name.toLowerCase() %>" data-speciality="<%= (doctor.speciality || '').toLowerCase() %>" data-qual="<%= (doctor.qualifications || doctor.qualification || '').toLowerCase() %>">
                         <div class="sec001-item fadeInUp">
                             <div class="img-doctor">
-                                <img src="<%= doctor.image %>" alt="<%= [doctor.name, (doctor.designation || '').trim(), 'Neotia Bhagirathi Raipur'].filter(Boolean).join(', ') %>" loading="lazy" onerror="this.onerror=null; this.src='/img/doctor-placeholder.svg';">
+                                <% const docWebp = webpFor(doctor.image || ''); %>
+                                <picture><% if (docWebp) { %><source type="image/webp" srcset="<%= docWebp %>"><% } %><img src="<%= doctor.image %>" alt="<%= [doctor.name, (doctor.designation || '').trim(), 'Neotia Bhagirathi Raipur'].filter(Boolean).join(', ') %>" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/img/doctor-placeholder.svg';"></picture>
                                 <h4 class="doctor-name notranslate" translate="no"><%= doctor.name %></h4>
                             </div>
                             <div class="doctor-content">
+                                <%# Review-only doctors are served solely in preview mode; the label says so to the client %>
+                                <% if (previewMode && doctor.publishedLive === false) { %><span class="nyp-badge">Not yet published</span><% } %>
                                 <h5><%= doctor.speciality %></h5>
                                 <% if (doctor.experience) { %>
                                     <span class="exp-badge"><%- tbc(doctor.experience) %></span>

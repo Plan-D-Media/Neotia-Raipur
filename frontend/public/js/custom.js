@@ -515,3 +515,12 @@ document.querySelectorAll('.faq-question').forEach(question => {
   });
 });
 
+// Round 14: GTM hook — every WhatsApp link click pushes a dataLayer event.
+// Page path only, no personal data; GTM picks it up once the container is installed.
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com"]') : null;
+  if (!a) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'whatsapp_click', page_path: window.location.pathname });
+});
+

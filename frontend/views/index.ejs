@@ -9,7 +9,8 @@
     title: (typeof page !== 'undefined' && page && page.seoTitle) ? page.seoTitle : 'Woman and Child Care Centre in Raipur | Neotia Bhagirathi',
     description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Neotia Bhagirathi Woman and Child Care Centre, Raipur: care for women and children, from pregnancy and childbirth to your child’s growth.',
     bodyClass: 'index-main',
-    bodyId: 'home-page'
+    bodyId: 'home-page',
+    preloadImage: asset('/img/home-banner-1920.webp')
 }) %>
 <%
   const heading = (typeof page !== 'undefined' && page && page.heading) ? page.heading : 'Woman and Child Care Centre in Raipur';
@@ -19,9 +20,32 @@
 <!-- 1. Hero: the background video with its overlay, the H1, the search bar and the two buttons (restored in Round 3) -->
 <section class="banner-sec" id="home-banner">
     <div class="banner-area">
-        <div class="banner-video" aria-hidden="true"><video autoplay="" muted="" loop="" playsinline="" poster="/img/home-banner.png" style="width: 100%; object-fit: cover;" aria-hidden="true">
-            <source src="/img/banner_video.mp4" type="video/mp4">
-        </video></div>
+        <%# Round 16: the poster (first frame of the compressed film, 61 KB WebP) is the LCP
+            and is preloaded from <head>. The 1.9 MB video only downloads after window.load,
+            on viewports over 1024 px, on a good connection, and never under
+            prefers-reduced-motion — phones get the poster alone. %>
+        <div class="banner-video" aria-hidden="true"><video muted="" loop="" playsinline="" poster="<%- asset('/img/home-banner-1920.webp') %>" data-video-src="<%- asset('/img/banner_video.mp4') %>" preload="none" style="width: 100%; object-fit: cover;" aria-hidden="true"></video></div>
+        <script>
+        (function () {
+            var v = document.querySelector('#home-banner video');
+            if (!v) return;
+            function wanted() {
+                if (window.innerWidth <= 1024) return false;
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+                var c = navigator.connection;
+                if (c && (c.saveData || /(slow-2g|2g|3g)/.test(c.effectiveType || ''))) return false;
+                return true;
+            }
+            function start() {
+                if (!wanted()) return;
+                v.src = v.getAttribute('data-video-src');
+                var p = v.play();
+                if (p && p.catch) p.catch(function () { /* poster stays */ });
+            }
+            if (document.readyState === 'complete') setTimeout(start, 150);
+            else window.addEventListener('load', function () { setTimeout(start, 150); });
+        })();
+        </script>
         <div class="banner-overley">
             <div class="container">
                 <div class="row justify-content-center align-items-center">
@@ -118,8 +142,15 @@
             </div>
             <div class="col-lg-6">
                 <div class="about-img fadeInUp animatable position-relative">
-                    <img src="<%= (typeof page !== 'undefined' && page && page.heroImage) ? page.heroImage : '/img/about-img.png' %>" alt="<%= (typeof page !== 'undefined' && page && page.altText) ? page.altText : 'Children playing with balloons at Neotia Bhagirathi' %>" class="img-fluid" width="640" height="420" loading="lazy" decoding="async" onerror="this.src='/img/landing.webp'">
-                    <a class="play-btn" data-fancybox="about-video" href="https://youtu.be/VAnJaaz0EaI?si=diXF7PHw3Tpizw_E" aria-label="Play hospital introduction video"></a>
+                    <%# Round 15: the client's own film in an on-site pop-up (no YouTube). The whole
+                        thumbnail is the opener; the file itself only loads once the dialog opens. %>
+                    <button type="button" class="video-thumb" data-video-open="#careVideoModal" aria-haspopup="dialog" aria-label="Play video: Compassionate care at every stage">
+                        <picture>
+                            <source type="image/webp" srcset="/img/video-thumb-care-800.webp 800w, /img/video-thumb-care-1600.webp 1600w" sizes="(max-width: 991px) 94vw, 616px">
+                            <img src="/img/video-thumb-care-1600.jpg" alt="Children playing with balloons at Neotia Bhagirathi Woman and Child Care Centre – play video" width="1600" height="900" loading="lazy" decoding="async">
+                        </picture>
+                        <span class="video-thumb__play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -312,10 +343,27 @@
         ...((siteInfo.address.match(/\b(\d{6})\b/) || [])[1] ? { postalCode: siteInfo.address.match(/\b(\d{6})\b/)[1] } : {}),
         addressCountry: 'IN' } } : {}),
     ...(contact.appointment ? { telephone: '+91 ' + contact.appointment.replace(/^0/, '') } : {}),
+    ...(contact.email ? { email: contact.email } : {}),
     medicalSpecialty: departments.map(d => d.name),
     ...(contact.social.length ? { sameAs: contact.social.map(s => s.url) } : {})
 }) %></script>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }], ldOnly: true }) %>
+
+<%# Round 15: pop-up player for the care video. preload="none" and no src until it opens,
+    so the 20 MB file is never requested on page load. %>
+<div class="video-modal" id="careVideoModal" role="dialog" aria-modal="true" aria-labelledby="careVideoTitle" hidden>
+    <div class="video-modal__overlay" data-video-close></div>
+    <div class="video-modal__dialog">
+        <h2 class="visually-hidden" id="careVideoTitle">Compassionate care at every stage — video</h2>
+        <button type="button" class="video-modal__close" data-video-close aria-label="Close video"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <div class="video-modal__frame">
+            <%# poster set on open too: as an attribute it would download with the page %>
+            <video id="careVideo" controls playsinline preload="none" data-poster="/img/video-thumb-care-1600.jpg" data-src="/video/neotia-raipur-care.mp4" data-video-name="neotia-raipur-care"></video>
+            <p class="video-modal__error" hidden>Sorry, this video could not be played. Please try again later.</p>
+        </div>
+    </div>
+</div>
+<script src="<%- asset('/js/video-modal.js') %>" defer></script>
 
 <%- include('partials/modals') %>
 <%- include('partials/footer') %>

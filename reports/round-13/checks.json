@@ -1,0 +1,117 @@
+[
+ {
+  "browser": "chromium",
+  "width": 320,
+  "ok": false,
+  "issues": [
+   "small taps: 0771 6515000 38"
+  ]
+ },
+ {
+  "browser": "chromium",
+  "width": 375,
+  "ok": false,
+  "issues": [
+   "small taps: 0771 6515000 38"
+  ]
+ },
+ {
+  "browser": "chromium",
+  "width": 390,
+  "ok": false,
+  "issues": [
+   "small taps: 0771 6515000 38"
+  ]
+ },
+ {
+  "browser": "chromium",
+  "width": 430,
+  "ok": false,
+  "issues": [
+   "small taps: 0771 6515000 38"
+  ]
+ },
+ {
+  "browser": "chromium",
+  "width": 768,
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "width": 1024,
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "width": 1280,
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "width": 1440,
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "width": 1920,
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "width": 390,
+  "ok": false,
+  "issues": [
+   "small taps: 0771 6515000 38",
+   "Email line wrong"
+  ]
+ },
+ {
+  "browser": "webkit",
+  "width": 768,
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "webkit",
+  "width": 1440,
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "width": 390,
+  "ok": false,
+  "issues": [
+   "small taps: 0771 6515000 38"
+  ]
+ },
+ {
+  "browser": "firefox",
+  "width": 768,
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "firefox",
+  "width": 1440,
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "width": "spec-/gynaecology",
+  "ok": true,
+  "issues": []
+ },
+ {
+  "browser": "chromium",
+  "width": "footer-/",
+  "ok": true,
+  "issues": []
+ }
+]

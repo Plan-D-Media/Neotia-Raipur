@@ -1,0 +1,33 @@
+/* Round 16: self-hosted brand typeface (Brand Manual 3.9-3.10), subset to Latin.
+   The full Google build splits Zen Maru Gothic into ~120 CJK chunks; these two files
+   carry Latin + Latin-Ext + punctuation only (16 KB each). Devanagari lives in
+   fonts-hindi.css and is only loaded on Hindi pages. */
+@font-face {
+    font-family: 'Zen Maru Gothic';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/zen-maru-gothic-400-latin.woff2?v=1') format('woff2');
+    unicode-range: U+0000-00FF, U+0100-024F, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+20B9, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Zen Maru Gothic';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/zen-maru-gothic-700-latin.woff2?v=1') format('woff2');
+    unicode-range: U+0000-00FF, U+0100-024F, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+20B9, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric-compatible fallback (Zen Maru Gothic: UPM 1000, hhea 1160/-288/0), so text
+   set in the system font occupies the same vertical space and the swap causes no
+   layout shift ("Web font loaded" was the whole of the desktop CLS in Round 16). */
+@font-face {
+    font-family: 'Zen Maru Fallback';
+    src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+    /* computed from the fonts (letter-frequency-weighted advance widths):
+       Zen Maru 0.4454 em vs Arial 0.4470 em -> size-adjust 99.6%; hhea 1160/-288/0 */
+    ascent-override: 116.4%;
+    descent-override: 28.9%;
+    line-gap-override: 0%;
+    size-adjust: 99.6%;
+}

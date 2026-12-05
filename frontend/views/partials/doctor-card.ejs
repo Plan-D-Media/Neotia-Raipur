@@ -7,9 +7,12 @@
    const qd = typeof quickDept !== 'undefined' && quickDept ? quickDept : null; %>
 <article class="dc-card">
     <a class="dc-card__photo" href="/doctor/<%= doc.slug %>" tabindex="-1" aria-hidden="true">
-        <img src="<%= img %>" alt="" width="320" height="240" loading="lazy" decoding="async" onerror="this.src='/img/doctor-placeholder.svg'">
+        <% const imgWebp = webpFor(img); %>
+        <picture><% if (imgWebp) { %><source type="image/webp" srcset="<%= imgWebp %>"><% } %><img src="<%= img %>" alt="" width="320" height="240" loading="lazy" decoding="async" onerror="this.src='/img/doctor-placeholder.svg'"></picture>
     </a>
     <div class="dc-card__body">
+        <%# Review-only doctors are served solely in preview mode; the label says so to the client %>
+        <% if (previewMode && doc.publishedLive === false) { %><span class="nyp-badge">Not yet published</span><% } %>
         <h3 class="dc-card__name notranslate" translate="no"><a href="/doctor/<%= doc.slug %>"><%= doc.name %></a></h3>
         <p class="dc-card__spec"><%= doc.speciality %></p>
         <% if (doc.qualifications) { %><p class="dc-card__qual notranslate" translate="no"><%= doc.qualifications %></p><% } %>

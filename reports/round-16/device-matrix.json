@@ -1,0 +1,3026 @@
+[
+ {
+  "browser": "chromium",
+  "check": "home@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "home@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "home@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "home@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "home@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "home@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "home@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "home@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "home@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "home@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "home@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "home@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "home@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "home@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "maternity@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "gynae@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "paeds@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ivf@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "fad@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "ritu@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "veronica@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "contact@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "about@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "events@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "console-errors-layer1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "mobile menu opens",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "care popup plays + <=860/70vw",
+  "ok": true,
+  "detail": "{\"t\": 1.65378, \"w\": 860, \"h\": 484}"
+ },
+ {
+  "browser": "chromium",
+  "check": "care popup Esc closes",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "booking step1->2",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "doctor photo sticky@1440",
+  "ok": true,
+  "detail": "sticky"
+ },
+ {
+  "browser": "chromium",
+  "check": "map loads on approach",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "owl carousel initialised",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "chromium",
+  "check": "landscape home@844x390",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "chromium",
+  "check": "landscape veronica@844x390",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "chromium",
+  "check": "landscape contact@844x390",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "chromium",
+  "check": "landscape home@932x430",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "chromium",
+  "check": "landscape veronica@932x430",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "chromium",
+  "check": "landscape contact@932x430",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "webkit",
+  "check": "home@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "home@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "home@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "home@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "home@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "home@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "home@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "home@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "home@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "home@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "home@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "home@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "home@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "home@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "maternity@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "gynae@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "paeds@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ivf@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "fad@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "ritu@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "veronica@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "contact@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "about@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "events@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "console-errors-layer1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "mobile menu opens",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "care popup plays + <=860/70vw",
+  "ok": true,
+  "detail": "{\"t\": 1.2701043, \"w\": 860, \"h\": 484}"
+ },
+ {
+  "browser": "webkit",
+  "check": "care popup Esc closes",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "booking step1->2",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "doctor photo sticky@1440",
+  "ok": true,
+  "detail": "sticky"
+ },
+ {
+  "browser": "webkit",
+  "check": "map loads on approach",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "owl carousel initialised",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "webkit",
+  "check": "landscape home@844x390",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "webkit",
+  "check": "landscape veronica@844x390",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "webkit",
+  "check": "landscape contact@844x390",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "webkit",
+  "check": "landscape home@932x430",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "webkit",
+  "check": "landscape veronica@932x430",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "webkit",
+  "check": "landscape contact@932x430",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "firefox",
+  "check": "home@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "home@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "home@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "home@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "home@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "home@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "home@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "home@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "home@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "home@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "home@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "home@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "home@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "home@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "maternity@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "gynae@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "paeds@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ivf@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "fad@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "ritu@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "veronica@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "contact@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "about@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@320",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@360",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@375",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@412",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@430",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@768",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@820",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@1024",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@1280",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@1366",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@1920",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "events@2560",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "console-errors-layer1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "mobile menu opens",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "care popup plays + <=860/70vw",
+  "ok": true,
+  "detail": "{\"t\": 1.765396, \"w\": 860, \"h\": 484}"
+ },
+ {
+  "browser": "firefox",
+  "check": "care popup Esc closes",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "booking step1->2",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "doctor photo sticky@1440",
+  "ok": true,
+  "detail": "sticky"
+ },
+ {
+  "browser": "firefox",
+  "check": "map loads on approach",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "owl carousel initialised",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "browser": "firefox",
+  "check": "landscape home@844x390",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "firefox",
+  "check": "landscape veronica@844x390",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "firefox",
+  "check": "landscape contact@844x390",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "firefox",
+  "check": "landscape home@932x430",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "firefox",
+  "check": "landscape veronica@932x430",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "browser": "firefox",
+  "check": "landscape contact@932x430",
+  "ok": true,
+  "detail": "overflow 0"
+ }
+]

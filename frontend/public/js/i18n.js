@@ -960,7 +960,7 @@
         const link = document.createElement('link');
         link.id = 'font-hindi';
         link.rel = 'stylesheet';
-        link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap';
+        link.href = '/css/fonts-hindi.css'; // Round 16: self-hosted Devanagari subset
         document.head.appendChild(link);
     }
 

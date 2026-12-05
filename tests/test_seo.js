@@ -56,14 +56,16 @@ function textOnly(html) {
         // No old-location words, no claims, no testimonials section, no time slots
         let placeHtml = html;
         for (const block of HERITAGE_BLOCKS) placeHtml = placeHtml.replace(block, ' ');
-        const text = textOnly(html);
         const banned = textOnly(placeHtml).match(BANNED_PLACES);
         check(`${label} no Kolkata / New Town words`, !banned, banned && banned[0]);
         // Restored original client copy (Round 3) is reviewed in reports/claims-to-review.md, not failed here
         const restoredSlug = p.replace(/^\//, '').split('?')[0];
         const restored = db.getDepartments().some(d => d.slug === restoredSlug && d.content && d.content.sections);
         // Round 5: the client's IVF FAQ asks "What is your success rate?" and answers that no figure is quoted; not a claim
-        const claim = text.replace(/What is your success rate\?/g, '').match(BANNED_CLAIMS);
+        // Round 14 (client, 5 Dec 2026): "24x7 / Emergency cover" is confirmed for the key-facts band,
+        // so the band (already cut out for the places check) is cut here too; a claim word
+        // anywhere else on the page — headings, titles, metas, body copy — still fails.
+        const claim = textOnly(placeHtml).replace(/What is your success rate\?/g, '').match(BANNED_CLAIMS);
         check(`${label} no claim words${restored ? ' (restored copy: listed in reports/claims-to-review.md)' : ''}`, restored || !claim, claim && claim[0]);
         check(`${label} no testimonials section`, !/speciality-testimonials|testimonial-slider/.test(html));
         // No clock-time slot picker anywhere. Round 8's booking band asks for a Morning / Evening

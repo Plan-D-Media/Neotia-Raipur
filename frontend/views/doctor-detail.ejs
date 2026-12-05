@@ -19,7 +19,21 @@
   const showAwards = profile.awards.length > 0;
   const sectionIcons = { timeline: 'fa-regular fa-calendar', chips: 'fa-solid fa-stethoscope', list: 'fa-solid fa-award', prose: 'fa-regular fa-user' };
 %>
-<%- include('partials/header', { title: seoTitle, description: seoDesc, bodyClass: 'doctor-page' }) %>
+<%
+  // Round 16: the hero cut-out is the LCP on doctor pages with a real photo — preload the
+  // same candidates the <picture> source offers, so the fetch starts with the HTML
+  const prePhoto = (typeof heroPhoto !== 'undefined' && heroPhoto) ? heroPhoto : img;
+  const preReal = prePhoto && prePhoto !== '/img/doctor-placeholder.svg';
+  const preBase = preReal ? prePhoto.replace(/\.(png|jpe?g)$/i, '') : '';
+  const preWebp = preReal ? webpFor(prePhoto) : '';
+  const pre480 = preReal ? webpFor(preBase + '-480.png') : '';
+%>
+<%- include('partials/header', {
+    title: seoTitle, description: seoDesc, bodyClass: 'doctor-page',
+    preloadImage: preWebp || '',
+    preloadImageSrcset: preWebp ? ((pre480 ? pre480 + ' 480w, ' : '') + preWebp + ' 900w') : '',
+    preloadImageSizes: '(max-width: 760px) 94vw, 530px'
+}) %>
 
 <%
   // Round 4 (client meeting 25 Nov): blue hero band, larger photo, OPD timings table from doctors[].opdSchedule.
@@ -59,6 +73,7 @@
 
         <div class="dh-details">
             <div>
+                <% if (previewMode && doctor.publishedLive === false) { %><span class="nyp-badge nyp-badge--hero">Not yet published</span><% } %>
                 <h1 class="dh-name notranslate" translate="no"><%= doctor.name %></h1>
                 <p class="dh-spec"><%= doctor.speciality %></p>
                 <div class="dh-underline" aria-hidden="true"></div>

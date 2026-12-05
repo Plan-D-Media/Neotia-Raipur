@@ -8,16 +8,18 @@
                     </div>
                     <p><%= siteInfo.hospitalName %> <br>(A Unit of <%= siteInfo.parentOrg %>)</p>
                     <p><%= siteInfo.address %></p>
-                    <% if (contact.emergency.length || contact.email) { %>
                     <p>
                         <% if (contact.emergency.length) { %><strong>Emergency:</strong> <% contact.emergency.forEach((number, i) => { %><%= i ? ' / ' : '' %><a href="tel:<%= tel(number) %>"><%= number %></a><% }); %><br><% } %>
-                        <% if (contact.email) { %><strong>Email:</strong> <%= contact.email %><% } %>
+                        <%# The client has not confirmed the footer phone and email yet, so both stay
+                            plain text (no tel:/mailto:). The email switches to the /admin/settings value
+                            on its own once one is saved; the phone needs its confirmed number put here. %>
+                        <strong>Phone:</strong> To be confirmed<br>
+                        <strong>Email:</strong> <% if (contact.email) { %><a href="mailto:<%= contact.email %>"><%= contact.email %></a><% } else { %>To be confirmed<% } %>
                     </p>
-                    <% } %>
                     <%# Social icons (Part G5): each renders only when siteInfo.socialLinks has a value (/admin/settings) %>
                     <% if (contact.social.length) { %>
                     <ul class="social-icons" aria-label="Follow us">
-                        <% contact.social.forEach(link => { %><li><a href="<%= link.url %>" target="_blank" rel="noopener" aria-label="<%= link.key === 'twitter' ? 'X (Twitter)' : link.key.charAt(0).toUpperCase() + link.key.slice(1) %>"><i class="fab <%= link.icon %>" aria-hidden="true"></i></a></li><% }); %>
+                        <% contact.social.forEach(link => { const label = link.key === 'twitter' ? 'X (Twitter)' : link.key === 'youtube' ? 'YouTube' : link.key.charAt(0).toUpperCase() + link.key.slice(1); %><li><a href="<%= link.url %>" target="_blank" rel="noopener noreferrer" aria-label="Visit Neotia Raipur on <%= label %>"><i class="fab <%= link.icon %>" aria-hidden="true"></i></a></li><% }); %>
                     </ul>
                     <% } %>
                 </div>
@@ -78,28 +80,28 @@
 
     <!-- WhatsApp Floating Action: only when a WhatsApp number is set -->
     <% if (contact.whatsapp) { %>
-    <a href="https://api.whatsapp.com/send?phone=<%= contact.whatsapp %>&text=Hello%20Neotia%20Bhagirathi%20Hospital,%20I%20would%20like%20to%20enquire%20about..." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <a href="<%= waLink %>" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
     <% } %>
 
-    <!-- Core Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <!-- Core Scripts (Round 16: self-hosted, content-hashed URLs) -->
+    <script src="<%- asset('/js/vendor/jquery.min.js') %>"></script>
+    <script src="<%- asset('/js/vendor/bootstrap.bundle.min.js') %>"></script>
+    <script src="<%- asset('/js/vendor/owl.carousel.min.js') %>"></script>
     <%# Non-critical scripts are deferred (Part I5); they only touch the DOM on DOMContentLoaded or later %>
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js" defer></script>
-    <script src="/js/custom.js?v=7.0" defer></script>
-    <script src="/js/lead-client.js?v=1.0" defer></script>
-    <script src="/js/custom_form.js?v=7.1" defer></script>
-    <script src="/js/site_search.js?v=7.0" defer></script>
-    <script src="/js/action-bar.js?v=7.0" defer></script>
-    <script src="/js/speciality-extras.js?v=7.0" defer></script>
-    <script src="/js/round2.js?v=1.0" defer></script>
+    <script src="<%- asset('/js/vendor/fancybox.umd.js') %>" defer></script>
+    <script src="<%- asset('/js/custom.js') %>" defer></script>
+    <script src="<%- asset('/js/lead-client.js') %>" defer></script>
+    <script src="<%- asset('/js/custom_form.js') %>" defer></script>
+    <script src="<%- asset('/js/site_search.js') %>" defer></script>
+    <script src="<%- asset('/js/action-bar.js') %>" defer></script>
+    <script src="<%- asset('/js/speciality-extras.js') %>" defer></script>
+    <script src="<%- asset('/js/round2.js') %>" defer></script>
 
     <!-- Multilingual Translation Engine & Google Translate Bridge -->
     <div id="google_translate_element" style="display:none;" aria-hidden="true"></div>
-    <script src="/js/i18n.js?v=7.1" defer></script>
+    <script src="<%- asset('/js/i18n.js') %>" defer></script>
 
     <script>
       // Scroll to top button handling

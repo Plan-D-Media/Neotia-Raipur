@@ -58,7 +58,9 @@
     --ui-error-rgb: 198, 40, 40;
     --ui-success-rgb: 46, 125, 50;
 
-    --font-brand: 'Zen Maru Gothic', 'Noto Sans Devanagari', sans-serif;
+    /* 'Zen Maru Fallback' (css/fonts.css) is Arial with Zen Maru's vertical metrics,
+       so the web-font swap causes no layout shift (Round 16) */
+    --font-brand: 'Zen Maru Gothic', 'Zen Maru Fallback', 'Noto Sans Devanagari', sans-serif;
     --header-height: 122px;
     --action-bar-height: 0px;
     --mobile-bar-height: 0px;
