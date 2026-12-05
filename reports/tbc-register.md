@@ -3,6 +3,17 @@
 Gaps are kept as gaps: nothing is ever filled in or guessed. A gap written `[TBC: …]` in the data renders as a
 "To be confirmed" chip, start-up warns, and `npm run test:tbc` fails in production until it is resolved.
 
+## Still open after the client's confirmations of 5 Dec 2026 (Round 14)
+
+- Emergency number (R8-4) — the emergency line stays hidden.
+- Consultation start date (R8-6) — the hero badge stays hidden.
+- Hindi content for the four speciality pages (R8-7).
+- Facility photographs (R8-8) and the hero images for Gynaecology, Paediatrics and Fertility care (R8-9, R8-10).
+- "Fertility care" vs "IVF & Reproductive Medicine" naming — not yet settled by the client.
+- Doctor photographs: Dr. Ritu S Haripriya's is live (Round 8); the other six still render the neutral placeholder.
+
+Everything else below that is marked resolved was confirmed by the client on 5 Dec 2026.
+
 ## Round 8 — open items on the four rebuilt speciality pages
 
 These come from the approved design and the client's final document
@@ -11,21 +22,19 @@ hidden until the client confirms it, so nothing unverified is published.
 
 | # | Item | Where it would go | Why it is not on the page |
 |---|---|---|---|
-| R8-1 | **100 beds / 7 storeys** | Key-facts band | In the design, flagged VERIFY there. Not in the document and not confirmed. The band shows only the two confirmed facts. |
-| R8-2 | **75% women staff** | Key-facts band | In the design, flagged VERIFY there. Not in the document and not confirmed. |
-| R8-3 | **24x7 obstetric & anaesthesia cover** | Maternity "Facility & technology" | In the design, flagged VERIFY. Not in the document. The site also avoids "24x7" claims until staffing is confirmed. |
-| R8-4 | **Emergency number** | Alert box on every page | The design has "Emergency: NUMBER TO CONFIRM". No number supplied, so the emergency line is hidden and 0771 6515000 is never labelled "Emergency". |
-| R8-5 | **WhatsApp number** | Hero, "Prefer to talk?" line | The design offers "or WhatsApp us". No number in `siteInfo`, so the link is hidden. |
+| R8-1 | **100 beds / 7 storeys** | Key-facts band | **Resolved (client, 5 Dec 2026)**: "100 beds / Woman and Child Care Centre" is confirmed and on the band. "7 storeys" stays unused. |
+| R8-2 | **75% women staff** | Key-facts band | **Closed (client, 5 Dec 2026)**: removed permanently — not to be used anywhere. |
+| R8-3 | **24x7 obstetric & anaesthesia cover** | Maternity "Facility & technology" | **Partly resolved (client, 5 Dec 2026)**: "24x7 / Emergency cover" is confirmed on the band. The facility-list line "24x7 obstetric & anaesthesia support" stays hidden (not confirmed). |
+| R8-4 | **Emergency number** | Alert box on every page | The design has "Emergency: NUMBER TO CONFIRM". No number supplied, so the emergency line is hidden and 0771 6515000 is never labelled "Emergency". **Still open.** |
+| R8-5 | **WhatsApp number** | Hero, "Prefer to talk?" line | **Resolved (client, 5 Dec 2026)**: +91 9147246111 in `siteInfo`; the "or WhatsApp us" link is live. |
 | R8-6 | **Consultation start date** | Hero badge | The design shows "Consultations open from 10 December". Not in the document, so the badge is hidden. |
 | R8-7 | **Hindi content for these four pages** | Whole page, `?lang=hi` | The Round 8 document is English only. The Round 5 Hindi is archived in `departments[].contentArchive.round5`; Hindi now comes from the site's translation fallback. Needs a Hindi version of the new document, or sign-off on the fallback. |
 | R8-8 | **Facility photographs** | Maternity "Facility & technology" | The design keeps a photo slot for real Raipur labour-suite and NICU photographs. None supplied, so the slot is hidden (no placeholder). |
 | R8-9 | **Hero images, Gynaecology & Paediatrics** | Hero | Each page keeps the hero image it already had until the designer's images arrive. `departments[].heroImage` is editable at `/admin/services`, so they can be swapped without code. |
 | R8-10 | **Hero image, Fertility care** | Hero | No image supplied, so the hero shows a neutral brand-colour panel. |
 
-The address pin code is no longer open: the document's shared contact block gives
-"Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001", which is what the pages' contact block shows.
-`siteInfo.address` (used by the footer and /contact) is unchanged and still reads "Mandi Gate, Devendra Nagar, Raipur" —
-see the question in `reports/round-8-progress.md`.
+The address is closed: `siteInfo.address` (footer, /contact, Hospital JSON-LD) and the pages' shared contact
+block both read "Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001" (Rounds 13–14).
 
 ## Round 5 — superseded
 
@@ -63,9 +72,10 @@ render as chips.
 
 ## Doctors (Round 7 roster, Attachments_sent_by_client/Raipur_Doctor_Pages_Content.html)
 
-The client's doctor form responses leave three kinds of gap. They render as "To be confirmed" chips on the doctor
-pages and cards, start-up warns, and `npm run test:tbc` fails in production until each is confirmed. None of them
-appears in a meta title, meta description or JSON-LD.
+**All nine gaps below were resolved by the client on 5 Dec 2026 (Round 14)**: OPD days are "All days" for the six
+consultants; Dr. Parul Koumarya's radiology timings are Monday – Saturday 11:00 AM – 2:00 PM and 6:00 PM – 8:00 PM
+with Sunday closed; Dr. Ritu S Haripriya's registration number is MP-3669; Dr. Nikita Agarwal's experience is
+10 years. No doctor "To be confirmed" chips remain. The table is kept as the record of what was asked.
 
 | # | Doctor | Field | Gap |
 |---|---|---|---|
@@ -79,8 +89,8 @@ appears in a meta title, meta description or JSON-LD.
 | D8 | Dr. Nikita Agarwal | Experience | `6 years [TBC: the form also says 10 years; to confirm]` |
 | D9 | Dr. Parul Koumarya | OPD days | `[TBC: OPD days to confirm]` (timing 10 AM to 6 PM is confirmed) |
 
-Also outstanding for the doctor pages, not shown as chips: all 7 photos (a shared neutral placeholder renders until
-each photo arrives — Dr. Ritu S Haripriya's photo was "received (link in form)" but the file has not reached us).
+Also outstanding for the doctor pages, not shown as chips: six of the seven photos (a shared neutral placeholder
+renders until each photo arrives). Dr. Ritu S Haripriya's real photo is live since Round 8.
 
 ## Other gaps from the Round 5 document (superseded by Round 8 where noted)
 

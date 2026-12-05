@@ -79,12 +79,25 @@ function isHiddenDepartment(slug) {
     return !!dept && dept.status === 'draft';
 }
 
+// Round 14: per-doctor "Published on live site" switch (admin doctor editor, Super Admin only).
+// publishedLive === false keeps a finished profile off the live site — absent from every listing,
+// dropdown, search, the sitemap and structured data, with the profile URL 302ing to /find-a-doctor —
+// while preview mode still shows the doctor normally (plus a "Not yet published" label) for review.
+// Turning the toggle on publishes everywhere with no code change.
+function doctorIsPublic(d) {
+    return !!d && d.status !== 'draft' && (PREVIEW_MODE || d.publishedLive !== false);
+}
+function publicDoctors(filter) {
+    return db.getDoctors(filter).filter(doctorIsPublic);
+}
+
 // Doctors matched to a speciality name. Round 4: a department's doctors are the ones whose doctors[].departments
 // lists its slug (a doctor can belong to several pages); the old speciality-string matching is the fallback.
 // getDoctors() falls back to every doctor when nothing matches, which would list unrelated doctors; this returns [] instead.
 function matchedDoctors(specialityName) {
     const list = db.getDoctors({ speciality: specialityName });
-    return list.length === db.getDoctors().length ? [] : list;
+    if (list.length === db.getDoctors().length) return [];
+    return list.filter(doctorIsPublic);
 }
 
 // Doctors for a speciality page; pages whose copy is still pending show none.
@@ -112,11 +125,12 @@ function doctorHeroPhoto(doctor) {
     return img;
 }
 
-// ?doctor= accepts a slug, a name or an id
+// ?doctor= accepts a slug, a name or an id; an unpublished doctor is never pre-selected
 function findDoctor(ref) {
     if (!ref) return null;
     const v = String(ref).trim();
-    return db.getDoctorBySlug(v) || db.getDoctors().find(d => d.name.toLowerCase() === v.toLowerCase()) || db.getDoctorById(v) || null;
+    const doctor = db.getDoctorBySlug(v) || db.getDoctors().find(d => d.name.toLowerCase() === v.toLowerCase()) || db.getDoctorById(v) || null;
+    return doctorIsPublic(doctor) ? doctor : null;
 }
 
 // Campaigns (homepage hero slides + /events): state from the active flag and the dates
@@ -332,7 +346,30 @@ app.use((req, res, next) => {
 // gzip/brotli for HTML, CSS, JS and JSON (Part I5). Vercel's edge compresses too; this covers every other host.
 app.use(compression());
 // Local static files, cached for a week (asset URLs carry ?v= versions). On Vercel, public/ is served by the CDN at the same URLs and this is skipped.
-app.use(express.static(path.join(__dirname, '..', 'frontend', 'public'), { maxAge: '7d', etag: true }));
+// Round 16: content-hashed asset URLs. asset('/css/style.css') -> '/css/style.css?v=<md5-8>'
+// (hash computed once per process from the file bytes), and any versioned static request is
+// served immutable for a year; unversioned statics keep the 7-day default. HTML is no-cache.
+const ASSET_ROOT = path.join(__dirname, '..', 'frontend', 'public');
+const assetHashes = new Map();
+function assetUrl(p) {
+    if (!assetHashes.has(p)) {
+        try {
+            const bytes = fs.readFileSync(path.join(ASSET_ROOT, p.replace(/^\//, '').replace(/\?.*$/, '')));
+            assetHashes.set(p, p + '?v=' + crypto.createHash('md5').update(bytes).digest('hex').slice(0, 8));
+        } catch (e) { assetHashes.set(p, p); }
+    }
+    return assetHashes.get(p);
+}
+app.use(express.static(path.join(__dirname, '..', 'frontend', 'public'), {
+    maxAge: '7d',
+    etag: true,
+    setHeaders(res) {
+        const req = res.req;
+        if (req && req.query && req.query.v) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        }
+    }
+}));
 app.use((req, res, next) => {
     const m = req.path.match(/^\/(find-a-doctor\/|book-an-appointment\/)?([a-z0-9-]+)\/?$/);
     if ((req.method === 'GET' || req.method === 'HEAD') && m && RENAMED_SPECIALITIES[m[2]]) {
@@ -409,9 +446,16 @@ app.use((req, res, next) => {
     res.locals.supportedLangs = supportedLangs;
 
     res.locals.departments = visibleDepartments();
-    res.locals.doctors = db.getDoctors();
+    res.locals.doctors = publicDoctors();
+    // Round 16: rendered HTML revalidates on every visit (assets carry the long cache)
+    res.set('Cache-Control', 'no-cache');
+    res.locals.asset = assetUrl;
     res.locals.siteInfo = db.getSiteInfo();
     res.locals.contact = contactInfo(res.locals.siteInfo);
+    // Round 14: one WhatsApp deep link for every template (footer float, contact page, speciality heroes)
+    res.locals.waLink = res.locals.contact.whatsapp
+        ? 'https://wa.me/' + res.locals.contact.whatsapp + '?text=' + encodeURIComponent('Hello, I would like to book an appointment at Neotia Bhagirathi Raipur.')
+        : '';
     // Round 8: the contact / heritage blocks and the key-facts band shared by the speciality pages
     res.locals.sharedBlocks = db.getSharedBlocks();
     res.locals.tel = telHref;
@@ -543,7 +587,7 @@ app.all('/find-a-doctor', (req, res) => {
     const search = req.query.search || req.body?.search || req.body?.search_keyword || req.query.search_keyword || '';
     const speciality = req.query.speciality || req.body?.speciality || '';
     const departments = visibleDepartments();
-    const doctors = db.getDoctors({ search, speciality });
+    const doctors = publicDoctors({ search, speciality });
     res.render('find-a-doctor', {
         doctors,
         departments,
@@ -561,10 +605,10 @@ app.get('/find-a-doctor/:deptSlug', (req, res) => {
     const departments = visibleDepartments();
     let doctors = [];
     if (dept) {
-        doctors = db.getDoctors({ speciality: dept.name });
+        doctors = publicDoctors({ speciality: dept.name });
     } else {
         const cleanName = req.params.deptSlug.replace(/-/g, ' ');
-        doctors = db.getDoctors({ speciality: cleanName });
+        doctors = publicDoctors({ speciality: cleanName });
     }
     res.render('find-a-doctor', {
         doctors,
@@ -595,6 +639,11 @@ app.get('/doctor/:slug', (req, res) => {
     }
     if (!doctor || doctor.status === 'draft') {
         return res.status(404).render('404');
+    }
+    // Round 14: ready but not published — temporary redirect (not 301: the page may go live), noindex
+    if (!doctorIsPublic(doctor)) {
+        res.set('X-Robots-Tag', 'noindex');
+        return res.redirect(302, '/find-a-doctor');
     }
     // Related specialists in the same field (matched, never the whole roster)
     const relatedDoctors = matchedDoctors(doctor.speciality).filter(d => d.slug !== doctor.slug).slice(0, 4);
@@ -634,7 +683,7 @@ app.get('/events', (req, res) => {
 // specialities, every doctor, active / upcoming events and the main pages; it rebuilds when the data version changes.
 let doctorDeptCache = { version: -1, map: null };
 function searchData() {
-    const departments = visibleDepartments(), doctors = db.getDoctors();
+    const departments = visibleDepartments(), doctors = publicDoctors();
     if (doctorDeptCache.version !== db.getVersion() || !doctorDeptCache.map) {
         doctorDeptCache = { version: db.getVersion(), map: search.mapDoctorDepartments(departments, doctors, name => matchedDoctors(name)) };
     }
@@ -658,7 +707,7 @@ app.get('/sitemap.xml', (req, res) => {
     const origin = siteOrigin(req);
     const urls = ['/', '/specialities', '/find-a-doctor', '/book-an-appointment', '/about', '/events', '/contact', '/experience', '/blog', '/faq', '/privacy-and-policies', '/disclaimer'];
     visibleDepartments().forEach(d => urls.push('/' + d.slug));
-    db.getDoctors().forEach(d => urls.push('/doctor/' + d.slug));
+    publicDoctors().forEach(d => urls.push('/doctor/' + d.slug));
     db.getBlogs().forEach(b => urls.push('/blog-details/' + b.slug));
     db.getPages().filter(p => p.status === 'published' && !p.isSystem && p.url && !urls.includes(p.url)).forEach(p => urls.push(p.url));
     const esc = v => v.replace(/&/g, '&amp;');
@@ -769,7 +818,7 @@ app.post('/form-sub/get_doctors.php', upload.none(), (req, res) => {
     }
 
     // Round 7: the generic list offers the speciality-page doctors only (a doctor without a speciality page books from their own profile)
-    const doctors = deptName ? db.getDoctors({ speciality: deptName }) : db.getDoctors().filter(d => Array.isArray(d.departments) && d.departments.length);
+    const doctors = deptName ? publicDoctors({ speciality: deptName }) : publicDoctors().filter(d => Array.isArray(d.departments) && d.departments.length);
     let options = `<option value="">Doctor</option>`;
     doctors.forEach(doc => {
         options += `<option value='${doc.id}##${doc.name}'>${doc.name}</option>`;
@@ -1309,17 +1358,30 @@ app.get('/admin/doctors', requireAdmin, (req, res) => {
     });
 });
 
+// Round 14: "Published on live site" is Super Admin only. The select posts 'true'/'false';
+// anyone else's posts (and posts without the field) leave the stored flag untouched.
+function doctorBodyWithPublish(req) {
+    const body = { ...req.body };
+    if (adminAuth.isSuperAdmin(req.session.adminUser) && (body.publishedLive === 'true' || body.publishedLive === 'false')) {
+        body.publishedLive = body.publishedLive === 'true';
+    } else {
+        delete body.publishedLive;
+    }
+    return body;
+}
+
 app.get('/admin/doctors/new', requireAdmin, (req, res) => {
     renderAdmin(res, 'doctor-form', {
         activeTab: 'doctors',
         pageHeading: 'Add New Doctor',
         isEdit: false,
-        doctor: {}
+        doctor: {},
+        canPublishToggle: adminAuth.isSuperAdmin(req.session.adminUser)
     });
 });
 
 app.post('/admin/doctors/new', requireAdmin, (req, res) => {
-    db.saveDoctor(req.body);
+    db.saveDoctor(doctorBodyWithPublish(req));
     res.redirect('/admin/doctors');
 });
 
@@ -1330,12 +1392,13 @@ app.get('/admin/doctors/:id/edit', requireAdmin, (req, res) => {
         activeTab: 'doctors',
         pageHeading: 'Edit Doctor: ' + doctor.name,
         isEdit: true,
-        doctor
+        doctor,
+        canPublishToggle: adminAuth.isSuperAdmin(req.session.adminUser)
     });
 });
 
 app.post('/admin/doctors/:id/edit', requireAdmin, (req, res) => {
-    db.saveDoctor({ id: req.params.id, ...req.body });
+    db.saveDoctor({ ...doctorBodyWithPublish(req), id: req.params.id });
     res.redirect('/admin/doctors');
 });
 
@@ -1571,12 +1634,34 @@ app.get('/admin/pages/edit/:id', requireAdmin, (req, res) => {
     });
 });
 
+// Round 16: every CMS image upload is optimised in place — capped at 1920px wide,
+// re-encoded, and given 1200px + WebP twins (webpFor() then serves the WebP
+// automatically). sharp is required lazily so normal page routes never load it.
+async function optimiseUpload(filePath) {
+    const sharp = require('sharp');
+    const base = filePath.replace(/\.[a-z0-9]+$/i, '');
+    const img = sharp(filePath, { failOn: 'none' });
+    const meta = await img.metadata();
+    if ((meta.width || 0) > 1920) {
+        const tmp = filePath + '.tmp';
+        await sharp(filePath).resize({ width: 1920 }).toFile(tmp);
+        fs.renameSync(tmp, filePath);
+    }
+    await sharp(filePath).webp({ quality: 80 }).toFile(base + '.webp');
+    if ((meta.width || 0) > 1200) {
+        await sharp(filePath).resize({ width: 1200 }).toFile(base + '-1200' + (filePath.match(/\.[a-z0-9]+$/i) || [''])[0]);
+        await sharp(filePath).resize({ width: 1200 }).webp({ quality: 80 }).toFile(base + '-1200.webp');
+    }
+}
+
 // 4. Save / Update Page
-app.post('/admin/pages/save', requireAdmin, pageUpload.single('heroUpload'), (req, res) => {
+app.post('/admin/pages/save', requireAdmin, pageUpload.single('heroUpload'), async (req, res) => {
     const body = req.body;
     let heroImageUrl = body.heroImage;
     if (req.file) {
         heroImageUrl = `/upload/pages/${req.file.filename}`;
+        try { await optimiseUpload(req.file.path); }
+        catch (e) { console.error('[Upload] image optimisation failed (original kept):', e.message); }
     }
 
     const saved = db.savePage({
@@ -1789,9 +1874,11 @@ app.use((err, req, res, next) => {
     try {
         res.locals.siteInfo = res.locals.siteInfo || db.getSiteInfo();
         res.locals.departments = res.locals.departments || visibleDepartments();
-        res.locals.doctors = res.locals.doctors || db.getDoctors();
+        res.locals.doctors = res.locals.doctors || publicDoctors();
         res.locals.contact = res.locals.contact || contactInfo(res.locals.siteInfo);
         res.locals.tel = res.locals.tel || telHref;
+        res.locals.asset = res.locals.asset || assetUrl;
+        res.locals.waLink = res.locals.waLink || '';
     } catch (localsErr) {
         console.error('[Error] could not load layout data for the error page', localsErr);
     }

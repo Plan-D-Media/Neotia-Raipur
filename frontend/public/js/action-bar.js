@@ -51,12 +51,18 @@
         px('--action-bar-height', barHeight);
         px('--mobile-bar-height', mqMobile.matches && mobileBar ? mobileBar.offsetHeight : 0);
 
-        // Push the page down only as far as needed to clear the fixed header (+ bar on inner pages)
+        // Push the page down only as far as needed to clear the fixed header (+ bar on inner pages).
+        // Round 16: brand.css carries a pre-paint default for --page-offset (per page type), so the
+        // page no longer jumps when this runs after first paint. The measurement subtracts whatever
+        // offset is currently applied, and the fine-tuned value goes on <body> itself, which
+        // overrides the stylesheet default without ever resetting the padding to 0 mid-paint.
         const reserved = headerHeight + (isHome ? 0 : barHeight);
-        px('--page-offset', 0);
+        const applied = parseFloat(getComputedStyle(document.body).paddingTop) || 0;
         // Text gets 12px breathing room below the bars; full-bleed media can sit flush
         const first = firstContentTop();
-        px('--page-offset', first ? Math.max(0, reserved + (first.isMedia ? 0 : 12) - first.top) : reserved);
+        const naturalTop = first ? first.top - applied : null;
+        const need = first ? Math.max(0, reserved + (first.isMedia ? 0 : 12) - naturalTop) : reserved;
+        document.body.style.setProperty('--page-offset', Math.round(need) + 'px');
 
         root.style.scrollPaddingTop = `calc(${headerHeight + barHeight}px + 12px)`;
         root.style.scrollPaddingBottom = mqMobile.matches && mobileBar ? `calc(${mobileBar.offsetHeight}px + 12px)` : '';

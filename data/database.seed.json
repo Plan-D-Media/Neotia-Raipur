@@ -17,7 +17,7 @@
       ],
       "opdSchedule": [
         {
-          "days": "[TBC: OPD days to confirm]",
+          "days": "All days",
           "time": "10 AM to 5 PM",
           "type": ""
         }
@@ -35,7 +35,7 @@
       "designation": "Senior Consultant",
       "experience": "20 years",
       "qualifications": "MBBS, DNB",
-      "regNo": "MP [TBC: registration number to confirm]",
+      "regNo": "MP-3669",
       "image": "/upload/fileManager/doctor/dr-ritu-s-haripriya.png",
       "bannerImage": "",
       "departments": [
@@ -44,7 +44,7 @@
       ],
       "opdSchedule": [
         {
-          "days": "[TBC: OPD days to confirm]",
+          "days": "All days",
           "time": "10 AM to 6 PM",
           "type": ""
         }
@@ -52,7 +52,8 @@
       "overview": "<p>Dr. Ritu S Haripriya is a Senior Consultant in Obstetrics &amp; Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. She has 20 years of experience, with a focus on obstetrics and pregnancy care. She holds MBBS and DNB degrees.</p>\n<h4>Area of expertise</h4>\n<p>Obstetrics</p>",
       "seoTitle": "Dr. Ritu S Haripriya | Senior Consultant, Obstetrics & Gynaecology | Neotia Bhagirathi Raipur",
       "seoDescription": "Dr. Ritu S Haripriya, Senior Consultant in Obstetrics & Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, DNB. Book a consultation.",
-      "awards": []
+      "awards": [],
+      "publishedLive": true
     },
     {
       "id": 3,
@@ -71,7 +72,7 @@
       ],
       "opdSchedule": [
         {
-          "days": "[TBC: OPD days to confirm]",
+          "days": "All days",
           "time": "10 AM to 5 PM",
           "type": ""
         }
@@ -98,7 +99,7 @@
       ],
       "opdSchedule": [
         {
-          "days": "[TBC: OPD days to confirm]",
+          "days": "All days",
           "time": "10 AM to 5 PM",
           "type": ""
         }
@@ -124,7 +125,7 @@
       ],
       "opdSchedule": [
         {
-          "days": "[TBC: OPD days to confirm]",
+          "days": "All days",
           "time": "4 PM to 6 PM",
           "type": ""
         }
@@ -140,7 +141,7 @@
       "name": "Dr. Nikita Agarwal",
       "speciality": "Paediatrics & Neonatology",
       "designation": "Consultant",
-      "experience": "6 years [TBC: the form also says 10 years; to confirm]",
+      "experience": "10 years",
       "qualifications": "MBBS, DNB, DAA",
       "regNo": "CGMC 7047/2016",
       "image": "/img/doctor-placeholder.svg",
@@ -150,7 +151,7 @@
       ],
       "opdSchedule": [
         {
-          "days": "[TBC: OPD days to confirm]",
+          "days": "All days",
           "time": "10 AM to 6 PM",
           "type": ""
         }
@@ -174,8 +175,18 @@
       "departments": [],
       "opdSchedule": [
         {
-          "days": "[TBC: OPD days to confirm]",
-          "time": "10 AM to 6 PM",
+          "days": "Monday – Saturday",
+          "time": "11:00 AM – 2:00 PM",
+          "type": ""
+        },
+        {
+          "days": "Monday – Saturday",
+          "time": "6:00 PM – 8:00 PM",
+          "type": ""
+        },
+        {
+          "days": "Sunday",
+          "time": "Closed",
           "type": ""
         }
       ],
@@ -6396,19 +6407,19 @@
     "appointmentNumber": "0771 6515000",
     "opdEnquiriesNumber": "",
     "diagnosticsNumber": "",
-    "whatsappNumber": "",
-    "email": "",
+    "whatsappNumber": "+91 9147246111",
+    "email": "connect.nbwcccrpr@neotiahealthcare.com",
     "address": "Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001",
     "socialLinks": {
-      "instagram": "",
-      "facebook": "",
+      "instagram": "https://www.instagram.com/neotiabhagirathiraipur/",
+      "facebook": "https://www.facebook.com/profile.php?id=61596836771170",
       "linkedin": "",
-      "youtube": "",
+      "youtube": "https://www.youtube.com/@neotiabhagirathiraipur",
       "twitter": ""
     },
     "hospitalCentre": "Neotia Bhagirathi Woman and Child Care Centre, Raipur",
     "city": "Raipur, Chhattisgarh",
-    "mapEmbedUrl": "",
+    "mapEmbedUrl": "https://www.google.com/maps?q=Neotia+Bhagirathi+Woman+and+Child+Care+Centre%2C+Ward+No.+25%2C+Devendra+Nagar%2C+Sector+4%2C+Raipur%2C+Chhattisgarh+492001&output=embed",
     "siteUrl": "",
     "appointmentNumberDisplay": "0771 6515000",
     "heroImage": "/upload/fileManager/banner/foetal-medicine-ban.png",
@@ -7549,8 +7560,16 @@
     "importedOn": "2026-12-03",
     "keyFacts": [
       {
-        "title": "NICU in the same building",
+        "title": "Level 3 NICU",
         "note": "Newborn intensive care"
+      },
+      {
+        "title": "100 beds",
+        "note": "Woman and Child Care Centre"
+      },
+      {
+        "title": "24x7",
+        "note": "Emergency cover"
       },
       {
         "title": "Since 2002",

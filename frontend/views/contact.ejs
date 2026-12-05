@@ -5,10 +5,10 @@
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Contact Us' }], ldOnly: true }) %>
 
 <!-- Banner -->
-<section class="banner-sec position-relative overflow-hidden" style="background: var(--grey-bg); padding: 60px 0 0; color: var(--brand-blue-2-tint-3);">
+<section class="banner-sec contact-hero position-relative overflow-hidden">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-md-6 col-lg-6 pb-5">
+            <div class="col-lg-6 pb-5">
                 <nav aria-label="breadcrumb" class="mb-3">
                     <ol class="breadcrumb" style="background: transparent; padding: 0; margin-bottom: 14px;">
                         <li class="breadcrumb-item"><a href="/" style="color: var(--grey-700); text-decoration: none;">Home</a></li>
@@ -25,8 +25,13 @@
                     <%= (typeof page !== 'undefined' && page && page.ctaText) ? page.ctaText : 'Book Appointment' %>
                 </a>
             </div>
-            <div class="col-md-6 col-lg-6 text-center text-md-end align-self-end">
-                <img src="/img/cute_10yo_girl_doctor_listening.jpg" alt="We're always here to listen - Little Doctor" class="img-fluid" style="max-height: 480px; width: auto; max-width: 100%; object-fit: contain; vertical-align: bottom; display: inline-block;">
+            <div class="col-lg-6 text-center text-lg-end align-self-end">
+                <%# Round 16: AVIF/WebP (18-23 KB vs the 461 KB JPG); this is the page's LCP %>
+                <picture>
+                    <source type="image/avif" srcset="<%- asset('/img/cute_10yo_girl_doctor_listening-512.avif') %> 512w, <%- asset('/img/cute_10yo_girl_doctor_listening-1024.avif') %> 1024w" sizes="(max-width: 991px) 94vw, 480px">
+                    <source type="image/webp" srcset="<%- asset('/img/cute_10yo_girl_doctor_listening-512.webp') %> 512w, <%- asset('/img/cute_10yo_girl_doctor_listening-1024.webp') %> 1024w" sizes="(max-width: 991px) 94vw, 480px">
+                    <img src="<%- asset('/img/cute_10yo_girl_doctor_listening.jpg') %>" alt="We're always here to listen - Little Doctor" width="1024" height="1024" class="img-fluid contact-hero__img" fetchpriority="high" decoding="async">
+                </picture>
             </div>
         </div>
     </div>
@@ -92,7 +97,7 @@
                     </a>
                     <% } %>
                     <% if (contact.whatsapp) { %>
-                    <a href="https://api.whatsapp.com/send?phone=<%= contact.whatsapp %>" class="text-success fw-bold small" target="_blank" rel="noopener">
+                    <a href="<%= waLink %>" class="text-success fw-bold small" target="_blank" rel="noopener">
                         <i class="fab fa-whatsapp me-1"></i> WhatsApp: <%= contact.whatsapp %>
                     </a>
                     <% } %>
@@ -151,28 +156,48 @@
             </div>
 
             <div class="col-lg-6">
-                <div class="card border-0 shadow-sm p-4 p-md-5 h-100 d-flex flex-column justify-content-between" style="border-radius: 16px; background: var(--white);">
+                <div class="card border-0 shadow-sm p-4 p-md-5 h-100 d-flex flex-column" style="border-radius: 16px; background: var(--white);">
                     <div>
                         <h3 style="color: var(--theme-color); font-weight: 700; font-size: 24px; margin-bottom: 12px;">Hospital Location</h3>
                         <p style="color: var(--grey-700); line-height: 1.6; font-size: 15px;">
                             <strong><%= siteInfo.hospitalName %></strong><br>
                             <%= siteInfo.address %>
                         </p>
+                        <%# Client-confirmed contact block, word for word from
+                            brand-assets/Raipur_Department_Pages_Content.docx (Round 13) %>
+                        <p class="mb-0" style="color: var(--grey-700); line-height: 1.8; font-size: 15px;">
+                            <% if (contact.appointment) { %>Appointments: <a href="tel:<%= tel(contact.appointment) %>" class="fw-bold" style="color: var(--brand-blue-1); text-decoration: none;"><%= contact.appointmentDisplay %></a><br><% } %>
+                            <%# Round 14: the email reads from siteInfo (single source) now that it is set there %>
+                            Email: <a href="mailto:<%= contact.email || 'connect.nbwcccrpr@neotiahealthcare.com' %>" class="fw-bold" style="color: var(--brand-blue-1); text-decoration: none; word-break: break-all;"><%= contact.email || 'connect.nbwcccrpr@neotiahealthcare.com' %></a>
+                        </p>
                     </div>
 
-                    <!-- Map: shown once siteInfo.mapEmbedUrl holds the Raipur embed URL -->
+                    <!-- Map: siteInfo.mapEmbedUrl (/admin/settings). Round 16: the embed (and its
+                         ~500 KB of Maps JS) only loads when the card nears the viewport; browser
+                         lazy-loading alone still fetched it on short pages. -->
                     <% if (siteInfo.mapEmbedUrl) { %>
-                    <div class="rounded-4 overflow-hidden mt-3 border" style="height: 350px;">
-                        <iframe src="<%= siteInfo.mapEmbedUrl %>" 
-                            width="100%" 
-                            height="100%" 
-                            style="border:0;" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
+                    <div class="contact-map rounded-4 overflow-hidden border mt-3">
+                        <iframe data-src="<%= siteInfo.mapEmbedUrl %>"
+                            title="Map: Neotia Bhagirathi Woman and Child Care Centre, Raipur"
+                            allowfullscreen
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <noscript><iframe src="<%= siteInfo.mapEmbedUrl %>" title="Map: Neotia Bhagirathi Woman and Child Care Centre, Raipur" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></noscript>
                     </div>
+                    <script>
+                    (function () {
+                        var frame = document.querySelector('.contact-map iframe[data-src]');
+                        if (!frame) return;
+                        function load() { if (!frame.src) frame.src = frame.getAttribute('data-src'); }
+                        if (!('IntersectionObserver' in window)) return load();
+                        var io = new IntersectionObserver(function (entries) {
+                            if (entries.some(function (e) { return e.isIntersecting; })) { load(); io.disconnect(); }
+                        }, { rootMargin: '200px' });
+                        io.observe(frame.parentElement);
+                    })();
+                    </script>
                     <% } %>
+                    <a href="https://maps.app.goo.gl/8fWvwEsag8NE1jv67" class="btn btn-brand-secondary mt-3 align-self-start" target="_blank" rel="noopener">Get Directions <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div>

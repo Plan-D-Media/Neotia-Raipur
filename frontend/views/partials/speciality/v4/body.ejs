@@ -282,7 +282,9 @@
             <div class="v4-shared__card">
                 <h2 class="v4-h2" id="contactBlockTitle"><span class="v4-rule" aria-hidden="true"></span><%= shared.contact.heading %></h2>
                 <ul class="v4-shared__list" role="list" aria-labelledby="contactBlockTitle">
-                    <% shared.contact.items.forEach(item => { %><li><%- linkContact(item) %></li><% }); %>
+                    <%# The document's address line defers to siteInfo.address, the single
+                        source (Round 13); any other line passes through word for word %>
+                    <% shared.contact.items.forEach(item => { const line = item === 'Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001' ? siteInfo.address : item; %><li><%- linkContact(line) %></li><% }); %>
                 </ul>
             </div>
             <% } %>

@@ -445,6 +445,38 @@ footer .footer-logo img {
 body {
     padding-top: var(--page-offset, 0px);
 }
+/* Round 16: pre-paint offset. action-bar.js used to set --page-offset only after it ran,
+   so on these page types the entire page shifted down by the header stack after first
+   paint (the whole of the remaining CLS: 0.10-0.14 per page). The stylesheet now carries
+   a close default; the JS writes its measured value onto <body> itself, which overrides
+   these rules, so it can still fine-tune by a few pixels without a visible shift. */
+@media (min-width: 769px) {
+    :root { --action-bar-height: 64px; } /* pre-JS estimate; action-bar.js replaces it */
+}
+@media (max-width: 768px) {
+    :root { --header-height: 91px; } /* measured mobile header; pre-JS estimate only */
+}
+/* Each constant is (12px breathing room − that hero's own natural top offset), measured
+   per breakpoint so the JS write is a no-op and nothing moves after first paint. */
+@media (min-width: 769px) {
+    body.speciality-page--v4 { --page-offset: calc(var(--header-height) + var(--action-bar-height) - 13px); }
+    body.doctor-page { --page-offset: calc(var(--header-height) + var(--action-bar-height) - 7px); }
+    body.events-page { --page-offset: calc(var(--header-height) + var(--action-bar-height) - 9px); }
+}
+@media (max-width: 768px) {
+    body.speciality-page--v4 { --page-offset: calc(var(--header-height) - 8px); }
+    body.doctor-page { --page-offset: calc(var(--header-height) - 4px); }
+    body.events-page { --page-offset: calc(var(--header-height) - 12px); }
+}
+body#home-page {
+    --page-offset: var(--header-height); /* the hero media sits flush under the header */
+}
+/* Round 16: <picture> wrappers added around already-styled <img>s (AVIF/WebP sources)
+   must not create a box of their own, or the originals' direct-child CSS breaks */
+.dc-card__photo picture,
+.img-doctor picture {
+    display: contents;
+}
 
 .header-search-toggle {
     display: none;
@@ -1471,9 +1503,11 @@ footer .footer-title { font-size: 16px; font-weight: 700; margin-bottom: 15px; c
 .trending-box .trending-heading { font-size: 14px; color: var(--grey-600); text-transform: uppercase; font-weight: 700; margin-bottom: 12px; letter-spacing: 0.5px; }
 button.go-top { border: 0; cursor: pointer; }
 /* §9 extras: footer social icon list, secondary drawer items */
-footer .social-icons { list-style: none; padding: 0; margin: 14px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
-footer .social-icons a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand-blue-1); color: var(--white); font-size: 17px; text-decoration: none; transition: background-color 0.2s ease; }
-footer .social-icons a:hover, footer .social-icons a:focus-visible { background: var(--brand-blue-2); color: var(--white); }
+footer .social-icons { list-style: none; padding: 0; margin: 14px 0 0; display: flex; gap: 12px; flex-wrap: wrap; }
+/* 44px circles: minimum touch-target size on mobile (Round 12) */
+footer .social-icons a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0; border-radius: 50%; border: 1px solid var(--brand-blue-1); background: transparent; color: var(--brand-blue-1); font-size: 18px; line-height: 1; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
+footer .social-icons a:hover, footer .social-icons a:focus-visible { background: var(--brand-blue-1); color: var(--white); }
+footer .social-icons a:focus-visible { outline: 2px solid var(--brand-blue-2); outline-offset: 2px; }
 .navbar-nav-mobile .nav-item--secondary .nav-link { font-weight: 400; opacity: 0.9; }
 
 /* ==========================================================================
@@ -2000,3 +2034,74 @@ footer .social-icons a:hover, footer .social-icons a:focus-visible { background:
     .sp-hero__tagline--lead { font-size: 18px; }
     .v3-legal { font-size: 13.5px; }
 }
+
+/* ==========================================================================
+   §12 Round 13: contact page — hero below the fixed header stack, location map
+   ========================================================================== */
+/* The hero row is vertically centred, so its image column rises above the
+   breadcrumb that action-bar.js measures --page-offset from; the section has
+   to clear the fixed header + action bar by itself (same formula as §11.2a). */
+.contact-hero {
+    background: var(--grey-bg);
+    color: var(--brand-blue-2-tint-3);
+    padding: calc(var(--header-height) + var(--action-bar-height) + 24px) 0 0;
+}
+/* 1024x1024 source: the square box is reserved before the file loads (no shift),
+   and the photo sits on the hero's bottom edge with the head fully visible */
+.contact-hero__img {
+    width: min(100%, 480px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    object-position: bottom center;
+}
+@media (max-width: 991.98px) {
+    .contact-hero__img { width: min(100%, 420px); }
+}
+
+/* Location card map: fills the card's leftover height next to the form */
+.contact-map { aspect-ratio: 16 / 10; flex: 1 1 auto; min-height: 240px; }
+.contact-map iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 767.98px) {
+    .contact-map { aspect-ratio: 4 / 3; flex: none; min-height: 0; }
+}
+
+/* ==========================================================================
+   §13 Round 14: "Not yet published" label — rendered in preview mode only
+   ========================================================================== */
+.nyp-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; background: var(--brand-orange); color: var(--brand-blue-2); font-size: 12px; font-weight: 700; letter-spacing: 0.3px; margin-bottom: 6px; }
+.nyp-badge--hero { margin-bottom: 10px; }
+
+/* ==========================================================================
+   §14 Round 15: homepage care video — thumbnail opener + pop-up player
+   ========================================================================== */
+.video-thumb { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 14px; overflow: hidden; }
+.video-thumb img { display: block; width: 100%; height: auto; }
+/* Brand manual: orange carries the dark-blue icon, never white on orange */
+.video-thumb__play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; background: var(--brand-orange); color: var(--brand-blue-2); display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 10px 28px rgba(var(--black-rgb), 0.3); transition: transform 0.2s ease, background-color 0.2s ease; }
+.video-thumb__play i { margin-left: 4px; }
+.video-thumb:hover .video-thumb__play,
+.video-thumb:focus-visible .video-thumb__play { transform: translate(-50%, -50%) scale(1.08); }
+.video-thumb:active .video-thumb__play { transform: translate(-50%, -50%) scale(0.96); }
+.video-thumb:focus-visible { outline: 3px solid var(--brand-blue-1); outline-offset: 3px; }
+
+.video-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.video-modal[hidden] { display: none; }
+.video-modal__overlay { position: absolute; inset: 0; background: rgba(var(--black-rgb), 0.82); }
+/* Round 16 (D): smaller pop-up — desktop <= 860px and <= 70% of the screen width, tablets 85%,
+   phones full width minus 16px each side. The height term keeps the whole player including the
+   close button within 80% of the screen height (frame + 52px close stack), landscape included. */
+.video-modal__dialog { position: relative; width: min(860px, 70vw, calc((80vh - 52px) * 16 / 9)); }
+@media (max-width: 1024px) {
+    .video-modal__dialog { width: min(85vw, calc((80vh - 52px) * 16 / 9)); }
+}
+@media (max-width: 767.98px) {
+    .video-modal__dialog { width: min(calc(100vw - 32px), calc((80vh - 52px) * 16 / 9)); }
+}
+.video-modal__frame { position: relative; aspect-ratio: 16 / 9; background: rgba(var(--black-rgb), 1); border-radius: 12px; overflow: hidden; }
+.video-modal__frame video { display: block; width: 100%; height: 100%; }
+.video-modal__close { position: absolute; right: 0; bottom: calc(100% + 8px); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--brand-orange); color: var(--brand-blue-2); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s ease; }
+.video-modal__close:hover { transform: scale(1.08); }
+.video-modal__close:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+.video-modal__error { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: 20px; text-align: center; color: var(--white); background: rgba(var(--black-rgb), 0.85); }
+body.video-modal-open { overflow: hidden; }

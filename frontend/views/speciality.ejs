@@ -18,7 +18,9 @@
 <%- include('partials/header', {
     title: pageTitle,
     description: pageDescription,
-    bodyClass: v4 ? 'speciality-page speciality-page--v4' : 'speciality-page'
+    bodyClass: v4 ? 'speciality-page speciality-page--v4' : 'speciality-page',
+    // Round 16: the v4 hero image is the LCP on these pages — start it with the HTML
+    preloadImage: v4 && department.heroImage ? ((typeof webpFor === 'function' && webpFor(department.heroImage)) || department.heroImage) : ''
 }) %>
 <% if (!v4) { %><script src="/js/i18n-content.js?v=1.0"></script><% } %>
 

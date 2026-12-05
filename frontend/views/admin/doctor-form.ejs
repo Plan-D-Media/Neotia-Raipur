@@ -20,6 +20,21 @@
                     </div>
                 </div>
 
+                <%# Round 14: Super Admin only. Off = the profile stays review-only (visible in
+                    preview mode with a "Not yet published" label; absent from the live site,
+                    the URL 302s to /find-a-doctor). %>
+                <% if (typeof canPublishToggle !== 'undefined' && canPublishToggle) { %>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label font-weight-bold small">Published on live site</label>
+                        <select name="publishedLive" class="form-select">
+                            <option value="true" <%= doctor.publishedLive === false ? '' : 'selected' %>>Yes — live on the public site</option>
+                            <option value="false" <%= doctor.publishedLive === false ? 'selected' : '' %>>No — ready, review in preview only</option>
+                        </select>
+                    </div>
+                </div>
+                <% } %>
+
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
                         <label class="form-label font-weight-bold small">Speciality <span class="text-danger">*</span></label>
