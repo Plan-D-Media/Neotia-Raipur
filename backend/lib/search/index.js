@@ -26,7 +26,9 @@ const PAGES = [
         'emergency', 'casualty', 'accident', 'urgent', 'urgent care', 'trauma', 'injury', 'ambulance', 'er', 'aapatkal', 'आपातकाल', 'आपातकालीन', 'दुर्घटना', 'एम्बुलेंस'] },
     { slug: 'find-a-doctor', title: 'Find a Doctor', url: '/find-a-doctor', aliases: ['doctors', 'our doctors', 'doctor list', 'consultants', 'specialists', 'डॉक्टर खोजें', 'डॉक्टर'] },
     { slug: 'book-an-appointment', title: 'Book an Appointment', url: '/book-an-appointment', aliases: ['appointment', 'book appointment', 'booking', 'book online', 'opd appointment', 'consultation', 'अपॉइंटमेंट', 'अपॉइंटमेंट बुक करें'] },
+    /* ROUND-21 HIDDEN: Events & Outreach (restore by uncommenting)
     { slug: 'events', title: 'Events & Outreach', url: '/events', aliases: ['events', 'outreach', 'health camp', 'camps', 'campaign', 'awareness', 'workshop', 'कार्यक्रम', 'शिविर'] },
+    ROUND-21 HIDDEN: Events & Outreach — end */
     { slug: 'specialities', title: 'Specialities', url: '/specialities', aliases: ['specialities', 'specialties', 'departments', 'services', 'treatments', 'our services', 'विशेषज्ञताएं', 'विभाग'] }
 ];
 

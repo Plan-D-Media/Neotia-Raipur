@@ -135,7 +135,7 @@ const HAND = [
     ['pcos awareness', 'event:event-fx-1'], ['pcos awarenes class', 'event:event-fx-1'], ['pcod class', 'event:event-fx-1'],
     ['childrens day vacination drive', 'event:event-fx-2'], ['children day vaccination', 'event:event-fx-2'], ['vaccination drive', 'event:event-fx-2'],
     ['breastfeeding week', 'event:event-fx-3'], ['brestfeeding workshop', 'event:event-fx-3'],
-    ['book apointment', 'page:book-an-appointment'], ['appointment', 'page:book-an-appointment'], ['contact us', 'page:contact'], ['phone number', 'page:contact'], ['about us', 'page:about'], ['find doctor', 'page:find-a-doctor'], ['events', 'page:events'], ['specialities', 'page:specialities'], ['specialties', 'page:specialities'],
+    ['book apointment', 'page:book-an-appointment'], ['appointment', 'page:book-an-appointment'], ['contact us', 'page:contact'], ['phone number', 'page:contact'], ['about us', 'page:about'], ['find doctor', 'page:find-a-doctor'], /* ROUND-21 HIDDEN: Events & Outreach (restore by uncommenting) ['events', 'page:events'], ROUND-21 HIDDEN — end */ ['specialities', 'page:specialities'], ['specialties', 'page:specialities'],
     ['बच्चों का डॉक्टर', 'speciality:paediatrics-and-neonatology'], ['टीकाकरण', 'speciality:paediatrics-and-neonatology'], ['गर्भावस्था', 'speciality:maternity-and-obstetrics'], ['स्त्री रोग', 'speciality:gynaecology'], ['प्रसूति', 'speciality:gynaecology'], ['नवजात', 'speciality:paediatrics-and-neonatology'], ['स्तनपान', 'speciality:maternity-and-obstetrics']
 ];
 HAND.forEach(([q, expect]) => { const [type, slug] = expect.split(':'); const e = index.entities.find(x => x.type === type && x.slug === slug); if (!e) throw new Error('hand case entity missing: ' + expect); add(q, 'hand', e); });

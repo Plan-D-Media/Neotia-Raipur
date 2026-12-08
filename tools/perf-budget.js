@@ -14,10 +14,14 @@ const BASE = (process.argv.find(a => a.startsWith('--base=')) || '--base=http://
     .slice('--base='.length).replace(/\/+$/, '');
 
 // page -> transfer budget in KiB (set from measured weight + headroom)
+// home: Round 21 replaced the hero film with the Woman/Child Care images
+// (~1.07 MB measured), so the film-sized 3300 budget tightened to 1500.
 const PAGES = {
-    '/': 2200,
+    '/': 1500,
     '/maternity-and-obstetrics': 1500,
     '/gynaecology': 1500,
+    '/ivf-and-reproductive-medicine': 1500,
+    '/about': 1200,
     '/find-a-doctor': 1200,
     '/doctor/dr-veronica-yuel': 1200,
     '/contact': 1200

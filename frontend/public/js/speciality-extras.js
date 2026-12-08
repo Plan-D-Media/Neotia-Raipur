@@ -1,8 +1,75 @@
 /**
- * Speciality pages: FAQ accordion and testimonials slider (views/partials/speciality-extras.ejs).
+ * Speciality pages: FAQ accordion, testimonials slider (views/partials/speciality-extras.ejs),
+ * and Round 21: the jump-chip row's edge fades and the "Read more" toggle on the
+ * "How we care for you" cards.
  */
 (function () {
     'use strict';
+
+    // ----- Round 21: edge fades on the scrollable jump-chip row.
+    // The fade on a side shows only while the row can still scroll that way.
+    document.querySelectorAll('[data-jump-scroll]').forEach(function (wrap) {
+        var row = wrap.querySelector('.v4-jump__row');
+        if (!row) return;
+        function update() {
+            var max = row.scrollWidth - row.clientWidth;
+            wrap.classList.toggle('can-left', row.scrollLeft > 2);
+            wrap.classList.toggle('can-right', max > 2 && row.scrollLeft < max - 2);
+        }
+        row.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+    });
+
+    // ----- Round 21: "Read more" on the care cards. The clamp applies only once JS
+    // runs (html.v4-clamp), so without JavaScript the full text always shows and
+    // there are no buttons. A button is added only to a card whose body overflows
+    // the clamp, measured after the web font has loaded and again on resize.
+    var cardBodies = document.querySelectorAll('.v4-card .v4-card__body');
+    if (cardBodies.length) {
+        document.documentElement.classList.add('v4-clamp');
+
+        function buttonFor(card) {
+            return card.querySelector('.v4-card__more');
+        }
+
+        function refresh() {
+            cardBodies.forEach(function (body) {
+                var card = body.closest('.v4-card');
+                if (card.classList.contains('is-open')) return; // keep an opened card open
+                var btn = buttonFor(card);
+                var overflows = body.scrollHeight > body.clientHeight + 1;
+                if (overflows && !btn) {
+                    btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'v4-card__more';
+                    btn.textContent = 'Read more';
+                    btn.setAttribute('aria-expanded', 'false');
+                    btn.setAttribute('aria-controls', body.id);
+                    btn.addEventListener('click', function () {
+                        var open = card.classList.toggle('is-open');
+                        btn.setAttribute('aria-expanded', String(open));
+                        btn.textContent = open ? 'Read less' : 'Read more';
+                    });
+                    card.classList.add('has-more');
+                    card.appendChild(btn);
+                } else if (!overflows && btn) {
+                    card.classList.remove('has-more');
+                    btn.remove();
+                }
+            });
+        }
+
+        var timer = null;
+        window.addEventListener('resize', function () {
+            clearTimeout(timer);
+            timer = setTimeout(refresh, 150);
+        });
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(refresh);
+        }
+        refresh();
+    }
 
     // ----- FAQ accordion: all closed to start; native button handles Enter/Space, arrows move between questions
     document.querySelectorAll('[data-faq-accordion]').forEach(function (accordion) {

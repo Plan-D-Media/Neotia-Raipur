@@ -667,9 +667,27 @@ body#home-page {
 }
 
 /* 6. Floating buttons ---------------------------------------------------------- */
-.whatsapp-float,
-.go-top {
+.whatsapp-float {
     z-index: 1020;
+    transition: opacity 0.2s ease, visibility 0.2s, background-color 0.2s ease, transform 0.2s ease;
+}
+/* Round 21 fix: WhatsApp green (tokens --whatsapp-green / -hover); a two-tone ring
+   (white gap + brand navy) stays visible on white, photos and the blue footer */
+.whatsapp-float:focus-visible {
+    outline: 3px solid var(--brand-blue-2-tint-3);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--white);
+}
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-float:hover { transform: none; }
+}
+
+/* Round 21 fix: action-bar.js sets this while a form submit button is under the
+   button, so it never covers it (position unchanged; back when it has passed) */
+.whatsapp-float.is-yielding {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 /* 7. Focus: visible on every interactive element ------------------------------ */
@@ -801,15 +819,18 @@ textarea:focus-visible {
         padding-bottom: var(--mobile-bar-height);
     }
 
-    /* Floating buttons sit above the bottom bar */
+    /* Round 21 fix: WhatsApp takes the old back-to-top spot, 16px above the bottom
+       bar. --mobile-bar-height is the bar's measured height (action-bar.js), which
+       already includes its safe-area padding, so no second env() here. */
     .whatsapp-float {
-        bottom: calc(var(--mobile-bar-height) + 72px) !important;
-        right: 15px !important;
+        bottom: calc(var(--mobile-bar-height) + 16px) !important;
+        right: 16px !important;
     }
 
-    .go-top {
-        bottom: calc(var(--mobile-bar-height) + 16px) !important;
-        right: 15px !important;
+    /* ...and the footer's last line ends above it: button (max 48px) + its 16px
+       offset + an 8px gap, so the copyright never sits under the button */
+    footer .copyright {
+        padding-bottom: 72px;
     }
 
     /* The vertical "Request a CallBack" tab duplicates the bottom bar */
@@ -1269,7 +1290,14 @@ main:focus { outline: none; }
 .dc-card__qual { font-size: 13px; line-height: 1.45; color: var(--grey-600); margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .dc-card__exp { font-size: 13px; color: var(--grey-700); margin: 0; }
 .dc-card__exp i { color: var(--brand-orange); }
-.dc-card__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 18px 18px; }
+/* Round 21 fix: the old 1fr 1fr grid sized its columns from the label text, so on
+   narrow cards the pair ran ~9px past the card edge. Now a wrapping flex row:
+   both buttons share the row equally (centred together, same height) while they
+   fit; when they don't, each wraps onto its own full-width line, View Profile
+   first. The body above is flex: 1, so the row sits at the card bottom and at
+   the same height on every card in a grid row. */
+.dc-card__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 18px 18px; margin-top: auto; }
+.dc-card__actions .btn { flex: 1 1 0; min-width: max-content; white-space: nowrap; margin: 0; }
 .dc-carousel .owl-stage { display: flex; padding: 6px 0 12px; }
 .dc-carousel .owl-item { display: flex; }
 .dc-carousel .owl-item > * { width: 100%; }
@@ -1321,8 +1349,8 @@ main:focus { outline: none; }
 .hero__title--campaign { font-size: 40px; }
 .hero__lead { font-size: 18px; line-height: 1.55; color: var(--grey-700); margin: 0 0 22px; max-width: 560px; }
 .hero__dates { font-size: 15px; color: var(--brand-blue-2); font-weight: 700; margin: 0 0 18px; }
-.hero__eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--brand-blue-1); margin: 0 0 12px; }
-.hero__eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--brand-orange); border-radius: 2px; }
+/* Round 21: the decorative orange dash before the eyebrow label was removed on the client's instruction */
+.hero__eyebrow { display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--brand-blue-1); margin: 0 0 12px; }
 .hero .banner-main-form { width: 100%; max-width: 600px; margin: 0 0 18px; }
 .hero .banner-form { width: 100%; max-width: none; margin: 0; box-shadow: 0 6px 24px rgba(var(--brand-blue-2-rgb), 0.1); border: 1px solid var(--grey-200); }
 .hero .trending-box { left: 0; transform: none; width: 100%; max-width: 600px; }
@@ -1336,7 +1364,7 @@ main:focus { outline: none; }
 .hero__dots { display: flex; gap: 2px; }
 .hero__dot { width: 28px; height: 28px; background: none; border: 0; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 .hero__dot span { width: 10px; height: 10px; border-radius: 50%; background: var(--grey-300); transition: transform 0.2s ease, background-color 0.2s ease; }
-.hero__dot[aria-selected="true"] span { background: var(--brand-orange); transform: scale(1.25); }
+.hero__dot[aria-selected="true"] span, .hero__dot[aria-current="true"] span { background: var(--brand-orange); transform: scale(1.25); }
 
 /* 9.10 Awards (next to Rainbow Bridge) ------------------------------------ */
 .awards-block { background: var(--grey-bg); border-radius: var(--radius-card); padding: 24px; }
@@ -1491,17 +1519,15 @@ main:focus { outline: none; }
     .journey__step { display: grid; grid-template-columns: 56px 1fr; column-gap: 14px; text-align: left; padding: 0; }
     .journey__icon { width: 56px; height: 56px; font-size: 22px; margin: 0; grid-row: 1 / span 2; }
     .journey__title { align-self: end; }
-    .dc-card__actions { grid-template-columns: 1fr; }
     .cta-band__inner { flex-direction: column; align-items: flex-start; }
     .result-card__book { width: 100%; }
     .search-form { flex-direction: column; }
     .search-form .btn { width: 100%; }
 }
 
-/* §9 extras: footer headings keep the h5 look (heading order h1 > h2), trending box title, go-top as a button */
+/* §9 extras: footer headings keep the h5 look (heading order h1 > h2), trending box title */
 footer .footer-title { font-size: 16px; font-weight: 700; margin-bottom: 15px; color: var(--brand-blue-1-tint-2); }
 .trending-box .trending-heading { font-size: 14px; color: var(--grey-600); text-transform: uppercase; font-weight: 700; margin-bottom: 12px; letter-spacing: 0.5px; }
-button.go-top { border: 0; cursor: pointer; }
 /* §9 extras: footer social icon list, secondary drawer items */
 footer .social-icons { list-style: none; padding: 0; margin: 14px 0 0; display: flex; gap: 12px; flex-wrap: wrap; }
 /* 44px circles: minimum touch-target size on mobile (Round 12) */
@@ -1533,6 +1559,92 @@ footer .social-icons a:focus-visible { outline: 2px solid var(--brand-blue-2); o
 .care-slide__text { font-size: 18px; line-height: 1.55; color: var(--grey-700); margin: 0 0 24px; max-width: 480px; }
 .care-slider__controls { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 3; display: flex; justify-content: center; align-items: center; gap: 8px; }
 .care-slider__controls .hero__arrow, .care-slider__controls .hero__pause { box-shadow: 0 2px 8px rgba(var(--brand-blue-2-rgb), 0.12); }
+
+/* 10.1b Ongoing Campaigns (Round 21, carousel restored) ----------------------
+   CMS-driven campaign slides (siteInfo.homeCampaigns) in the Round 21 card
+   design: fixed centred heading, then the card(s). Two or more active
+   campaigns auto-slide (Bootstrap carousel, ~700 ms glide); the controls sit
+   centred below the card and reuse the hero control look (blue outline
+   circles, orange active dot) at 44px touch size. Two columns from 768px,
+   image on top below that. */
+.campaigns-sec { padding: var(--space-section) 0; background: var(--white); }
+/* Round 21 fix (mobile hero gap): below 992px the hero kept the old .banner-sec
+   padding-bottom (40px), painted in the hero's navy under the image: a navy strip.
+   The images fill the hero exactly, so that padding goes. On phones the campaigns
+   then open with the heading's own top padding (28px), not a full section gap.
+   Desktop (992px up) is untouched. */
+@media (max-width: 991px) {
+    #home-banner.banner-sec { padding-bottom: 0; }
+}
+@media (max-width: 767px) {
+    #home-page .campaigns-sec { padding-top: 28px; }
+}
+.campaigns-sec .section-heading { margin-bottom: var(--space-heading); }
+.campaign { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.campaign + .campaign { margin-top: var(--space-block); }
+.campaign--img-right .campaign__figure { order: 2; }
+.campaign__figure { position: relative; min-width: 0; }
+.campaign__body { position: relative; z-index: 1; }
+/* Round 21 fix: the brand cross is a badge on the image's bottom-right corner,
+   inside each slide so it moves with it. A third of its height sits over the
+   image, two thirds hang below; the slide reserves that room (the carousel clips
+   anything outside a slide). Inset 80px from the image's right edge keeps it out
+   of the fixed WhatsApp button's column (right 24px + 48px) at every width from
+   992px (12px clear at the tightest width, 1200px), so the two can never meet at any scroll position. Below 992px: hidden. */
+.campaign__badge { display: none; }
+@media (min-width: 992px) {
+    .campaigns-sec { --badge-w: 88px; --badge-h: calc(var(--badge-w) * 397 / 307); --badge-room: calc(var(--badge-h) * 2 / 3 + 8px); }
+    .campaign__badge { display: block; position: absolute; z-index: 0; right: 80px; bottom: calc(var(--badge-h) * -2 / 3);
+        width: var(--badge-w); height: var(--badge-h); pointer-events: none; user-select: none; }
+    .campaigns-carousel .carousel-item { padding-bottom: var(--badge-room); }
+    .campaigns-sec .container > .campaign { margin-bottom: var(--badge-room); }
+}
+@media (min-width: 1200px) {
+    .campaigns-sec { --badge-w: 108px; }
+}
+.campaign__media { border-radius: var(--card-radius); overflow: hidden; background: var(--grey-bg); min-height: 320px; display: flex; align-items: stretch; }
+.campaign__media picture { display: flex; width: 100%; }
+.campaign__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.campaign--contain .campaign__media { align-items: flex-end; justify-content: center; }
+.campaign--contain .campaign__media img { width: auto; max-width: 100%; max-height: 440px; height: auto; object-fit: contain; object-position: bottom center; }
+.campaign__heading { font-size: 38px; line-height: 1.15; color: var(--brand-blue-2); margin: 0 0 12px; }
+.campaign__text { font-size: 18px; line-height: 1.55; color: var(--grey-700); margin: 0 0 24px; max-width: 480px; }
+.campaigns-carousel .carousel-item { transition: transform 0.7s ease; }
+.campaigns-carousel .campaign { align-content: center; }
+.campaigns-controls { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 28px; }
+.campaigns-controls .hero__arrow { width: 44px; height: 44px; }
+/* with the cross badge's room below each slide (992px up), that room is the gap */
+@media (min-width: 992px) {
+    .campaigns-controls { position: relative; z-index: 1; margin-top: 0; }
+}
+.campaigns-controls .hero__dot { width: 44px; height: 44px; }
+@media (max-width: 1023px) {
+    .campaign { gap: 28px; }
+    .campaign__heading { font-size: 28px; }
+    .campaign__text { font-size: 16px; }
+}
+@media (max-width: 767px) {
+    .campaign { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .campaign--img-right .campaign__figure { order: 0; }
+    .campaign__media { min-height: 0; aspect-ratio: 16 / 10; max-height: none; }
+    /* contain mode: stretch the picture to the fixed-aspect box so the cut-out
+       scales into it (a % max-height needs that definite height) instead of
+       overflowing and being cropped */
+    .campaign--contain .campaign__media { align-items: stretch; }
+    .campaign--contain .campaign__media picture { justify-content: center; align-items: flex-end; }
+    .campaign--contain .campaign__media img { max-height: 100%; }
+    .campaign__heading { font-size: 26px; }
+    .campaigns-controls { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .campaigns-carousel .carousel-item { transition: none !important; }
+}
+
+/* Round 21 fix: "What's New" heading -> sub-line -> cards spacing on the shared
+   tokens (the sub-line sat flush against the cards; same rhythm as every other
+   section, responsive via the token values - no new numbers) */
+.whats-new .section-heading { margin-bottom: var(--space-gap); }
+.whats-new .text-center > p { margin-bottom: var(--space-block); }
 
 /* 10.2 Restored speciality content ------------------------------------------ */
 .rc-overview { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px; align-items: center; }
@@ -1618,7 +1730,7 @@ footer .social-icons a:focus-visible { outline: 2px solid var(--brand-blue-2); o
 
 /* 10.3 Rainbow Bridge / events slider, awards section, homepage gap (Round 3, 4a-4c) ------------- */
 .section-padding--flush-bottom { padding-bottom: 0 !important; }
-.width-banner-sec.section-padding { padding-top: max(40px, var(--space-block)); } /* the grey band of What's New continues into this section */
+.width-banner-sec.section-padding { padding-top: max(40px, var(--space-block)); } /* What's New above now ends with its own full token padding, so this grey section opens with the shorter block gap */
 .rb-slider { position: relative; }
 .rb-slider__track { display: grid; }
 .rb-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0.6s; }
@@ -1634,6 +1746,34 @@ footer .social-icons a:focus-visible { outline: 2px solid var(--brand-blue-2); o
 .rb-slide--placeholder .full-banner { outline: 2px dashed rgba(var(--white-rgb), 0.7); outline-offset: -8px; }
 .rb-slide--placeholder .placeholder-frame__flag { position: static; display: inline-block; margin-bottom: 10px; }
 .awards-section .awards-slider { max-width: 900px; margin: 0 auto; }
+/* Round 21 fix: Rainbow Bridge card. The photo is the card's background (cover) and
+   the text sits in normal flow, so the card grows with its text instead of the text
+   overflowing a fixed-ratio image. Desktop: blue text half (Blue2: white 8.3:1,
+   yellow subtitle 5.4:1) fading softly into the photos over the composite's hard
+   arc; even 56px padding, vertically centred, one card height (--rb-min-h).
+   Up to 991px: see the media block below. Wording unchanged. */
+.full-banner--rb { --rb-min-h: 412px; position: relative; isolation: isolate; display: flex; align-items: center; min-height: var(--rb-min-h); background: var(--brand-blue-2); }
+.full-banner--rb .full-banner__media { position: absolute; inset: 0; z-index: 0; display: block; overflow: hidden; }
+.full-banner--rb .full-banner__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: right center; border-radius: 0; }
+.full-banner--rb::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to right, var(--brand-blue-2) 0%, var(--brand-blue-2) 48%, rgba(var(--brand-blue-2-rgb), 0.85) 54%, rgba(var(--brand-blue-2-rgb), 0.4) 63%, rgba(var(--brand-blue-2-rgb), 0) 74%); }
+.full-banner--rb .full-banner-overley { position: relative; z-index: 2; top: auto; transform: none; width: 50%; padding: 56px; background: none; }
+.full-banner--rb .full-banner-overley .section-heading { margin: 0 0 calc(var(--space-gap) / 2); }
+.full-banner--rb .full-banner-overley .rb-subtitle { margin: 0 0 var(--space-heading); }
+.full-banner--rb .full-banner-overley p:not(.rb-subtitle) { margin: 0 0 var(--space-gap); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .full-banner--rb .full-banner__img { transition: transform 0.6s ease; }
+    .full-banner--rb:hover .full-banner__img { transform: scale(1.03); }
+}
+/* Up to 991px: the photo half (rainbow-bridge-m-*) fills the card behind a brand-blue
+   overlay, Blue1 75% at the top (faces stay visible) deepening to Blue2 tint 3 at 85-90%
+   from where the text starts; measured behind the text (brightest pixel): white 8.6:1, yellow 5.6:1 */
+@media (max-width: 991px) {
+    .full-banner--rb { --rb-photo: 150px; display: block; min-height: 0; background: var(--brand-blue-2-tint-3); }
+    .full-banner--rb .full-banner__img { object-position: 100% 0; }
+    .full-banner--rb::after { background: linear-gradient(to bottom, rgba(var(--brand-blue-1-rgb), 0.75) 0, rgba(var(--brand-blue-2-tint-3-rgb), 0.85) var(--rb-photo), rgba(var(--brand-blue-2-tint-3-rgb), 0.9) 100%); }
+    .full-banner--rb .full-banner-overley { width: 100%; padding: calc(var(--rb-photo) + 8px) var(--space-block) var(--space-block); background: none; }
+}
 
 /* 10.4 Doctor profile (Round 3, 3d) --------------------------------------------- */
 .dr-frame { position: relative; width: 220px; height: 220px; }
@@ -1668,13 +1808,14 @@ footer .social-icons a:focus-visible { outline: 2px solid var(--brand-blue-2); o
     .dr-frame__plus { width: 72px; height: 72px; right: -16px; bottom: -14px; }
     .dr-block__title { font-size: 19px; }
 }
-/* Rainbow / event card link: on the narrower event slide and on phones the original 60 %-wide, right-aligned link
-   collides with its bar, so the bar gets a fixed width and the text sits beside it */
-.rb-slide--event .full-banner-overley .explore-link { width: auto; display: inline-block; text-align: left; padding-left: 82px; }
-.rb-slide--event .full-banner-overley .explore-link::before, .rb-slide--event .full-banner:hover .explore-link::before { width: 65px; }
+/* Rainbow / event card link (Round 21 fix: the link is a flex row everywhere, so
+   here the bar just becomes fixed-width and the pair left-aligns - the 16px flex
+   gap keeps the text clear of the bar at every width) */
+.rb-slide--event .full-banner-overley .explore-link { width: auto; justify-content: flex-start; }
+.rb-slide--event .full-banner-overley .explore-link::before, .rb-slide--event .full-banner:hover .explore-link::before { flex: 0 0 65px; }
 @media (max-width: 991px) {
-    .full-banner-overley .explore-link { width: auto; display: inline-block; text-align: left; padding-left: 82px; }
-    .full-banner-overley .explore-link::before, .full-banner:hover .explore-link::before { width: 65px; }
+    .full-banner-overley .explore-link { width: auto; justify-content: flex-start; }
+    .full-banner-overley .explore-link::before, .full-banner:hover .explore-link::before { flex: 0 0 65px; }
 }
 @media (min-width: 768px) and (max-width: 991px) { .dr-frame__plus { width: 80px; height: 80px; right: -6px; bottom: -30px; } }
 
@@ -2073,6 +2214,45 @@ footer .social-icons a:focus-visible { outline: 2px solid var(--brand-blue-2); o
 .nyp-badge--hero { margin-bottom: 10px; }
 
 /* ==========================================================================
+   §15 Round 17: contact-number cards (Emergency / Appointment / OPD / Diagnostic)
+   Data: siteInfo.contactCards; markup: partials/contact-cards.ejs. No JS, no images.
+   White on Blue 1 passes WCAG AA; white on the brand orange is below AA (reported),
+   so the orange cards use the largest/boldest type the band allows.
+   ========================================================================== */
+/* Round 21 fix: the band carried a full section padding between two sections
+   that already carry their own, doubling the gap (192px at desktop). The gap
+   below is always the next section's token padding; above, the homepage
+   neighbour (Our Doctors) already ends with the token, while on About the
+   section above is flush-bottom, so the band's own top padding is the gap. */
+.contact-cards.section-padding { padding-bottom: 0; }
+#home-page .contact-cards.section-padding { padding-top: 0; }
+.contact-cards__row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.contact-cards__item { position: relative; display: flex; align-items: center; gap: 16px; flex: 0 1 calc((100% - 3 * 24px) / 4); padding: 16px 20px; border-radius: 10px; color: var(--white); transition: box-shadow 0.2s ease; }
+.contact-cards__item--blue { background: var(--brand-blue-1); }
+.contact-cards__item--orange { background: var(--brand-orange); }
+.contact-cards__item:hover { box-shadow: 0 1px 10px rgba(var(--black-rgb), 0.13); }
+.contact-cards__icon { flex: none; width: 40px; height: 40px; color: var(--white); }
+.contact-cards__icon svg { display: block; width: 100%; height: 100%; }
+.contact-cards__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.contact-cards__label { font-size: 17px; line-height: 1.3; }
+.contact-cards__numbers { font-size: 18px; font-weight: 600; line-height: 1.3; }
+.contact-cards__num { color: var(--white); text-decoration: none; white-space: nowrap; }
+.contact-cards__num:hover { text-decoration: underline; }
+/* one number: the whole card is the tap target */
+.contact-cards__num--stretch::after { content: ''; position: absolute; inset: 0; border-radius: 10px; }
+.contact-cards__num:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; border-radius: 4px; }
+.contact-cards__num--stretch:focus-visible { outline: none; }
+.contact-cards__num--stretch:focus-visible::after { outline: 3px solid var(--white); outline-offset: 3px; }
+@media (max-width: 1239.98px) {
+    .contact-cards__row { gap: 16px; }
+    .contact-cards__item { flex-basis: calc((100% - 16px) / 2); }
+}
+@media (max-width: 599.98px) {
+    .contact-cards__item { flex-basis: 100%; padding: 14px 16px; }
+    .contact-cards__icon { width: 32px; height: 32px; }
+}
+
+/* ==========================================================================
    §14 Round 15: homepage care video — thumbnail opener + pop-up player
    ========================================================================== */
 .video-thumb { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 14px; overflow: hidden; }
@@ -2105,3 +2285,85 @@ footer .social-icons a:focus-visible { outline: 2px solid var(--brand-blue-2); o
 .video-modal__close:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
 .video-modal__error { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: 20px; text-align: center; color: var(--white); background: rgba(var(--black-rgb), 0.85); }
 body.video-modal-open { overflow: hidden; }
+
+/* Homepage speciality cards (Round 21 fix) ----------------------------------------
+   Scoped to the homepage section; /specialities and desktop (1024px up) unchanged.
+   The whole card is the a.spl link. The press state sits on the link because the
+   card itself runs the fadeInUp reveal (its animation would override a transform). */
+#home-page .about-tab-section a.spl { display: block; height: 100%; border-radius: 10px; -webkit-tap-highlight-color: transparent; }
+#home-page .about-tab-section a.spl:focus-visible { outline: 3px solid var(--brand-blue-1); outline-offset: 2px; }
+@media (max-width: 1023px) {
+    /* decorative lines re-anchored to the card's own border box (no % overshoot) */
+    #home-page .about-tab-section .about-card::after { top: 25%; bottom: 25%; left: -3px; right: -3px; width: auto; height: auto; transform: none; }
+    #home-page .about-tab-section .about-card::before { left: 25%; right: 25%; top: -3px; bottom: -3px; width: auto; height: auto; transform: none; }
+    /* press state: a small scale-down plus the orange hover treatment */
+    #home-page .about-tab-section a.spl { transition: transform 0.15s ease; }
+    #home-page .about-tab-section a.spl:active { transform: scale(0.97); }
+    #home-page .about-tab-section a.spl:active .about-card { background: var(--snd-color); border-color: var(--snd-color); }
+    #home-page .about-tab-section a.spl:active .about-card::before { border-color: transparent; }
+    #home-page .about-tab-section a.spl:active .about-card h4,
+    #home-page .about-tab-section a.spl:active .about-card p { color: var(--white); }
+    #home-page .about-tab-section a.spl:active .about-card .icon { background-color: var(--white); }
+    #home-page .about-tab-section a.spl:active img.img-resposive.women_child_icon { filter: none; }
+    #home-page .about-tab-section .about-card { height: 100%; }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+    #home-page .about-tab-section a.spl,
+    #home-page .about-tab-section a.spl:active { transition: none; transform: none; }
+}
+/* Tablet 768-1023px: 2-column grid, 24px gap; an odd last card is centred */
+@media (min-width: 768px) and (max-width: 1023px) {
+    #home-page .about-tab-section .about-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-inline: 0; }
+    #home-page .about-tab-section .about-cards > * { width: auto; max-width: none; padding: 0; margin: 0; }
+    #home-page .about-tab-section .about-cards > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12px); }
+    /* 768-991px used a 60px icon offset 21px inside a 60px circle (the desktop centring):
+       the artwork hung off the circle. Centre it at the desktop ratio (0.6). Type as on phones. */
+    #home-page .about-tab-section .about-card .icon { width: 60px; height: 60px; line-height: 60px; }
+    #home-page .about-tab-section img.img-resposive.women_child_icon { width: 36px !important; height: 36px !important; top: 12px; left: 12px; }
+    #home-page .about-tab-section .about-card h4 { font-size: 16px; }
+    #home-page .about-tab-section .about-card p { font-size: 13px; line-height: 1.45; }
+}
+/* Phones (below 768px): one swipe row, cards ~80% of the screen (capped so the next card
+   always peeks inside the 540px container at 576-767px), scroll-snap, 16px gap,
+   no visible scrollbar, equal heights; 8px top/bottom room so focus rings and the
+   lift are not clipped by the scroll box. Dots: js/home-specialities.js. */
+@media (max-width: 767px) {
+    #home-page .about-tab-section .about-cards { display: flex; flex-wrap: nowrap; justify-content: flex-start !important; align-items: stretch; gap: 16px;
+        overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+        margin-inline: calc(var(--bs-gutter-x, 1.5rem) * -0.5); padding: 8px calc(var(--bs-gutter-x, 1.5rem) * 0.5) 12px; scroll-padding-inline: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+        scrollbar-width: none; }
+    #home-page .about-tab-section .about-cards::-webkit-scrollbar { display: none; }
+    #home-page .about-tab-section .about-cards > * { flex: 0 0 min(80vw, calc(100% - 40px)); width: auto; max-width: none; padding: 0; margin: 0; scroll-snap-align: start; }
+    #home-page .about-tab-section .about-cards > :only-child { margin-inline: auto; }
+    /* the wider cards take a readable type size instead of the old 2-up sizes */
+    #home-page .about-tab-section .about-card h4 { font-size: 16px; }
+    #home-page .about-tab-section .about-card p { font-size: 13px; line-height: 1.45; }
+    .spl-dots { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+    .spl-dots__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--grey-300); transition: background-color 0.2s ease, transform 0.2s ease; }
+    .spl-dots__dot.is-active { background: var(--brand-orange); transform: scale(1.25); }
+}
+@media (min-width: 768px) { .spl-dots { display: none; } }
+
+/* Footer alignment (Round 21 fix) ------------------------------------------------
+   responsive.css centred the footer's logo, text, links and social icons below
+   768px while the column headings (h2.footer-title) stayed left, so every link list
+   sat centred under a left heading. Everything in the footer now starts on its
+   column's left edge at every width. The one exception is the copyright line,
+   kept centred on desktop (992px up) on purpose as the page's closing line; below
+   992px it is left-aligned too. On phones each link-list row is a 44px tap target
+   at an even pitch. Wording, links and order unchanged. */
+footer .row p,
+footer .row li,
+footer .row a { text-align: left; }
+footer .footer-logo { display: block; margin-left: 0; margin-right: 0; }
+footer .social-icons { justify-content: flex-start; }
+footer .copyright { text-align: left; }
+@media (min-width: 992px) {
+    footer .copyright { text-align: center; }
+}
+@media (max-width: 767px) {
+    footer .list-unstyled { margin-bottom: 0; }
+    footer .list-unstyled > li { margin: 0; }
+    /* gap: as flex items, the lock icon and "Staff / Admin Portal" lose their space */
+    footer .list-unstyled > li > a { display: flex; align-items: center; gap: 0.3em; min-height: 44px; margin: 0; }
+}

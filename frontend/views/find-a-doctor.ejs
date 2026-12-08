@@ -318,41 +318,10 @@
     margin-bottom: 4px;
     line-height: 1.4;
 }
-.doction-lise-sec .doctor-content a.profile-link {
-    font-size: 14px;
-    display: inline-block;
-    margin-top: 10px;
-    text-decoration: none;
-    font-weight: 700;
-    color: var(--brand-blue-1);
-    transition: color 0.2s ease;
-}
-.doction-lise-sec .doctor-content a.profile-link:hover {
-    color: var(--brand-blue-1);
-    text-decoration: underline;
-}
-.doction-lise-sec .sec001-item .book-app {
-    display: block;
-    width: 100%;
-    background: var(--brand-blue-1);
-    color: var(--white) !important;
-    text-align: center;
-    padding: 12px 20px;
-    font-weight: 700;
-    font-size: 15px;
-    text-decoration: none;
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-    border-bottom-left-radius: 20px;
-    border-bottom-right-radius: 20px;
-    border: 1px solid var(--brand-blue-1);
-    border-top: 0;
-    transition: background 0.3s ease;
-}
-.doction-lise-sec .sec001-item .book-app:hover {
-    background: var(--brand-blue-2);
-    border-color: var(--brand-blue-2);
-}
+/* Round 21 fix: View Profile + Quick Booking use the shared doctor-card button row
+   (.dc-card__actions in brand.css), so they line up the same way as the homepage */
+.doction-lise-sec .doctor-content { border-bottom: none; }
+.doction-lise-sec .sec001-item .dc-card__actions { padding-top: 4px; }
 
 @media (max-width: 991px) {
     #doctor-list-banner.banner-sec,
@@ -478,9 +447,11 @@
                                 <% if (doctor.regNo) { %>
                                     <p class="notranslate" translate="no"><%- tbc(doctor.regNo.startsWith('Reg') ? doctor.regNo : 'Reg. No. : ' + doctor.regNo) %></p>
                                 <% } %>
-                                <a href="/doctor/<%= doctor.slug %>" class="profile-link">View Profile</a>
                             </div>
-                            <a href="/book-an-appointment?doctor=<%= encodeURIComponent(doctor.slug) %>" class="book-app" aria-label="Quick Booking with <%= doctor.name %>">Quick Booking</a>
+                            <div class="dc-card__actions">
+                                <a href="/doctor/<%= doctor.slug %>" class="btn btn-brand-secondary btn-sm">View Profile</a>
+                                <a href="/book-an-appointment?doctor=<%= encodeURIComponent(doctor.slug) %>" class="btn btn-brand-primary btn-sm" aria-label="Quick Booking with <%= doctor.name %>">Quick Booking</a>
+                            </div>
                         </div>
                     </div>
                     <% }); %>

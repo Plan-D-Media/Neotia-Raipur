@@ -34,6 +34,10 @@
     <%# the page's LCP image (hero poster / speciality hero / doctor photo) starts with the HTML %>
     <link rel="preload" as="image" href="<%- preloadImage %>"<% if (typeof preloadImageSrcset !== 'undefined' && preloadImageSrcset) { %> imagesrcset="<%- preloadImageSrcset %>" imagesizes="<%- (typeof preloadImageSizes !== 'undefined' && preloadImageSizes) ? preloadImageSizes : '100vw' %>"<% } %> fetchpriority="high">
     <% } %>
+    <% if (typeof preloads !== 'undefined' && Array.isArray(preloads)) { preloads.forEach(pl => { %>
+    <%# art-directed LCP preloads (media + type gated, e.g. the homepage hero's AVIF pair) %>
+    <link rel="preload" as="image"<% if (pl.media) { %> media="<%- pl.media %>"<% } %><% if (pl.type) { %> type="<%- pl.type %>"<% } %><% if (pl.href) { %> href="<%- pl.href %>"<% } %><% if (pl.imagesrcset) { %> imagesrcset="<%- pl.imagesrcset %>" imagesizes="<%- pl.imagesizes || '100vw' %>"<% } %> fetchpriority="high">
+    <% }); } %>
 
     <!-- Multilingual SEO Alternate Hreflang Tags -->
     <% const hrefBase = (typeof origin !== 'undefined' ? origin : '') + (typeof currentPath !== 'undefined' ? currentPath : '/'); %>
@@ -53,45 +57,16 @@
     <link rel="stylesheet" href="<%- asset('/css/brand.css') %>">
 
     <style>
-      .go-top {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        width: 48px;
-        height: 48px;
-        font-size: 24px;
-        line-height: 48px;
-        text-align: center;
-        background-color: var(--brand-blue-2-tint-3);
-        color: var(--white);
-        border-radius: 50%;
-        text-decoration: none;
-        z-index: 999;
-        display: none;
-        transition: opacity 0.3s ease, visibility 0.3s ease;
-        box-shadow: 0 4px 10px rgba(var(--black-rgb), 0.15);
-      }
-      .go-top:hover {
-        background-color: var(--brand-blue-1);
-        color: var(--white);
-      } 
-      @media (max-width: 576px) {
-        .go-top {
-          width: 40px;
-          height: 40px;
-          font-size: 20px;
-          line-height: 40px;
-          bottom: 45px;
-          right: 15px;
-        }
-      }
+      /* Round 21 fix: the back-to-top button is removed; WhatsApp takes its spot in
+         the bottom-right corner (24px desktop, 16px phones, above the iPhone home
+         bar via env(); on <=768px widths brand.css lifts it above the mobile bar) */
       .whatsapp-float {
         position: fixed;
         width: 48px;
         height: 48px;
-        bottom: 80px;
-        right: 20px;
-        background-color: var(--brand-blue-1);
+        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+        right: 24px;
+        background-color: var(--whatsapp-green);
         border-radius: 50%;
         display: flex;
         justify-content: center;
@@ -103,17 +78,20 @@
       .whatsapp-float i {
         font-size: 28px;
       }
+      .whatsapp-float:hover,
+      .whatsapp-float:focus-visible {
+        background-color: var(--whatsapp-green-hover);
+        color: var(--white);
+      }
       .whatsapp-float:hover {
         transform: scale(1.1);
-        transition: 0.2s;
-        color: var(--white);
       }
       @media (max-width: 576px) {
         .whatsapp-float {
           width: 40px;
           height: 40px;
-          bottom: 100px;
-          right: 15px;
+          bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+          right: 16px;
         }
       }
       /* Search Dropdown / Suggestion Box */
@@ -209,7 +187,9 @@
                                         </ul>
                                     </li>
                                     <li class="nav-item"><a class="nav-link" href="/find-a-doctor">Find a Doctor</a></li>
+                                    <%# ROUND-21 HIDDEN: Events & Outreach (restore by uncommenting)
                                     <li class="nav-item"><a class="nav-link" href="/events">Events &amp; Outreach</a></li>
+                                    ROUND-21 HIDDEN: Events & Outreach — end %>
                                     <li class="nav-item"><a class="nav-link" href="/about">About Us</a></li>
                                     <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
                                     <li class="nav-item nav-item--secondary"><a class="nav-link" href="/experience">Experience</a></li>
@@ -237,7 +217,9 @@
                                         </div>
                                     </li>
                                     <li class="nav-item"><a class="nav-link" href="/find-a-doctor">Find a Doctor</a></li>
+                                    <%# ROUND-21 HIDDEN: Events & Outreach (restore by uncommenting)
                                     <li class="nav-item"><a class="nav-link" href="/events">Events &amp; Outreach</a></li>
+                                    ROUND-21 HIDDEN: Events & Outreach — end %>
                                     <li class="nav-item"><a class="nav-link" href="/about">About Us</a></li>
                                     <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
 

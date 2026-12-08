@@ -38,6 +38,11 @@ const SUITES = [
     { name: 'search', file: 'test_search.js', what: 'search behaviour and synonyms' },
     { name: 'search:fuzzy', file: 'test_search_fuzzy.js', what: 'fuzzy-search accuracy targets' },
     { name: 'seo', file: 'test_seo.js', what: 'titles, JSON-LD, section order, content rules' },
+    { name: 'round17', file: 'test_round17.js', what: 'brochure content, contact-cards band, numbers, address' },
+    { name: 'round19', file: 'test_round19.js', what: 'IVF page: Guwahati content with Raipur details only' },
+    { name: 'round20', file: 'test_round20.js', what: 'About page: Guwahati content with Raipur details only' },
+    { name: 'round21', file: 'test_round21.js', what: 'Design uniformity: campaigns, no dashes, cards, chips, contacts' },
+    { name: 'cache', file: 'test_cache.js', what: 'Asset cache: dev recomputes ?v= + no-cache, production immutable' },
     {
         name: 'tbc', file: 'test_tbc.js', what: '[TBC] gaps render as chips; production must not ship with any',
         expectedToFail: true,

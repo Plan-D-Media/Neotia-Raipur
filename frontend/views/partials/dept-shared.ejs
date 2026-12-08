@@ -1,0 +1,48 @@
+﻿<%#
+  Round 17: the brochure's shared blocks, word for word from
+  brand-assets/Raipur_Department_Pages_Brochure_Content.md (one-fold hospital brochure +
+  speciality brochures). Included on Maternity & Obstetrics, Gynaecology and
+  Paediatrics & Neonatology (content.sharedDept); the IVF page gets it later with the
+  same one include line.
+
+  The centre-panel bullets have no heading in the brochure, so the heading here is
+  visually hidden, for accessibility only. "75% women staff" is omitted on the client's
+  instruction: it must not appear anywhere on the site.
+
+  The brochure's two Contact blocks are NOT rendered here: the pages already show the
+  hospital's contact details from siteInfo (v4 body, section 10).
+%>
+<section class="v4-section v4-dept-shared" aria-label="About Neotia Bhagirathi">
+    <div class="container">
+        <p class="v4-tagline notranslate" translate="no">KHAAS CARE, SABSE KHAAS KE LIYE</p>
+        <div class="v4-two-col">
+            <div class="v4-shared__card">
+                <h2 class="v4-h2" id="grewUpTitle">How we grew up</h2>
+                <p class="v4-para">Our journey began at Rawdon Street, Kolkata, in 2002, with a commitment to caring for women and children. Through our hospitals in Kolkata, Siliguri and Guwahati, we have continued to bring together medical expertise, thoughtful facilities and compassionate care. Now, this journey reaches Raipur.</p>
+                <p class="v4-para">At Neotia Bhagirathi, experienced specialists, advanced technology and personal attention come together to care for mothers and children through pregnancy, birth, recovery and the growing years.</p>
+            </div>
+            <div class="v4-shared__card">
+                <h2 class="visually-hidden" id="whyTitle">Why Neotia Bhagirathi, Raipur</h2>
+                <ul class="v4-check" role="list" aria-labelledby="whyTitle">
+                    <li class="v4-check__item"><span class="v4-dot" aria-hidden="true"></span>Centrally located with easy access in the city</li>
+                    <li class="v4-check__item"><span class="v4-dot" aria-hidden="true"></span>7 storeys, 100 beds, state-of-the-art hospital</li>
+                    <li class="v4-check__item"><span class="v4-dot" aria-hidden="true"></span>NICU (Neonatal ICU) fully equipped to provide critical, sensitive and expert care</li>
+                    <li class="v4-check__item"><span class="v4-dot" aria-hidden="true"></span>Progressive healing techniques combined with modern medicine, LAMAZE expert childbirth and care classes</li>
+                </ul>
+                <h2 class="v4-h2 v4-dept-shared__list-title">Department</h2>
+                <ul class="v4-dept-list" role="list">
+                    <li>Obstetrics</li>
+                    <li>Gynaecology</li>
+                    <li>Paediatric</li>
+                    <li>Medicine</li>
+                    <li>Paediatric Surgery</li>
+                    <li>Super Specialities</li>
+                    <li>Neonatology</li>
+                    <li>General Surgery</li>
+                    <li>Infertility</li>
+                    <li>Foetal Medicine</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
