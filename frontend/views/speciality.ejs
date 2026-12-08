@@ -13,14 +13,20 @@
   const pageHi = !v4 && currentLang === 'hi' && department.content && department.content.version === 3 && department.content.hi;
   const pageName = v4 ? (department.content.h1 || department.name) : (pageHi && department.nameHi ? department.nameHi : department.name);
   const pageTitle = (pageHi && department.seoTitleHi) || department.seoTitle || (department.name + ' in Raipur | Neotia Bhagirathi');
-  const pageDescription = (pageHi && department.seoDescriptionHi) || department.seoDescription || department.metaDescription || (department.name + ' at Neotia Bhagirathi Woman and Child Care Centre, Raipur. Book an appointment.');
+  const heroPreloadSet = (v4 && department.heroImage && typeof heroSrcset === 'function')
+      ? heroSrcset(department.heroImage, department.heroImageWidth || 620, 'avif') : '';
+  const pageDescription =(pageHi && department.seoDescriptionHi) || department.seoDescription || department.metaDescription || (department.name + ' at Neotia Bhagirathi Woman and Child Care Centre, Raipur. Book an appointment.');
 %>
 <%- include('partials/header', {
     title: pageTitle,
     description: pageDescription,
     bodyClass: v4 ? 'speciality-page speciality-page--v4' : 'speciality-page',
-    // Round 16: the v4 hero image is the LCP on these pages — start it with the HTML
-    preloadImage: v4 && department.heroImage ? ((typeof webpFor === 'function' && webpFor(department.heroImage)) || department.heroImage) : ''
+    // Round 16: the v4 hero image is the LCP on these pages — start it with the HTML.
+    // Round 21 fix: preload the AVIF srcset (type-gated, so only AVIF-capable browsers fetch it
+    // and nothing is downloaded twice); the sizes match partials/speciality/v4/hero.ejs. A page
+    // whose image has no AVIF twin keeps the single WebP/original preload.
+    preloads: v4 && heroPreloadSet ? [{ type: 'image/avif', imagesrcset: heroPreloadSet, imagesizes: '(max-width: 991px) min(calc(100vw - 24px), 346px), 488px' }] : [],
+    preloadImage: v4 && department.heroImage && !heroPreloadSet ? ((typeof webpFor === 'function' && webpFor(department.heroImage)) || department.heroImage) : ''
 }) %>
 <% if (!v4) { %><script src="/js/i18n-content.js?v=1.0"></script><% } %>
 

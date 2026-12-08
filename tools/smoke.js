@@ -51,8 +51,11 @@ async function head(url, withRange) {
             const a = await head(BASE + r);
             check(`asset ${r.split('?')[0]}`, a.status === 200, String(a.status));
             if (a.status === 200) {
+                // Round 21 follow-up: versioned assets are immutable-for-a-year in production
+                // but deliberately no-cache in development (so edits show on refresh).
+                // tests/test_cache.js pins each header to its exact mode; here either is healthy.
                 const acc = String(a.headers.get('cache-control') || '');
-                check(`asset ${r.split('?')[0]} long cache`, /max-age=\d{5,}/.test(acc), acc || 'no cache-control');
+                check(`asset ${r.split('?')[0]} cache header`, /max-age=\d{5,}/.test(acc) || acc === 'no-cache', acc || 'no cache-control');
             }
         }
     }
@@ -60,8 +63,15 @@ async function head(url, withRange) {
     const vid = await head(BASE + '/video/neotia-raipur-care.mp4', true);
     check('care video responds (range)', vid.status === 206 || vid.status === 200, String(vid.status));
     check('care video accepts ranges', vid.status === 206 || String(vid.headers.get('accept-ranges')).includes('bytes'), String(vid.status));
-    const hero = await head(BASE + '/img/home-banner-1920.webp');
-    check('hero poster responds', hero.status === 200, String(hero.status));
+    // Round 21 (+ follow-up): the homepage hero serves the Woman/Child Care images
+    // (desktop 1920w/1280w + mobile 1080w/720w, AVIF + WebP + JPEG)
+    for (const f of ['hero-woman-desktop', 'hero-child-desktop', 'hero-woman-desktop-1280', 'hero-child-desktop-1280',
+        'hero-woman-mobile', 'hero-child-mobile', 'hero-woman-mobile-720', 'hero-child-mobile-720']) {
+        for (const ext of ['avif', 'webp', 'jpg']) {
+            const img = await head(BASE + `/img/hero_img/${f}.${ext}`);
+            check(`hero image ${f}.${ext} responds`, img.status === 200, String(img.status));
+        }
+    }
     const thumb = await head(BASE + '/img/video-thumb-care-1600.webp');
     check('care thumbnail responds', thumb.status === 200, String(thumb.status));
     const contact = await (await fetch(BASE + '/contact')).text();

@@ -12,7 +12,15 @@ const pages = ['/', '/specialities', '/find-a-doctor', '/book-an-appointment', '
 // in the key-facts band, and the "Our heritage" paragraph). Those two blocks are cut out of the text
 // before this check, so a Kolkata address or contact detail anywhere else still fails.
 const BANNED_PLACES = /kolkata|calcutta|new ?town|rajarhat|west bengal|700156|कोलकाता|न्यू टाउन/i;
-const HERITAGE_BLOCKS = [/<section class="v4-facts"[\s\S]*?<\/section>/g, /<section class="v4-section v4-shared"[\s\S]*?<\/section>/g];
+// Round 17: the brochure's shared section (partials/dept-shared.ejs) carries the client's
+// own printed copy — "Rawdon Street, Kolkata" heritage and "state-of-the-art" — so it is
+// cut out of the places/claims scans exactly like the other client-confirmed shared blocks.
+// Round 20: the About page's client-approved copy (the Guwahati About Us content, Pratik)
+// names Kolkata as the group's heritage — "Our journey began in Kolkata in 2002" and
+// "legacy carried forward from Kolkata" — so its legacy and why-families sections are cut
+// out too; a Kolkata address or contact detail anywhere else on /about still fails.
+const HERITAGE_BLOCKS = [/<section class="v4-facts"[\s\S]*?<\/section>/g, /<section class="v4-section v4-shared"[\s\S]*?<\/section>/g, /<section class="v4-section v4-dept-shared"[\s\S]*?<\/section>/g,
+    /<section[^>]*id="about-legacy"[\s\S]*?<\/section>/g, /<section[^>]*id="about-why"[\s\S]*?<\/section>/g];
 const BANNED_CLAIMS = /\b(NABH|24\/7|24x7|instant confirmation|best-in-class(?! healthcare facilities)|world-class|state-of-the-art|cutting-edge|success rate)\b/i;
 
 let failures = 0, passed = 0;
@@ -58,9 +66,13 @@ function textOnly(html) {
         for (const block of HERITAGE_BLOCKS) placeHtml = placeHtml.replace(block, ' ');
         const banned = textOnly(placeHtml).match(BANNED_PLACES);
         check(`${label} no Kolkata / New Town words`, !banned, banned && banned[0]);
-        // Restored original client copy (Round 3) is reviewed in reports/claims-to-review.md, not failed here
+        // Restored original client copy (Round 3) is reviewed in reports/claims-to-review.md, not failed here.
+        // Round 17: pages whose body is the client's printed brochure (content.source names Round 17)
+        // carry the client's own wording — e.g. "world-class" in the Obstetrics & Gynaecology
+        // opening line — so the claim scan does not fail them either; the report lists the words.
         const restoredSlug = p.replace(/^\//, '').split('?')[0];
-        const restored = db.getDepartments().some(d => d.slug === restoredSlug && d.content && d.content.sections);
+        const restored = db.getDepartments().some(d => d.slug === restoredSlug && d.content &&
+            (d.content.sections || /Round 17/.test(d.content.source || '')));
         // Round 5: the client's IVF FAQ asks "What is your success rate?" and answers that no figure is quoted; not a claim
         // Round 14 (client, 5 Dec 2026): "24x7 / Emergency cover" is confirmed for the key-facts band,
         // so the band (already cut out for the places check) is cut here too; a claim word
@@ -126,8 +138,15 @@ function textOnly(html) {
         check(`/doctor/${slug} no awards placeholder (content not provided is hidden)`, !/Awards &amp; Accolades|placeholder-frame/.test(h));
     }
     const home = await (await fetch(BASE + '/')).text();
-    check('home: video hero', /banner_video\.mp4/.test(home));
-    check('home: care slider with two slides', (home.match(/class="care-slide /g) || []).length === 2);
+    // Round 21: the hero film was replaced by the Woman Care / Child Care image slides (developer, 7 Dec 2026)
+    check('home: image hero (Woman + Child Care slides, desktop + mobile sources)',
+        /hero_img\/hero-woman-desktop\.webp/.test(home) && /hero_img\/hero-child-desktop\.webp/.test(home)
+        && /hero_img\/hero-woman-mobile\.webp/.test(home) && /hero_img\/hero-child-mobile\.webp/.test(home)
+        && !/banner_video\.mp4/.test(home));
+    // Round 21 fix: the CMS-driven "Ongoing Campaigns" section auto-slides both active campaigns
+    check('home: Ongoing Campaigns carousel with two active campaigns', /id="campaigns"/.test(home)
+        && /Ongoing Campaigns/.test(home) && (home.match(/class="campaign campaign--/g) || []).length === 2
+        && /campaignCarousel/.test(home));
     check('home: Rainbow Bridge slider present', /data-rb-slider/.test(home) && /Rainbow Bridge/.test(home));
     check('home: no awards section while awards are empty', db.isPreview() || !/awards-section/.test(home));
 

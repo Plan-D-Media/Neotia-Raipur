@@ -17,7 +17,9 @@
 <%
   const c4 = department.content;
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const facts = (typeof sharedBlocks !== 'undefined' && sharedBlocks && sharedBlocks.keyFacts) || [];
+  // Round 17: brochure pages (c4.hideFacts) drop the key-facts band — the brochure document
+  // is the complete page copy; the band stays on pages not yet migrated (IVF).
+  const facts = (c4.hideFacts ? [] : (typeof sharedBlocks !== 'undefined' && sharedBlocks && sharedBlocks.keyFacts)) || [];
   const shared = (typeof sharedBlocks !== 'undefined' && sharedBlocks) || null;
   const docs = (typeof specialityDoctors !== 'undefined' && Array.isArray(specialityDoctors)) ? specialityDoctors : [];
   const faqs = (department.faqs || []).filter(f => f && f.question && f.answer);
@@ -51,11 +53,13 @@
 <nav class="v4-jump" aria-label="On this page">
     <div class="container">
         <h2 class="v4-jump__title">On this page</h2>
-        <ul class="v4-jump__row" role="list">
-            <% jump.forEach(l => { %>
-            <li><a class="v4-jump__link" href="<%= l.href %>"><%= l.label %></a></li>
-            <% }); %>
-        </ul>
+        <div class="v4-jump__scroll" data-jump-scroll>
+            <ul class="v4-jump__row" role="list">
+                <% jump.forEach(l => { %>
+                <li><a class="v4-jump__link" href="<%= l.href %>"><%= l.label %></a></li>
+                <% }); %>
+            </ul>
+        </div>
     </div>
 </nav>
 <% } %>
@@ -80,7 +84,7 @@
         <div class="v4-two-col">
             <% if (c4.intro) { %>
             <div class="v4-intro__text">
-                <h2 class="v4-h2" id="introTitle"><span class="v4-rule" aria-hidden="true"></span><%= c4.intro.heading %></h2>
+                <h2 class="v4-h2" id="introTitle"><%= c4.intro.heading %></h2>
                 <% if (leadText) { %><p class="v4-lead"><%= leadText %></p><% } %>
                 <% if (leadRest) { %><p class="v4-lead-rest"><%= leadRest %></p><% } %>
                 <% c4.intro.paras.forEach(p => { %><p class="v4-para"><%= p %></p><% }); %>
@@ -88,7 +92,7 @@
             <% } %>
             <% if (c4.lookAfter && c4.lookAfter.items.length) { %>
             <div class="v4-look"<% if (c4.lookAfter.anchor) { %> id="<%= c4.lookAfter.anchor %>"<% } %>>
-                <h2 class="v4-h2" id="lookAfterTitle"><span class="v4-rule" aria-hidden="true"></span><%= c4.lookAfter.heading %></h2>
+                <h2 class="v4-h2" id="lookAfterTitle"><%= c4.lookAfter.heading %></h2>
                 <ul class="v4-check" role="list" aria-labelledby="lookAfterTitle">
                     <% c4.lookAfter.items.forEach(item => { %>
                     <li class="v4-check__item"><span class="v4-dot" aria-hidden="true"></span><%= item %></li>
@@ -101,24 +105,35 @@
 </section>
 <% } %>
 
-<%# 6. How we care for you %>
-<% if ((c4.cards || []).length) { %>
-<section class="v4-section v4-cards-section" id="care" aria-labelledby="careTitle">
+<%# 6. How we care for you / the document's own sections.
+    Round 17: a page may set cardsHeading '' to drop the template heading — its cards then
+    carry the document's H2s (card.level 2, default) or H3s (card.level 3), so heading
+    levels match the client's document with the same visual card style. %>
+<% if ((c4.cards || []).length) { const cardsHeading = c4.cardsHeading !== undefined ? c4.cardsHeading : 'How we care for you'; %>
+<section class="v4-section v4-cards-section" id="care" <%- cardsHeading ? 'aria-labelledby="careTitle"' : 'aria-label="Department information"' %>>
     <div class="container">
-        <h2 class="v4-h2" id="careTitle"><span class="v4-rule" aria-hidden="true"></span>How we care for you</h2>
+        <% if (cardsHeading) { %>
+        <h2 class="v4-h2" id="careTitle"><%= cardsHeading %></h2>
+        <% } %>
         <div class="v4-cards">
-            <% c4.cards.forEach((card, i) => { const hid = 'cardTitle' + i; %>
+            <% c4.cards.forEach((card, i) => { const hid = 'cardTitle' + i;
+               const lvl = cardsHeading ? 3 : (card.level || 2); %>
             <article class="v4-card"<% if (card.id) { %> id="<%= card.id %>"<% } %> aria-labelledby="<%= hid %>">
-                <h3 class="v4-card__title" id="<%= hid %>"><%= card.heading %></h3>
+                <h<%= lvl %> class="v4-card__title" id="<%= hid %>"><%= card.heading %></h<%= lvl %>>
+                <div class="v4-card__body" id="cardBody<%= i %>">
                 <%
-                  // Keep the document's order: runs of bullets become one list, prose stays as paragraphs.
+                  // Keep the document's order: runs of bullets become one list, prose stays as
+                  // paragraphs; 'sub' blocks are the document's sub-headings inside a section.
                   const blocks = card.blocks || []; let i2 = 0;
                   while (i2 < blocks.length) {
                     if (blocks[i2].type === 'list') {
                       const items = []; while (i2 < blocks.length && blocks[i2].type === 'list') { items.push(blocks[i2].text); i2++; }
                 %>
                 <ul class="v4-card__list" role="list"><% items.forEach(t => { %><li><%= t %></li><% }); %></ul>
-                <%  } else { %>
+                <%  } else if (blocks[i2].type === 'sub') { %>
+                <h<%= lvl + 1 %> class="v4-card__sub"><%= blocks[i2].text %></h<%= lvl + 1 %>>
+                <%    i2++;
+                    } else { %>
                 <p class="v4-card__text"><%= blocks[i2].text %></p>
                 <%    i2++;
                     }
@@ -127,6 +142,7 @@
                 <% if (card.note) { %>
                 <p class="v4-note notranslate" translate="no"><%= card.note %></p>
                 <% } %>
+                </div>
             </article>
             <% }); %>
         </div>
@@ -141,7 +157,7 @@
         <div class="<%= c4.facility ? 'v4-two-col' : 'v4-one-col' %>">
             <% if (c4.facility) { %>
             <div>
-                <h2 class="v4-h2" id="facilityTitle"><span class="v4-rule" aria-hidden="true"></span><%= c4.facility.heading %></h2>
+                <h2 class="v4-h2" id="facilityTitle"><%= c4.facility.heading %></h2>
                 <ul class="v4-check" role="list" aria-labelledby="facilityTitle">
                     <% c4.facility.items.forEach(item => { %>
                     <li class="v4-check__item"><span class="v4-dot" aria-hidden="true"></span><%= item %></li>
@@ -169,7 +185,7 @@
         <div class="<%= faqs.length && docs.length ? 'v4-two-col' : 'v4-one-col' %>">
             <% if (faqs.length) { %>
             <div id="faqs">
-                <h2 class="v4-h2" id="specialityFaqsTitle"><span class="v4-rule" aria-hidden="true"></span>Frequently asked questions</h2>
+                <h2 class="v4-h2" id="specialityFaqsTitle">Frequently asked questions</h2>
                 <div class="faq-accordion v4-faqs" data-faq-accordion>
                     <% faqs.forEach((faq, i) => { %>
                     <div class="faq-accordion-item">
@@ -190,7 +206,7 @@
 
             <% if (docs.length) { %>
             <div id="doctors">
-                <h2 class="v4-h2" id="doctorsTitle"><span class="v4-rule" aria-hidden="true"></span>Our doctors in Raipur</h2>
+                <h2 class="v4-h2" id="doctorsTitle">Our doctors in Raipur</h2>
                 <ul class="v4-docs" role="list">
                     <% docs.forEach(doc => {
                          const opd = Array.isArray(doc.opdSchedule) ? doc.opdSchedule.filter(s => s && (s.days || s.time)) : [];
@@ -273,24 +289,31 @@
     </div>
 </section>
 
-<%# 10. Contact + Our heritage (client requirement; the design has no slot for it) %>
+<%# Round 17: the brochure's shared blocks (tagline, How we grew up, centre-panel bullets,
+    Department list) on the migrated pages, before the contact area %>
+<% if (c4.sharedDept) { %>
+<%- include('../../dept-shared') %>
+<% } %>
+
+<%# 10. Contact + Our heritage (client requirement; the design has no slot for it).
+    The heritage card gives way to the brochure's "How we grew up" on migrated pages. %>
 <% if (shared && (shared.contact || shared.heritage)) { %>
 <section class="v4-section v4-shared" aria-label="Contact and heritage">
     <div class="container">
-        <div class="v4-two-col">
+        <div class="<%= (shared.heritage && shared.heritage.paras.length && !c4.sharedDept) ? 'v4-two-col' : 'v4-one-col' %>">
             <% if (shared.contact && shared.contact.items.length) { %>
             <div class="v4-shared__card">
-                <h2 class="v4-h2" id="contactBlockTitle"><span class="v4-rule" aria-hidden="true"></span><%= shared.contact.heading %></h2>
+                <h2 class="v4-h2" id="contactBlockTitle"><%= shared.contact.heading %></h2>
                 <ul class="v4-shared__list" role="list" aria-labelledby="contactBlockTitle">
                     <%# The document's address line defers to siteInfo.address, the single
-                        source (Round 13); any other line passes through word for word %>
-                    <% shared.contact.items.forEach(item => { const line = item === 'Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001' ? siteInfo.address : item; %><li><%- linkContact(line) %></li><% }); %>
+                        source (Rounds 13 and 17); any other line passes through word for word %>
+                    <% shared.contact.items.forEach(item => { const line = (item === 'Mandi Gate, Devendra Nagar, Raipur, Chhattisgarh - 492001' || item === 'Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001') ? siteInfo.address : item; %><li><%- linkContact(line) %></li><% }); %>
                 </ul>
             </div>
             <% } %>
-            <% if (shared.heritage && shared.heritage.paras.length) { %>
+            <% if (shared.heritage && shared.heritage.paras.length && !c4.sharedDept) { %>
             <div class="v4-shared__card">
-                <h2 class="v4-h2" id="heritageTitle"><span class="v4-rule" aria-hidden="true"></span><%= shared.heritage.heading %></h2>
+                <h2 class="v4-h2" id="heritageTitle"><%= shared.heritage.heading %></h2>
                 <% shared.heritage.paras.forEach(p => { %><p class="v4-para"><%= p %></p><% }); %>
             </div>
             <% } %>
@@ -299,4 +322,4 @@
 </section>
 <% } %>
 
-<script src="/js/speciality-v4.js?v=8.0" defer></script>
+<script src="<%- asset('/js/speciality-v4.js') %>" defer></script>

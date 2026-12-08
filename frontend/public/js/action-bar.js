@@ -26,7 +26,7 @@
 
     // First visible piece of page content: text, image or video outside the header and bars
     function firstContentTop() {
-        const skip = el => el.closest('#mainHeader, #actionBar, .mobile-action-bar, .modal, template, script, style, .whatsapp-float, .go-top, .callback-btn');
+        const skip = el => el.closest('#mainHeader, #actionBar, .mobile-action-bar, .modal, template, script, style, .whatsapp-float, .callback-btn');
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
         let el;
         while ((el = walker.nextNode())) {
@@ -168,6 +168,31 @@
                 menuBar.click();
             }
         });
+    }
+
+    // The WhatsApp button steps aside (fades out, never moves) while a form's submit
+    // button is underneath it, so it can never cover "Next" / "Submit Request" on a
+    // short phone screen; it comes back as soon as the button has scrolled past.
+    const whatsapp = document.querySelector('.whatsapp-float');
+    if (whatsapp) {
+        let queued = false;
+        const yieldCheck = () => {
+            queued = false;
+            const w = whatsapp.getBoundingClientRect();
+            const pad = 8;
+            const covers = [...document.querySelectorAll('form button[type="submit"]')].some(btn => {
+                if (!btn.offsetParent) return false;
+                const r = btn.getBoundingClientRect();
+                return r.left < w.right + pad && r.right > w.left - pad && r.top < w.bottom + pad && r.bottom > w.top - pad;
+            });
+            whatsapp.classList.toggle('is-yielding', covers);
+        };
+        const queue = () => { if (!queued) { queued = true; requestAnimationFrame(yieldCheck); } };
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue);
+        document.addEventListener('click', queue); // two-step forms swap which submit is visible
+        window.addEventListener('load', queue);
+        queue();
     }
 
     // Re-measure whenever sizes change (breakpoints, web font swap, Hindi text)

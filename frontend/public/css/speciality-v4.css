@@ -9,12 +9,19 @@
 
 /* 12.1 Page shell ---------------------------------------------------------- */
 .speciality-page--v4 { color: var(--grey-900); }
-.speciality-page--v4 .v4-section { padding: 56px 0; border-bottom: 1px solid var(--grey-100); }
+.speciality-page--v4 .v4-section { padding: var(--section-space) 0; border-bottom: 1px solid var(--grey-100); }
 .v4-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 48px; align-items: start; }
 .v4-one-col { display: grid; grid-template-columns: minmax(0, 1fr); }
-.v4-h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-family: var(--font-brand); font-size: 30px; font-weight: 700; line-height: 1.15; color: var(--brand-blue-1-tint-2); }
+/* Round 21 fix: FAQs left / doctors right must be side by side from 1024px up (the
+   auto-fit math above would need a 968px container, which Bootstrap only gives at
+   1200px+); below 1024px the section stacks in source order, FAQs first. */
+@media (min-width: 1024px) {
+    .v4-faq-section .v4-two-col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+/* Round 21: the decorative orange dash before headings was removed on the client's
+   instruction; headings align flush with their content. */
+.v4-h2 { margin: 0 0 16px; font-family: var(--font-brand); font-size: var(--type-h2); font-weight: 700; line-height: 1.15; color: var(--brand-blue-1-tint-2); }
 .v4-h2:focus-visible, .v4-card__title:focus-visible { outline: 3px solid var(--brand-blue-1); outline-offset: 4px; }
-.v4-rule { flex: none; width: 28px; height: 3px; background: var(--brand-orange); }
 .v4-para { margin: 0 0 14px; font-size: 16.5px; line-height: 1.6; color: var(--grey-700); }
 .v4-para:last-child { margin-bottom: 0; }
 
@@ -45,33 +52,92 @@
    scroll padding alone does the work. */
 .speciality-page--v4 [id] { scroll-margin-top: 0; }
 
-/* 12.3 "On this page" ------------------------------------------------------ */
+/* 12.3 "On this page" ------------------------------------------------------
+   Round 21: one line at every width. From 1280px up all chips fit on one line;
+   below that the row scrolls sideways (snap, hidden scrollbar, edge fades kept
+   in sync by speciality-extras.js). Labels never truncate or wrap. */
 .v4-jump { background: var(--white); border-bottom: 1px solid var(--grey-100); }
 .v4-jump__title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-/* Desktop and tablet: the pills wrap so none is clipped. Mobile keeps the design's scroll row. */
-.v4-jump__row { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 14px 0; }
-.v4-jump__row li { flex: none; }
-.v4-jump__link { display: inline-block; border: 1px solid var(--grey-300); border-radius: 99px; padding: 9px 16px; font-size: 14px; font-weight: 700; color: var(--brand-blue-1-tint-2); text-decoration: none; white-space: nowrap; background: var(--white); }
-.v4-jump__link:hover, .v4-jump__link:focus-visible { background: var(--brand-blue-1-tint-2); border-color: var(--brand-blue-1-tint-2); color: var(--white); }
+.v4-jump__scroll { position: relative; }
+.v4-jump__scroll::before, .v4-jump__scroll::after { content: ""; position: absolute; top: 0; bottom: 0; width: 36px; pointer-events: none; opacity: 0; transition: opacity var(--hover-speed) ease; z-index: 1; }
+.v4-jump__scroll::before { left: 0; background: linear-gradient(to right, var(--white), rgba(var(--white-rgb), 0)); }
+.v4-jump__scroll::after { right: 0; background: linear-gradient(to left, var(--white), rgba(var(--white-rgb), 0)); }
+.v4-jump__scroll.can-left::before { opacity: 1; }
+.v4-jump__scroll.can-right::after { opacity: 1; }
+.v4-jump__row { display: flex; flex-wrap: nowrap; gap: var(--chip-gap); list-style: none; margin: 0; padding: 14px 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.v4-jump__row::-webkit-scrollbar { display: none; }
+.v4-jump__row li { flex: none; scroll-snap-align: start; }
+.v4-jump__link { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--grey-300); border-radius: 99px; padding: var(--chip-pad); font-size: var(--chip-fs); font-weight: 700; color: var(--brand-blue-1-tint-2); text-decoration: none; white-space: nowrap; background: var(--white); transition: background-color var(--hover-speed) ease, border-color var(--hover-speed) ease, color var(--hover-speed) ease; }
+@media (hover: hover) {
+    .v4-jump__link:hover { background: var(--hover-fill); border-color: var(--hover-fill); color: var(--white); }
+}
+.v4-jump__link:focus-visible { outline: 3px solid var(--brand-blue-1); outline-offset: 2px; background: var(--hover-fill); border-color: var(--hover-fill); color: var(--white); }
 
 /* 12.4 Key facts band ------------------------------------------------------ */
+/* Round 21 fix: the band's content sits in the page container (blue stays full-bleed),
+   each cell centres its heading + sub-line both ways, and the dividers run BETWEEN
+   cells only, vertically inset, with equal padding on both sides so text never
+   touches a line. 4-across from 1024px, a 2x2 grid below (vertical divider between
+   the columns, a hairline between the rows), smaller type under 600px. */
 .v4-facts { background: var(--brand-blue-1-tint-2); color: var(--white); }
-.v4-facts__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); list-style: none; margin: 0; padding: 0; }
-.v4-facts__item { padding: 18px 24px 18px 0; border-right: 1px solid rgba(var(--white-rgb), 0.2); font-size: 14px; }
-.v4-facts__item:last-child { border-right: 0; }
+.v4-facts__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.v4-facts__item { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 18px 16px; font-size: 14px; }
 .v4-facts__title { display: block; font-family: var(--font-brand); font-weight: 700; font-size: 21px; line-height: 1.2; color: var(--white); }
 .v4-facts__note { color: rgba(var(--white-rgb), 0.92); }
+@media (min-width: 1024px) {
+    .v4-facts__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .v4-facts__item + .v4-facts__item::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: rgba(var(--white-rgb), 0.2); }
+}
+@media (max-width: 1023px) {
+    /* 2x2: one inset divider between the columns, one hairline between the rows */
+    .v4-facts__item:nth-child(2n)::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: rgba(var(--white-rgb), 0.2); }
+    .v4-facts__item:nth-child(n+3)::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(var(--white-rgb), 0.2); }
+}
+@media (max-width: 599px) {
+    .v4-facts__item { padding: 14px 10px; font-size: 13px; }
+    .v4-facts__title { font-size: 18px; }
+}
 
 /* 12.5 Introduction + checklists ------------------------------------------- */
 .v4-lead { margin: 0 0 6px; font-family: var(--font-brand); font-size: 20px; font-weight: 700; line-height: 1.35; color: var(--brand-blue-1-tint-2); }
 .v4-lead-rest { margin: 0 0 18px; font-size: 16.5px; line-height: 1.6; color: var(--grey-700); }
-.v4-check { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 20px; }
-.v4-check__item { display: flex; gap: 10px; align-items: center; padding: 11px 14px; border: 1px solid var(--grey-200); border-radius: 10px; font-size: 15px; line-height: 1.45; color: var(--grey-800); background: var(--white); }
-.v4-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-orange); }
+.v4-check { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 20px; align-items: stretch; }
+.v4-check__item { display: flex; gap: 10px; align-items: center; padding: 11px 14px; border: var(--card-border); border-radius: 10px; font-size: 15px; line-height: 1.45; color: var(--grey-800); background: var(--white); transition: background-color 220ms ease-out, border-color 220ms ease-out, color 220ms ease-out, transform 220ms ease-out; }
+.v4-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-orange); transition: background-color 220ms ease-out; }
+/* Round 21: decorative hover on the "What we look after" items (they are not links),
+   following the reference pattern - orange fill, white text and dot, a 2px lift. */
+@media (hover: hover) {
+    .v4-check__item:hover { background: var(--hover-fill); border-color: var(--hover-fill); color: var(--white); transform: translateY(-2px); }
+    .v4-check__item:hover .v4-dot { background: var(--white); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .v4-check__item, .v4-dot { transition: background-color 220ms ease-out, border-color 220ms ease-out, color 220ms ease-out; }
+    .v4-check__item:hover { transform: none; }
+}
 
-/* 12.6 How we care for you ------------------------------------------------- */
-.v4-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; align-items: stretch; }
-.v4-card { border: 1px solid var(--grey-200); border-radius: 14px; padding: 20px; background: var(--white); display: flex; flex-direction: column; }
+/* 12.6 How we care for you -------------------------------------------------
+   Round 21: uniform cards. Every card rests at the same height (the height of the
+   reference "After delivery" card: title + 5 body lines at desktop). The body is
+   clamped only when JS runs (html.v4-clamp); speciality-extras.js adds a
+   "Read more" button to the cards whose text overflows the clamp. Without JS, in
+   print, and on an expanded card the full text shows. The full text is always in
+   the server HTML. */
+/* 5 body lines (14.5px x 1.6 = 23.2px a line) is the resting height of every body;
+   --v4-card-min is the full resting card: one title line + 8px + the body + padding. */
+.v4-cards { --v4-card-lines: 5; --v4-card-min: 190px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; align-items: start; }
+.v4-card { border: var(--card-border); border-radius: var(--card-radius); padding: var(--card-pad); background: var(--white); display: flex; flex-direction: column; min-height: var(--v4-card-min); }
+.v4-clamp .v4-card__body { position: relative; max-height: calc(var(--v4-card-lines) * 23.2px); overflow: hidden; }
+/* a soft white fade marks the cut, only on cards that actually have more to read */
+.v4-clamp .v4-card.has-more .v4-card__body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: linear-gradient(rgba(var(--white-rgb), 0), var(--white)); }
+.v4-clamp .v4-card.is-open .v4-card__body { max-height: none; overflow: visible; }
+.v4-clamp .v4-card.is-open .v4-card__body::after { display: none; }
+.v4-card__more { align-self: flex-start; margin-top: 10px; border: 0; padding: 2px 0; background: none; font: inherit; font-size: 14.5px; font-weight: 500; color: var(--brand-blue-1); cursor: pointer; text-decoration: none; }
+.v4-card__more:hover { text-decoration: underline; }
+.v4-card__more:focus-visible { outline: 3px solid var(--brand-blue-1); outline-offset: 2px; }
+@media print {
+    .v4-clamp .v4-card__body { display: block; -webkit-line-clamp: unset; overflow: visible; }
+    .v4-card__more { display: none; }
+}
 .v4-card__title { margin: 0 0 8px; font-family: var(--font-brand); font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--brand-blue-1-tint-2); }
 .v4-card__text { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; color: var(--grey-700); }
 .v4-card__text:last-child { margin-bottom: 0; }
@@ -80,14 +146,14 @@
 .v4-note { margin: 12px 0 0; background: rgba(var(--brand-blue-1-rgb), 0.06); border: 1px dashed rgba(var(--brand-blue-1-rgb), 0.45); border-radius: 8px; padding: 10px 14px; font-size: 14px; line-height: 1.5; color: var(--brand-blue-2-tint-3); }
 
 /* 12.7 Facility + alert box ------------------------------------------------ */
-.v4-alert { background: rgba(var(--ui-error-rgb), 0.05); border: 1px solid rgba(var(--ui-error-rgb), 0.3); border-radius: 14px; padding: 22px 24px; }
+.v4-alert { background: rgba(var(--ui-error-rgb), 0.05); border: 1px solid rgba(var(--ui-error-rgb), 0.3); border-radius: var(--card-radius); padding: var(--card-pad); }
 .v4-alert__title { margin: 0 0 10px; font-family: var(--font-brand); font-size: 20px; font-weight: 700; line-height: 1.25; color: var(--ui-error); }
 .v4-alert__list { margin: 0; padding-left: 1.1em; font-size: 15px; line-height: 1.55; color: var(--grey-800); display: flex; flex-direction: column; gap: 4px; }
 
 /* 12.8 FAQs + doctors ------------------------------------------------------ */
 .v4-faqs { margin-top: 4px; }
 .v4-docs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-.v4-doc { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; border: 1px solid var(--grey-200); border-radius: 14px; padding: 14px; background: var(--white); }
+.v4-doc { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; border: var(--card-border); border-radius: var(--card-radius); padding: 14px; background: var(--white); }
 .v4-doc__photo { width: 64px; height: 64px; border-radius: 12px; background: rgba(var(--brand-blue-1-rgb), 0.12); overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .v4-doc__photo img { width: 100%; height: 100%; object-fit: cover; }
 .v4-doc__body { min-width: 0; }
@@ -122,13 +188,12 @@
 
 /* 12.10 Contact + heritage ------------------------------------------------- */
 .v4-shared { border-bottom: 0; }
-.v4-shared__card { border: 1px solid var(--grey-200); border-radius: 14px; padding: 24px; background: var(--white); height: 100%; }
+.v4-shared__card { border: var(--card-border); border-radius: var(--card-radius); padding: var(--card-pad); background: var(--white); height: 100%; }
 .v4-shared__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: var(--grey-700); }
 .v4-shared__list a { color: var(--brand-blue-1-tint-2); font-weight: 700; }
 
 /* 12.11 Responsive --------------------------------------------------------- */
 @media (max-width: 991px) {
-    .speciality-page--v4 .v4-section { padding: 44px 0; }
     .v4-hero__grid { padding: 20px 0 36px; gap: 32px; }
     .v4-hero__title { font-size: 34px; }
     .v4-hero__card { max-width: none; }
@@ -136,26 +201,50 @@
     .v4-hero__frame { width: 100%; max-width: 420px; margin: 0 auto; }
     .v4-hero__badge { width: 96px; height: 96px; right: -12px; bottom: -12px; border-width: 6px; }
     .v4-hero__badge .plus-mnemonic { width: 48px; height: 48px; }
+    /* Round 21 fix (mobile hero order): breadcrumb -> H1 -> image -> form -> call line.
+       Visual reorder only: the content column's wrapper steps aside (display: contents,
+       a plain div with no role) so its children and the image share one grid. The DOM
+       order (and so the focus and reading order) stays breadcrumb -> H1 -> form -> call
+       -> image: the image is not interactive, so the form keeps its place in the tab
+       order, and a screen reader still meets the form right after the H1. Desktop
+       (992px up) never reaches this block and is unchanged.
+       The image keeps its 620:538 frame, capped at 300px tall (frame width 300 x 620/538),
+       so the form's first field stays close; the badge overhangs 12px and the 32px gap
+       below keeps it 20px clear of the form. */
+    .v4-hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "crumbs" "title" "visual" "card" "call"; row-gap: 0; }
+    .v4-hero__content { display: contents; }
+    .v4-hero .crumbs { grid-area: crumbs; }
+    /* grid items do not collapse margins: the breadcrumb list's 14px bottom margin
+       already gives the old 14px breadcrumb -> H1 gap */
+    .v4-hero__title { grid-area: title; margin-top: 0; }
+    .v4-hero__visual { grid-area: visual; margin: 0 0 32px; }
+    .v4-hero__card { grid-area: card; }
+    .v4-hero__call { grid-area: call; }
+    .v4-hero__frame { width: min(100%, calc(300px * 620 / 538)); max-width: none; }
     .v4-two-col { gap: 32px; }
-    .v4-h2 { font-size: 25px; }
     .v4-book__title { font-size: 27px; }
     .v4-book__grid { padding: 36px 0; gap: 24px; }
 }
 @media (max-width: 767px) {
-    .speciality-page--v4 .v4-section { padding: 36px 0; }
     .v4-hero__title { font-size: 28px; }
-    .v4-h2 { font-size: 22px; gap: 10px; }
-    .v4-rule { width: 22px; }
     .v4-lead { font-size: 18px; }
     .v4-para, .v4-lead-rest { font-size: 15.5px; }
     .v4-check { grid-template-columns: minmax(0, 1fr); }
     .v4-cards { grid-template-columns: minmax(0, 1fr); }
-    .v4-facts__item { padding: 14px 0; border-right: 0; border-bottom: 1px solid rgba(var(--white-rgb), 0.2); }
-    .v4-facts__item:last-child { border-bottom: 0; }
     .v4-book__form { padding: 18px; grid-template-columns: minmax(0, 1fr); }
     .v4-book__title { font-size: 24px; }
-    .v4-shared__card { padding: 18px; }
-    .v4-alert { padding: 18px; }
-    .v4-jump__row { padding: 12px 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
-    .v4-jump__row::after { content: ""; flex: none; width: 4px; }
+    .v4-jump__row { padding: 12px 0; }
 }
+
+/* --- Round 17: brochure content additions ---------------------------------- */
+/* sub-headings inside a v4 card (the document's ### under a section) */
+.v4-card__sub { font-size: 18px; font-weight: 700; color: var(--brand-blue-2); margin: 18px 0 10px; }
+/* brochure tagline (eyebrow) above "How we grew up" — Blue 1, not orange: orange on the
+   light section background is ~2.3:1, below WCAG AA for text this size */
+.v4-tagline { font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--brand-blue-1); margin: 0 0 16px; }
+/* the brochure's Department list: two tidy columns */
+.v4-dept-shared__list-title { margin-top: 26px; }
+.v4-dept-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+.v4-dept-list li { position: relative; padding-left: 18px; color: var(--grey-700); }
+.v4-dept-list li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-orange); }
+@media (max-width: 480px) { .v4-dept-list { grid-template-columns: minmax(0, 1fr); } }

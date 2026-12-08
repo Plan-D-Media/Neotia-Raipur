@@ -5,7 +5,12 @@
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'About Us' }], ldOnly: true }) %>
 
-<%# All copy on this page is word-for-word from the client's brand manual (brand-assets/, pages 4-8 and 10-11). Don't add claims or facts. %>
+<%# Round 20: the body copy is the client-approved Guwahati About Us content with "Guwahati" replaced
+    by "Raipur", stored in the /about pages entry (heading = hero H1, subheading = hero line,
+    content = body HTML) so the admin page editor can change every block; tools/round20/sync-content.js
+    writes it. When those CMS fields are empty the page falls back to the pre-Round-20 copy below,
+    which is word-for-word from the client's brand manual (brand-assets/, pages 4-8 and 10-11).
+    Don't add claims or facts. %>
 
 <section class="banner-sec position-relative" style="background: linear-gradient(135deg, var(--brand-blue-2) 0%, var(--brand-blue-2-tint-1) 100%); padding: 120px 0 60px; color: var(--white);">
     <div class="container">
@@ -17,13 +22,16 @@
                         <li class="breadcrumb-item active text-white" aria-current="page">About Us</li>
                     </ol>
                 </nav>
-                <h1 style="font-size: 38px; font-weight: 700; color: var(--white); margin-bottom: 12px;">About Us</h1>
-                <p style="color: var(--white); font-size: 16px; max-width: 650px;">Neotia Bhagirathi Woman and Child Care Centre, Raipur, is part of Neotia Healthcare, from Ambuja Neotia.</p>
+                <h1 style="font-size: 38px; font-weight: 700; color: var(--white); margin-bottom: 12px;"><%= (typeof page !== 'undefined' && page && page.heading) || 'About Us' %></h1>
+                <p style="color: var(--white); font-size: 16px; max-width: 650px;"><%= (typeof page !== 'undefined' && page && page.subheading) || 'Neotia Bhagirathi Woman and Child Care Centre, Raipur, is part of Neotia Healthcare, from Ambuja Neotia.' %></p>
             </div>
         </div>
     </div>
 </section>
 
+<% if (typeof page !== 'undefined' && page && page.content) { %>
+<%- page.content %>
+<% } else { %>
 <section class="section-padding about-block">
     <div class="container">
         <div class="row g-4">
@@ -90,6 +98,12 @@
         </div>
     </div>
 </section>
+<% } %>
+
+<%# Round 20 follow-up (developer, 7 Dec 2026): the Emergency and Appointment numbers under
+    "Connect with us…", rendered by the same contact-cards partial as the homepage band —
+    same markup, icons and styles, same siteInfo.contactCards data — just those two cards. %>
+<%- include('partials/contact-cards', { siteInfo: { contactCards: ((typeof siteInfo !== 'undefined' && siteInfo && siteInfo.contactCards) || []).filter(c => c.key === 'emergency' || c.key === 'appointment') } }) %>
 
 <section class="section-padding about-block">
     <div class="container">

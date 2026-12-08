@@ -1,0 +1,136 @@
+<%# Ongoing Campaigns (Round 21, carousel restored): CMS-driven slides from
+    siteInfo.homeCampaigns (edited at /admin/settings; only Active campaigns render,
+    the section disappears when none is active). Every slide uses the Round 21 card
+    layout. Two or more active campaigns become an auto-sliding Bootstrap carousel
+    (6 s, pause on hover/focus, swipe, arrow keys, reduced-motion = static);
+    a single active campaign renders the card alone with no controls. %>
+<% const hc = (typeof siteInfo !== 'undefined' && siteInfo && siteInfo.homeCampaigns) || {};
+   const camps = (Array.isArray(hc.items) ? hc.items : []).filter(c => c && c.active && c.title).slice(0, 3);
+   const campaignCard = (c) => {
+       const side = c.imageSide === 'right' ? 'right' : 'left';
+       const contain = /\.png$/i.test(c.image || '');
+       const webp = (c.image && typeof webpFor === 'function') ? webpFor(c.image) : '';
+       const avif = (c.image && typeof avifFor === 'function') ? avifFor(c.image) : '';
+       const external = /^https?:\/\//i.test(c.buttonUrl || ''); %>
+        <article class="campaign campaign--img-<%= side %><%= contain ? ' campaign--contain' : '' %>">
+            <div class="campaign__figure">
+                <div class="campaign__media">
+                    <% if (c.image) { %>
+                    <picture>
+                        <% if (avif) { %><source type="image/avif" srcset="<%= avif %>"><% } %>
+                        <% if (webp) { %><source type="image/webp" srcset="<%= webp %>"><% } %>
+                        <img src="<%= c.image %>" alt="<%= c.imageAlt || '' %>" width="<%= c.imageWidth || (contain ? 446 : 1920) %>" height="<%= c.imageHeight || (contain ? 440 : 1080) %>" loading="lazy" decoding="async"<%- c.__lazySlide ? ' data-camp-lazy' : '' %>>
+                    </picture>
+                    <% } %>
+                </div>
+                <%# Round 21 fix: the brand cross is a badge on the image's bottom-right corner
+                    (brand.css, campaigns block); decorative, desktop/tablet only (992px up) %>
+                <img src="/img/big-plus.png" alt="" class="campaign__badge" width="307" height="397" loading="lazy" decoding="async" aria-hidden="true">
+            </div>
+            <div class="campaign__body">
+                <% if (c.eyebrow) { %><p class="hero__eyebrow"><%= c.eyebrow %></p><% } %>
+                <h3 class="campaign__heading"><%= c.title %></h3>
+                <% if (c.text) { %><p class="campaign__text"><%= c.text %></p><% } %>
+                <% if (c.buttonLabel && c.buttonUrl) { %><p class="mb-0"><a href="<%= c.buttonUrl %>" class="btn btn-brand-primary btn-lg"<%= external ? ' rel="noopener"' : '' %>><%= c.buttonLabel %></a></p><% } %>
+            </div>
+        </article>
+<% }; %>
+<% if (camps.length) { %>
+<section class="campaigns-sec" id="campaigns" aria-labelledby="campaignsTitle"<%- camps.length > 1 ? ' aria-roledescription="carousel"' : '' %>>
+    <div class="container">
+        <h2 class="section-heading text-center" id="campaignsTitle"><%= hc.heading || 'Ongoing Campaigns' %></h2>
+        <% if (camps.length > 1) { %>
+        <div id="campaignCarousel" class="carousel slide campaigns-carousel">
+            <div class="carousel-inner" aria-live="off">
+                <% camps.forEach((c, i) => { %>
+                <div class="carousel-item<%= i === 0 ? ' active' : '' %>" role="group" aria-roledescription="slide" aria-label="<%= i + 1 %> of <%= camps.length %>"<%- i === 0 ? '' : ' inert' %>>
+                    <% campaignCard(Object.assign({}, c, { __lazySlide: i > 0 })); %>
+                </div>
+                <% }); %>
+            </div>
+            <div class="campaigns-controls">
+                <button type="button" class="hero__arrow" data-camp-prev aria-label="Previous campaign"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <div class="hero__dots">
+                    <% camps.forEach((c, i) => { %>
+                    <button type="button" class="hero__dot" data-camp-dot="<%= i %>" aria-label="Go to campaign <%= i + 1 %>: <%= c.title %>" aria-current="<%= i === 0 ? 'true' : 'false' %>"><span></span></button>
+                    <% }); %>
+                </div>
+                <button type="button" class="hero__arrow" data-camp-next aria-label="Next campaign"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+        </div>
+        <script>
+        (function () {
+            var init = function () {
+                var root = document.getElementById('campaignCarousel');
+                if (!root || !window.bootstrap || !bootstrap.Carousel) return;
+                var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var inner = root.querySelector('.carousel-inner');
+                var items = Array.prototype.slice.call(root.querySelectorAll('.carousel-item'));
+                var dots = Array.prototype.slice.call(root.querySelectorAll('[data-camp-dot]'));
+                var prevBtn = root.querySelector('[data-camp-prev]');
+                var nextBtn = root.querySelector('[data-camp-next]');
+                var carousel = new bootstrap.Carousel(root, { interval: false, ride: false, wrap: true, touch: true, keyboard: true });
+
+                // Equal card heights at the current width, so nothing below jumps. Measures
+                // the card itself: the slide also carries bottom room for the cross badge.
+                function equalise() {
+                    var max = 0;
+                    items.forEach(function (it) {
+                        var card = it.querySelector('.campaign');
+                        if (card) card.style.minHeight = '';
+                        var hidden = !it.classList.contains('active');
+                        if (hidden) it.style.cssText = 'display:block;visibility:hidden;position:absolute;top:0;left:0;width:100%';
+                        var h = card ? card.offsetHeight : it.offsetHeight;
+                        if (h > max) max = h;
+                        if (hidden) it.style.cssText = '';
+                    });
+                    if (max) items.forEach(function (it) {
+                        var card = it.querySelector('.campaign');
+                        if (card) card.style.minHeight = max + 'px';
+                    });
+                }
+                var resizeT;
+                window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(equalise, 150); });
+                window.addEventListener('load', equalise);
+                equalise();
+
+                var timer = null, hoverPause = false, focusPause = false;
+                function playing() { return !reduced && !hoverPause && !focusPause; }
+                function sync() {
+                    if (timer) { clearInterval(timer); timer = null; }
+                    if (playing()) timer = setInterval(function () { carousel.next(); }, 6000);
+                    inner.setAttribute('aria-live', playing() ? 'off' : 'polite');
+                }
+                root.addEventListener('mouseenter', function () { hoverPause = true; sync(); });
+                root.addEventListener('mouseleave', function () { hoverPause = false; sync(); });
+                root.addEventListener('focusin', function () { focusPause = true; sync(); });
+                root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { focusPause = false; sync(); } });
+
+                prevBtn.addEventListener('click', function () { carousel.prev(); });
+                nextBtn.addEventListener('click', function () { carousel.next(); });
+                dots.forEach(function (d) {
+                    d.addEventListener('click', function () { carousel.to(parseInt(d.getAttribute('data-camp-dot'), 10)); });
+                });
+                root.addEventListener('slide.bs.carousel', function (e) {
+                    if (items[e.to]) items[e.to].removeAttribute('inert');
+                });
+                root.addEventListener('slid.bs.carousel', function (e) {
+                    items.forEach(function (it, i) { if (i === e.to) it.removeAttribute('inert'); else it.setAttribute('inert', ''); });
+                    dots.forEach(function (d, i) { d.setAttribute('aria-current', i === e.to ? 'true' : 'false'); });
+                    sync(); // restart the 6 s window after any change
+                });
+                // Slides after the first stay lazy until the page itself has loaded.
+                window.addEventListener('load', function () {
+                    Array.prototype.forEach.call(root.querySelectorAll('img[data-camp-lazy]'), function (im) { im.loading = 'eager'; });
+                });
+                sync();
+            };
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+        })();
+        </script>
+        <% } else { %>
+        <% campaignCard(camps[0]); %>
+        <% } %>
+    </div>
+</section>
+<% } %>

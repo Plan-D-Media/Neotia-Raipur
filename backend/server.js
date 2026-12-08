@@ -201,6 +201,34 @@ function webpFor(src) {
     webpCache.set(src, ok ? candidate : '');
     return webpCache.get(src);
 }
+// Same idea for an AVIF twin (tools/round21/make-campaign-images.js produces them)
+const avifCache = new Map();
+function avifFor(src) {
+    if (!src || /^https?:/i.test(src) || !/\.(png|jpe?g)$/i.test(src)) return '';
+    if (avifCache.has(src)) return avifCache.get(src);
+    const candidate = src.replace(/\.(png|jpe?g)$/i, '.avif');
+    const ok = fs.existsSync(path.join(__dirname, '..', 'frontend', 'public', candidate.replace(/^\//, '')));
+    avifCache.set(src, ok ? candidate : '');
+    return avifCache.get(src);
+}
+// Round 21 fix (mobile hero order): a width-described srcset for a speciality hero in
+// one format ('avif' | 'webp'): the 360w variant (tools/round21/make-speciality-hero-images.js)
+// when it exists, then the full-size twin at its native width. Only existing files are listed;
+// '' when the format has no full-size twin.
+const heroSrcsetCache = new Map();
+function heroSrcset(src, width, fmt) {
+    const key = src + '|' + width + '|' + fmt;
+    if (heroSrcsetCache.has(key)) return heroSrcsetCache.get(key);
+    const full = fmt === 'avif' ? avifFor(src) : fmt === 'webp' ? webpFor(src) : '';
+    let out = '';
+    if (full && width) {
+        const small = full.replace(/\.(avif|webp)$/i, '-360.$1');
+        const hasSmall = Number(width) > 360 && fs.existsSync(path.join(__dirname, '..', 'frontend', 'public', small.replace(/^\//, '')));
+        out = (hasSmall ? small + ' 360w, ' : '') + full + ' ' + Number(width) + 'w';
+    }
+    heroSrcsetCache.set(key, out);
+    return out;
+}
 // Locals shared by the speciality template and its alternative layout
 function specialityLocals(dept, extra = {}) {
     const specialityDoctors = matchedDoctors(dept.name);
@@ -347,18 +375,32 @@ app.use((req, res, next) => {
 app.use(compression());
 // Local static files, cached for a week (asset URLs carry ?v= versions). On Vercel, public/ is served by the CDN at the same URLs and this is skipped.
 // Round 16: content-hashed asset URLs. asset('/css/style.css') -> '/css/style.css?v=<md5-8>'
-// (hash computed once per process from the file bytes), and any versioned static request is
-// served immutable for a year; unversioned statics keep the 7-day default. HTML is no-cache.
+// Production: hash computed once per process from the file bytes, and any versioned static
+// request is served immutable for a year; unversioned statics keep the 7-day default. HTML is
+// no-cache. Development (Round 21 follow-up): the hash is recomputed whenever the file's mtime
+// changes and versioned statics are served no-cache, so a CSS/JS edit shows after a normal
+// refresh without restarting the server.
 const ASSET_ROOT = path.join(__dirname, '..', 'frontend', 'public');
 const assetHashes = new Map();
+function hashAsset(p) {
+    const bytes = fs.readFileSync(path.join(ASSET_ROOT, p.replace(/^\//, '').replace(/\?.*$/, '')));
+    return p + '?v=' + crypto.createHash('md5').update(bytes).digest('hex').slice(0, 8);
+}
 function assetUrl(p) {
-    if (!assetHashes.has(p)) {
-        try {
-            const bytes = fs.readFileSync(path.join(ASSET_ROOT, p.replace(/^\//, '').replace(/\?.*$/, '')));
-            assetHashes.set(p, p + '?v=' + crypto.createHash('md5').update(bytes).digest('hex').slice(0, 8));
-        } catch (e) { assetHashes.set(p, p); }
+    if (IS_PRODUCTION) {
+        if (!assetHashes.has(p)) {
+            try { assetHashes.set(p, hashAsset(p)); } catch (e) { assetHashes.set(p, p); }
+        }
+        return assetHashes.get(p);
     }
-    return assetHashes.get(p);
+    try {
+        const mtime = fs.statSync(path.join(ASSET_ROOT, p.replace(/^\//, '').replace(/\?.*$/, ''))).mtimeMs;
+        const hit = assetHashes.get(p);
+        if (hit && hit.mtime === mtime) return hit.url;
+        const url = hashAsset(p);
+        assetHashes.set(p, { mtime, url });
+        return url;
+    } catch (e) { return p; }
 }
 app.use(express.static(path.join(__dirname, '..', 'frontend', 'public'), {
     maxAge: '7d',
@@ -366,7 +408,7 @@ app.use(express.static(path.join(__dirname, '..', 'frontend', 'public'), {
     setHeaders(res) {
         const req = res.req;
         if (req && req.query && req.query.v) {
-            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+            res.setHeader('Cache-Control', IS_PRODUCTION ? 'public, max-age=31536000, immutable' : 'no-cache');
         }
     }
 }));
@@ -474,6 +516,8 @@ app.use((req, res, next) => {
     res.locals.origin = siteOrigin(req);
     // WebP twin of a large image, if tools/round2/make-webp.py produced one (Part I5)
     res.locals.webpFor = webpFor;
+    res.locals.avifFor = avifFor;
+    res.locals.heroSrcset = heroSrcset;
     // Layout plan for restored speciality content (Round 3), shared by the content and sections partials
     res.locals.rcLayout = restoredContent.layout;
 
@@ -672,6 +716,10 @@ app.get('/about', (req, res) => {
 
 // 4c. Events & Outreach: active and upcoming campaigns, past ones separately (Part G3)
 app.get('/events', (req, res) => {
+    /* ROUND-21 HIDDEN: Events & Outreach (restore by removing the next line) —
+       the page stays reachable by URL but carries noindex while nothing links to it */
+    res.locals.robots = 'noindex';
+    /* ROUND-21 HIDDEN: Events & Outreach — end */
     const all = campaignsWithState();
     let upcoming = all.filter(c => c.state === 'active' || c.state === 'upcoming').sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''));
     const past = all.filter(c => c.state === 'past').sort((a, b) => (b.endDate || '').localeCompare(a.endDate || ''));
@@ -705,7 +753,7 @@ app.get('/search', (req, res) => {
 // 4e. Sitemap and robots (Part I4): public, published pages only
 app.get('/sitemap.xml', (req, res) => {
     const origin = siteOrigin(req);
-    const urls = ['/', '/specialities', '/find-a-doctor', '/book-an-appointment', '/about', '/events', '/contact', '/experience', '/blog', '/faq', '/privacy-and-policies', '/disclaimer'];
+    const urls = ['/', '/specialities', '/find-a-doctor', '/book-an-appointment', '/about', /* ROUND-21 HIDDEN: Events & Outreach (restore by uncommenting) '/events', ROUND-21 HIDDEN — end */ '/contact', '/experience', '/blog', '/faq', '/privacy-and-policies', '/disclaimer'];
     visibleDepartments().forEach(d => urls.push('/' + d.slug));
     publicDoctors().forEach(d => urls.push('/doctor/' + d.slug));
     db.getBlogs().forEach(b => urls.push('/blog-details/' + b.slug));
@@ -1543,7 +1591,29 @@ app.get('/admin/settings', requireAdmin, (req, res) => {
 
 app.post('/admin/settings', requireAdmin, (req, res) => {
     const body = req.body;
+    // Round 21: homepage "Ongoing Campaigns" (3 slots). Fields not on the form
+    // (image alt/side/width/height) carry over from the stored item. A POST that
+    // carries no campaign fields leaves homeCampaigns exactly as stored.
+    const hasCampaignFields = Object.keys(body).some(k => k === 'campaignsHeading' || /^camp[0-2]_/.test(k));
+    const prevCampaigns = ((db.getSiteInfo().homeCampaigns || {}).items) || [];
+    const campaignPatch = !hasCampaignFields ? {} : {
+        homeCampaigns: {
+            heading: (body.campaignsHeading || 'Ongoing Campaigns').trim() || 'Ongoing Campaigns',
+            items: [0, 1, 2].map(i => ({
+                ...(prevCampaigns[i] || {}),
+                active: body['camp' + i + '_active'] === 'on' || body['camp' + i + '_active'] === 'true',
+                eyebrow: (body['camp' + i + '_eyebrow'] || '').trim(),
+                title: (body['camp' + i + '_title'] || '').trim(),
+                text: (body['camp' + i + '_text'] || '').trim(),
+                image: (body['camp' + i + '_image'] || '').trim(),
+                buttonLabel: (body['camp' + i + '_buttonLabel'] || '').trim(),
+                // the campaign link is used exactly as entered (it may carry UTM parameters)
+                buttonUrl: (body['camp' + i + '_buttonUrl'] || '').trim()
+            }))
+        }
+    };
     db.updateSiteInfo({
+        ...campaignPatch,
         hospitalName: body.hospitalName,
         email: body.email,
         address: body.address,

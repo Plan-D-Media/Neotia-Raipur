@@ -10,10 +10,10 @@
                     <p><%= siteInfo.address %></p>
                     <p>
                         <% if (contact.emergency.length) { %><strong>Emergency:</strong> <% contact.emergency.forEach((number, i) => { %><%= i ? ' / ' : '' %><a href="tel:<%= tel(number) %>"><%= number %></a><% }); %><br><% } %>
-                        <%# The client has not confirmed the footer phone and email yet, so both stay
-                            plain text (no tel:/mailto:). The email switches to the /admin/settings value
-                            on its own once one is saved; the phone needs its confirmed number put here. %>
-                        <strong>Phone:</strong> To be confirmed<br>
+                        <%# Round 17 follow-up: the client confirmed 0771 6515000 for every hospital
+                            line, so the footer phone reads siteInfo.appointmentNumber (E.164 link).
+                            Both rows fall back to "To be confirmed" only if a value is ever blanked. %>
+                        <strong>Phone:</strong> <% if (contact.appointment) { %><a href="tel:+91<%= contact.appointment.replace(/\D/g, '').replace(/^0/, '') %>" class="notranslate" translate="no"><%= contact.appointmentDisplay %></a><% } else { %>To be confirmed<% } %><br>
                         <strong>Email:</strong> <% if (contact.email) { %><a href="mailto:<%= contact.email %>"><%= contact.email %></a><% } else { %>To be confirmed<% } %>
                     </p>
                     <%# Social icons (Part G5): each renders only when siteInfo.socialLinks has a value (/admin/settings) %>
@@ -51,7 +51,9 @@
                         <li><a href="/book-an-appointment">Appointment</a></li>
                         <li><a href="/specialities">Specialities</a></li>
                         <li><a href="/find-a-doctor">Find a Doctor</a></li>
+                        <%# ROUND-21 HIDDEN: Events & Outreach (restore by uncommenting)
                         <li><a href="/events">Events &amp; Outreach</a></li>
+                        ROUND-21 HIDDEN: Events & Outreach — end %>
                         <li><a href="/about">About Us</a></li>
                         <li><a href="/experience">Experience</a></li>
                         <li><a href="/blog">Blog</a></li>
@@ -75,10 +77,7 @@
     <%# Pages that do not embed the callback modal get it from here when the action bar asks for it %>
     <template id="callbackModalTemplate"><%- include('callback-modal') %></template>
 
-    <!-- Back to top button -->
-    <button type="button" class="go-top" id="goTopBtn" aria-label="Back to top"><i class="fas fa-angle-up" aria-hidden="true"></i></button>
-
-    <!-- WhatsApp Floating Action: only when a WhatsApp number is set -->
+    <%# WhatsApp floating action: only when siteInfo holds the WhatsApp number %>
     <% if (contact.whatsapp) { %>
     <a href="<%= waLink %>" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
         <i class="fab fa-whatsapp"></i>
@@ -102,23 +101,5 @@
     <!-- Multilingual Translation Engine & Google Translate Bridge -->
     <div id="google_translate_element" style="display:none;" aria-hidden="true"></div>
     <script src="<%- asset('/js/i18n.js') %>" defer></script>
-
-    <script>
-      // Scroll to top button handling
-      window.addEventListener('scroll', function() {
-        var goTop = document.getElementById('goTopBtn');
-        if (goTop) {
-          if (window.scrollY > 300) {
-            goTop.style.display = 'block';
-          } else {
-            goTop.style.display = 'none';
-          }
-        }
-      });
-      document.getElementById('goTopBtn')?.addEventListener('click', function(e) {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    </script>
 </body>
 </html>

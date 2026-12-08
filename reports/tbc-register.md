@@ -3,9 +3,20 @@
 Gaps are kept as gaps: nothing is ever filled in or guessed. A gap written `[TBC: …]` in the data renders as a
 "To be confirmed" chip, start-up warns, and `npm run test:tbc` fails in production until it is resolved.
 
+## Resolved by the client's brochure deliverables, 6 Dec 2026 (Round 17)
+
+- **Emergency, Appointment, OPD and Diagnostic numbers**: one number for all four,
+  0771 6515000 (client confirmed). Shown on the contact-cards band
+  (`partials/contact-cards.ejs`, `siteInfo.contactCards`).
+- **Address**: the one-fold brochure address, "Mandi Gate, Devendra Nagar, Raipur,
+  Chhattisgarh - 492001" (client confirmed), is now `siteInfo.address` site-wide.
+- **WhatsApp**: +91 9147246111 confirmed 5 Dec, unchanged; link `https://wa.me/919147246111`.
+- **"24×7 Obstetric & Anaesthesia Support"** (was R8-3's hidden facility line): printed in
+  the client's Obstetrics & Gynaecology brochure, so it now renders on
+  /maternity-and-obstetrics under "What we have built for better care".
+
 ## Still open after the client's confirmations of 5 Dec 2026 (Round 14)
 
-- Emergency number (R8-4) — the emergency line stays hidden.
 - Consultation start date (R8-6) — the hero badge stays hidden.
 - Hindi content for the four speciality pages (R8-7).
 - Facility photographs (R8-8) and the hero images for Gynaecology, Paediatrics and Fertility care (R8-9, R8-10).

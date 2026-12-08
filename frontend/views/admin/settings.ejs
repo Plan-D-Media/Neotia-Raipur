@@ -100,6 +100,53 @@
                     </div>
                 </div>
 
+                <h6 class="text-uppercase fw-bold text-primary small mb-3">Homepage: Ongoing Campaigns</h6>
+                <p class="small text-muted mb-3">The campaign section under the homepage hero. Only campaigns with Active ticked render (up to 3). The button URL may carry UTM parameters; it is used exactly as entered.</p>
+                <% const hc = siteInfo.homeCampaigns || {}; const hcItems = Array.isArray(hc.items) ? hc.items : []; %>
+                <div class="row g-3 mb-2">
+                    <div class="col-md-6">
+                        <label class="form-label font-weight-bold small">Section heading</label>
+                        <input type="text" name="campaignsHeading" class="form-control" value="<%= hc.heading || 'Ongoing Campaigns' %>">
+                    </div>
+                </div>
+                <% for (let ci = 0; ci < 3; ci++) { const c = hcItems[ci] || {}; %>
+                <div class="border rounded p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <strong class="small">Campaign <%= ci + 1 %></strong>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" name="camp<%= ci %>_active" id="camp<%= ci %>_active" <%= c.active ? 'checked' : '' %>>
+                            <label class="form-check-label small" for="camp<%= ci %>_active">Active</label>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label font-weight-bold small">Eyebrow</label>
+                            <input type="text" name="camp<%= ci %>_eyebrow" class="form-control" value="<%= c.eyebrow || '' %>">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label font-weight-bold small">Title</label>
+                            <input type="text" name="camp<%= ci %>_title" class="form-control" value="<%= c.title || '' %>">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label font-weight-bold small">Text</label>
+                            <textarea name="camp<%= ci %>_text" class="form-control" rows="2"><%= c.text || '' %></textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label font-weight-bold small">Image path</label>
+                            <input type="text" name="camp<%= ci %>_image" class="form-control" value="<%= c.image || '' %>">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label font-weight-bold small">Button label</label>
+                            <input type="text" name="camp<%= ci %>_buttonLabel" class="form-control" value="<%= c.buttonLabel || '' %>">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label font-weight-bold small">Button URL</label>
+                            <input type="text" name="camp<%= ci %>_buttonUrl" class="form-control" value="<%= c.buttonUrl || '' %>">
+                        </div>
+                    </div>
+                </div>
+                <% } %>
+
                 <div class="text-end">
                     <button type="submit" class="btn btn-primary font-weight-bold px-4 py-2">
                         Save Global Settings <i class="fas fa-save ms-1"></i>

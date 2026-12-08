@@ -201,7 +201,7 @@
     function callUsMessage() {
         var number = (window.NEOTIA_CONFIG && window.NEOTIA_CONFIG.appointmentNumber) || '0771 6515000';
         return 'We could not reach the server. Please call ' + number +
-            ' — we have also kept your request and will keep retrying automatically.';
+            '. We have also kept your request and will keep retrying automatically.';
     }
 
     /**

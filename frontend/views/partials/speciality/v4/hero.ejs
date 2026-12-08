@@ -19,6 +19,13 @@
   const heroAlt = department.heroImageAlt || '';
   const heroW = department.heroImageWidth || 620, heroH = department.heroImageHeight || 538;
   const heroWebp = typeof webpFor === 'function' ? webpFor(heroImg) : '';
+  // Round 21 fix: on phones the image now sits above the form and is the LCP element.
+  // AVIF + WebP srcsets (360w where made, plus native size); keep heroSizes in step with
+  // speciality.ejs (the preload) and speciality-v4.css (phones: frame <= 346px wide;
+  // desktop: 86% of the visual column, <= 488px).
+  const heroSizes = '(max-width: 991px) min(calc(100vw - 24px), 346px), 488px';
+  const heroAvifSet = (heroImg && typeof heroSrcset === 'function') ? heroSrcset(heroImg, heroW, 'avif') : '';
+  const heroWebpSet = (heroImg && typeof heroSrcset === 'function') ? heroSrcset(heroImg, heroW, 'webp') : '';
   const phone = (contact && contact.appointmentDisplay) || '';
   const phoneHref = phone.replace(/[^0-9+]/g, '');
 %>
@@ -45,7 +52,8 @@
                     <% if (heroImg) { %>
                     <div class="v4-hero__photo">
                         <picture>
-                            <% if (heroWebp) { %><source type="image/webp" srcset="<%= heroWebp %>"><% } %>
+                            <% if (heroAvifSet) { %><source type="image/avif" srcset="<%= heroAvifSet %>" sizes="<%= heroSizes %>"><% } %>
+                            <% if (heroWebpSet) { %><source type="image/webp" srcset="<%= heroWebpSet %>" sizes="<%= heroSizes %>"><% } else if (heroWebp) { %><source type="image/webp" srcset="<%= heroWebp %>"><% } %>
                             <img src="<%= heroImg %>" alt="<%= heroAlt %>" width="<%= heroW %>" height="<%= heroH %>" fetchpriority="high" decoding="async">
                         </picture>
                     </div>

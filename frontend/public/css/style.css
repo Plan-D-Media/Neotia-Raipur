@@ -188,6 +188,62 @@ a.spl {
     z-index: 0;
 }
 
+/* Round 21 (horizontal slider fix): the hero film was replaced by the Woman Care /
+   Child Care images (img/hero_img/), gliding horizontally via the page's Bootstrap
+   carousel. Every layer is explicitly sized to the full background area so each
+   slide fills the hero edge to edge at every width; clipping (overflow) and
+   pointer-events are scoped to the .banner-video background layer only, so the
+   overlay's search dropdown, focus rings, clicks and taps are never affected.
+   The inline hero script never starts the carousel under prefers-reduced-motion
+   (Woman Care stays) and pauses autoplay while the hero holds keyboard focus. */
+#home-banner .banner-video {
+    pointer-events: none;
+}
+
+#home-banner .banner-slider,
+#home-banner .banner-slider .carousel-inner {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#home-banner .banner-slide {
+    height: 100%;
+}
+
+#home-banner .banner-slide picture,
+#home-banner .banner-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#home-banner .banner-slide img {
+    object-fit: cover;
+    object-position: 50% 30%;
+}
+
+/* a gentle 700ms glide instead of Bootstrap's 600ms default (only when motion is allowed) */
+@media (prefers-reduced-motion: no-preference) {
+    #home-banner .carousel-item {
+        transition-duration: .7s;
+    }
+}
+
+/* focal points: the 1920x700 desktop photos crop hard at narrow desktop widths,
+   so each photo is biased toward its people until the frame is wide enough —
+   Woman Care keeps the doctor's and patient's faces, Child Care the baby and mother */
+@media (min-width: 768px) and (max-width: 1199px) {
+    #home-banner .banner-slide--woman img {
+        object-position: 30% 30%;
+    }
+
+    #home-banner .banner-slide--child img {
+        object-position: 36% 30%;
+    }
+}
+
 /* Balanced subtle dark overlay ensuring crisp text contrast while keeping doctor/child/parent clearly visible */
 #home-banner::after {
     content: "";
@@ -1298,8 +1354,7 @@ a.book-media {
 }
 
 .modern-card-content:hover .explore-link::before {
-    width: 60%;
-    transition: 0.3s all ease-in;
+    flex-basis: 60%;
 }
 
 span.explore-link {
@@ -1432,12 +1487,6 @@ a.home_card_redirect:hover {
 
 .about-img img {
     width: 100%;
-}
-
-img.abs-1 {
-    position: absolute;
-    top: -142px;
-    right: 0;
 }
 
 .abs-2 {
@@ -1766,11 +1815,17 @@ img.img-resposive.women_child_icon {
     overflow: hidden;
 }
 
+/* Round 21 fix: the line and the label sit side by side (flex, 16px gap) so the
+   line can never run over the text - on hover it grows into the free space and
+   always stops a full gap short of the label. */
 .explore-link {
-    position: relative;
-    text-align: right;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 16px;
+    white-space: nowrap;
     width: 100%;
-    display: block;
+    min-height: 44px;
     text-decoration: none !important;
     color: var(--white);
     font-size: 14px;
@@ -1781,19 +1836,17 @@ img.img-resposive.women_child_icon {
 
 .explore-link::before {
     content: "";
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: var(--brand-orange);
+    flex: 0 1 65px;
+    min-width: 24px;
     height: 3px;
-    width: 65px;
-    left: 0;
     border-radius: 2px;
-    transition: width 0.3s ease-in-out;
+    background-color: var(--brand-orange);
+    transition: flex-basis 0.3s ease-in-out;
 }
 
-.custom-card:hover .explore-link::before {
-    width: 110px;
+.custom-card:hover .explore-link::before,
+.custom-card:focus-within .explore-link::before {
+    flex-basis: 110px;
 }
 
 .explore-link:hover {
@@ -1853,32 +1906,19 @@ img.img-resposive.women_child_icon {
 }
 
 .full-banner-overley .explore-link::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: var(--snd-color);
+    flex: 0 1 40%;
+    min-width: 24px;
     height: 2px;
-    width: 40%;
-    left: 0;
+    background-color: var(--snd-color);
 }
 
-.full-banner:hover .explore-link::before {
-    width: 60%;
+.full-banner:hover .explore-link::before,
+.full-banner:focus-within .explore-link::before {
+    flex-basis: 60%;
 }
 
 .whats-new {
     position: relative;
-}
-
-.whats-new::before {
-    position: absolute;
-    content: "";
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100px;
-    background-color: var(--grey-bg);
 }
 
 .width-banner-sec {
@@ -2642,101 +2682,9 @@ a.book-app.media {
     animation-name: moveUp;
 }
 
- .call_number_box {
-    background: var(--brand-orange);
-    padding: 10px;
-    border-radius: 10px;
-    transition: 0.5s all ease-in;
-        display: grid;
-    grid-template-columns: 15% 85%;
-    gap: 7px;
-     align-items: center;
-}
-.call_number_box h2 {
-    font-size: 14px;
-    line-height: 30px;
-}
-    .call_number_box1 {
-    background: var(--brand-blue-1);
-    padding: 10px;
-    border-radius: 10px;
-    display: grid;
-    grid-template-columns: 15% 85%;
-    gap: 7px;
-    align-items: center;
-}
-.call_number_box1 h2 {
-    font-size: 14px;
-    line-height: 30px;
-    transition: 0.5s;
+/* Round 17: the old homepage call_number band styles were removed with the band
+   (replaced by partials/contact-cards.ejs + brand.css §15). */
 
-}
-.call_number_box2 {
-    background: var(--brand-blue-1);
-    padding: 10px;
-    border-radius: 10px;
-    transition: 0.5s;
-    display: grid;
-    grid-template-columns: 15% 85%;
-    gap: 7px;
-     align-items: center;
-}
-
-.call_number_box1.fourth {
-    background: var(--brand-orange);
-    padding: 10px;
-    border-radius: 10px;
-    display: grid;
-    grid-template-columns: 15% 85%;
-    gap: 7px;
-    align-items: center;
-}
-
-.call_content_box {
-    color: var(--white);
-}
-/* Orange boxes: never white text on orange (2.3:1) - dark Blue 2 tint 3 instead (5.8:1) */
-.call_number_box .call_content_box,
-.call_number_box1.fourth .call_content_box {
-    color: var(--brand-blue-2-tint-3);
-}
-
-.call_number_box img {
-    width: 100%;
-}
-.call_number_box1 img {
-    width: 100%;
-}
-.call_number_box2 img {
-    width: 90%;
-}
-
-.call_number_box2 h2 {
-    font-size: 14px;
-    line-height: 30px;
-}
-section.call_number.section-padding {
-    padding-bottom: 0px;
-}
-
-.call_number_box:hover {
-   box-shadow: 0px 1px 10px rgba(var(--black-rgb), 0.13);
-   transition: 0.5s;
-}
-
-.call_number_box1:hover {
-   box-shadow: 0px 1px 10px rgba(var(--black-rgb), 0.13);
-   transition: 0.5s;
-}
-
-.call_number_box2:hover {
-   box-shadow: 0px 1px 10px rgba(var(--black-rgb), 0.13);
-   transition: 0.3s;
-}
-
-section.call_number.section-padding a {
-    text-decoration: none;
-}
 
 /*======= inner banner ======*/
 .inner-banner::after {
@@ -2970,31 +2918,7 @@ ul.navbar-nav-mobile li {
     margin-right: 20px !important;
 }
 
-.call_number_box h2 {
-    font-size: 24px !important;
-    line-height: 30px;
-}
-.call_number_box1 h2 {
-    font-size: 24px !important;
-    line-height: 30px;
-}
-.call_number_box2 h2{
-    font-size: 24px !important;
-    line-height: 30px;
-}
 
-.call_number_box {
-
-    margin-bottom: 10px;
-}
-.call_number_box1 {
-
-    margin-bottom: 10px;
-}
-section.call_number.section-padding {
-    padding-bottom: 0px;
-    padding-top: 0px !important;
-}
 section.media_coverage {
     padding-bottom: 0px !important;
 }
