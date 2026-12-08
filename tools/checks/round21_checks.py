@@ -196,7 +196,7 @@ with sync_playwright() as pw:
     pg.close()
 
     # ---- Round 21 fix: campaign carousel — autoplay, pause states, keys/swipe,
-    # equal slide heights, reduced motion, cross clear of the floating buttons
+    # equal slide heights, reduced motion; no cross badge (removed), slides clip cleanly
     OUT21 = os.path.join(ROOT, 'reports', 'round-21')
     pg = browser.new_page(viewport={'width': 1440, 'height': 900})
     pg.goto(BASE + '/', wait_until='load')
@@ -290,8 +290,7 @@ with sync_playwright() as pw:
     ctx.close()
 
     # overflow at the brief's device widths (640 stands in for 1280 at 200% zoom,
-    # which reflows to the same 640px layout), and the decorative cross vs the
-    # floating WhatsApp / back-to-top buttons
+    # which reflows to the same 640px layout)
     pg = browser.new_page(viewport={'width': 1440, 'height': 900})
     pg.goto(BASE + '/', wait_until='load')
     bad = []
@@ -302,48 +301,51 @@ with sync_playwright() as pw:
         if sw > w + 1:
             bad.append((w, sw))
     check('home: no horizontal overflow at the device widths incl. 200% zoom', not bad, bad)
-    # Round 21 fix: the cross is a badge on each campaign image's bottom-right corner.
-    # Per slide: overlaps its image by about a third of its height, inside the slide,
-    # clear of the text and the controls, decorative only; and its column never meets
-    # the fixed WhatsApp button's column, so they cannot touch at any scroll position.
-    BADGE = """() => {
-        const it = s => { const r = s.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, h: r.height }; };
-        const hit = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
-        const wa = document.querySelector('.whatsapp-float').getBoundingClientRect();
-        const ctr = it(document.querySelector('.campaigns-controls'));
-        return [...document.querySelectorAll('#campaignCarousel .carousel-item')].map(item => {
-            const was = item.classList.contains('active');
-            if (!was) item.style.cssText = 'display:block;visibility:hidden;position:absolute;top:0;left:0;width:100%';
-            const badge = item.querySelector('.campaign__badge');
-            const cs = getComputedStyle(badge);
-            const o = { shown: cs.display !== 'none' };
-            if (o.shown) {
-                const b = it(badge), m = it(item.querySelector('.campaign__media')), body = it(item.querySelector('.campaign__body')), sl = it(item);
-                o.overlapFrac = Math.round(Math.max(0, Math.min(b.b, m.b) - Math.max(b.t, m.t)) / b.h * 100) / 100;
-                o.onImage = b.l >= m.l && b.r <= m.r;
-                o.inSlide = b.b <= sl.b + 0.5 && b.r <= sl.r;
-                o.clearText = !hit(b, body);
-                o.clearControls = was ? !hit(b, ctr) : true;
-                o.clearWaColumn = b.r <= wa.left - 1 || b.l >= wa.right + 1;
-                o.w = Math.round(b.r - b.l);
-                o.deco = badge.getAttribute('aria-hidden') === 'true' && badge.getAttribute('alt') === '' && cs.pointerEvents === 'none';
-                o.behindText = (parseInt(cs.zIndex, 10) || 0) < (parseInt(getComputedStyle(item.querySelector('.campaign__body')).zIndex, 10) || 0);
-            }
-            if (!was) item.style.cssText = '';
-            return o; }); }"""
-    for w in (375, 768, 991, 992, 1024, 1200, 1440, 1920, 2560):
+    # Round 21 fix (campaign cross removed): no cross badge in any campaign slide at any
+    # width, no room left where it sat, controls centred under the card; at rest the
+    # active slide's text box is fully inside the carousel's visible area and the other
+    # slide fully outside it (both slides checked, before and after a slide change)
+    CAMP = """() => {
+        const sec = document.querySelector('#campaigns');
+        const inner = document.querySelector('#campaignCarousel .carousel-inner').getBoundingClientRect();
+        const items = [...document.querySelectorAll('#campaignCarousel .carousel-item')];
+        const a = items.findIndex(i => i.classList.contains('active'));
+        const body = items[a].querySelector('.campaign__body').getBoundingClientRect();
+        const nx = items[(a + 1) % items.length], nr = nx.getBoundingClientRect();
+        const ctr = document.querySelector('.campaigns-controls'), cb = ctr.getBoundingClientRect();
+        const kids = [...ctr.children].map(k => k.getBoundingClientRect());
+        const card = items[a].querySelector('.campaign').getBoundingClientRect();
+        const crossImgs = [...sec.querySelectorAll('img')].filter(i => /big-plus|plus-mnemonic|cross/i.test(i.getAttribute('src') + ' ' + i.className));
+        return { a, badges: sec.querySelectorAll('.campaign__badge').length + crossImgs.length,
+            padB: items.map(i => getComputedStyle(i).paddingBottom),
+            bodyIn: body.left >= inner.left - 0.5 && body.right <= inner.right + 0.5 && body.top >= inner.top - 0.5 && body.bottom <= inner.bottom + 0.5
+                && body.left >= 0 && body.right <= innerWidth,
+            nextOut: getComputedStyle(nx).display === 'none' || nr.width === 0 || nr.right <= inner.left + 0.5 || nr.left >= inner.right - 0.5,
+            ctrSym: Math.abs((Math.min(...kids.map(k => k.left)) - cb.left) - (cb.right - Math.max(...kids.map(k => k.right)))),
+            ctrMid: Math.abs((cb.left + cb.right) / 2 - (inner.left + inner.right) / 2),
+            gap: Math.round(cb.top - card.bottom) }; }"""
+    for w in (320, 375, 768, 991, 992, 1024, 1200, 1440, 1920, 2560):
         pg.set_viewport_size({'width': w, 'height': 800})
         pg.wait_for_timeout(200)
-        res = pg.evaluate(BADGE)
-        if w < 992:
-            check(f'cross badge hidden below 992px ({w})', all(not s['shown'] for s in res), res)
-            continue
-        ok = all(s['shown'] and 0.25 <= s['overlapFrac'] <= 0.4 and s['onImage'] and s['inSlide'] and s['clearText']
-                 and s['clearControls'] and s['clearWaColumn'] and s['deco'] and s['behindText'] for s in res)
-        check(f'cross badge at {w}: on each slide image corner (~1/3 overlap), clear of text/controls/WhatsApp column, decorative', ok, res)
-        if w in (1024, 1440, 1920):
-            check(f'cross badge size at {w}: 100-140px tall on desktop, smaller on tablet widths',
-                  all((88 <= round(s['w'] * 397 / 307) <= 140) for s in res), [s['w'] for s in res])
+        m = pg.evaluate(CAMP)
+        check(f'campaign cross removed at {w}: no cross badge in either slide, no reserved room below the slides', m['badges'] == 0 and all(x == '0px' for x in m['padB']), m)
+        if w in (375, 768, 1024, 1440):
+            check(f'campaign controls at {w}: centred under the card (<=2px), {m["gap"]}px below it (20 phones / 28)',
+                  m['ctrSym'] <= 2 and m['ctrMid'] <= 2 and m['gap'] == (20 if w < 768 else 28), m)
+    for w in (375, 768, 1024, 1440):
+        cp = browser.new_page(viewport={'width': w, 'height': 900})
+        cp.goto(BASE + '/', wait_until='load')
+        cp.locator('#campaignCarousel').scroll_into_view_if_needed()
+        cp.mouse.move(2, 2)
+        cp.wait_for_timeout(500)
+        for step in range(2):
+            m = cp.evaluate(CAMP)
+            check(f'campaign slide {m["a"] + 1} at rest, {w}: text box fully inside the visible area, the next slide fully outside it',
+                  m['bodyIn'] and m['nextOut'], m)
+            cp.locator('[data-camp-next]').click()
+            cp.wait_for_timeout(1300)  # 0.7s glide, then at rest
+            cp.mouse.move(2, 2)
+        cp.close()
     check('old cross (img.abs-1) removed from the about section', pg.locator('img.abs-1').count() == 0)
     pg.close()
 
@@ -358,6 +360,94 @@ with sync_playwright() as pw:
         pg.locator('[data-camp-next]').click()
         pg.wait_for_timeout(1100)
         sec.screenshot(path=os.path.join(OUT21, f'campaigns-slide2-{w}.png'))
+        pg.close()
+
+    # ---- Round 21 fix (IVF FAQs): a service page without doctors starts its FAQ accordion
+    # at the heading's left edge, at the FAQ column width of the two-column pages; the
+    # two-column pages keep FAQs left of the doctors in one row (1024px up, stacked below)
+    FAQ = """() => { const R = s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, r: r.right }; };
+        const b = document.querySelector('#faqButton0');
+        return { h: R('#specialityFaqsTitle'), acc: R('#faqs .faq-accordion'), docs: R('#doctors'), faqs: R('#faqs'), sw: document.documentElement.scrollWidth,
+                 aria: b && b.getAttribute('aria-expanded'), ld: [...document.querySelectorAll('script[type="application/ld+json"]')].some(x => /"FAQPage"/.test(x.textContent)) }; }"""
+    ref = {}
+    for path in SERVICE[:3]:
+        for w in (375, 768, 1024, 1440):
+            pg = browser.new_page(viewport={'width': w, 'height': 900})
+            pg.goto(BASE + path, wait_until='load')
+            m = pg.evaluate(FAQ)
+            ref[w] = round(m['acc']['w'])
+            if w >= 1024:
+                check(f'FAQ {path} at {w}: FAQs left of the doctors, same row; accordion at the heading edge',
+                      m['faqs']['r'] <= m['docs']['l'] and abs(m['faqs']['t'] - m['docs']['t']) <= 1 and abs(m['acc']['l'] - m['h']['l']) <= 2, m)
+            else:
+                check(f'FAQ {path} at {w}: stacked, FAQs above the doctors (unchanged); accordion at the heading edge',
+                      m['faqs']['t'] < m['docs']['t'] and abs(m['acc']['l'] - m['h']['l']) <= 2, m)
+            pg.close()
+    # Round 21 fix (IVF FAQs in two columns): no doctors column, so from 1024px FAQs 1-3 sit
+    # in a left stack and 4-6 in a right one (each the width of the FAQ column above), the
+    # heading over the left column; below 1024px one column, 1-6. Opening a question in one
+    # column never moves the other; arrow keys, aria-expanded and the JSON-LD are unchanged.
+    IVF_PATH = '/ivf-and-reproductive-medicine'
+    IVF_QS = ['What is IVF and how does it work?', 'When should I consult a fertility specialist?', 'Is IVF suitable for everyone?',
+              'How long does the IVF process take?', 'Do both partners need evaluation?', 'How can I book a consultation?']
+    FAQ2 = """() => { const R = e => { const r = e.getBoundingClientRect(); return { l: Math.round(r.left * 10) / 10, t: Math.round((r.top + scrollY) * 10) / 10, w: Math.round(r.width * 10) / 10 }; };
+        const items = [...document.querySelectorAll('#faqs .faq-accordion-item')];
+        const cols = [...document.querySelectorAll('#faqs .v4-faqs__col')];
+        const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map(x => { try { return JSON.parse(x.textContent); } catch (e) { return null; } })
+            .find(x => x && x['@type'] === 'FAQPage');
+        return { h: R(document.getElementById('specialityFaqsTitle')), cols: cols.map(R), items: items.map(it => Object.assign(R(it), { q: it.querySelector('span').textContent })),
+                 colOf: items.map(it => cols.indexOf(it.closest('.v4-faqs__col'))), docs: !!document.getElementById('doctors'),
+                 ld: ld ? ld.mainEntity.map(q => q.name) : null, sw: document.documentElement.scrollWidth }; }"""
+    for w in (375, 768, 1024, 1440):
+        pg = browser.new_page(viewport={'width': w, 'height': 900})
+        pg.goto(BASE + IVF_PATH, wait_until='load')
+        m = pg.evaluate(FAQ2)
+        it = m['items']
+        check(f'IVF FAQ at {w}: six questions in order 1-6 (wording unchanged), no doctors column, JSON-LD lists all six in order 1-6',
+              [x['q'] for x in it] == IVF_QS and not m['docs'] and m['ld'] == IVF_QS, ([x['q'] for x in it], m['ld']))
+        if w >= 1024:
+            L, Rt = m['cols']
+            check(f'IVF FAQ at {w}: FAQs 1-3 in the left column, 4-6 in the right, side by side and top-aligned',
+                  m['colOf'] == [0, 0, 0, 1, 1, 1] and abs(L['t'] - Rt['t']) <= 1 and Rt['l'] > L['l'] + L['w']
+                  and all(abs(x['l'] - L['l']) <= 1 for x in it[:3]) and all(abs(x['l'] - Rt['l']) <= 1 for x in it[3:])
+                  and abs(it[0]['t'] - it[3]['t']) <= 1, m)
+            check(f'IVF FAQ at {w}: heading left edge = left column left edge (+/-2px)', abs(m['h']['l'] - L['l']) <= 2, (m['h'], L))
+            check(f'IVF FAQ at {w}: columns {L["w"]}/{Rt["w"]}px with a {round(Rt["l"] - L["l"] - L["w"])}px gap = the FAQ + doctors columns ({ref[w]}px, 48px gap)',
+                  abs(L['w'] - ref[w]) <= 1 and abs(Rt['w'] - ref[w]) <= 1 and abs((Rt['l'] - L['l'] - L['w']) - 48) <= 1, (L, Rt, ref[w]))
+            # open a question in each column: the other column does not move
+            for opener, other in ((0, range(3, 6)), (4, range(0, 3))):
+                before = [(it[k]['l'], it[k]['t']) for k in other]
+                pg.locator(f'#faqButton{opener}').click()
+                pg.wait_for_timeout(350)
+                after_m = pg.evaluate(FAQ2)
+                after = [(after_m['items'][k]['l'], after_m['items'][k]['t']) for k in other]
+                check(f'IVF FAQ at {w}: opening question {opener + 1} leaves the other column where it was',
+                      before == after and pg.evaluate(f"document.querySelector('#faqButton{opener}').getAttribute('aria-expanded')") == 'true', (before, after))
+                pg.locator(f'#faqButton{opener}').click()
+                pg.wait_for_timeout(350)
+        else:
+            check(f'IVF FAQ at {w}: one column, 1-6 top to bottom, every item at the heading edge (+/-2px)',
+                  all(abs(x['l'] - m['h']['l']) <= 2 for x in it) and all(it[k]['t'] < it[k + 1]['t'] for k in range(5))
+                  and len(set(round(x['w']) for x in it)) == 1, m)
+        check(f'IVF FAQ at {w}: no horizontal overflow', m['sw'] <= w, m['sw'])
+        pg.locator('#faqButton2').focus()
+        pg.keyboard.press('ArrowDown')
+        down = pg.evaluate("document.activeElement.id")
+        pg.keyboard.press('Enter')
+        pg.wait_for_timeout(350)
+        opened = pg.evaluate("[document.querySelector('#faqButton3').getAttribute('aria-expanded'), document.querySelector('#faqPanel3').hidden]")
+        pg.keyboard.press('Enter')
+        pg.wait_for_timeout(350)
+        closed = pg.evaluate("[document.querySelector('#faqButton3').getAttribute('aria-expanded'), document.querySelector('#faqPanel3').hidden]")
+        check(f'IVF FAQ at {w}: arrow key moves from question 3 to 4 (across the columns); Enter opens and closes (aria-expanded)',
+              down == 'faqButton3' and opened == ['true', False] and closed == ['false', True], (down, opened, closed))
+        pg.evaluate("document.activeElement && document.activeElement.blur()")  # screenshot at rest, no focus ring
+        top = pg.evaluate("document.getElementById('faqs').getBoundingClientRect().top + scrollY")
+        pg.evaluate(f"window.scrollTo({{ top: {top} - 320, behavior: 'instant' }})")  # clear of the sticky header
+        pg.wait_for_timeout(1200)
+        box = pg.locator('#faqs').bounding_box()
+        pg.screenshot(path=os.path.join(OUT21, f'ivf-faq-{w}.png'), full_page=True,
+                      clip={'x': 0, 'y': pg.evaluate('scrollY') + box['y'] - 30, 'width': w, 'height': box['height'] + 60})
         pg.close()
 
     # ---- Round 21 fix: explore links (line never over the label) + What's New spacing
@@ -512,8 +602,7 @@ with sync_playwright() as pw:
         check(f'no back-to-top button at {w}', m['goTop'] == 0, m['goTop'])
         pg.close()
 
-    # the button never covers the footer's last line, the booking submit buttons or
-    # the decorative cross (that last one is checked in the campaign block above)
+    # the button never covers the footer's last line or the booking submit buttons
     pg = browser.new_page(viewport={'width': 320, 'height': 700})
     HITS = """(sel) => {
         const wa = document.querySelector('.whatsapp-float');
@@ -683,7 +772,7 @@ with sync_playwright() as pw:
         pg.close()
 
     # ---- Round 21 fix: WhatsApp green, Rainbow Bridge card, mobile speciality row,
-    # mobile hero gap (the cross badge is checked in the campaign block above)
+    # mobile hero gap
     import io
     from PIL import Image
 
@@ -878,7 +967,6 @@ with sync_playwright() as pw:
             box = el.bounding_box()
             pg.screenshot(path=os.path.join(OUT21, f'{name}-{w}.png'), full_page=True,
                           clip={'x': 0, 'y': pg.evaluate('scrollY') + box['y'] - pad_top, 'width': w, 'height': box['height'] + pad_top + pad_bot})
-        shoot('#campaigns', 'fix-cross-badge', 0, 0)
         shoot('.width-banner-sec', 'fix-rainbow-bridge')
         shoot('#home-page .about-tab-section', 'fix-specialities')
         pg.evaluate("window.scrollTo({top: document.getElementById('home-banner').getBoundingClientRect().bottom + scrollY - 450, behavior: 'instant'})")
