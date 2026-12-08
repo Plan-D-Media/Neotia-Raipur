@@ -999,3 +999,314 @@ Screenshots in `reports/round-21/` at 375 / 768 / 1440:
 - `reports/round-21.md` (this section) and the screenshots in `reports/round-21/`.
 
 Servers stopped. Nothing committed.
+
+
+## Awards: brand-level awards added
+
+Date: 8 Dec 2026. Git read-only: nothing committed or pushed. No secrets touched. Raipur contact details (`siteInfo`) unchanged.
+
+### Source
+
+- **Page:** https://neotiahospital.com/awards (the client's group website).
+- **How it was read:** downloaded with a plain HTTP request (200, 203 KB, UTF-8) to `import/awards/neotia-awards.html` (git-ignored).
+- **Wording:** every word on the cards is taken from that file. A test checks the card phrases against it word for word whenever the file is present.
+
+The three source paragraphs used, exactly as the page writes them:
+
+> Bhagirathi Neotia Woman and Child Care Centre is recognized as Times Brand Icon 2021 for leading women & children Healthcare in the eastern region.
+
+> Bhagirathi Neotia Woman and Child Care Centre conferred as the Top Rated Healthcare Destination in Eastern India for women & children by The Times Health Survey 2022 amongst Kolkata Single Speciality & East Single Speciality Hospitals.
+
+> Bhagirathi Neotia Woman and Child Care Centre is honoured JOYEE 2023 for its caregiving excellence by Confederation of Indian Industries (CII) and Indian Women Network for their exceptional and extraordinary contribution to the society at the 4th CII Recognition of Excellence in Caregivers on the back of the 7th CII Nursing Conclave held by the CII Eastern Region and Indian Women Network in Kolkata.
+
+None of the three names a unit (New Town, Rawdon Street, Guwahati), a person or the Ambuja Neotia Group.
+
+### What the cards show (in this order)
+
+| # | Heading (award name) | Line under it | Awarding body · year |
+|---|---|---|---|
+| 1 | Times Brand Icon | for leading women & children Healthcare in the eastern region | 2021 |
+| 2 | Top Rated Healthcare Destination in Eastern India for women & children | (none) | The Times Health Survey · 2022 |
+| 3 | JOYEE 2023 | 4th CII Recognition of Excellence in Caregivers | Confederation of Indian Industries (CII) and Indian Women Network · 2023 |
+
+### Differences between the brief and the source (the page's wording is used)
+
+1. **"&" instead of "and".** The page writes "women & children" in awards 1 and 2. The brief wrote "women and children" and "women and children's".
+2. **Award 1's capital H.** The page writes "Healthcare" with a capital H.
+3. **Award 1 has no separate awarding body.** "Times" is part of the award's name, and the page names nobody else. The card therefore shows the year only.
+   - Strictly, the brief's own rule ("leave out any award with no awarding body") would exclude it. It is kept because the brief names it as one of the three.
+   - **For the client:** confirm the awarding body, or drop the award.
+4. **CII's name in award 3.** The page writes "Confederation of Indian Industries (CII)"; the brief wrote "Industry".
+   - The same page writes "Confederation of Indian Industry (CII)" for the 2025 award, and "Industry" is CII's registered name.
+   - **For the client:** confirm which spelling to show. It is one edit in `/admin/awards`.
+5. **Award 3's title is split.** The brief's single line "JOYEE 2023: 4th CII Recognition of Excellence in Caregivers" becomes the award name "JOYEE 2023" plus the line under it, with no colon added. The page itself puts the two parts in different places in the sentence.
+6. **Award 2's closing qualifier is left out.** The page ends award 2 with "amongst Kolkata Single Speciality & East Single Speciality Hospitals".
+   - It names a city, and the brief's version leaves it out.
+   - Note that the qualifier limits the scope of the claim (the hospital category it was rated in).
+   - **For the client:** confirm the shorter wording is acceptable.
+7. **Hospital name.** The page writes the hospital name as "Bhagirathi Neotia". The cards carry no hospital name at all; the section's intro line uses "Neotia Bhagirathi", as the rest of the site does.
+8. **Heading.** The heading stays "Awards", per this brief (the earlier fragment's "Awards and recognition" was superseded).
+
+**Left out, by the brief's rules:**
+- **Names a unit:**
+  - FICCI 2026;
+  - Times Now Leaders of Excellence 2026;
+  - both ICC National Healthcare Excellence Awards;
+  - the NICU / Maternity Hospital of the Year awards 2026;
+  - Ankuram 2026 (Guwahati);
+  - IGBC Gold (both entries);
+  - Indian Social Impact Awards 2025;
+  - ET Now 2025;
+  - FE Healthcare 2025;
+  - Joyee 2024 and Joyee 2025 (Rawdon Street and New Town).
+- **Names Ambuja Neotia Healthcare Venture Limited or the Ambuja Neotia Group:**
+  - both EIILM awards;
+  - ET Healthcare Awards 2026;
+  - Global CSR & ESG Awards 2026;
+  - ISO/IEC 27001;
+  - MAA 2024.
+- **Names a person:** Mr. Parthiv Neotia, Mr. Ramesh Kumar Dixit, Mr. Santanu Adak.
+- **No year:**
+  - the Rotary Club of Calcutta "Neonatal Child Care" recognition;
+  - "Best IT Enabled Hospitals in Eastern India" (which also has no awarding body);
+  - the heading "Recognition of Excellence for Caregivers by Confederation of Indian Industries (CII)".
+
+### Where the awards appear
+
+**Filled: the homepage "Awards" section only,** directly below the Rainbow Bridge banner, through its existing `awards[]` data.
+
+Searched for any other awards or recognition section or placeholder:
+- every view and partial in `frontend/views` and `crm/views`;
+- `pages[]` (CMS page HTML), `departments[]` and `siteInfo` in both database files;
+- the About page.
+
+No other brand-level awards section exists, so none was created.
+- The doctor profile's "Awards & Accolades" is each doctor's own list (`doctors[].awards`, a person's awards), so it was left alone.
+- That profile's placeholder branch sits inside `if (showAwards)` and can never render.
+
+The heading "Awards" keeps its element, style and position. The intro line under it is "Recognition earned by Neotia Bhagirathi Woman and Child Care Centre", laid out exactly like "Our Doctors" (heading, 4px gap, one line). There is no "Raipur", unit, city or person inside the section.
+
+### Placeholders removed
+
+- **Homepage awards.** The two dashed "Placeholder – content to be provided" / "Award title – to be provided" cards came from `awardsForDisplay()` in preview mode (Vercel always runs preview). That fallback is gone. The section shows the active awards, or does not render at all when none is active, in every mode.
+- **`/events` in preview.** It showed two labelled placeholder events. Preview now shows the page's own empty state, as production already did. (The page is still unlinked and `noindex`.)
+- **Checked by crawl:** every sitemap page plus the main pages, in both production and preview mode. No "Placeholder" or "to be provided" text renders anywhere.
+  - The only match is the CSS rule `input::placeholder` in a `<style>` block, which is not visible text.
+  - Two dormant fallbacks remain in code but cannot render today:
+    - the Rainbow Bridge event slides (hidden since Round 21);
+    - the preview hero-campaign fallback, which only runs if no campaign is active and carries no "Placeholder" label.
+
+### Card design and layout
+
+**Cards** (`brand.css` "Awards section"; brand tokens only, Zen Maru Gothic from the site font):
+- **Surface:** the doctor cards' style: white, a solid 1px border (`--grey-100`), the card radius (`--radius-card`, 16px) and the card shadow.
+- **Hover:** the same 3px lift with the hover shadow; no motion under `prefers-reduced-motion`.
+- **Content, top to bottom:**
+  1. the existing orange Font Awesome award icon;
+  2. the award name as an `h3` in Blue 2;
+  3. the line under it;
+  4. the awarding body · year, in smaller grey text, pinned to the card bottom.
+- **No images:** no logos or downloaded images.
+- **Equal heights:** every card in the section is the same height at every width (grid rows of equal height; stretched flex items on phones).
+
+**Layout:**
+
+| Width | Layout |
+|---|---|
+| 1024px and up | One centred row of 3 (a six-track grid with each card two tracks wide, so a short last row would also centre). No dots, arrows or carousel. |
+| 768-1023px | 2 + 1, with the last card centred at the same width as the others. No carousel. |
+| Below 768px | **A horizontal swipe row (not 1 column)**, identical to the homepage speciality cards: cards at min(80% of the screen, row minus 40px), scroll-snap, 16px gap, three dots below that follow the swipe (the same `js/home-specialities.js`). |
+
+The old owl carousel (autoplay, dots, 1-2 items) is removed from the markup, the script and the CSS.
+
+**Spacing:**
+- **Above:** Rainbow Bridge's grey band ends with its own padding, then the white Awards section opens with the section token (96px on desktop). This is the same rhythm as every grey-to-white change on the homepage (for example "Why choose" into "Our Doctors"), with no extra margins.
+- **Below:** the white footer follows directly and opens with its own 60px, so the section now closes with the shorter block gap, `max(40px, var(--space-block))`. This is the same treatment Rainbow Bridge already uses at its top. The white run from the cards to the footer content is 100px at every width; without it, it was 156px on desktop (two paddings stacked).
+- **Overflow:** none on the homepage at 16 widths from 320 to 2560px.
+
+### CMS
+
+- **Data:** `awards[]` in both data files holds `id`, `name`, `detail`, `body`, `year`, `icon` (award / trophy / medal / star / certificate) and `active`. Array order is display order.
+- **Admin screen:** new `/admin/awards`, with an "Awards" item in the admin menu after Campaigns & Events. It can:
+  - list the awards with their status;
+  - add and edit;
+  - show / hide with one click;
+  - move up / down;
+  - delete.
+- **Hidden automatically:** the section disappears when no award is active.
+- **Preview:** admin writes are refused, as for every admin form.
+- **Tested end to end** on the local server with a one-off script (13/13): login required; add an award (appears last, with its icon); move it up; edit it with an invalid icon (falls back to the award icon); hide and show; delete; hide all three (section gone); show all three again. The local database was then restored from its pre-test copy, so the admin test left nothing behind.
+
+**Data sync:** `tools/round21/sync-awards.js`.
+- It backs up the local DB first, to `data/database.backup-round21awards-2026-12-08.json` (git-ignored).
+- It writes the three awards only when `awards[]` is empty.
+- It does nothing when they are already there.
+- It refuses to overwrite any other content, so a later admin edit is never lost.
+- Run twice: the second run changed nothing. Only `awards` differs in either file.
+
+### Tests and checks
+
+| Gate | Result |
+|---|---|
+| `npm test` | all 20 suites passed; `test_round21.js` 216 checks (+24) |
+| `tools/checks/round21_checks.py` | 463 passed, 0 failed (+63) |
+| `tools/smoke.js` | 127 passed, 0 failed |
+| `tools/checks/browser_checks.py` (preview on 3001) | all passed |
+
+New in `test_round21.js`:
+- On `/` and `/?lang=hi`: exactly the three awards, with the source wording, in the order Times Brand Icon, Times Health Survey, JOYEE 2023.
+- The heading, the intro line, the icon on every card, and no carousel.
+- No "Raipur", unit, city or placeholder inside the section.
+- Every card phrase is on the downloaded source page.
+- The seed holds the three with every field.
+- No awards section on any other page.
+- No "Placeholder" / "to be provided" text on any of the 62 crawled pages.
+- `sync-awards.js` is idempotent.
+
+New in `round21_checks.py`:
+- **At 1440, 1280 and 1024:** 3 across in one row, centred, no dots.
+- **At 1023, 900 and 768:** 2 + 1 with the last card centred.
+- **At 767, 412, 390, 375, 360 and 320:** a swipe row with about 80% cards, scroll-snap, a 16px gap and 3 dots. Swiping to the end activates the last dot.
+- **At every width:**
+  - equal card heights;
+  - no carousel controls;
+  - directly below Rainbow Bridge, with only the two section paddings above;
+  - one gap down to the footer;
+  - no overflow.
+- **Card surface:** solid 1px border, radius and shadow equal to the doctor cards; hover lifts 3px.
+- **Overflow sweep:** none from 320 to 2560.
+
+Updated for the new behaviour:
+- `test_seo.js`: the awards section renders exactly when an award is active.
+- `browser_checks.py`: preview shows the three awards and no placeholders; `/events` in preview shows its empty state; production shows the three awards with no carousel controls.
+
+**Data:** the test suites' records were removed afterwards. Appointments 0, enquiries 0. Against the earlier backup, the database differs only by the 9 known em-dash fixes and the 3 new awards. The local `awards[]` is identical to the seed.
+
+`npm test` prints "Failures (61)" from the fuzzy-search accuracy report. That is its usual informational list (1,507 cases, all targets met), not a failure.
+
+Screenshots: `reports/round-21/awards-375.png`, `awards-768.png`, `awards-1024.png`, `awards-1440.png`. Each shows the end of Rainbow Bridge, the section, and the top of the footer.
+
+### Files changed
+
+- `backend/database.js`: awards fields and methods (save, show/hide, move, delete; allowed icons).
+- `backend/server.js`:
+  - `awardsForDisplay()` returns active awards only, with no placeholders;
+  - `/events` has no preview placeholders;
+  - new `/admin/awards` routes.
+- `frontend/views/index.ejs`: Awards section markup (heading + intro line, card list, no carousel).
+- `frontend/views/admin/awards.ejs`, `frontend/views/admin/award-form.ejs` (new); `frontend/views/admin/layout.ejs` (menu item).
+- `frontend/public/css/brand.css`:
+  - the Awards section block;
+  - the old awards carousel and placeholder rules removed.
+- `frontend/public/js/round2.js`: the awards owl carousel init removed.
+- `frontend/public/js/home-specialities.js`: the swipe-row dots also serve the awards row.
+- `tools/round21/sync-awards.js` (new).
+- Data:
+  - `data/database.seed.json` (`awards[]`);
+  - `data/database.json` (local, git-ignored);
+  - the backup above.
+- `tests/test_round21.js`, `tests/test_seo.js`, `tools/checks/round21_checks.py`, `tools/checks/browser_checks.py`.
+- The project instructions file: the awards note now points to `/admin/awards` and the sync script.
+- `reports/round-21.md` (this section) and `reports/round-21/awards-*.png`.
+- Source copy: `import/awards/neotia-awards.html` (git-ignored).
+
+Servers stopped. Nothing committed.
+
+## Award images and IVF hero image
+
+### 1. Award images
+
+**Where the images came from, and why each was used or not.** I only matched an image to an award on clear evidence: a file name, alt text or caption, or text visible in the image. Nothing was guessed.
+
+| Source | Visible evidence | Decision |
+|---|---|---|
+| Client photo `brand-assets/awards/times-award-jpg.jpg` (1008x1440) | "TIMES NOW LEADERS OF EXCELLENCE - EAST 2026", Mr. Parthiv Neotia, names the Rawdon Street and New Town units | **Not used.** It's a different award from the three in the section, and it names other units |
+| Client photo `brand-assets/awards/joyee-awards-2026jpg.jpg` (826x1105) | "JOYEE 2026", "Rawdon Street and New Town are awarded" | **Not used.** It's JOYEE 2026, not 2023, and it names other units |
+| neotiahospital.com/awards, image `65c741f7bbd2f_2-jpg.jpg` (1200x1200), the image row under the Times Brand Icon paragraph | Certificate: "TIMES BRAND ICONS EAST-2021 ... BHAGIRATHI NEOTIA WOMAN AND CHILD CARE CENTRE for LEADING WOMAN & CHILD CARE CENTRE, 15th December, 2021". Caption in the image: "recognized as 'TIMES BRAND ICON 2021' for Leading Women & Children Healthcare in the eastern region". No unit named | **Used: Times Brand Icon 2021** |
+| neotiahospital.com/awards, image `65c741f7163f8_1-jpg.jpg` (1080x1348), the image row under the Times Health Survey paragraph | "Conferred as the Top-Rated Healthcare Destination in Eastern India for women & children by The Times Health Survey 2022" | **Used: Top Rated Healthcare Destination ... 2022.** Flag: the image's small print also reads "1st Amongst Kolkata Single Specialty & East Single Specialty Hospitals". That's the brand's own award graphic, but it names Kolkata, so the client should confirm they're happy to show it on the Raipur site |
+| neotiahospital.com/awards, image `65c741fa06a75_6-jpg.jpg` (2048x2048), the image row under the JOYEE paragraph | "Neotia Bhagirathi Woman and Child Care Centre, Rawdon Street and New Town are awarded"; the certificates name the units | **Not used.** It names units. JOYEE 2023 keeps its icon |
+
+How the source page was searched: it was downloaded with plain HTTP (200, 203,120 bytes, 73 `<img>` tags) to `import/awards/` (git-ignored). Images were in `src` attributes only; there was no `data-src`, and the CSS background URLs are interface icons. Every image has `alt=""` and a numbered file name, so each match rests on the text visible in the image together with its position under the award's paragraph. The two images used are kept as byte-identical copies (checked with `cmp`) in `brand-assets/awards/neotiahospital-com/` (`times-brand-icon-2021.jpg`, `times-health-survey-2022.jpg`).
+
+**Needs an image from the client:**
+- **JOYEE 2023** (4th CII Recognition of Excellence in Caregivers). The only image of it is the one above, and it names the Rawdon Street and New Town units. Note: that image suggests JOYEE 2023 was awarded to those units rather than to the brand, so the client should confirm whether this award belongs in a brand-level section at all.
+
+**Card design:**
+- A fixed **4:3 frame** at the top of every card, flush with the card's top edge, so the card's own radius rounds it.
+- The photo uses `object-fit: contain` on the light neutral grey (`var(--grey-bg)`), so certificates and trophies are never cropped.
+- Below the frame: title, detail line, then awarding body and year.
+- The orange icon only appears where there's no photo. It sits inside the same frame, so every card has the same height.
+- Layout unchanged: 3 across at ≥1024, 2+1 at 768–1023, swipe row below 768.
+
+**Image formats:**
+- `<picture>` with AVIF + WebP sources and a JPEG fallback `<img>`, each with a 400w + 800w `srcset` and a `sizes` matching the displayed width.
+- `width`/`height` set, `loading="lazy"`, `decoding="async"`.
+- Alt text is "<name> <year> award", for example "Times Brand Icon 2021 award".
+- Files are in `frontend/public/img/awards/`. The 800w AVIFs are 32.9 KB and 44.7 KB; the 400w AVIFs are 10.6 KB and 14.6 KB.
+
+**Admin:**
+- `/admin/awards` edit and add now have an "Award photo" field (JPEG, PNG or WebP, up to 15 MB), a preview of the current photo, and a "Remove the photo" box. The list shows a thumbnail column.
+- Uploads go through the existing `optimiseUpload` pipeline. `backend/lib/award-images.js` then builds the same AVIF/WebP/JPEG 400w + 800w set into `frontend/public/upload/awards/`, which is git-ignored.
+- Saving an award without a new file keeps its photo.
+- Preview mode still refuses every admin POST.
+- Round trip on the dev server, 10/10 passed: create with upload, then all six versions served with alt/size/lazy, then a non-image file ignored, then remove photo (back to the icon), then edit without a file (photo kept), then delete. Afterwards the test files were deleted and the database restored, so the awards in `database.json` match the seed exactly.
+
+### 2. IVF hero image
+
+- Source: `brand-assets/reference/ivf-hero-cutout-trimmed.png`, as you chose. The file named in the brief (`brand-assets/heroes/ivf-hero-couple.png`) does not exist.
+- `tools/round21/make-speciality-hero-images.js` (the existing hero generator) now composes the cut-out into the 620x538 hero frame:
+  - fitted inside the frame, centred, bottom-aligned on a transparent canvas;
+  - 47 px of headroom above the heads.
+- It writes `ivf-hero.png` (PNG fallback, 533 KB, only fetched by browsers without AVIF/WebP), `ivf-hero.webp` 37.0 KB, `ivf-hero.avif` 22.3 KB, `ivf-hero-360.avif` 10.6 KB and `ivf-hero-360.webp` 16.6 KB. All keep transparency.
+- Re-running the generator left the other three heroes byte-identical.
+- `tools/round21/sync-ivf-hero.js` sets the IVF department's `heroImage`, `heroImageWidth: 620`, `heroImageHeight: 538` and `heroImageAlt: "Couple smiling together while holding a pregnancy test"` in both data files. It's idempotent and refuses to overwrite a different image.
+- The page now uses the same v4 hero as the other three pages: blue and sand shapes, badge, size, position and the Round 21 mobile order. The brand-colour panel is gone.
+- LCP: `fetchpriority="high"`, never lazy, `width`/`height` set, and one `<link rel="preload" as="image" type="image/avif">` whose `imagesrcset`/`imagesizes` match the picture.
+- No crop: the image is composed at the frame's own ratio, so `object-fit: cover` crops nothing. The browser check measures 620:538 at every width. In the screenshots at 375, 768, 1024 and 1440 both heads and faces are whole.
+- **Old IVF image files:** the IVF page had no hero image before (brand panel, `heroImage: ""`), so there was no old IVF hero to remove. Two unrelated IVF files exist and were **left in place**:
+  - `frontend/public/img/IVF.png` (70x70, 4,412 bytes): an old menu icon, still referenced in older database backups.
+  - `frontend/public/upload/fileManager/specialise_banner/FertilityReproductiveMedicine.png` (801x408, 55,509 bytes): a legacy banner that nothing references now. It can be deleted if the client agrees.
+
+**IVF page, Lighthouse mobile, median of 3 runs, same machine:**
+
+| | Perf | LCP | CLS | Weight | LCP element |
+|---|---|---|---|---|---|
+| Before (brand panel) | 93 | 3.10 s | 0.002 | 659 KiB | header logo |
+| After (couple image) | 90 | 3.54 s | 0.002 | 682 KiB | the hero image |
+
+- The page is 23 KiB heavier: the 360w AVIF plus the preload.
+- LCP rose by 0.44 s because the largest element is now the hero photo instead of the small logo. The photo itself downloads in under 10 ms locally, with about 0.19 s render delay.
+- 3.54 s is in line with the other photo-hero pages in the same gate run: gynaecology 3.69 s, maternity 3.77 s.
+- CLS is unchanged.
+
+### 3. Checks
+
+| Check | Result |
+|---|---|
+| `tests/test_round21.js` | **232 passed, 0 failed**. New checks: two photo cards with AVIF/WebP/JPEG srcsets, alt text, width/height, lazy, no icon; JOYEE keeps the icon; all 12 award image files served; IVF hero image, srcsets, alt, size, fetchpriority, not lazy, one matching AVIF preload, all five files served, page text unchanged; both new sync scripts idempotent |
+| `tools/checks/round21_checks.py` | **492 passed, 0 failed**. New checks: award photos loaded (AVIF), alt, contained in the frame, all frames 4:3 and the same size, equal card heights at 1440/1024/768/375; IVF hero image at 375/768/1024/1440, no crop, same frame/shapes/badge/form position as Maternity & Obstetrics, no overflow. Overflow from 320 to 2560 passes on the homepage and all four speciality pages |
+| `npm test` | **All 20 suites passed**. The data was restored afterwards: 0 leaf changes against the pre-test copy; appointments 0, enquiries 0 |
+| `npm run smoke` | **127 passed, 0 failed** (dev and preview) |
+| `tools/checks/browser_checks.py` (preview) | **All passed** |
+| `npm run perf` (preview) | All weight and CLS budgets pass. LCP over 2.5 s on home, maternity, gynaecology and IVF (with maternity and gynaecology scoring 88): the same pattern on this machine documented since Round 16, with different pages dipping each run. The gate is built for the idle Vercel preview |
+| Screenshots | `reports/round-21/awards-{375,768,1024,1440}.png`, `reports/round-21/ivf-hero-{375,768,1024,1440}.png` (git-ignored like all report images) |
+
+### Files changed
+
+- `frontend/views/index.ejs`: award card markup (photo frame with `<picture>`, or the icon).
+- `frontend/public/css/brand.css`: "Awards section" card styles (4:3 frame, contain, body padding).
+- `frontend/views/admin/award-form.ejs`, `frontend/views/admin/awards.ejs`: photo field, preview, remove option, thumbnail column.
+- `backend/lib/award-images.js` (new): builds and lists the card image versions.
+- `backend/server.js`: award photo upload (multer, existing `optimiseUpload` pipeline), `awardImageSet` view helper.
+- `backend/database.js`: `saveAward` stores, keeps or removes the photo.
+- `.gitignore`: `frontend/public/upload/awards/`.
+- `tools/round21/sync-award-images.js` (new), `tools/round21/sync-ivf-hero.js` (new), `tools/round21/make-speciality-hero-images.js` (IVF compose).
+- `frontend/public/img/awards/` (12 files, new); `frontend/public/img/ivf-hero{,-360}.{avif,webp}`, `ivf-hero.png` (new).
+- `brand-assets/awards/neotiahospital-com/` (two source copies, new).
+- `data/database.seed.json` and the local `data/database.json`: award image fields on the two matched awards, and the IVF hero fields.
+- `frontend/views/partials/speciality/v4/hero.ejs`: comment only.
+- `tests/test_round21.js`, `tools/checks/round21_checks.py`: the checks above.
+- The project instructions file: notes for award photos and speciality hero images.
+- `reports/round-21.md` (this section) and the screenshots above.
+
+Contact details untouched. Servers stopped. Nothing committed.

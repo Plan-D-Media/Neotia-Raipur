@@ -121,8 +121,11 @@ with sync_playwright() as p:
     check('campaigns: controls centred below the card (no pause button)', page.locator('#campaignCarousel .campaigns-controls button').count() == 4
           and page.locator('#campaignCarousel [data-camp-pause]').count() == 0)
     page.goto(PREV + '/', wait_until='networkidle')
-    check('preview: awards placeholders shown', page.locator('.award-card--placeholder').count() == 3, page.locator('.award-card--placeholder').count())
-    check('preview: placeholder flags labelled', page.locator('text=Placeholder – content to be provided').count() >= 3)
+    # Round 21 (Awards): the three real awards in preview too; no placeholder card or label anywhere
+    check('preview: three award cards, no placeholders', page.locator('.awards-section .award-card').count() == 3
+          and page.locator('.award-card--placeholder').count() == 0, page.locator('.awards-section .award-card').count())
+    check('preview: no placeholder label on the homepage', page.locator('text=Placeholder – content to be provided').count() == 0
+          and page.locator('text=to be provided').count() == 0)
 
     # Reduced motion: revealed content still visible
     rm = browser.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce')
@@ -214,13 +217,17 @@ with sync_playwright() as p:
     page.goto(PREV + '/gynaecology', wait_until='networkidle')
     check('preview: facility section rendered', page.locator('#facility').count() == 1)
     page.goto(PREV + '/events', wait_until='networkidle')
-    check('preview: events placeholders', page.locator('.event-card--placeholder').count() == 2)
+    # Round 21: no placeholder events in preview either; the page shows its empty state
+    check('preview: events page has no placeholders (empty state)', page.locator('.event-card--placeholder').count() == 0
+          and page.locator('text=Placeholder – content to be provided').count() == 0 and page.locator('.empty-state').count() == 1)
     page.goto(PREV + '/robots.txt')
     check('preview: robots disallows all', 'Disallow: /' in page.inner_text('body'))
     page.goto(PROD + '/gynaecology', wait_until='networkidle')
     check('production: facility section rendered', page.locator('#facility').count() == 1)
     page.goto(PROD + '/', wait_until='networkidle')
-    check('production: awards hidden while empty, Rainbow Bridge full width', page.locator('.awards-block').count() == 0)
+    check('production: the three awards below Rainbow Bridge (no carousel controls), Rainbow Bridge full width',
+          page.locator('.awards-section .award-card').count() == 3 and page.locator('.awards-section .owl-dots, .awards-section .owl-nav').count() == 0
+          and page.locator('.awards-block').count() == 0)
 
     # ---- 7. Lazy doctor photos (v4 "Our doctors in Raipur" list) load once scrolled
     page.goto(PROD + '/gynaecology', wait_until='networkidle')

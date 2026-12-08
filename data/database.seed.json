@@ -5869,10 +5869,10 @@
       "menuIcon": "/img/IVF.png",
       "icon": "/img/IVF.png",
       "tagline": "Trying for a baby? Talk to us.",
-      "heroImage": "",
+      "heroImage": "/img/ivf-hero.png",
       "heroImageSide": "right",
-      "heroImageWidth": 552,
-      "heroImageHeight": 503,
+      "heroImageWidth": 620,
+      "heroImageHeight": 538,
       "seoTitle": "Fertility Care in Raipur | Neotia Bhagirathi",
       "seoDescription": "Fertility consultations for couples in Raipur at Neotia Bhagirathi Woman and Child Care Centre, Devendra Nagar.",
       "metaDescription": "Fertility consultations for couples in Raipur at Neotia Bhagirathi Woman and Child Care Centre, Devendra Nagar.",
@@ -6573,7 +6573,7 @@
         "wordCount": 517,
         "pairing": []
       },
-      "heroImageAlt": "",
+      "heroImageAlt": "Couple smiling together while holding a pregnancy test",
       "faqsArchiveRound19": []
     }
   ],
@@ -8443,7 +8443,48 @@
     "Other Pages"
   ],
   "campaigns": [],
-  "awards": [],
+  "awards": [
+    {
+      "id": 1,
+      "name": "Times Brand Icon",
+      "detail": "for leading women & children Healthcare in the eastern region",
+      "body": "",
+      "year": "2021",
+      "icon": "award",
+      "active": true,
+      "createdAt": "2026-12-08T00:00:00.000Z",
+      "image": "/img/awards/times-brand-icon-2021-800.jpg",
+      "imageWidth": 800,
+      "imageHeight": 800
+    },
+    {
+      "id": 2,
+      "name": "Top Rated Healthcare Destination in Eastern India for women & children",
+      "detail": "",
+      "body": "The Times Health Survey",
+      "year": "2022",
+      "icon": "award",
+      "active": true,
+      "createdAt": "2026-12-08T00:00:00.000Z",
+      "image": "/img/awards/times-health-survey-2022-800.jpg",
+      "imageWidth": 800,
+      "imageHeight": 999
+    },
+    {
+      "id": 3,
+      "name": "JOYEE 2026",
+      "detail": "Recognition of Excellence for Caregivers",
+      "body": "Confederation of Indian Industries (CII)",
+      "year": "2026",
+      "icon": "award",
+      "active": true,
+      "createdAt": "2026-12-08T00:00:00.000Z",
+      "imageAlt": "JOYEE 2026 award, Recognition of Excellence for Caregivers",
+      "image": "/img/awards/joyee-2026-800.jpg",
+      "imageWidth": 800,
+      "imageHeight": 1070
+    }
+  ],
   "careJourney": [
     {
       "icon": "fa-calendar-check",
