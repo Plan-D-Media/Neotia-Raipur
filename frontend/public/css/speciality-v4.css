@@ -18,6 +18,20 @@
 @media (min-width: 1024px) {
     .v4-faq-section .v4-two-col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
+/* Round 21 fix (IVF FAQs): a service page with no doctors runs the FAQ section single-
+   column, where the shared accordion rule (max-width 860px, margin auto) centred it under
+   a left-aligned heading. Here it starts at the heading's left edge. From 1024px its FAQs
+   split into two columns (body.ejs: .v4-faqs--split, first half left), each the width of
+   the FAQ column on the two-column pages (half the content width less the 48px gap: 444px
+   at 1024, 564px from 1200). Each column is its own stack (align-items: start), so opening
+   a question never moves the other column. Below 1024px the stacks follow each other:
+   one column, 1..n. A single FAQ keeps the one column at that same width.
+   Two-column (FAQ + doctors) pages are untouched. */
+.v4-faq-section .v4-one-col .faq-accordion { margin-left: 0; margin-right: 0; }
+@media (min-width: 1024px) {
+    .v4-faq-section .v4-one-col .faq-accordion { max-width: calc((100% - 48px) / 2); }
+    .v4-faq-section .v4-one-col .v4-faqs--split { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; align-items: start; }
+}
 /* Round 21: the decorative orange dash before headings was removed on the client's
    instruction; headings align flush with their content. */
 .v4-h2 { margin: 0 0 16px; font-family: var(--font-brand); font-size: var(--type-h2); font-weight: 700; line-height: 1.15; color: var(--brand-blue-1-tint-2); }

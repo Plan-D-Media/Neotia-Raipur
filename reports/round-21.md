@@ -1310,3 +1310,214 @@ How the source page was searched: it was downloaded with plain HTTP (200, 203,12
 - `reports/round-21.md` (this section) and the screenshots above.
 
 Contact details untouched. Servers stopped. Nothing committed.
+
+## Awards: JOYEE 2026 replaces JOYEE 2023
+
+### The image
+
+- File: **`brand-assets/awards/joyee-awards-2026jpg.jpg`**. It's a **JPEG** (JFIF, baseline), **826 x 1105 px**, 85,233 bytes.
+  - The dot is missing before the first "jpg", but the file does end in `.jpg`, and that matches its real format. So the extension is neither missing nor wrong.
+  - The original was **not renamed or changed**: SHA-256 `d327ea70…828c` before and after.
+- A byte copy, `brand-assets/awards/neotiahospital-com/joyee-2026.jpg`, went through the existing sharp pipeline (`backend/lib/award-images.js`). It produced AVIF + WebP + JPEG at 400w and 800w in `frontend/public/img/awards/joyee-2026-{400,800}.{avif,webp,jpg}`:
+  - 800w AVIF: 47.8 KB;
+  - 400w AVIF: 18.0 KB;
+  - 800w JPEG fallback: 800 x 1070.
+- Served like the other award photos: `<picture>` with srcset/sizes, `width="800" height="1070"`, `loading="lazy"`, `decoding="async"`.
+- **It's the same file as the source page's image.** The client's photo is byte-identical (`cmp`) to the only image in the JOYEE 2026 entry on neotiahospital.com/awards, `…/upload/13-7-2026/6a553ea44e1c2_nbwcccrs-joyee-awards-2026-zoom-jpg.jpg` (re-downloaded today: page 200, 203,120 bytes, saved to `import/awards/fresh/`, git-ignored).
+- **Flag:** the photo itself shows unit names:
+  - a header line, "Neotia Bhagirathi Woman and Child Care Centre, Rawdon Street and New Town are awarded";
+  - a "RAWDON STREET" logo at the bottom.
+
+  The brief accepts the photo. The card text and alt text name no unit.
+
+### Where every word comes from
+
+The page does have a JOYEE 2026 entry. Its only text is one paragraph, followed directly by that image:
+
+> `<p>Recognition of Excellence for Caregivers by Confederation of Indian Industries (CII)</p>`
+
+The page text gives no title or year for the entry. Those come from the image's file name and from the headline printed on the photo, quoted exactly:
+
+> "JOYEE 2026"
+> "Recognition of Excellence for Caregivers"
+> "by Confederation of Indian Industries (CII)"
+
+| Card field | Value | Source |
+|---|---|---|
+| Title | **JOYEE 2026** | Headline printed on the photo (the page's image file name also reads `joyee-awards-2026`) |
+| Line under it | **Recognition of Excellence for Caregivers** | The page's entry text, word for word; also printed on the photo |
+| Awarding body | **Confederation of Indian Industries (CII)** | The page's entry text, word for word ("Industries" as the source spells it); also printed on the photo |
+| Year | **2026** | The headline on the photo ("JOYEE 2026") |
+| Alt text | **JOYEE 2026 award, Recognition of Excellence for Caregivers** | "JOYEE 2026 award" plus the printed recognition name, as the brief asks |
+
+**Left out, because nothing clear supports it:**
+- **No edition number** (such as "7th"). Neither the page nor the photo's legible text has one. The certificate and trophy-plaque small print is unreadable at this resolution, even enlarged, so I didn't use it.
+- The trophy's date/place line ("… June 2026 | Kolkata", barely legible) isn't used either: it names a city and isn't part of the card format.
+- No second awarding body. The JOYEE 2023 card's "Indian Women Network" isn't on the 2026 entry.
+
+### Data
+
+- `tools/round21/sync-joyee-2026.js` (new) backs up the local DB first (`data/database.backup-round21joyee2026-2026-12-08.json`). It then updates the JOYEE 2023 entry **in place** in both data files:
+  - same `id` 3, third position, after Times Brand Icon 2021 and Times Health Survey 2022;
+  - `active: true`.
+- 8 fields changed in each file and nothing else: `name`, `detail`, `body`, `year`, `image`, `imageWidth`, `imageHeight`, `imageAlt`.
+- Safe to re-run: it changes only an unedited JOYEE 2023 entry, does nothing when JOYEE 2026 is already set, and refuses anything else, so it never overwrites an admin edit.
+- `tools/round21/sync-awards.js` now accepts this set of three as "already present". `tools/round21/sync-award-images.js`: comment only.
+- **Old JOYEE 2023 values, for a restore.** The data has no provenance field, so they're recorded here and in the `OLD` constant of `sync-joyee-2026.js`:
+  - `name: "JOYEE 2023"`
+  - `detail: "4th CII Recognition of Excellence in Caregivers"`
+  - `body: "Confederation of Indian Industries (CII) and Indian Women Network"`
+  - `year: "2023"`, `icon: "award"`, `active: true`, `id: 3`, `createdAt: "2026-12-08T00:00:00.000Z"`
+  - no image fields.
+
+  They were sourced from neotiahospital.com/awards ("honoured JOYEE 2023 … Confederation of Indian Industries (CII) and Indian Women Network … at the 4th CII Recognition of Excellence in Caregivers").
+- **New optional field `imageAlt`.** Without it, the default alt "<name> <year> award" would have read "JOYEE 2026 2026 award".
+  - The default now leaves out the year when the name already contains it.
+  - `/admin/awards` has a "Photo alt text (optional)" field; `saveAward` stores it.
+  - The other two cards' alt text is unchanged.
+- `/admin/awards` checked on the dev server, 7/7 passed:
+  - the list shows JOYEE 2026 third, with its thumbnail and "shown", and no JOYEE 2023;
+  - the edit form holds the name, line, body, year, alt text and current photo, and "active" is checked;
+  - saving without a new file leaves the homepage card byte-identical;
+  - an empty alt field gives "JOYEE 2026 award".
+
+  The database was restored afterwards, so the awards in `database.json` match the seed.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| `tests/test_round21.js` | **237 passed, 0 failed**. Includes: third card JOYEE 2026 with the sourced wording, photo srcsets, alt, 800x1070, lazy (EN and HI homepage); no icon frame left; no "Raipur" or unit name in the section; the source entry is followed by the joyee-awards-2026 image; all 18 award image files served; **"JOYEE 2023" renders on none of the 62 crawled pages** nor the Hindi homepage; `sync-joyee-2026.js` idempotent |
+| Focused awards browser check (dev server) | **21 passed, 0 failed**. At 375, 768, 1024 and 1440: the three cards in order with the sourced wording and alt; every photo loaded (AVIF), `object-fit: contain`, whole in the 4:3 frame; frames and card heights equal; 3 across at 1024 and 1440, 2 + 1 (third centred) at 768, swipe row at 375; no JOYEE 2023, unit name or Raipur in the section text or alt. No horizontal overflow on the homepage at 14 widths from 320 to 2560 |
+| `tools/checks/round21_checks.py` | The awards block was updated to expect three photos (JOYEE 2026 alt included). The full 15-minute run was stopped at your request, so it wasn't re-run for this change. The focused check above covers its awards layout, image, height and overflow assertions |
+| `npm test` | **All 20 suites passed**. Data restored afterwards: 0 leaf changes against the pre-test copy; appointments 0, enquiries 0 |
+| `npm run smoke` | **127 passed, 0 failed** (dev and preview) |
+| `tools/checks/browser_checks.py` (preview) | **All passed** |
+| Screenshots | `reports/round-21/awards-{375,768,1024,1440}.png` (git-ignored like all report images) |
+
+Note: a dev server on port 3000 had been started at 16:46, before the data change, and still held JOYEE 2023 in memory. It was restarted before testing. The data file was checked first and still held JOYEE 2026, so nothing was lost.
+
+### Files changed
+
+- `tools/round21/sync-joyee-2026.js` (new).
+- `tools/round21/sync-awards.js`: accepts the JOYEE 2026 set.
+- `tools/round21/sync-award-images.js`: comment only.
+- `frontend/public/img/awards/joyee-2026-{400,800}.{avif,webp,jpg}` (6 new files).
+- `brand-assets/awards/neotiahospital-com/joyee-2026.jpg` (byte copy, new). The original is untouched.
+- `data/database.seed.json` and the local `data/database.json`: awards[2], 8 fields.
+- `backend/database.js`: `imageAlt` field.
+- `frontend/views/index.ejs`: alt text (`imageAlt`, no repeated year).
+- `frontend/views/admin/award-form.ejs`: alt text field.
+- `tests/test_round21.js`, `tools/checks/round21_checks.py`: checks updated.
+- The project instructions file: award notes.
+- `reports/round-21.md` (this section) and the screenshots above.
+
+Contact details untouched. Servers stopped. Nothing committed.
+
+## Fix: campaign cross removed, IVF FAQ aligned, slide clipping check
+
+### 1. Campaign cross removed
+
+The orange/blue cross badge (`/img/big-plus.png` as `img.campaign__badge`) is gone from both campaign slides (Mother Care, Child Care) at every width. Nothing is left behind:
+
+- **Markup:** the badge `<img>` and its comment are removed from `frontend/views/partials/home-campaigns.ejs`.
+- **Styles:** in `frontend/public/css/brand.css`, removed:
+  - the whole badge block: `.campaign__badge`, the `--badge-w` / `--badge-h` / `--badge-room` variables, and their 992px and 1200px media queries;
+  - the room the slides reserved below themselves for the badge's overhang: `.carousel-item { padding-bottom }` and the single-campaign `margin-bottom`;
+  - the 992px `margin-top: 0` override on the controls, which existed only because that room acted as the gap.
+- **Script:** no script positioned the badge. The slide-height script's comment that mentioned it is updated.
+- `/img/big-plus.png` itself stays: the homepage "why" icons use it as their image fallback (`onerror`).
+- Not touched: the white cross badge on the speciality heroes (`.v4-hero__badge`) and the header logo.
+
+**Spacing after removal:** the controls now sit 28px below the card at every width from 768px, and 20px on phones, as they already did below 992px. Before, there were 84–101px of badge room on desktop. They're centred under the card (≤2px, measured). The section's own padding is unchanged.
+
+### 2. IVF FAQs left-aligned
+
+**Cause:** the IVF page has no doctors, so its FAQ section is single-column (`.v4-one-col`). There, the shared accordion rule (`.faq-accordion { max-width: 860px; margin: 0 auto }`) centred the accordion under a left-aligned heading: 38px in at 1024px, 158px in at 1440px.
+
+**Fix:** option **(b)**, a readable max-width aligned left. On the other three service pages the FAQ accordion fills its column: 444px at 1024, 564px from 1200 (half the content width less the 48px gap). Option (a), the full content width (1176px at 1440), would have been twice as wide as those.
+
+- The rule lives in `frontend/public/css/speciality-v4.css` on the shared FAQ section, so any service page without doctors gets it automatically:
+  - `.v4-faq-section .v4-one-col .faq-accordion { margin-left: 0; margin-right: 0; }`;
+  - from 1024px, `max-width: calc((100% - 48px) / 2)`.
+- Measured on IVF:
+  - **375** → left 12 = heading 12, width 351;
+  - **768** → 36 = 36, width 696;
+  - **1024** → 44 = 44, width 444;
+  - **1440** → 132 = 132, width 564.
+
+  Every width matches the other pages' FAQ column.
+- The two-column pages are untouched (the rule targets `.v4-one-col` only).
+- Markup, accordion script, `aria-expanded`, keyboard handling and the FAQPage JSON-LD are unchanged.
+
+**Pre-existing, not changed:** at 992–1023px the three two-column pages also stack to one column, and their accordion is centred there with the same 38px indent under the heading. The brief keeps those pages' FAQ + doctors layout unchanged, so it was left as is. If the client wants it aligned too, the same `margin-left: 0` rule would apply to `.v4-two-col` below 1024px.
+
+### 3. Slide clipping check
+
+At rest, at 375, 768, 1024 and 1440, for **both** slides (before and after a slide change):
+- the active slide's text box (`.campaign__body`) lies fully inside the carousel's visible area and the viewport;
+- the other slide lies fully outside it (Bootstrap hides it at rest).
+
+No clipping was found, so no change was needed.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| `tests/test_round21.js` | **239 passed, 0 failed**. New: no badge or cross image in the campaign section and no badge rule or variable in brand.css; the speciality hero badge and header logo kept; the single-column FAQ rule present |
+| `tools/checks/round21_checks.py` (full run) | **530 passed, 0 failed**. New:<br>• no cross badge and no reserved room at 320, 375, 768, 991, 992, 1024, 1200, 1440, 1920, 2560<br>• controls centred, 20/28px below the card, at 375/768/1024/1440<br>• both slides at rest: text inside, other slide outside, at 375/768/1024/1440<br>• IVF FAQ left edge = heading edge (±2px) and width = the other pages' FAQ column at 375/768/1024/1440, with no overflow, `aria-expanded` false at rest, Enter opens and closes, FAQPage JSON-LD present<br>• on the other three pages, FAQs left of the doctors in the same row at 1024/1440, stacked above them at 375/768, accordion at the heading edge<br>• no horizontal overflow from 320 to 2560 on the homepage and all four speciality pages |
+| `npm test` | **All 20 suites passed**. Data restored afterwards: 0 leaf changes against the pre-test copy; appointments 0, enquiries 0 |
+| `npm run smoke` | **127 passed, 0 failed** (dev and preview) |
+| `tools/checks/browser_checks.py` (preview) | **All passed** |
+| Screenshots | `reports/round-21/campaigns-slide1-{375,768,1024,1440}.png`, `campaigns-slide2-{…}.png` (campaign section, both slides, no cross), `ivf-faq-{375,768,1024,1440}.png` (git-ignored like all report images). The older `fix-cross-badge-*.png` from the earlier fix are left as a record; the check script no longer rewrites them |
+
+### Files changed
+
+- `frontend/views/partials/home-campaigns.ejs`: badge markup removed, comment updated.
+- `frontend/public/css/brand.css`: badge styles, reserved room and controls override removed.
+- `frontend/public/css/speciality-v4.css`: single-column FAQ accordion left-aligned, two-column width from 1024px.
+- `tests/test_round21.js`, `tools/checks/round21_checks.py`: checks above. The old badge-geometry checks were replaced by removal, centring and clipping checks; the IVF FAQ checks and screenshots were added.
+- `reports/round-21.md` (this section) and the screenshots above.
+
+Contact details untouched. Servers stopped. Nothing committed.
+
+## Fix: IVF FAQs in two columns
+
+The IVF & Reproductive Medicine page has no doctors column. Its six FAQs sat in one left-aligned column, leaving the right half of the section empty.
+
+**Layout, from 1024px:**
+- Two equal columns side by side, the same width and gap as the FAQ + doctors columns on the other service pages: 444px each with a 48px gap at 1024 (x 44 / 536), and 564px with a 48px gap from 1200 (x 132 / 744 at 1440).
+- Left column: FAQs 1–3, "What is IVF and how does it work?", "When should I consult a fertility specialist?", "Is IVF suitable for everyone?".
+- Right column: FAQs 4–6, "How long does the IVF process take?", "Do both partners need evaluation?", "How can I book a consultation?".
+- The heading "Frequently asked questions" stays above both columns, at the left column's left edge.
+- Each column is its own vertical stack (`align-items: start`), not one grid with shared rows. Opening a question in one column never stretches or moves the other; this was measured when opening question 1 and question 5.
+
+**Below 1024px:** one column, 1–6. The two stacks simply follow each other, with the same 12px rhythm between every item.
+
+**How it works:**
+- `frontend/views/partials/speciality/v4/body.ejs` builds the two stacks inside the **one** existing accordion (`[data-faq-accordion]`). So the DOM order, the reading and focus order, and the arrow-key order stay 1–6, and Down from question 3 goes to question 4 across the columns. The accordion script needed no change.
+- The rule is generic: any service page with two or more FAQs and no doctors column gets it. The left column takes the extra one with an odd count. Rendering the template's FAQ fragment gives 5 FAQs as 3 + 2 and 7 as 4 + 3. One FAQ stays one stack, and a page with doctors never splits.
+- `frontend/public/css/speciality-v4.css`: from 1024px, `.v4-faq-section .v4-one-col .v4-faqs--split` is a two-column grid (`minmax(0, 1fr)` x 2, `gap: 0 48px`, `align-items: start`).
+- **The other three pages are unchanged.** Their rendered accordion markup is identical, whitespace-normalised, to the pre-change template rendered with their data. Their layout checks (FAQs left of the doctors, same row, at 1024/1440; stacked at 375/768) pass.
+
+**Kept exactly as before:** FAQ wording and order, `aria-expanded`, Enter/Space/arrow/Home/End keyboard support, the FAQPage JSON-LD (all six, 1–6), and the Round 21 styling: item borders, radius, spacing, chevrons and colours.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| `tests/test_round21.js` | **244 passed, 0 failed**. New: IVF renders two stacks (3 + 3, ids 0–5 in DOM order) in one accordion; the three FAQ + doctors pages render one stack (unchanged); the split CSS rule present; the existing per-page FAQPage JSON-LD check (matches the visible FAQs exactly, in order) passes |
+| `tools/checks/round21_checks.py` (full run) | **538 passed, 0 failed**. New at 1440 and 1024: FAQs 1–3 left and 4–6 right, top-aligned; heading edge = left column edge (±2px); column widths and gap = the FAQ + doctors columns; opening question 1 or 5 leaves the other column unmoved. At 768 and 375: one column, 1–6, every item at the heading edge. At all four: wording, order and JSON-LD 1–6; arrow key from 3 to 4 and Enter open/close (`aria-expanded`); no overflow. The other three pages are unchanged, and there is no horizontal overflow from 320 to 2560 on all five checked pages |
+| `npm test` | **All 20 suites passed**. Data restored afterwards: 0 leaf changes against the pre-test copy; appointments 0, enquiries 0 |
+| `npm run smoke` | **127 passed, 0 failed** (dev and preview) |
+| `tools/checks/browser_checks.py` (preview) | **All passed** |
+| Screenshots | `reports/round-21/ivf-faq-{375,768,1024,1440}.png`, at rest (git-ignored like all report images). The first set caught question 4 with the keyboard check's focus ring, so the script now clears focus before the shot and the four were retaken |
+
+### Files changed
+
+- `frontend/views/partials/speciality/v4/body.ejs`: the FAQ items come from one local helper, split into two stacks when there is no doctors column.
+- `frontend/public/css/speciality-v4.css`: the two-column rule for the split accordion from 1024px; comment updated.
+- `tests/test_round21.js`, `tools/checks/round21_checks.py`: the checks above (the IVF FAQ browser block now checks the two columns).
+- `reports/round-21.md` (this section) and the screenshots above.
+
+Contact details untouched. Servers stopped. Nothing committed.

@@ -223,9 +223,38 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
     {
         const h = await (await fetch(BASE + '/')).text();
         const slides = [...h.matchAll(/<div class="carousel-item[^"]*" role="group"[\s\S]*?<\/article>/g)].map(m => m[0]);
-        check(`cross badge: one decorative badge per campaign slide (${slides.length} slides)`,
-            slides.length >= 2 && slides.every(s => (s.match(/class="campaign__badge"/g) || []).length === 1
-                && /<img src="\/img\/big-plus\.png" alt="" class="campaign__badge"[^>]*aria-hidden="true"/.test(s)));
+        // Round 21 fix (campaign cross removed): no cross badge in any slide, and nothing left of it
+        // in the styles (geometry and clipping at each width: tools/checks/round21_checks.py)
+        const campSecHtml = h.slice(h.indexOf('id="campaigns"'), h.indexOf('</section>', h.indexOf('id="campaigns"')));
+        const brandCss = fs.readFileSync(path.join(ROOT, 'frontend', 'public', 'css', 'brand.css'), 'utf8');
+        check(`campaign cross removed: no badge or cross image in the campaign section (${slides.length} slides), none left in brand.css`,
+            slides.length >= 2 && !/campaign__badge|big-plus|plus-mnemonic/.test(campSecHtml)
+            && !/campaign__badge|--badge-(w|h|room)/.test(brandCss));
+        check('campaign cross removed: white cross badge on the speciality heroes and the header logo kept',
+            /class="v4-hero__badge"/.test(await (await fetch(BASE + '/gynaecology')).text())
+            && /<img[^>]+src="\/img\/neotia-raipur-logo\.svg"/.test(h));
+        // Round 21 fix (IVF FAQs in two columns): a page with FAQs and no doctors column renders two
+        // stacks in one accordion (first half left; DOM order 1..n), the FAQ + doctors pages one stack
+        for (const slug of ['maternity-and-obstetrics', 'gynaecology', 'paediatrics-and-neonatology', 'ivf-and-reproductive-medicine']) {
+            const ph = await (await fetch(BASE + '/' + slug)).text();
+            const acc = ph.slice(ph.indexOf('<div class="faq-accordion v4-faqs'), ph.indexOf('</section>', ph.indexOf('<div class="faq-accordion v4-faqs')));
+            const hasDocs = /<div id="doctors">/.test(ph);
+            const ids = [...acc.matchAll(/id="faqButton(\d+)"/g)].map(m => +m[1]);
+            const n = ids.length, half = Math.ceil(n / 2);
+            const cols = acc.split('<div class="v4-faqs__col">').slice(1).map(c => [...c.matchAll(/id="faqButton(\d+)"/g)].map(m => +m[1]));
+            const ok = hasDocs
+                ? !/v4-faqs--split|v4-faqs__col/.test(acc) && /<div class="faq-accordion v4-faqs" data-faq-accordion>/.test(acc)
+                : /<div class="faq-accordion v4-faqs v4-faqs--split" data-faq-accordion>/.test(acc) && cols.length === 2
+                  && JSON.stringify(cols) === JSON.stringify([ids.slice(0, half), ids.slice(half)]);
+            check(`FAQ columns /${slug}: ${hasDocs ? 'with doctors, one stack (unchanged)' : `no doctors, two stacks ${cols.map(c => c.length).join(' + ')} in one accordion`}; ids 0..${n - 1} in DOM order`,
+                ok && JSON.stringify(ids) === JSON.stringify([...Array(n).keys()]), JSON.stringify(cols));
+        }
+        const v4Css = fs.readFileSync(path.join(ROOT, 'frontend', 'public', 'css', 'speciality-v4.css'), 'utf8');
+        check('IVF FAQs: from 1024px the split accordion is two equal columns with the 48px gap, each column its own stack',
+            /\.v4-faq-section \.v4-one-col \.v4-faqs--split \{ max-width: none; display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\); gap: 0 48px; align-items: start; \}/.test(v4Css));
+        check('IVF FAQs: single-column FAQ accordion left-aligned, two-column width from 1024px (shared rule, v4-one-col only)',
+            /\.v4-faq-section \.v4-one-col \.faq-accordion \{ margin-left: 0; margin-right: 0; \}/.test(v4Css)
+            && /@media \(min-width: 1024px\) \{\s*\.v4-faq-section \.v4-one-col \.faq-accordion \{ max-width: calc\(\(100% - 48px\) \/ 2\); \}/.test(v4Css));
         check('cross badge: the old about-section cross (abs-1) is gone, the faint plus (abs-2) stays',
             !/class="abs-1"/.test(h) && /class="abs-2"/.test(h));
         const tokens = fs.readFileSync(path.join(ROOT, 'frontend', 'public', 'css', 'brand-tokens.css'), 'utf8');

@@ -23,9 +23,6 @@
                     </picture>
                     <% } %>
                 </div>
-                <%# Round 21 fix: the brand cross is a badge on the image's bottom-right corner
-                    (brand.css, campaigns block); decorative, desktop/tablet only (992px up) %>
-                <img src="/img/big-plus.png" alt="" class="campaign__badge" width="307" height="397" loading="lazy" decoding="async" aria-hidden="true">
             </div>
             <div class="campaign__body">
                 <% if (c.eyebrow) { %><p class="hero__eyebrow"><%= c.eyebrow %></p><% } %>
@@ -71,8 +68,7 @@
                 var nextBtn = root.querySelector('[data-camp-next]');
                 var carousel = new bootstrap.Carousel(root, { interval: false, ride: false, wrap: true, touch: true, keyboard: true });
 
-                // Equal card heights at the current width, so nothing below jumps. Measures
-                // the card itself: the slide also carries bottom room for the cross badge.
+                // Equal card heights at the current width, so nothing below jumps.
                 function equalise() {
                     var max = 0;
                     items.forEach(function (it) {

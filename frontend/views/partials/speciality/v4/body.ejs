@@ -186,8 +186,11 @@
             <% if (faqs.length) { %>
             <div id="faqs">
                 <h2 class="v4-h2" id="specialityFaqsTitle">Frequently asked questions</h2>
-                <div class="faq-accordion v4-faqs" data-faq-accordion>
-                    <% faqs.forEach((faq, i) => { %>
+                <%# Round 21 fix (FAQs in two columns): with no doctors column, two or more FAQs split
+                    into two stacks inside the one accordion (first half left, the left taking the
+                    extra one; DOM, reading, arrow-key and stacked order stay 1..n). Side by side from
+                    1024px (speciality-v4.css 12.8). With doctors, one stack as before. %>
+                <% const faqItem = (faq, i) => { %>
                     <div class="faq-accordion-item">
                         <h3 class="faq-accordion-heading">
                             <button type="button" class="faq-accordion-button" id="faqButton<%= i %>" aria-expanded="false" aria-controls="faqPanel<%= i %>">
@@ -199,7 +202,19 @@
                             <p><%= faq.answer %></p>
                         </div>
                     </div>
-                    <% }); %>
+                <% }; %>
+                <% const faqSplit = !docs.length && faqs.length > 1, faqHalf = Math.ceil(faqs.length / 2); %>
+                <div class="faq-accordion v4-faqs<%= faqSplit ? ' v4-faqs--split' : '' %>" data-faq-accordion>
+                    <% if (faqSplit) { %>
+                    <div class="v4-faqs__col">
+                    <% faqs.slice(0, faqHalf).forEach((faq, i) => faqItem(faq, i)); %>
+                    </div>
+                    <div class="v4-faqs__col">
+                    <% faqs.slice(faqHalf).forEach((faq, i) => faqItem(faq, faqHalf + i)); %>
+                    </div>
+                    <% } else { %>
+                    <% faqs.forEach((faq, i) => faqItem(faq, i)); %>
+                    <% } %>
                 </div>
             </div>
             <% } %>
