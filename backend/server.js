@@ -12,6 +12,7 @@ const compression = require('compression');
 const search = require('./lib/search');
 const searchLog = require('./lib/search/log');
 const doctorProfile = require('./lib/doctor-profile');
+const awardImages = require('./lib/award-images');
 const restoredContent = require('./lib/restored-content');
 // Round 6: lead backend — PostgreSQL first, then Sheet + email via the Apps Script hub
 const leadDb = require('../crm/db/client');
@@ -154,11 +155,10 @@ function heroCampaigns() {
     const live = campaignsWithState().filter(c => c.state === 'active');
     return live.length || !PREVIEW_MODE ? live : placeholderCampaigns();
 }
-// Awards slider: real awards from the data; placeholders in preview mode; hidden in production when empty
+// Awards section (homepage): the active awards from awards[] in their saved order (/admin/awards).
+// No placeholders in any mode: with no active award the section is not rendered at all.
 function awardsForDisplay() {
-    const list = db.getAwards().filter(a => a && a.title);
-    if (list.length || !PREVIEW_MODE) return list;
-    return [1, 2, 3].map(() => ({ title: 'Award title – to be provided', issuer: '', year: '', image: '', placeholder: true }));
+    return db.getAwards().filter(a => a && a.active && a.name);
 }
 // Rainbow Bridge slider (Round 3, 4a): up to two active / upcoming events as slides. Preview mode shows two labelled
 // placeholders while there are none; production shows only real events (none -> Rainbow Bridge alone).
@@ -358,6 +358,22 @@ const pageStorage = multer.diskStorage({
 });
 const pageUpload = multer({ storage: pageStorage });
 
+// Award photos (/admin/awards): images only, up to 15 MB, stored under upload/awards/ and
+// then built into the card's AVIF / WebP / JPEG versions (backend/lib/award-images.js)
+const awardUploadDir = path.join(__dirname, '..', 'frontend', 'public', 'upload', 'awards');
+if (!PREVIEW_MODE && !fs.existsSync(awardUploadDir)) fs.mkdirSync(awardUploadDir, { recursive: true });
+const awardUpload = multer({
+    storage: multer.diskStorage({
+        destination: (req, file, cb) => cb(null, awardUploadDir),
+        filename: (req, file, cb) => {
+            const ext = path.extname(file.originalname).toLowerCase();
+            cb(null, `${path.basename(file.originalname, ext).replace(/[^a-z0-9_-]/gi, '-').slice(0, 60)}-${Date.now()}${ext}`);
+        }
+    }),
+    limits: { fileSize: 15 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => cb(null, /^image\/(jpeg|png|webp)$/.test(file.mimetype) && /\.(jpe?g|png|webp)$/i.test(file.originalname))
+});
+
 // View Engine
 app.set('view engine', 'ejs');
 // Two view roots: the public site + general admin (frontend/views) and the CRM's
@@ -518,6 +534,7 @@ app.use((req, res, next) => {
     res.locals.webpFor = webpFor;
     res.locals.avifFor = avifFor;
     res.locals.heroSrcset = heroSrcset;
+    res.locals.awardImageSet = img => awardImages.sources(img, path.join(__dirname, '..', 'frontend', 'public'));
     // Layout plan for restored speciality content (Round 3), shared by the content and sections partials
     res.locals.rcLayout = restoredContent.layout;
 
@@ -723,7 +740,7 @@ app.get('/events', (req, res) => {
     const all = campaignsWithState();
     let upcoming = all.filter(c => c.state === 'active' || c.state === 'upcoming').sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''));
     const past = all.filter(c => c.state === 'past').sort((a, b) => (b.endDate || '').localeCompare(a.endDate || ''));
-    if (!upcoming.length && !past.length && PREVIEW_MODE) upcoming = placeholderCampaigns();
+    // Round 21: no placeholder events in preview either: with none, the page shows its empty state
     res.render('events', { upcoming, past });
 });
 
@@ -1546,6 +1563,51 @@ app.post('/admin/blogs/:id/delete', requireAdmin, (req, res) => {
 });
 
 // Campaigns (homepage hero slides + /events): add, edit, schedule, activate. Read-only in preview mode.
+// Awards (homepage "Awards" section): add, edit, show / hide, reorder, delete. Array order = display order.
+app.get('/admin/awards', requireAdmin, (req, res) => {
+    renderAdmin(res, 'awards', { activeTab: 'awards', pageHeading: 'Awards', awards: db.getAwards(), saved: req.query.saved === '1' });
+});
+app.get('/admin/awards/new', requireAdmin, (req, res) => {
+    renderAdmin(res, 'award-form', { activeTab: 'awards', pageHeading: 'Add Award', isEdit: false, award: { active: true, icon: 'award' }, icons: db.constructor.AWARD_ICONS });
+});
+// An uploaded photo goes through the CMS image pipeline (optimiseUpload: size cap + WebP twin
+// of the original) and is then built into the card's 400w / 800w AVIF, WebP and JPEG.
+async function awardImageFields(req) {
+    if (!req.file) return {};
+    try { await optimiseUpload(req.file.path); }
+    catch (e) { console.error('[Upload] award image optimisation failed (original kept):', e.message); }
+    const slug = path.basename(req.file.filename, path.extname(req.file.filename));
+    return awardImages.build(req.file.path, awardUploadDir, '/upload/awards', slug + '-card');
+}
+app.post('/admin/awards/new', requireAdmin, awardUpload.single('imageUpload'), async (req, res) => {
+    try { db.saveAward({ ...req.body, ...(await awardImageFields(req)) }); }
+    catch (e) { console.error('[Awards] save failed:', e.message); }
+    res.redirect('/admin/awards?saved=1');
+});
+app.get('/admin/awards/:id/edit', requireAdmin, (req, res) => {
+    const award = db.getAwardById(req.params.id);
+    if (!award) return res.redirect('/admin/awards');
+    renderAdmin(res, 'award-form', { activeTab: 'awards', pageHeading: 'Edit Award: ' + award.name, isEdit: true, award, icons: db.constructor.AWARD_ICONS });
+});
+app.post('/admin/awards/:id/edit', requireAdmin, awardUpload.single('imageUpload'), async (req, res) => {
+    try { db.saveAward({ ...req.body, ...(await awardImageFields(req)), id: req.params.id }); }
+    catch (e) { console.error('[Awards] save failed:', e.message); }
+    res.redirect('/admin/awards?saved=1');
+});
+app.post('/admin/awards/:id/toggle', requireAdmin, (req, res) => {
+    const a = db.getAwardById(req.params.id);
+    if (a) db.setAwardActive(a.id, !a.active);
+    res.redirect('/admin/awards?saved=1');
+});
+app.post('/admin/awards/:id/move', requireAdmin, (req, res) => {
+    db.moveAward(req.params.id, req.body.dir === 'up' ? -1 : 1);
+    res.redirect('/admin/awards?saved=1');
+});
+app.post('/admin/awards/:id/delete', requireAdmin, (req, res) => {
+    db.deleteAward(req.params.id);
+    res.redirect('/admin/awards');
+});
+
 app.get('/admin/campaigns', requireAdmin, (req, res) => {
     renderAdmin(res, 'campaigns', {
         activeTab: 'campaigns',

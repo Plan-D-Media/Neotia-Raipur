@@ -2,7 +2,7 @@
   Homepage (Part G). Built around booking: hero slider (default brand slide with the H1, search and the two
   buttons, plus any active campaign slides from campaigns[]), then Woman & Child Care, the speciality tabs,
   Care at Neotia Bhagirathi, Our Doctors (Quick Booking on every card), contact numbers (only when set),
-  What's New, and Rainbow Bridge together with the Awards slider (awards[]; placeholder in preview mode).
+  What's New, and Rainbow Bridge, then the Awards section (awards[], edited at /admin/awards; hidden when none is active).
   Slider behaviour: public/js/round2.js (pause on hover/focus, no autoplay under prefers-reduced-motion).
 %>
 <%- include('partials/header', {
@@ -304,23 +304,49 @@
     </div>
 </section>
 
-<!-- 9. Awards: data-driven, its own section, rendered only when there is something to show (placeholders in preview) -->
+<!-- 9. Awards: the active awards[] in their saved order (/admin/awards), rendered only when there is at
+     least one. Brand-level awards: no unit name and no city on the cards (wording from the source page,
+     reports/round-21.md "Awards"; photos: "Award images and IVF hero image"). Layout (brand.css "Awards section"): 3 across from 1024px, centred 2 + 1
+     at 768-1023px, a swipe row with dots below 768px (dots: js/home-specialities.js). -->
 <% if (Array.isArray(awards) && awards.length) { %>
 <section class="sp-section sp-section--white awards-section" aria-labelledby="awardsTitle">
     <div class="container">
+        <%# heading + intro line laid out like "Our Doctors" above %>
         <div class="sp-section__head">
-            <h2 class="section-heading mb-0" id="awardsTitle">Awards</h2>
-        </div>
-        <div class="awards-slider owl-carousel" data-awards-slider aria-roledescription="carousel" aria-label="Awards">
-            <% awards.forEach(a => { %>
-            <div class="award-card<%= a.placeholder ? ' award-card--placeholder' : '' %>">
-                <% if (a.placeholder) { %><span class="placeholder-frame__flag">Placeholder – content to be provided</span><% } %>
-                <% if (a.image) { %><img class="award-card__img" src="<%= a.image %>" alt="" width="160" height="90" loading="lazy"><% } else { %><i class="fa-solid fa-award award-card__icon" aria-hidden="true"></i><% } %>
-                <p class="award-card__title"><%= a.title %></p>
-                <% if (a.issuer || a.year) { %><p class="award-card__meta"><%= [a.issuer, a.year].filter(Boolean).join(' · ') %></p><% } %>
+            <div>
+                <h2 class="section-heading mb-1" id="awardsTitle">Awards</h2>
+                <p class="awards-section__intro mb-0">Recognition earned by Neotia Bhagirathi Woman and Child Care Centre</p>
             </div>
-            <% }); %>
         </div>
+        <ul class="awards-row" role="list">
+            <%# Each card: a fixed 4:3 frame on top (the award photo, contained, AVIF / WebP / JPEG
+                srcsets, lazy: the section is below the fold; the orange icon only when there is no
+                photo), then the name, the line under it, and the awarding body and year. %>
+            <%# sizes = the photo's displayed width: contained in the 4:3 frame, a square photo is as wide as the
+                frame is tall (0.75 x the card): phones 80vw cards, 336px cards at 768-991, 456px at 992-1023,
+                376px max from 1024 (brand.css "Awards section"). %>
+            <% const awardSizes = '(max-width: 767px) 60vw, (max-width: 991px) 252px, (max-width: 1023px) 342px, 282px'; %>
+            <% awards.forEach(a => { const set = a.image && typeof awardImageSet === 'function' ? awardImageSet(a.image) : {}; %>
+            <li class="award-card">
+                <div class="award-card__media<%= a.image ? '' : ' award-card__media--icon' %>">
+                    <% if (a.image) { %>
+                    <picture>
+                        <% if (set.avif) { %><source type="image/avif" srcset="<%= set.avif %>" sizes="<%= awardSizes %>"><% } %>
+                        <% if (set.webp) { %><source type="image/webp" srcset="<%= set.webp %>" sizes="<%= awardSizes %>"><% } %>
+                        <img class="award-card__img" src="<%= a.image %>"<% if (set.jpg) { %> srcset="<%= set.jpg %>" sizes="<%= awardSizes %>"<% } %> alt="<%= a.imageAlt || ([a.name, a.year && !String(a.name).includes(a.year) ? a.year : ''].filter(Boolean).join(' ') + ' award') %>"<% if (a.imageWidth && a.imageHeight) { %> width="<%= a.imageWidth %>" height="<%= a.imageHeight %>"<% } %> loading="lazy" decoding="async">
+                    </picture>
+                    <% } else { %>
+                    <i class="fa-solid fa-<%= a.icon || 'award' %> award-card__icon" aria-hidden="true"></i>
+                    <% } %>
+                </div>
+                <div class="award-card__body">
+                    <h3 class="award-card__title"><%= a.name %></h3>
+                    <% if (a.detail) { %><p class="award-card__detail"><%= a.detail %></p><% } %>
+                    <% if (a.body || a.year) { %><p class="award-card__meta"><%= [a.body, a.year].filter(Boolean).join(' · ') %></p><% } %>
+                </div>
+            </li>
+            <% }); %>
+        </ul>
     </div>
 </section>
 <% } %>

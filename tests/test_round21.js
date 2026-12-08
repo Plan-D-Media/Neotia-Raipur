@@ -289,6 +289,114 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
             ['Specialities', 'Doctors', 'Quick Links'].every(t => foot.includes(`<h2 class="footer-title">${t}</h2>`)));
     }
 
+    // ---- Round 21 (Awards): the three brand-level awards from awards[] (tools/round21/sync-awards.js),
+    // source wording from https://neotiahospital.com/awards. Layout is checked in the browser
+    // (tools/checks/round21_checks.py).
+    {
+        const AWARDS = [
+            { name: 'Times Brand Icon', detail: 'for leading women & children Healthcare in the eastern region', meta: '2021' },
+            { name: 'Top Rated Healthcare Destination in Eastern India for women & children', detail: '', meta: 'The Times Health Survey · 2022' },
+            // JOYEE 2026 replaced JOYEE 2023 in place (tools/round21/sync-joyee-2026.js): the headline printed on
+            // the client's photo, which is the image of the "Recognition of Excellence for Caregivers by
+            // Confederation of Indian Industries (CII)" entry on neotiahospital.com/awards
+            { name: 'JOYEE 2026', detail: 'Recognition of Excellence for Caregivers', meta: 'Confederation of Indian Industries (CII) · 2026' }
+        ];
+        const esc = t => t.replace(/&/g, '&amp;');
+        const sectionOf = h => { const i = h.indexOf('awards-section'); return i < 0 ? '' : h.slice(i, h.indexOf('</section>', i)); };
+        for (const p of ['/', '/?lang=hi']) {
+            const sec = sectionOf(await (await fetch(BASE + p)).text());
+            const cards = [...sec.matchAll(/<li class="award-card">([\s\S]*?)<\/li>/g)].map(m => ({
+                name: (m[1].match(/<h3 class="award-card__title">([^<]*)<\/h3>/) || [])[1],
+                detail: (m[1].match(/<p class="award-card__detail">([^<]*)<\/p>/) || [, ''])[1],
+                meta: (m[1].match(/<p class="award-card__meta">([^<]*)<\/p>/) || [])[1] }));
+            check(`awards ${p}: exactly the three awards, source wording, in order (Times Brand Icon, Times Health Survey, JOYEE 2026)`,
+                JSON.stringify(cards) === JSON.stringify(AWARDS.map(a => ({ name: esc(a.name), detail: esc(a.detail), meta: esc(a.meta) }))), JSON.stringify(cards));
+            check(`awards ${p}: heading "Awards" + the intro line, no carousel`,
+                /<h2 class="section-heading mb-1" id="awardsTitle">Awards<\/h2>/.test(sec)
+                && sec.includes('<p class="awards-section__intro mb-0">Recognition earned by Neotia Bhagirathi Woman and Child Care Centre</p>')
+                && !/owl|data-awards-slider/.test(sec));
+            // Round 21 (award images): a photo on every card (JOYEE 2026: the client's photo, alt with the recognition name)
+            const lis = [...sec.matchAll(/<li class="award-card">([\s\S]*?)<\/li>/g)].map(m => m[1]);
+            const PHOTOS = [['times-brand-icon-2021', 'Times Brand Icon 2021 award', 800, 800],
+                ['times-health-survey-2022', 'Top Rated Healthcare Destination in Eastern India for women &amp; children 2022 award', 800, 999],
+                ['joyee-2026', 'JOYEE 2026 award, Recognition of Excellence for Caregivers', 800, 1070]];
+            PHOTOS.forEach(([slug, alt, w, h], i) => {
+                const li = lis[i] || '';
+                const ok = li.includes(`<source type="image/avif" srcset="/img/awards/${slug}-400.avif 400w, /img/awards/${slug}-800.avif 800w"`)
+                    && li.includes(`<source type="image/webp" srcset="/img/awards/${slug}-400.webp 400w, /img/awards/${slug}-800.webp 800w"`)
+                    && li.includes(`src="/img/awards/${slug}-800.jpg" srcset="/img/awards/${slug}-400.jpg 400w, /img/awards/${slug}-800.jpg 800w"`)
+                    && li.includes(`alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"`) && !/award-card__icon/.test(li);
+                check(`awards ${p}: card ${i + 1} photo, AVIF + WebP + JPEG srcsets, alt "${alt.replace(/&amp;/g, '&')}", width/height, lazy, no icon`, ok, li.slice(0, 200));
+            });
+            check(`awards ${p}: no icon frame left (every card has its photo)`, !/award-card__media--icon|award-card__icon/.test(sec));
+            check(`awards ${p}: no "Raipur", unit name, city or placeholder inside the section`,
+                !/Raipur|New Town|Newtown|Rawdon|Kolkata|Guwahati|placeholder|to be provided/i.test(sec.replace(/<[^>]+>/g, ' ')));
+        }
+        // the award text is word for word on the downloaded source page (import/ is git-ignored: skipped on a fresh clone)
+        const srcFile = path.join(ROOT, 'import', 'awards', 'neotia-awards.html');
+        if (fs.existsSync(srcFile)) {
+            const raw = fs.readFileSync(srcFile, 'utf8');
+            const src = raw.replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+            // the JOYEE 2026 entry's only image is the client's photo (byte-identical; checked in the report)
+            check('awards: the source entry "Recognition of Excellence for Caregivers by ... (CII)" is followed by the joyee-awards-2026 image',
+                /<p>Recognition of Excellence for Caregivers by Confederation of Indian Industries \(CII\)<\/p>\s*<div class="row">\s*<div class="col-md-6"><a class="glightbox" href="[^"]*joyee-awards-2026-zoom-jpg\.jpg"/.test(raw));
+            const phrases = ['Times Brand Icon 2021 for leading women & children Healthcare in the eastern region',
+                'Top Rated Healthcare Destination in Eastern India for women & children by The Times Health Survey 2022',
+                '<p>Recognition of Excellence for Caregivers by Confederation of Indian Industries (CII)</p>'];
+            const missing = phrases.filter(t => !src.includes(t));
+            check('awards: every card phrase is on the source page word for word', !missing.length, missing.join(' | '));
+        }
+        // every award image file referenced on the homepage is served
+        const homeImgs = [...new Set([...sectionOf(home).matchAll(/\/img\/awards\/[a-z0-9-]+\.(?:avif|webp|jpg)/g)].map(m => m[0]))];
+        const missingImgs = [];
+        for (const u of homeImgs) { const r = await fetch(BASE + u); if (r.status !== 200 || !/^image\//.test(r.headers.get('content-type') || '')) missingImgs.push(u + ' ' + r.status); }
+        check(`awards: all ${homeImgs.length} award image files served (3 awards x 2 widths x AVIF/WebP/JPEG)`, homeImgs.length === 18 && !missingImgs.length, missingImgs.join(' '));
+        const seedAw = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.seed.json'), 'utf8')).awards;
+        check('awards: seed holds the three (name, body, year, icon, active), same order',
+            Array.isArray(seedAw) && seedAw.length === 3 && seedAw.every(a => a.active === true && a.icon === 'award' && 'body' in a && 'year' in a)
+            && seedAw.map(a => a.name).join('|') === AWARDS.map(a => a.name).join('|'));
+        // only the homepage has an awards section (no new sections elsewhere)
+        for (const p of ALL_PAGES.filter(x => x !== '/').concat(['/experience', '/doctor/dr-veronica-yuel'])) {
+            check(`no awards section on ${p}`, !/awards-section|award-card/.test(await (await fetch(BASE + p)).text()));
+        }
+        // no placeholder text renders anywhere (every sitemap page + the main pages; tags, scripts,
+        // styles and comments stripped, so input placeholder attributes and ::placeholder CSS don't count)
+        const smUrls = [...(await (await fetch(BASE + '/sitemap.xml')).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
+        const crawl = [...new Set([...smUrls, ...ALL_PAGES, '/experience', '/search?q=ivf'])];
+        const withPlaceholder = [], withJoyee2023 = [];
+        for (const p of crawl) {
+            const h = (await (await fetch(BASE + p)).text()).replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '').replace(/<!--[\s\S]*?-->/g, '');
+            if (/placeholder|to be provided/i.test(h.replace(/<[^>]+>/g, ' ')) || /placeholder-frame|award-card--placeholder|event-card--placeholder/.test(h)) withPlaceholder.push(p);
+            if (/JOYEE 2023/i.test(h)) withJoyee2023.push(p);
+        }
+        check(`no "Placeholder" / "to be provided" text on any of ${crawl.length} pages`, !withPlaceholder.length, withPlaceholder.join(' '));
+        check(`"JOYEE 2023" renders on none of the ${crawl.length} pages (nor in the Hindi homepage)`,
+            !withJoyee2023.length && !/JOYEE 2023/i.test(await (await fetch(BASE + '/?lang=hi')).text()), withJoyee2023.join(' '));
+    }
+
+    // ---- Round 21 (IVF hero image): the couple cut-out in the same v4 hero frame as the other pages
+    {
+        const h = await (await fetch(BASE + '/ivf-and-reproductive-medicine')).text();
+        const hero = h.slice(h.indexOf('id="specialityHero"'), h.indexOf('</section>', h.indexOf('id="specialityHero"')));
+        check('IVF hero: the photo frame (no brand panel), same blocks + badge as the other pages',
+            !/v4-hero--no-image|v4-hero__panel/.test(hero) && /v4-hero__block--blue/.test(hero) && /v4-hero__block--sand/.test(hero) && /v4-hero__badge/.test(hero));
+        check('IVF hero: AVIF + WebP srcsets (360w + 620w), PNG fallback, alt, 620x538, fetchpriority high, not lazy',
+            hero.includes('<source type="image/avif" srcset="/img/ivf-hero-360.avif 360w, /img/ivf-hero.avif 620w"')
+            && hero.includes('<source type="image/webp" srcset="/img/ivf-hero-360.webp 360w, /img/ivf-hero.webp 620w"')
+            && hero.includes('<img src="/img/ivf-hero.png" alt="Couple smiling together while holding a pregnancy test" width="620" height="538" fetchpriority="high" decoding="async">')
+            && !/loading="lazy"/.test(hero));
+        check('IVF hero: preload = the same AVIF srcset (one image preload)',
+            h.includes('<link rel="preload" as="image" type="image/avif" imagesrcset="/img/ivf-hero-360.avif 360w, /img/ivf-hero.avif 620w"')
+            && (h.match(/<link rel="preload" as="image"/g) || []).length === 1);
+        const bad = [];
+        for (const f of ['ivf-hero.png', 'ivf-hero.webp', 'ivf-hero.avif', 'ivf-hero-360.avif', 'ivf-hero-360.webp']) {
+            const r = await fetch(BASE + '/img/' + f); if (r.status !== 200) bad.push(f + ' ' + r.status);
+        }
+        check('IVF hero: all five image files served', !bad.length, bad.join(' '));
+        check('IVF page text unchanged (H1 "Fertility care", form, call line)', /<h1 class="v4-hero__title">Fertility care<\/h1>/.test(hero)
+            && /v4-hero__card/.test(hero) && /Prefer to talk\?/.test(hero));
+    }
+
     // ---- 6. Sync script idempotence + siteInfo safety
     const dbFile = path.join(ROOT, 'data', 'database.json');
     const seedFile = path.join(ROOT, 'data', 'database.seed.json');
@@ -312,6 +420,18 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
         fs.readFileSync(dbFile, 'utf8') === before.db && fs.readFileSync(seedFile, 'utf8') === before.seed);
     execFileSync(process.execPath, [path.join(ROOT, 'tools', 'round21', 'fix-em-dashes.js')], { stdio: 'pipe' });
     check('fix-em-dashes: second run changes nothing (idempotent)',
+        fs.readFileSync(dbFile, 'utf8') === before.db && fs.readFileSync(seedFile, 'utf8') === before.seed);
+    execFileSync(process.execPath, [path.join(ROOT, 'tools', 'round21', 'sync-awards.js')], { stdio: 'pipe' });
+    check('sync-awards: second run changes nothing (idempotent)',
+        fs.readFileSync(dbFile, 'utf8') === before.db && fs.readFileSync(seedFile, 'utf8') === before.seed);
+    execFileSync(process.execPath, [path.join(ROOT, 'tools', 'round21', 'sync-award-images.js')], { stdio: 'pipe' });
+    check('sync-award-images: second run changes nothing in the data (idempotent)',
+        fs.readFileSync(dbFile, 'utf8') === before.db && fs.readFileSync(seedFile, 'utf8') === before.seed);
+    execFileSync(process.execPath, [path.join(ROOT, 'tools', 'round21', 'sync-joyee-2026.js')], { stdio: 'pipe' });
+    check('sync-joyee-2026: second run changes nothing (idempotent)',
+        fs.readFileSync(dbFile, 'utf8') === before.db && fs.readFileSync(seedFile, 'utf8') === before.seed);
+    execFileSync(process.execPath, [path.join(ROOT, 'tools', 'round21', 'sync-ivf-hero.js')], { stdio: 'pipe' });
+    check('sync-ivf-hero: second run changes nothing (idempotent)',
         fs.readFileSync(dbFile, 'utf8') === before.db && fs.readFileSync(seedFile, 'utf8') === before.seed);
 
     console.log(`\nROUND 21 CHECKS: ${pass} passed, ${fail} failed`);

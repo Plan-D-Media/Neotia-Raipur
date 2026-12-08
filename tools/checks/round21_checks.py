@@ -1010,6 +1010,174 @@ with sync_playwright() as pw:
                           clip={'x': 0, 'y': 0, 'width': w, 'height': bottom + 8})
         pg.close()
 
+    # ---- Round 21 (Awards): three brand-level awards below Rainbow Bridge. 3 across from
+    # 1024px, centred 2 + 1 at 768-1023px, a swipe row with dots below 768px; equal card
+    # heights; no carousel controls; one gap above and below; no overflow 320-2560.
+    AW_JS = """() => {
+      const s = document.querySelector('.awards-section'); if (!s) return null;
+      const box = e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top + scrollY, r: b.right, b: b.bottom + scrollY, w: b.width, h: b.height }; };
+      const row = s.querySelector('.awards-row'), rcs = getComputedStyle(row), scs = getComputedStyle(s);
+      const dots = [...s.querySelectorAll('.spl-dots__dot')];
+      const dotsBox = s.querySelector('.spl-dots');
+      const banner = document.querySelector('.width-banner-sec .full-banner'), rb = document.querySelector('.width-banner-sec');
+      const foot = document.querySelector('footer .row');
+      return { cards: [...s.querySelectorAll('.award-card')].map(box), row: box(row), padL: parseFloat(rcs.paddingLeft), padR: parseFloat(rcs.paddingRight),
+        scroll: [row.scrollWidth, row.clientWidth], overflowX: rcs.overflowX, snap: rcs.scrollSnapType, gap: parseFloat(rcs.columnGap),
+        dotsShown: dotsBox ? dotsBox.offsetHeight > 0 : false, dots: dots.length, dotActive: dots.findIndex(d => d.classList.contains('is-active')),
+        dotsBottom: dotsBox && dotsBox.offsetHeight ? box(dotsBox).b : null,
+        owl: s.querySelectorAll('.owl-carousel, .owl-dots, .owl-nav, [class*="arrow"], button').length,
+        h2: box(s.querySelector('#awardsTitle')), intro: box(s.querySelector('.awards-section__intro')),
+        container: box(s.querySelector('.container')), contPad: parseFloat(getComputedStyle(s.querySelector('.container')).paddingLeft), padTop: parseFloat(scs.paddingTop), padBottom: parseFloat(scs.paddingBottom),
+        bannerBottom: box(banner).b, rbPadBottom: parseFloat(getComputedStyle(rb).paddingBottom), rbBottom: box(rb).b, secTop: box(s).t,
+        spaceSection: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--space-section')),
+        footContent: box(foot).t, footPad: parseFloat(getComputedStyle(document.querySelector('footer')).paddingTop),
+        next: (() => { let n = s.nextElementSibling; while (n && (n.tagName === 'SCRIPT' || !n.offsetHeight)) n = n.nextElementSibling; return n ? n.tagName : ''; })(), vw: innerWidth, sw: document.documentElement.scrollWidth };
+    }"""
+    pg = browser.new_page(viewport={'width': 1440, 'height': 900})
+    pg.goto(BASE + '/', wait_until='load')
+    for w in (1440, 1280, 1024, 1023, 900, 768, 767, 412, 390, 375, 360, 320):
+        pg.set_viewport_size({'width': w, 'height': 900})
+        pg.wait_for_timeout(250)
+        m = pg.evaluate(AW_JS)
+        if not m:
+            check(f'awards at {w}: section rendered', False); continue
+        c = m['cards']
+        heights = sorted(round(x['h']) for x in c)
+        check(f'awards at {w}: three cards, equal heights, no carousel controls', len(c) == 3 and heights[-1] - heights[0] <= 1 and m['owl'] == 0, (heights, m['owl']))
+        if w >= 1024:
+            one_row = max(x['t'] for x in c) - min(x['t'] for x in c) <= 1
+            left, right = c[0]['l'] - m['container']['l'] - m['contPad'], m['container']['r'] - m['contPad'] - c[2]['r']
+            check(f'awards at {w}: 3 across in one row, centred in the container, no dots', one_row and abs(left - right) <= 2 and not m['dotsShown']
+                  and m['scroll'][0] <= m['scroll'][1], (one_row, left, right, m['dotsShown']))
+        elif w >= 768:
+            top2 = abs(c[0]['t'] - c[1]['t']) <= 1 and c[2]['t'] > c[0]['b']
+            mid = (m['row']['l'] + m['row']['r']) / 2
+            check(f'awards at {w}: 2 + 1 with the last card centred, no dots, no carousel', top2 and abs((c[2]['l'] + c[2]['r']) / 2 - mid) <= 2
+                  and abs(c[2]['w'] - c[0]['w']) <= 1 and not m['dotsShown'], (top2, (c[2]['l'] + c[2]['r']) / 2, mid))
+        else:
+            want_w = min(0.8 * w, m['row']['w'] - m['padL'] - m['padR'] - 40)
+            one_row = max(x['t'] for x in c) - min(x['t'] for x in c) <= 1
+            check(f'awards at {w}: swipe row (~80% cards, scroll-snap, 16px gap, 3 dots)', one_row and m['scroll'][0] > m['scroll'][1]
+                  and m['overflowX'] == 'auto' and m['snap'].startswith('x mandatory') and abs(c[0]['w'] - want_w) <= 1.5
+                  and abs(c[1]['l'] - c[0]['r'] - 16) <= 1 and m['dotsShown'] and m['dots'] == 3 and m['dotActive'] == 0,
+                  (one_row, m['scroll'], m['snap'], round(c[0]['w']), round(want_w), m['dots'], m['dotActive']))
+        # one gap above: Rainbow Bridge's own bottom padding + this section's top padding (no extra margins),
+        # the same rhythm as every grey -> white change on the homepage
+        above = m['h2']['t'] - m['bannerBottom']
+        check(f'awards at {w}: right below Rainbow Bridge, gap above = the two section paddings only', abs(m['rbBottom'] - m['secTop']) <= 1
+              and abs(above - (m['rbPadBottom'] + m['padTop'])) <= 2 and m['padTop'] == m['spaceSection'], (above, m['rbPadBottom'], m['padTop']))
+        # one gap below: the white footer opens with its own 60px, this section closes with max(40px, block gap)
+        end = m['dotsBottom'] or (m['row']['b'] - (12 if w < 768 else 0))
+        below = m['footContent'] - end
+        check(f'awards at {w}: one gap down to the footer (no doubled padding)', m['next'] == 'FOOTER' and m['padBottom'] == 40 and abs(below - (40 + m['footPad'])) <= 2, (below, m['padBottom'], m['footPad']))
+        check(f'awards at {w}: no horizontal overflow', m['sw'] <= w, m['sw'])
+    # swipe: scrolling the row moves the active dot to the last card
+    pg.set_viewport_size({'width': 375, 'height': 900})
+    pg.wait_for_timeout(250)
+    pg.evaluate("(() => { const r = document.querySelector('.awards-row'); r.scrollTo({ left: r.scrollWidth, behavior: 'instant' }); })()")
+    pg.wait_for_timeout(300)
+    check('awards at 375: swiping to the end activates the last dot', pg.evaluate("[...document.querySelectorAll('.awards-section .spl-dots__dot')].findIndex(d => d.classList.contains('is-active'))") == 2)
+    # hover: the doctor cards' lift and shadow
+    pg.set_viewport_size({'width': 1440, 'height': 900})
+    pg.wait_for_timeout(250)
+    card = pg.locator('.awards-section .award-card').first
+    card.scroll_into_view_if_needed()
+    pg.wait_for_timeout(800)  # let the scroll and the lazy award photos settle before hovering
+    rest = pg.evaluate("(() => { const c = getComputedStyle(document.querySelector('.awards-section .award-card')); return [c.transform, c.boxShadow, c.borderTopStyle, c.borderTopWidth, c.borderRadius]; })()")
+    card.hover(force=True)
+    pg.wait_for_timeout(450)
+    hov = pg.evaluate("(() => { const c = getComputedStyle(document.querySelector('.awards-section .award-card')); return [c.transform, c.boxShadow]; })()")
+    dc = pg.evaluate("(() => { const d = document.querySelector('.dc-card'); return d ? [getComputedStyle(d).borderRadius, getComputedStyle(d).boxShadow] : null; })()")
+    check('awards: solid 1px border, card radius and shadow as the doctor cards; hover lifts 3px with the hover shadow',
+          rest[2] == 'solid' and rest[3] == '1px' and dc and rest[4] == dc[0] and rest[1] == dc[1]
+          and hov[0].replace(' ', '') == 'matrix(1,0,0,1,0,-3)' and hov[1] != rest[1], (rest, hov, dc))
+    pg.close()
+    bad = []
+    pg = browser.new_page(viewport={'width': 1440, 'height': 900})
+    pg.goto(BASE + '/', wait_until='load')
+    for w in (320, 360, 375, 390, 412, 480, 576, 767, 768, 991, 1023, 1024, 1280, 1440, 1920, 2560):
+        pg.set_viewport_size({'width': w, 'height': 900})
+        pg.wait_for_timeout(120)
+        sw = pg.evaluate('document.documentElement.scrollWidth')
+        if sw > w: bad.append((w, sw))
+    check('awards: no horizontal overflow on the homepage, 320-2560', not bad, bad)
+    pg.close()
+    # screenshots: the section with the end of Rainbow Bridge above and the footer edge below,
+    # in a tall viewport with the section placed just under the sticky header
+    for w in (375, 768, 1024, 1440):
+        pg = browser.new_page(viewport={'width': w, 'height': 1600})
+        pg.goto(BASE + '/', wait_until='load')
+        top = pg.evaluate("document.querySelector('.awards-section').getBoundingClientRect().top + scrollY")
+        pg.evaluate(f"window.scrollTo({{ top: {top} - 320, behavior: 'instant' }})")
+        pg.wait_for_timeout(1200)
+        hdr = pg.evaluate("Math.max(...[...document.querySelectorAll('header, #mainHeader, .action-bar')].map(e => { const b = e.getBoundingClientRect(); return getComputedStyle(e).position === 'sticky' || getComputedStyle(e).position === 'fixed' ? b.bottom : 0; }), 0)")
+        sec = pg.locator('.awards-section').bounding_box()
+        y0 = max(hdr, sec['y'] - 120)
+        pg.screenshot(path=os.path.join(OUT21, f'awards-{w}.png'), clip={'x': 0, 'y': y0, 'width': w, 'height': min(1600 - y0, sec['y'] + sec['height'] + 80 - y0)})
+        pg.close()
+
+    # ---- Round 21 (award images + IVF hero image)
+    def wait_true(pg, js, timeout=10000):  # wait_for_function is blocked by the site's CSP (no unsafe-eval)
+        for _ in range(timeout // 100):
+            if pg.evaluate(js): return True
+            pg.wait_for_timeout(100)
+        return False
+    AWI_JS = """() => [...document.querySelectorAll('.awards-section .award-card')].map(c => {
+        const m = c.querySelector('.award-card__media').getBoundingClientRect(), i = c.querySelector('.award-card__img');
+        const ib = i && i.getBoundingClientRect();
+        return { h: c.getBoundingClientRect().height, mw: m.width, mh: m.height, img: i ? { ok: i.complete && i.naturalWidth > 0, alt: i.alt,
+          fit: getComputedStyle(i).objectFit, src: i.currentSrc.split('/').pop(), inFrame: Math.abs(ib.width - m.width) < 1 && Math.abs(ib.height - m.height) < 1 } : null,
+          icon: !!c.querySelector('.award-card__icon') }; })"""
+    for w in (1440, 1024, 768, 375):
+        pg = browser.new_page(viewport={'width': w, 'height': 900})
+        pg.goto(BASE + '/', wait_until='load')
+        pg.evaluate("document.querySelector('.awards-section').scrollIntoView({ behavior: 'instant' })")
+        if w < 768:  # bring every card of the swipe row into view once so the lazy images load
+            for k in range(3):
+                pg.evaluate(f"(() => {{ const c = document.querySelectorAll('.awards-section .award-card')[{k}]; c.parentNode.scrollTo({{ left: c.offsetLeft, behavior: 'instant' }}); }})()")
+                pg.wait_for_timeout(300)
+        wait_true(pg, "[...document.querySelectorAll('.award-card__img')].every(i => i.complete && i.naturalWidth > 0)")
+        cs = pg.evaluate(AWI_JS)
+        imgs = [c['img'] for c in cs]
+        ALTS = ['Times Brand Icon 2021 award', 'Top Rated Healthcare Destination in Eastern India for women & children 2022 award',
+                'JOYEE 2026 award, Recognition of Excellence for Caregivers']
+        check(f'award images at {w}: all three photos (Times Brand Icon, Times Health Survey, JOYEE 2026) loaded (AVIF), alt text, contained whole in the frame, no icon',
+              len(cs) == 3 and all(i and i['ok'] and i['fit'] == 'contain' and i['inFrame'] and i['src'].endswith('.avif') for i in imgs)
+              and [i['alt'] for i in imgs] == ALTS and not any(c['icon'] for c in cs) and imgs[2]['src'].startswith('joyee-2026-'), imgs)
+        check(f'award images at {w}: every frame 4:3 and the same size; equal card heights',
+              all(abs(c['mw'] * 3 / 4 - c['mh']) <= 1 for c in cs)
+              and max(c['mh'] for c in cs) - min(c['mh'] for c in cs) <= 1 and max(c['h'] for c in cs) - min(c['h'] for c in cs) <= 1,
+              [(round(c['mw']), round(c['mh']), round(c['h'])) for c in cs])
+        pg.close()
+
+    IVF = '/ivf-and-reproductive-medicine'
+    HB = """() => { const R = s => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top + scrollY), Math.round(r.width), Math.round(r.height)]; };
+        const i = document.querySelector('.v4-hero__photo img');
+        return { media: R('.v4-hero__photo'), block1: R('.v4-hero__block--blue'), block2: R('.v4-hero__block--sand'), badge: R('.v4-hero__badge'), card: R('.v4-hero__card'),
+          img: i ? { src: i.currentSrc.split('/').pop(), ok: i.complete && i.naturalWidth > 0, ratio: i.getBoundingClientRect().width / i.getBoundingClientRect().height,
+                     alt: i.alt, lazy: i.loading === 'lazy', fp: i.getAttribute('fetchpriority') } : null,
+          vw: innerWidth, sw: document.documentElement.scrollWidth }; }"""
+    for w in (375, 768, 1024, 1440):
+        pg = browser.new_page(viewport={'width': w, 'height': 1000})
+        pg.goto(BASE + '/maternity-and-obstetrics', wait_until='load')
+        mat = pg.evaluate(HB)
+        pg.goto(BASE + IVF, wait_until='load')
+        wait_true(pg, "(() => { const i = document.querySelector('.v4-hero__photo img'); return !!(i && i.complete && i.naturalWidth > 0); })()")
+        m = pg.evaluate(HB)
+        i = m['img'] or {}
+        check(f'IVF hero at {w}: the new image (AVIF), alt, eager + fetchpriority high',
+              i.get('ok') and i.get('src', '').startswith('ivf-hero') and i['src'].endswith('.avif')
+              and i.get('alt') == 'Couple smiling together while holding a pregnancy test' and not i.get('lazy') and i.get('fp') == 'high', i)
+        # the image is composed at the frame's own ratio, so object-fit: cover crops nothing (heads and faces whole)
+        check(f'IVF hero at {w}: shown at its own 620:538 ratio, nothing cropped', abs(i.get('ratio', 0) - 620 / 538) < 0.01, i.get('ratio'))
+        check(f'IVF hero at {w}: same frame, shapes, badge and form position as Maternity & Obstetrics',
+              all(m[k] == mat[k] for k in ('media', 'block1', 'block2', 'badge', 'card')), {k: (m[k], mat[k]) for k in ('media', 'block1', 'block2', 'badge', 'card') if m[k] != mat[k]})
+        check(f'IVF hero at {w}: badge inside the screen, no overflow', m['badge'][0] >= 0 and m['badge'][0] + m['badge'][2] <= w and m['sw'] <= w, (m['badge'], m['sw']))
+        pg.wait_for_timeout(600)
+        hb = pg.locator('#specialityHero').bounding_box()
+        pg.screenshot(path=os.path.join(OUT21, f'ivf-hero-{w}.png'), full_page=True, clip={'x': 0, 'y': 0, 'width': w, 'height': hb['y'] + hb['height']})
+        pg.close()
+
     # ---- 4. dashes
     pg = browser.new_page(viewport={'width': 1440, 'height': 900})
     for path in ['/'] + SERVICE + ['/about', '/contact', '/events', '/doctor/dr-veronica-yuel']:

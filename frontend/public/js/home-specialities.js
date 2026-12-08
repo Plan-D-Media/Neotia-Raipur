@@ -3,7 +3,9 @@
    indicators that follow the scroll, and scrolls a card into view when it receives
    keyboard focus. Dots are indicators only (aria-hidden): every card is itself a
    focusable link. Rows with a single card get no dots. Tablet and desktop: the dots
-   are hidden by CSS and nothing here changes the layout. */
+   are hidden by CSS and nothing here changes the layout.
+   Round 21 (awards): the homepage Awards row uses the same swipe row and dots
+   (brand.css "Awards section"); its cards are not focusable, so only the dots apply. */
 (function () {
     'use strict';
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -59,7 +61,7 @@
     }
 
     function init() {
-        var rows = document.querySelectorAll('#home-page .about-tab-section .about-cards');
+        var rows = document.querySelectorAll('#home-page .about-tab-section .about-cards, #home-page .awards-section .awards-row');
         Array.prototype.forEach.call(rows, setup);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

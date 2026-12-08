@@ -286,7 +286,6 @@
     }
     function initCarousels() {
         initOwl('[data-doctor-carousel]', 'doctors', { responsive: { 0: { items: 1 }, 576: { items: 2 }, 992: { items: 3 }, 1200: { items: 4 } } });
-        initOwl('[data-awards-slider]', 'awards', { dots: true, nav: false, autoplay: !reduceMotion, autoplayTimeout: 6000, autoplayHoverPause: true, responsive: { 0: { items: 1 }, 576: { items: 2 } } });
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCarousels); else initCarousels();
 })();

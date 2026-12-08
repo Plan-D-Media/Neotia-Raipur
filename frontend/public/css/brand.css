@@ -1301,14 +1301,10 @@ main:focus { outline: none; }
 .dc-carousel .owl-stage { display: flex; padding: 6px 0 12px; }
 .dc-carousel .owl-item { display: flex; }
 .dc-carousel .owl-item > * { width: 100%; }
-.dc-carousel .owl-nav, .awards-slider .owl-nav { display: flex; justify-content: center; gap: 12px; margin-top: 8px; }
-.dc-carousel .owl-nav.disabled, .awards-slider .owl-nav.disabled, .awards-slider .owl-dots.disabled { display: none; }
+.dc-carousel .owl-nav { display: flex; justify-content: center; gap: 12px; margin-top: 8px; }
+.dc-carousel .owl-nav.disabled { display: none; }
 .dc-carousel .owl-nav button.owl-prev, .dc-carousel .owl-nav button.owl-next { width: 44px; height: 44px; border-radius: 50%; background: var(--white); border: 1px solid var(--brand-blue-2); color: var(--brand-blue-2); }
 .dc-carousel .owl-nav button:hover, .dc-carousel .owl-nav button:focus-visible { background: var(--brand-blue-2); color: var(--white); }
-.awards-slider .owl-dots { display: flex; justify-content: center; gap: 2px; margin-top: 10px; }
-.awards-slider .owl-dot { min-width: 24px; min-height: 24px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 0; }
-.awards-slider .owl-dot span { width: 10px; height: 10px; border-radius: 50%; background: var(--grey-300); display: block; }
-.awards-slider .owl-dot.active span { background: var(--brand-orange); }
 
 /* 9.6 Facility media + placeholders ---------------------------------------- */
 .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-gap); }
@@ -1368,12 +1364,6 @@ main:focus { outline: none; }
 
 /* 9.10 Awards (next to Rainbow Bridge) ------------------------------------ */
 .awards-block { background: var(--grey-bg); border-radius: var(--radius-card); padding: 24px; }
-.award-card { position: relative; background: var(--white); border: 1px solid var(--grey-100); border-radius: 14px; padding: 22px 18px 18px; text-align: center; height: 100%; margin: 12px 0 4px; }
-.award-card--placeholder { border: 2px dashed var(--grey-400); }
-.award-card__img { height: 80px; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto 12px; display: block; }
-.award-card__icon { font-size: 40px; color: var(--brand-orange); margin-bottom: 12px; display: block; }
-.award-card__title { font-size: 16px; color: var(--brand-blue-2-tint-3); font-weight: 700; margin: 0 0 4px; }
-.award-card__meta { font-size: 13px; color: var(--grey-600); margin: 0; }
 .award-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .award-item { display: flex; gap: 14px; align-items: flex-start; background: var(--white); border: 1px solid var(--grey-100); border-radius: 14px; padding: 16px 18px; }
 .award-item i { color: var(--brand-orange); font-size: 24px; margin-top: 2px; }
@@ -1745,7 +1735,6 @@ footer .social-icons a:focus-visible { outline: 2px solid var(--brand-blue-2); o
 .rb-slide--event .full-banner-overley { position: relative; top: auto; transform: none; width: 60%; }
 .rb-slide--placeholder .full-banner { outline: 2px dashed rgba(var(--white-rgb), 0.7); outline-offset: -8px; }
 .rb-slide--placeholder .placeholder-frame__flag { position: static; display: inline-block; margin-bottom: 10px; }
-.awards-section .awards-slider { max-width: 900px; margin: 0 auto; }
 /* Round 21 fix: Rainbow Bridge card. The photo is the card's background (cover) and
    the text sits in normal flow, so the card grows with its text instead of the text
    overflowing a fixed-ratio image. Desktop: blue text half (Blue2: white 8.3:1,
@@ -2366,4 +2355,59 @@ footer .copyright { text-align: left; }
     footer .list-unstyled > li { margin: 0; }
     /* gap: as flex items, the lock icon and "Staff / Admin Portal" lose their space */
     footer .list-unstyled > li > a { display: flex; align-items: center; gap: 0.3em; min-height: 44px; margin: 0; }
+}
+
+/* Awards section (homepage, below Rainbow Bridge) -----------------------------------
+   Brand-level awards from awards[] (/admin/awards). Cards: the doctor cards' surface
+   (white, 1px solid border, card radius, card shadow, the same lift on hover), the
+   award photo in a fixed 4:3 frame on top (contained, so trophies and certificates are
+   never cropped, on the light neutral grey; flush with the card's top edge, so the card's
+   own radius rounds it; the orange award icon in the same frame when there is no photo),
+   then the award name as a heading, then the awarding body and year.
+   Every card in the section has the same height.
+   1024px up: one centred row of 3 (a 6-track grid, each card 2 tracks wide, so a
+   short last row is centred too). 768-1023px: 2 + 1, the odd last card centred.
+   Below 768px: the homepage speciality cards' swipe row (~80% cards, scroll-snap,
+   16px gap, dots from js/home-specialities.js). No carousel controls at any width. */
+/* The footer below is white too and opens with its own 60px, so this section closes with the
+   shorter block gap (as Rainbow Bridge opens with it): one gap, not two stacked paddings. */
+.awards-section.sp-section { padding-bottom: max(40px, var(--space-block)); }
+.awards-row { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-auto-rows: 1fr; }
+.award-card { display: flex; flex-direction: column; min-width: 0; height: 100%; overflow: hidden;
+    background: var(--white); border: 1px solid var(--grey-100); border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.award-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); }
+.award-card__media { aspect-ratio: 4 / 3; flex: none; background: var(--grey-bg); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.award-card__media picture { display: contents; }
+.award-card__img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.award-card__icon { font-size: 56px; line-height: 1; color: var(--brand-orange); }
+.award-card__body { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px 24px 24px; }
+.award-card__title { font-size: 18px; line-height: 1.35; font-weight: 700; color: var(--brand-blue-2); margin: 0 0 8px; }
+.award-card__detail { font-size: 15px; line-height: 1.5; color: var(--grey-700); margin: 0 0 8px; }
+.award-card__meta { font-size: 14px; line-height: 1.5; color: var(--grey-600); margin: auto 0 0; }
+@media (min-width: 1024px) {
+    .awards-row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .awards-row > * { grid-column: span 2; }
+    .awards-row > :last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
+    .awards-row > :nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+    .awards-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .awards-row > * { grid-column: span 2; }
+    .awards-row > :last-child:nth-child(odd) { grid-column: 2 / span 2; }
+}
+@media (max-width: 767px) {
+    .awards-row { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 16px;
+        overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+        margin-inline: calc(var(--bs-gutter-x, 1.5rem) * -0.5); padding: 8px calc(var(--bs-gutter-x, 1.5rem) * 0.5) 12px; scroll-padding-inline: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+        scrollbar-width: none; }
+    .awards-row::-webkit-scrollbar { display: none; }
+    .awards-row > * { flex: 0 0 min(80vw, calc(100% - 40px)); height: auto; scroll-snap-align: start; }
+    .awards-row > :only-child { margin-inline: auto; }
+    .award-card__body { padding: 18px 20px 20px; }
+    .award-card__title { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .award-card { transition: none; }
+    .award-card:hover { transform: none; }
 }

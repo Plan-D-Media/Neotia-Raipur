@@ -148,7 +148,9 @@ function textOnly(html) {
         && /Ongoing Campaigns/.test(home) && (home.match(/class="campaign campaign--/g) || []).length === 2
         && /campaignCarousel/.test(home));
     check('home: Rainbow Bridge slider present', /data-rb-slider/.test(home) && /Rainbow Bridge/.test(home));
-    check('home: no awards section while awards are empty', db.isPreview() || !/awards-section/.test(home));
+    // Round 21: the Awards section renders exactly when at least one award is active (no placeholders in any mode)
+    check('home: awards section shown only when an award is active', /awards-section/.test(home) === (db.getAwards() || []).some(a => a && a.active && a.name)
+        && !/award-card--placeholder|to be provided/.test(home));
 
     // Sitemap and robots
     const sm = await fetch(BASE + '/sitemap.xml'); const smText = await sm.text();

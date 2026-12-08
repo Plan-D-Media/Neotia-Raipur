@@ -1,0 +1,61 @@
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="table-card p-4 p-md-5">
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                <h5 class="mb-0 fw-bold"><%= isEdit ? 'Edit Award' : 'Add Award' %></h5>
+                <a href="/admin/awards" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i> Back</a>
+            </div>
+            <form action="<%= isEdit ? '/admin/awards/' + award.id + '/edit' : '/admin/awards/new' %>" method="POST" enctype="multipart/form-data">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label small fw-bold" for="a-name">Award name <span class="text-danger">*</span></label>
+                        <input id="a-name" type="text" name="name" class="form-control" value="<%= award.name || '' %>" required maxlength="140">
+                        <small class="text-muted">Shown as the card heading. Use the award's own wording.</small>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold d-block">Active</label>
+                        <div class="form-check form-switch mt-2"><input class="form-check-input" type="checkbox" name="active" value="1" id="a-active" <%= award.active ? 'checked' : '' %>><label class="form-check-label small" for="a-active">Show on the homepage</label></div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold" for="a-detail">Detail line (optional)</label>
+                        <input id="a-detail" type="text" name="detail" class="form-control" value="<%= award.detail || '' %>" maxlength="160">
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label small fw-bold" for="a-body">Awarding body</label>
+                        <input id="a-body" type="text" name="body" class="form-control" value="<%= award.body || '' %>" maxlength="140">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold" for="a-year">Year</label>
+                        <input id="a-year" type="text" name="year" class="form-control" value="<%= award.year || '' %>" maxlength="9" inputmode="numeric">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold" for="a-image">Award photo (optional)</label>
+                        <% if (award.image) { %>
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <img src="<%= award.image %>" alt="Current photo of <%= award.name %>" style="width: 120px; height: 90px; object-fit: contain; background: #f5f5f5; border-radius: 8px;">
+                            <div class="form-check"><input class="form-check-input" type="checkbox" name="removeImage" value="1" id="a-remove"><label class="form-check-label small" for="a-remove">Remove the photo (the card shows the icon)</label></div>
+                        </div>
+                        <% } %>
+                        <input id="a-image" type="file" name="imageUpload" class="form-control" accept="image/jpeg,image/png,image/webp">
+                        <small class="text-muted">JPEG, PNG or WebP, up to 15 MB. <%= award.image ? 'A new file replaces the current photo. ' : '' %>Shown whole (never cropped) at the top of the card. Use only a photo of this award.</small>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold" for="a-alt">Photo alt text (optional)</label>
+                        <input id="a-alt" type="text" name="imageAlt" class="form-control" value="<%= award.imageAlt || '' %>" maxlength="200">
+                        <small class="text-muted">What the photo shows, for screen readers. Leave empty to use the award name and year followed by "award".</small>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold" for="a-icon">Icon (used only when there is no photo)</label>
+                        <select id="a-icon" name="icon" class="form-select">
+                            <% icons.forEach(ic => { %><option value="<%= ic %>" <%= (award.icon || 'award') === ic ? 'selected' : '' %>><%= ic %></option><% }); %>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a href="/admin/awards" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary px-4"><%= isEdit ? 'Save Changes' : 'Create Award' %></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

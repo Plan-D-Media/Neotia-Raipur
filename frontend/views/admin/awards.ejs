@@ -1,0 +1,49 @@
+<div class="table-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div>
+            <h5 class="mb-0 fw-bold">Awards</h5>
+            <small class="text-muted">The homepage "Awards" section shows the active awards in this order. With no active award the section is hidden.</small>
+        </div>
+        <a href="/admin/awards/new" class="btn btn-primary btn-sm"><i class="fas fa-plus me-1"></i> Add award</a>
+    </div>
+    <% if (typeof saved !== 'undefined' && saved) { %><div class="alert alert-success py-2 small">Awards saved.</div><% } %>
+    <% if (!awards.length) { %>
+    <p class="text-muted mb-0">No awards yet. Add one with its name, awarding body and year; it appears on the homepage while it is active.</p>
+    <% } else { %>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Order</th><th>Photo</th><th>Award</th><th>Awarding body</th><th>Year</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            <% awards.forEach((a, i) => { %>
+                <tr>
+                    <td class="text-nowrap">
+                        <form action="/admin/awards/<%= a.id %>/move" method="POST" class="d-inline">
+                            <input type="hidden" name="dir" value="up">
+                            <button class="btn btn-sm btn-outline-secondary" <%= i === 0 ? 'disabled' : '' %> aria-label="Move <%= a.name %> up"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+                        </form>
+                        <form action="/admin/awards/<%= a.id %>/move" method="POST" class="d-inline">
+                            <input type="hidden" name="dir" value="down">
+                            <button class="btn btn-sm btn-outline-secondary" <%= i === awards.length - 1 ? 'disabled' : '' %> aria-label="Move <%= a.name %> down"><i class="fas fa-arrow-down" aria-hidden="true"></i></button>
+                        </form>
+                    </td>
+                    <td><% if (a.image) { %><img src="<%= a.image %>" alt="" style="width: 64px; height: 48px; object-fit: contain; background: #f5f5f5; border-radius: 6px;"><% } else { %><span class="small text-muted">icon</span><% } %></td>
+                    <td><strong><%= a.name %></strong><% if (a.detail) { %><br><small class="text-muted"><%= a.detail %></small><% } %></td>
+                    <td class="small"><%= a.body || '—' %></td>
+                    <td class="small"><%= a.year || '—' %></td>
+                    <td><span class="badge badge-status-<%= a.active ? 'Confirmed' : 'draft' %>"><%= a.active ? 'shown' : 'hidden' %></span></td>
+                    <td class="text-end text-nowrap">
+                        <a href="/admin/awards/<%= a.id %>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <form action="/admin/awards/<%= a.id %>/toggle" method="POST" class="d-inline">
+                            <button class="btn btn-sm btn-outline-secondary"><%= a.active ? 'Hide' : 'Show' %></button>
+                        </form>
+                        <form action="/admin/awards/<%= a.id %>/delete" method="POST" class="d-inline" onsubmit="return confirm('Delete this award?');">
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }); %>
+            </tbody>
+        </table>
+    </div>
+    <% } %>
+</div>

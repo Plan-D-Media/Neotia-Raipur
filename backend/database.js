@@ -444,10 +444,81 @@ class Database {
     return Array.isArray(this.data.homeSlides) ? this.data.homeSlides : [];
   }
 
-  // --- Awards (homepage slider). Fields: title, issuer, year, image
+  // --- Awards (homepage "Awards" section, edited at /admin/awards). Array order = display order.
+  // Fields: id, name (the award as the source writes it), detail (optional line under it),
+  // body (awarding body), year, icon (one of AWARD_ICONS; shown only without an image),
+  // image + imageWidth + imageHeight (optional photo: the largest JPEG written by
+  // backend/lib/award-images.js; AVIF/WebP/400w siblings sit next to it), imageAlt (optional
+  // alt text for the photo; empty = "<name> <year> award", the year left out when the name
+  // already holds it), active (bool).
   getAwards() {
     if (!Array.isArray(this.data.awards)) this.data.awards = [];
     return this.data.awards;
+  }
+
+  getAwardById(id) {
+    return this.getAwards().find(a => a.id == id);
+  }
+
+  saveAward(award) {
+    const list = this.getAwards();
+    const icon = String(award.icon || '').trim();
+    const clean = {
+      name: String(award.name || '').trim(),
+      detail: String(award.detail || '').trim(),
+      body: String(award.body || '').trim(),
+      year: String(award.year || '').trim(),
+      icon: Database.AWARD_ICONS.includes(icon) ? icon : 'award',
+      active: award.active === true || award.active === '1' || award.active === 'on' || award.active === 'true'
+    };
+    if (!clean.name) return null;
+    if (award.imageAlt !== undefined) clean.imageAlt = String(award.imageAlt).trim().slice(0, 200);
+    // Image: a new upload replaces it, "remove" clears it, otherwise the stored one is kept
+    if (award.image) {
+      clean.image = String(award.image);
+      clean.imageWidth = Number(award.imageWidth) || 0;
+      clean.imageHeight = Number(award.imageHeight) || 0;
+    } else if (award.removeImage === true || award.removeImage === '1' || award.removeImage === 'on') {
+      clean.image = ''; clean.imageWidth = 0; clean.imageHeight = 0;
+    }
+    if (award.id) {
+      const idx = list.findIndex(a => a.id == award.id);
+      if (idx !== -1) {
+        list[idx] = { ...list[idx], ...clean, updatedAt: new Date().toISOString() };
+        this.save();
+        return list[idx];
+      }
+    }
+    const created = { id: list.length ? Math.max(...list.map(a => Number(a.id) || 0)) + 1 : 1, ...clean, createdAt: new Date().toISOString() };
+    list.push(created);
+    this.save();
+    return created;
+  }
+
+  // Show / hide without editing the award
+  setAwardActive(id, active) {
+    const a = this.getAwardById(id);
+    if (!a) return null;
+    a.active = !!active;
+    a.updatedAt = new Date().toISOString();
+    this.save();
+    return a;
+  }
+
+  // Reorder: move one place up (-1) or down (+1)
+  moveAward(id, step) {
+    const list = this.getAwards();
+    const i = list.findIndex(a => a.id == id);
+    const j = i + (step < 0 ? -1 : 1);
+    if (i === -1 || j < 0 || j >= list.length) return false;
+    [list[i], list[j]] = [list[j], list[i]];
+    this.save();
+    return true;
+  }
+
+  deleteAward(id) {
+    this.data.awards = this.getAwards().filter(a => a.id != id);
+    this.save();
   }
 
   // --- Page Management & CMS ---
@@ -865,5 +936,8 @@ class Database {
     return updatedCount;
   }
 }
+
+// Icons the admin can pick for an award card (Font Awesome solid names, rendered as fa-solid fa-<name>)
+Database.AWARD_ICONS = ['award', 'trophy', 'medal', 'star', 'certificate'];
 
 module.exports = new Database();
