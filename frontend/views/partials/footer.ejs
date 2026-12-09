@@ -39,7 +39,10 @@
                     <h2 class="footer-title">Doctors</h2>
                     <ul class="list-unstyled">
                         <% doctors.filter(doc => Array.isArray(doc.departments) && doc.departments.length).slice(0, 15).forEach(doc => { %>
-                            <li><a href="/doctor/<%= doc.slug %>"><%= doc.name %></a></li>
+                            <%# ROUND-22 HIDDEN: doctor profile pages (restore by uncommenting) — the
+                                column lists the doctors and sends every one to /find-a-doctor, where
+                                their card is, since the individual pages are hidden this round. %>
+                            <li><a href="/find-a-doctor#<%= doc.slug %>"><%= doc.name %></a></li>
                         <% }); %>
                     </ul>
                 </div>

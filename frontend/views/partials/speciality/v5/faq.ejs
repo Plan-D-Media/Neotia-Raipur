@@ -1,0 +1,39 @@
+<%#
+  Round 22 FAQ (DESIGN_SYSTEM.md 3.14): native <details>/<summary>, first one open, stacked-squares
+  plus icon that becomes a minus when open. No JavaScript is needed to open or close an item.
+
+  Questions and answers come from departments[].faqs, using the site's own field names
+  (question / answer) so the admin editor, /faq, the search index and the SEO test all see them. The FAQPage JSON-LD below lists exactly the
+  items rendered here, so structured data and the visible page can never disagree.
+
+  Locals: department, c5
+%>
+<% const faqs = (department.faqs || []).filter(f => f && f.question && f.answer);
+   const f5 = (c5 && c5.faq) || {}; %>
+<% if (faqs.length) { %>
+<section id="<%= f5.anchor || 'faqs' %>" class="rd-sec rd-sec--alt">
+    <div class="rd-wrap rd-wrap--narrow rd-stack rd-stack--40">
+        <div class="rd-stack rd-stack--14 rd-center">
+            <% if (f5.eyebrow) { %><span class="rd-eyebrow"><%= f5.eyebrow %></span><% } %>
+            <h2 class="rd-h2"><%= f5.heading || 'Frequently asked questions' %></h2>
+        </div>
+        <div class="rd-faq">
+            <% faqs.forEach((f, i) => { %>
+            <details<%= i === 0 ? ' open' : '' %>>
+                <summary><span class="rd-fq-q"><%= f.question %></span><span class="rd-fq-ic" aria-hidden="true"><%- include('icon', { name: 'faq-plus' }) %></span></summary>
+                <div class="rd-fq-a"><p class="rd-bp"><%= f.answer %></p></div>
+            </details>
+            <% }); %>
+        </div>
+    </div>
+</section>
+<script type="application/ld+json"><%- ld({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer }
+    }))
+}) %></script>
+<% } %>

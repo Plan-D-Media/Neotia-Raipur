@@ -1,0 +1,46 @@
+<%#
+  Round 22 doctor cards on a speciality page (DESIGN_SYSTEM.md 3.15).
+
+  The doctor list is shared site data (departments[] on each doctor), never taken from the
+  design file. Photographs have not been supplied, so every card shows the design's placeholder
+  avatar; the tint alternates sky / beige / sky as the design does.
+
+  No "View Profile" link: individual doctor profile pages are hidden this round, so the name is
+  plain text and the only action is the booking button. "View all doctors" goes to /find-a-doctor.
+
+  Locals: department, specialityDoctors (from specialityLocals in backend/server.js), c5
+%>
+<% const docs = (typeof specialityDoctors !== 'undefined' && Array.isArray(specialityDoctors)) ? specialityDoctors : [];
+   const d5 = (c5 && c5.doctors) || {}; %>
+<% if (docs.length) { %>
+<section id="<%= d5.anchor || 'doctors' %>" class="rd-sec">
+    <div class="rd-wrap rd-stack rd-stack--40">
+        <div class="rd-doc-head">
+            <div class="rd-stack rd-stack--14">
+                <% if (d5.eyebrow) { %><span class="rd-eyebrow"><%= d5.eyebrow %></span><% } %>
+                <h2 class="rd-h2"><%= d5.heading || 'Our doctors' %></h2>
+            </div>
+            <a class="rd-lnk" href="/find-a-doctor"><%= d5.allLabel || 'View all doctors' %> <span class="rd-ar" aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="rd-g3 rd-doc-list" role="list">
+            <% docs.forEach((doc, i) => {
+                 const opd = (Array.isArray(doc.opdSchedule) && doc.opdSchedule[0]) ? doc.opdSchedule[0] : null;
+                 const line = [doc.designation, doc.qualifications].filter(Boolean).join(' \u00b7 '); %>
+            <li class="rd-soft rd-doc">
+                <div class="rd-doc-photo rd-doc-photo--<%= i % 2 ? 'beige' : 'sky' %>">
+                    <div class="rd-doc-ph"><span class="rd-doc-av"><%- include('doctor-avatar') %></span></div>
+                </div>
+                <div class="rd-doc-body">
+                    <h3 class="rd-ct"><span class="rd-doc-name"><%= doc.name %></span></h3>
+                    <% if (line) { %><p class="rd-cx rd-doc-role"><%= line %></p><% } %>
+                    <% if (opd && opd.time) { %>
+                    <p class="rd-meta"><%- include('icon', { name: 'clock', size: 17 }) %>OPD Timings: <%= opd.time %></p>
+                    <% } %>
+                    <div class="rd-doc-act"><a class="rd-btn rd-btn--full" href="#book-form">Book Appointment</a></div>
+                </div>
+            </li>
+            <% }); %>
+        </ul>
+    </div>
+</section>
+<% } %>

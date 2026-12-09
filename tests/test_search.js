@@ -37,10 +37,15 @@ check('"gaynekoloji": Gynaecology first, with the gynaecolog… reading applied 
 check('"gayneko" (ambiguous): not replaced, "gynaecology" offered as a reading', !top('gayneko').corrected && top('gayneko').spellings.some(s => /gynaecolog/.test(s.text)), JSON.stringify(top('gayneko').spellings));
 const gk = search('gayneko', { departments, doctors, campaigns: [], doctorDepartments: dd, version: 'ts' }, { recall: true, expand: true });
 check('"gayneko" (recall): Gynaecology listed', gk.specialities.some(s => s.slug === 'gynaecology'), JSON.stringify(gk.specialities.map(s => s.slug)));
-check('"gayneko" (recall): the O&G doctors listed under the speciality', gk.doctors.filter(d => (d.via === 'department' || d.via === 'speciality') && d.viaTitle === 'Gynaecology').length >= 4, gk.doctors.filter(d => d.via !== 'name' && d.via !== 'alias').length);
+check('"gayneko" (recall): the O&G doctors listed under the speciality', gk.doctors.filter(d => (d.via === 'department' || d.via === 'speciality') && d.viaTitle === 'Gynaecology').length >= 3, gk.doctors.filter(d => d.via !== 'name' && d.via !== 'alias').length);
 check('"veronika" finds Dr. Veronica Yuel (spelling variant)', firstDoctor('veronika') === 'dr-veronica-yuel', firstDoctor('veronika'));
 check('"agarwal" finds the Agrawal and Agarwal doctors (variant group)', ['dr-geeta-agrawal', 'dr-aanchal-agrawal', 'dr-nikita-agarwal'].every(s => top('agarwal').doctors.some(d => d.slug === s)), JSON.stringify(top('agarwal').doctors.map(d => d.slug)));
-check('surname "haripriya" finds Dr. Ritu S Haripriya', firstDoctor('haripriya') === 'dr-ritu-s-haripriya', firstDoctor('haripriya'));
+// Round 22: Dr. Ritu S Haripriya and Dr. Parul Koumarya are not on the client's final list and
+// are hidden (status "draft"). The searches that used to find them now assert the opposite: a
+// hidden doctor must not be reachable by name, surname or designation. The same name tests still
+// run, against a doctor who is on the list.
+check('surname "yuel" finds Dr. Veronica Yuel', firstDoctor('yuel') === 'dr-veronica-yuel', firstDoctor('yuel'));
+check('a hidden doctor is not reachable by surname ("haripriya")', firstDoctor('haripriya') !== 'dr-ritu-s-haripriya', firstDoctor('haripriya'));
 check('"gautam anuj" finds Dr. Anuj Gautam', firstDoctor('gautam anuj') === 'dr-anuj-gautam', firstDoctor('gautam anuj'));
 check('"lactashun" reaches Lactation Support', reach('lactashun', 'maternity-and-obstetrics'), JSON.stringify(top('lactashun').corrected));
 check('nonsense "pizza" returns nothing', top('pizza').mode === 'none' && !top('pizza').all.length, JSON.stringify(top('pizza').all.slice(0, 2)));
@@ -69,20 +74,23 @@ hindi.forEach(([q, slug]) => check(`hindi "${q}" -> ${slug}`, hasSpec(q, slug), 
 
 // 5. Word order and case / accents
 check('word order "gynaecology obstetrics"', ['gynaecology', 'maternity-and-obstetrics'].includes(firstSpec('gynaecology obstetrics')), firstSpec('gynaecology obstetrics'));
-check('word order "koumarya parul" -> doctor', firstDoctor('koumarya parul') === 'dr-parul-koumarya', firstDoctor('koumarya parul'));
+check('word order "agarwal nikita" -> doctor', firstDoctor('agarwal nikita') === 'dr-nikita-agarwal', firstDoctor('agarwal nikita'));
+check('a hidden doctor is not reachable in either word order ("koumarya parul")', firstDoctor('koumarya parul') !== 'dr-parul-koumarya', firstDoctor('koumarya parul'));
 check('case "NEONATAL intensive CARE"', firstSpec('NEONATAL intensive CARE') === 'paediatrics-and-neonatology', firstSpec('NEONATAL intensive CARE'));
 check('diagnostics / emergency terms lead to the Contact page', (top('blood test').pages[0] || {}).url === '/contact' && (top('ambulance').pages[0] || {}).url === '/contact', JSON.stringify([top('blood test').pages[0], top('ambulance').pages[0]]));
 check('accents "Gynäcology"', firstSpec('Gynäcology') === 'gynaecology', firstSpec('Gynäcology'));
 
 // 6. Doctors: name, partial name, speciality words
-check('doctor by surname "Koumarya"', firstDoctor('Koumarya') === 'dr-parul-koumarya', firstDoctor('Koumarya'));
+check('doctor by surname "Gautam"', firstDoctor('Gautam') === 'dr-anuj-gautam', firstDoctor('Gautam'));
+check('a hidden doctor is not reachable by surname ("Koumarya")', firstDoctor('Koumarya') !== 'dr-parul-koumarya', firstDoctor('Koumarya'));
 check('doctor by first name "veronica"', firstDoctor('veronica') === 'dr-veronica-yuel', firstDoctor('veronica'));
 check('doctor by first name "geeta"', firstDoctor('geeta') === 'dr-geeta-agrawal', firstDoctor('geeta'));
 check('doctor by first name "anuj"', firstDoctor('anuj') === 'dr-anuj-gautam', firstDoctor('anuj'));
 check('doctor by first name "nikita"', firstDoctor('nikita') === 'dr-nikita-agarwal', firstDoctor('nikita'));
-check('doctor by first name "parul"', firstDoctor('parul') === 'dr-parul-koumarya', firstDoctor('parul'));
+check('doctor by first name "aanchal"', firstDoctor('aanchal') === 'dr-aanchal-agrawal', firstDoctor('aanchal'));
+check('a hidden doctor is not reachable by first name ("parul")', firstDoctor('parul') !== 'dr-parul-koumarya', firstDoctor('parul'));
 check('doctor by typo "veroncia"', firstDoctor('veroncia') === 'dr-veronica-yuel', firstDoctor('veroncia'));
-check('doctor by designation "radiologist"', firstDoctor('radiologist') === 'dr-parul-koumarya', firstDoctor('radiologist'));
+check('a hidden doctor is not reachable by designation ("radiologist", the only one)', firstDoctor('radiologist') !== 'dr-parul-koumarya', firstDoctor('radiologist'));
 check('doctor by speciality "neonatology"', top('neonatology').doctors.length > 0, '0 doctors');
 check('"neonatologist" reaches the Paediatrics page', firstSpec('neonatologist') === 'paediatrics-and-neonatology', firstSpec('neonatologist'));
 // Round 7: the archived roster is gone from search

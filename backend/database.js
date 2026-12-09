@@ -136,6 +136,11 @@ class Database {
     let list = [...this.data.doctors];
     // Round 4: hidden doctors (status "draft") never reach the public site; the admin passes includeHidden
     if (!filter.includeHidden) list = list.filter(d => d.status !== 'draft');
+    // Round 22: what the speciality fallback below falls back TO. It must be this list, after the
+    // draft filter, not the raw array: falling back to the raw array put hidden doctors into
+    // dropdowns, and made the fallback a different length from getDoctors(), which is how callers
+    // such as matchedDoctors() in backend/server.js recognise that a fallback happened.
+    const everyone = list;
     if (filter.department) list = list.filter(d => Array.isArray(d.departments) && d.departments.includes(filter.department));
     if (filter.speciality) {
       const q = filter.speciality.toLowerCase().trim();
@@ -166,7 +171,7 @@ class Database {
       });
       // If no exact keyword matched, fallback to all doctors rather than empty dropdown
       if (list.length === 0) {
-        list = [...this.data.doctors];
+        list = [...everyone];
       }
     }
     if (filter.search) {

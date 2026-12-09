@@ -23,7 +23,10 @@ const PAGES = {
     '/ivf-and-reproductive-medicine': 1500,
     '/about': 1200,
     '/find-a-doctor': 1200,
-    '/doctor/dr-veronica-yuel': 1200,
+    /* ROUND-22 HIDDEN: doctor profile pages (restore by uncommenting) — the URL 301s now, and
+       Lighthouse cannot measure a redirect.
+    '/doctor/dr-veronica-yuel': 1200, */
+    '/paediatrics-and-neonatology': 1500,
     '/contact': 1200
 };
 

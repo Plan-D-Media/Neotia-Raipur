@@ -229,6 +229,28 @@ function heroSrcset(src, width, fmt) {
     heroSrcsetCache.set(key, out);
     return out;
 }
+// Round 22: srcset for the redesign images, which are written as <base>-<width>.<fmt> pairs by
+// tools/round22/make-images.js plus a full-size <base>.<fmt>. Only files that exist are listed,
+// so a width that was skipped (never upscaled) can never appear in a srcset.
+const heroVariantsCache = new Map();
+function heroVariants(base, widths, fmt, fullWidth) {
+    const key = base + '|' + widths.join(',') + '|' + fmt + '|' + (fullWidth || 0);
+    if (heroVariantsCache.has(key)) return heroVariantsCache.get(key);
+    const pub = path.join(__dirname, '..', 'frontend', 'public');
+    const exists = (rel) => fs.existsSync(path.join(pub, rel.replace(/^\//, '')));
+    const parts = [];
+    for (const w of widths) {
+        const rel = base + '-' + w + '.' + fmt;
+        if (exists(rel)) parts.push(rel + ' ' + w + 'w');
+    }
+    // The full-size file closes the srcset. Its width comes from the content data, which is
+    // what tools/round22/make-images.js reported, so nothing has to be measured at render time.
+    const full = base + '.' + fmt;
+    if (Number(fullWidth) > 0 && exists(full)) parts.push(full + ' ' + Number(fullWidth) + 'w');
+    const out = parts.join(', ');
+    heroVariantsCache.set(key, out);
+    return out;
+}
 // Locals shared by the speciality template and its alternative layout
 function specialityLocals(dept, extra = {}) {
     const specialityDoctors = matchedDoctors(dept.name);
@@ -304,6 +326,14 @@ try {
 
 // Contact details from siteInfo, blanks removed. Every phone, email, WhatsApp and social element
 // renders only when its value is set, so nothing shows until the Raipur values are entered in /admin/settings.
+// A phone number as a dialable tel: value. Keeps an existing +.., turns a leading 0 (Indian
+// trunk prefix) into +91, and drops spaces and punctuation.
+function telValue(number) {
+    const d = String(number || '').replace(/[^0-9+]/g, '');
+    if (!d) return '';
+    if (d.startsWith('+')) return d;
+    return d.startsWith('0') ? '+91' + d.slice(1) : d;
+}
 function contactInfo(site = {}) {
     const clean = v => (v == null ? '' : String(v)).trim();
     const appointment = clean(site.appointmentNumber);
@@ -312,6 +342,10 @@ function contactInfo(site = {}) {
         emergency: (site.emergencyNumbers || []).map(clean).filter(Boolean),
         appointment,
         appointmentDisplay: clean(site.appointmentNumberDisplay) || appointment,
+        // The same number as a tel: value, in full international form so it dials from anywhere:
+        // the Indian landline 0771 6515000 becomes +917716515000, which is how siteInfo.contactCards
+        // already store it. Used by the Round 22 speciality pages.
+        appointmentTel: telValue(clean(site.appointmentNumberDisplay) || appointment),
         opd: clean(site.opdEnquiriesNumber),
         diagnostics: clean(site.diagnosticsNumber),
         whatsapp: clean(site.whatsappNumber).replace(/[^0-9]/g, ''),
@@ -534,6 +568,7 @@ app.use((req, res, next) => {
     res.locals.webpFor = webpFor;
     res.locals.avifFor = avifFor;
     res.locals.heroSrcset = heroSrcset;
+    res.locals.heroVariants = heroVariants;
     res.locals.awardImageSet = img => awardImages.sources(img, path.join(__dirname, '..', 'frontend', 'public'));
     // Layout plan for restored speciality content (Round 3), shared by the content and sections partials
     res.locals.rcLayout = restoredContent.layout;
@@ -692,6 +727,21 @@ app.get('/book-an-appointment-popup/:slug', (req, res) => {
 });
 
 // 3. Individual Doctor Page
+/* ROUND-22 HIDDEN: doctor profile pages (restore by uncommenting the body below and deleting the
+   redirect above it). The client's final list gives no bio, so there is no profile to show; every
+   /doctor/<slug> URL 301s to Find a Doctor, where the doctor's card is, with the slug as the
+   fragment so the browser lands on that card. One hop, no chains: the archived-roster slugs and
+   the five current ones all go to the same place, and an unknown slug still 404s. The view
+   frontend/views/doctor-detail.ejs and everything it needs are left in place, untouched. */
+app.get('/doctor/:slug', (req, res) => {
+    const doctor = db.getDoctorBySlug(req.params.slug);
+    if (doctor || ARCHIVED_DOCTOR_SLUGS.has(req.params.slug)) {
+        // the fragment only for a doctor who has a card there; a hidden one has none
+        return res.redirect(301, '/find-a-doctor' + (doctorIsPublic(doctor) ? '#' + doctor.slug : ''));
+    }
+    return res.status(404).render('404');
+});
+/* ROUND-22 HIDDEN: doctor profile pages — the page this route used to render:
 app.get('/doctor/:slug', (req, res) => {
     const doctor = db.getDoctorBySlug(req.params.slug);
     // Round 7: old roster profile URLs 301 straight to Find a Doctor (no chains)
@@ -720,6 +770,7 @@ app.get('/doctor/:slug', (req, res) => {
         bookingDoctor: doctor
     });
 });
+ROUND-22 HIDDEN: doctor profile pages — end */
 
 // 4. Specialities Directory (the old /specialised-services URL 301s here via RENAMED_SPECIALITIES)
 app.get('/specialities', (req, res) => {
@@ -772,7 +823,9 @@ app.get('/sitemap.xml', (req, res) => {
     const origin = siteOrigin(req);
     const urls = ['/', '/specialities', '/find-a-doctor', '/book-an-appointment', '/about', /* ROUND-21 HIDDEN: Events & Outreach (restore by uncommenting) '/events', ROUND-21 HIDDEN — end */ '/contact', '/experience', '/blog', '/faq', '/privacy-and-policies', '/disclaimer'];
     visibleDepartments().forEach(d => urls.push('/' + d.slug));
-    publicDoctors().forEach(d => urls.push('/doctor/' + d.slug));
+    /* ROUND-22 HIDDEN: doctor profile pages (restore by uncommenting) — those URLs 301 now, and a
+       sitemap must only list pages that return 200.
+    publicDoctors().forEach(d => urls.push('/doctor/' + d.slug)); */
     db.getBlogs().forEach(b => urls.push('/blog-details/' + b.slug));
     db.getPages().filter(p => p.status === 'published' && !p.isSystem && p.url && !urls.includes(p.url)).forEach(p => urls.push(p.url));
     const esc = v => v.replace(/&/g, '&amp;');
@@ -1943,10 +1996,6 @@ app.get('/:serviceSlug', (req, res, next) => {
     }
     const locals = specialityLocals(dept);
 
-    // Alternative layout for the client to compare (Obstetrics only, reachable by ?layout=alt, not linked)
-    if (req.query.layout === 'alt' && dept.slug === 'obstetrics-gynaecology') {
-        return res.render('speciality-alt', locals);
-    }
     // Hidden sub-specialities still have their own legacy views; they are used only if republished
     const specificView = path.join(__dirname, '..', 'frontend', 'views', `${req.params.serviceSlug}.ejs`);
     if (fs.existsSync(specificView)) {

@@ -30,6 +30,17 @@ function check(name, ok, info) {
 }
 
 const SERVICE_PAGES = ['/maternity-and-obstetrics', '/gynaecology', '/paediatrics-and-neonatology', '/ivf-and-reproductive-medicine'];
+// Round 22: these checks assert Round 21's work on the version-4 speciality markup (v4-card,
+// v4-jump, v4-faqs, v4-hero...). A page rebuilt to the approved redesign is on content version 5
+// and has a different structure by design, so it is excluded here and covered by
+// tests/test_round22.js instead. Nothing is skipped for a page still on version 4.
+const seedForVersions = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.json'), 'utf8'));
+const isV5 = slugOrPath => {
+    const slug = String(slugOrPath).replace(/^\//, '');
+    const d = seedForVersions.departments.find(x => x.slug === slug);
+    return !!(d && d.content && d.content.version === 5);
+};
+const V4_SERVICE_PAGES = SERVICE_PAGES.filter(p => !isV5(p));
 const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/specialities', '/book-an-appointment', '/find-a-doctor', '/faq', '/blog'];
 
 (async () => {
@@ -96,9 +107,12 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
         }
     }
     const fad = await (await fetch(BASE + '/find-a-doctor')).text();
-    check('Find a Doctor: cards use the shared View Profile + Quick Booking row',
+    /* ROUND-22 HIDDEN: doctor profile pages. The shared action row is still the one this round
+       introduced, but View Profile is gone from it, so Quick Booking is the only action and the
+       row holds exactly one button per card. The old per-card classes must still be absent. */
+    check('Find a Doctor: cards use the shared action row, Quick Booking only',
         (fad.match(/class="dc-card__actions"/g) || []).length > 0
-        && /class="btn btn-brand-secondary btn-sm">View Profile</.test(fad)
+        && !/View Profile/.test(fad)
         && /class="btn btn-brand-primary btn-sm" aria-label="Quick Booking with /.test(fad)
         && !/class="profile-link"|class="book-app"/.test(fad));
     check("What's New: no flush-bottom, contains its cards", /<section class="whats-new section-padding">/.test(home));
@@ -147,7 +161,7 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
     }
 
     // ---- 3. Cards: full text server-side, clamp/buttons are JS-only
-    for (const p of SERVICE_PAGES) {
+    for (const p of V4_SERVICE_PAGES) {
         const h = await (await fetch(BASE + p)).text();
         check(`cards on ${p}: no Read-more button in the server HTML`, !/v4-card__more/.test(h));
         check(`cards on ${p}: body wrappers with ids for aria-controls`, /class="v4-card__body" id="cardBody0"/.test(h));
@@ -157,7 +171,7 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
         mat.includes('Painless Delivery'));
 
     // ---- 4. Chip row markup (geometry asserted in round21_checks.py)
-    for (const p of SERVICE_PAGES.slice(0, 3)) { // IVF has <3 jump links, so no row there
+    for (const p of V4_SERVICE_PAGES.filter(x => x !== '/ivf-and-reproductive-medicine')) { // IVF has <3 jump links, so no row there
         const h = await (await fetch(BASE + p)).text();
         check(`chips on ${p}: scroll wrapper + single row`, /data-jump-scroll/.test(h) && /v4-jump__row/.test(h));
     }
@@ -182,6 +196,7 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
     const dbNow = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.json'), 'utf8'));
     const FAQ_COUNTS = { 'maternity-and-obstetrics': 5, 'gynaecology': 3, 'paediatrics-and-neonatology': 3, 'ivf-and-reproductive-medicine': 6 };
     for (const [slug, n] of Object.entries(FAQ_COUNTS)) {
+        if (isV5(slug)) continue;   // Round 22: rebuilt page, covered by test_round22.js
         const dept = dbNow.departments.find(d => d.slug === slug);
         const h = await (await fetch(BASE + '/' + slug)).text();
         check(`faqs /${slug}: ${n} accordion items render`, (h.match(/faq-accordion-button/g) || []).length === n, (h.match(/faq-accordion-button/g) || []).length);
@@ -213,6 +228,7 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
     }
     // the restored wording is byte-identical to the Round-17 archive (= the pre-Round-17 seed)
     for (const slug of ['maternity-and-obstetrics', 'gynaecology', 'paediatrics-and-neonatology']) {
+        if (isV5(slug)) continue;   // Round 22: this page carries its own approved FAQs now
         const dept = dbNow.departments.find(d => d.slug === slug);
         check(`faqs /${slug}: restored wording identical to the Round-17 archive`,
             JSON.stringify(dept.faqs) === JSON.stringify(dept.faqsArchiveRound17));
@@ -230,12 +246,16 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
         check(`campaign cross removed: no badge or cross image in the campaign section (${slides.length} slides), none left in brand.css`,
             slides.length >= 2 && !/campaign__badge|big-plus|plus-mnemonic/.test(campSecHtml)
             && !/campaign__badge|--badge-(w|h|room)/.test(brandCss));
-        check('campaign cross removed: white cross badge on the speciality heroes and the header logo kept',
-            /class="v4-hero__badge"/.test(await (await fetch(BASE + '/gynaecology')).text())
+        // Round 22: read the badge from a page still on version 4; a rebuilt page keeps the same
+        // badge through the version-5 markup (.rd-hero-badge), which test_round22.js asserts.
+        const badgePage = V4_SERVICE_PAGES[0] || '/maternity-and-obstetrics';
+        check(`campaign cross removed: white cross badge on the speciality heroes (${badgePage}) and the header logo kept`,
+            /class="v4-hero__badge"/.test(await (await fetch(BASE + badgePage)).text())
             && /<img[^>]+src="\/img\/neotia-raipur-logo\.svg"/.test(h));
         // Round 21 fix (IVF FAQs in two columns): a page with FAQs and no doctors column renders two
         // stacks in one accordion (first half left; DOM order 1..n), the FAQ + doctors pages one stack
         for (const slug of ['maternity-and-obstetrics', 'gynaecology', 'paediatrics-and-neonatology', 'ivf-and-reproductive-medicine']) {
+            if (isV5(slug)) continue;   // Round 22: rebuilt page, covered by test_round22.js
             const ph = await (await fetch(BASE + '/' + slug)).text();
             const acc = ph.slice(ph.indexOf('<div class="faq-accordion v4-faqs'), ph.indexOf('</section>', ph.indexOf('<div class="faq-accordion v4-faqs')));
             const hasDocs = /<div id="doctors">/.test(ph);
@@ -290,7 +310,7 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
     // focus order are checked in the browser: tools/checks/round21_checks.py)
     {
         const HERO_SIZES = 'sizes="(max-width: 991px) min(calc(100vw - 24px), 346px), 488px"';
-        for (const p of SERVICE_PAGES) {
+        for (const p of V4_SERVICE_PAGES) {
             const h = await (await fetch(BASE + p)).text();
             const hero = h.slice(h.indexOf('id="specialityHero"'), h.indexOf('</section>', h.indexOf('id="specialityHero"')));
             const img = (hero.match(/<div class="v4-hero__photo">[\s\S]*?<\/picture>/) || [''])[0];

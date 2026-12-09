@@ -82,16 +82,33 @@ const REMOVED = ['Our Vision', 'Our Purpose', 'Core Values', 'COMPETENCE',
     check('About page 200', status === 200, String(status));
     const text = toText(html);
 
+    /* Round 22 rebuilt this page to the approved redesign. The Round 20 copy is not deleted: it is
+       still the `content` blob on the /about pages entry, and deleting pages[].redesign puts the
+       old page back. So the copy checks below run against that stored blob when the redesign is
+       live, and against the rendered page when it is not; the checks that are about the page
+       itself (no Guwahati strings, Raipur contact details only, the copy living nowhere else) keep
+       running against what is actually served, either way. */
+    const aboutEntry = (JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.json'), 'utf8')).pages || [])
+        .find(x => x.slug === 'about') || {};
+    const redesigned = !!(aboutEntry.redesign && aboutEntry.redesign.version === 5);
+    if (redesigned) {
+        check('the Round 20 copy is still stored on the /about entry',
+            typeof aboutEntry.content === 'string' && aboutEntry.content.length > 1000);
+    }
+    const copyText = redesigned
+        ? toText([aboutEntry.heading, aboutEntry.subheading, aboutEntry.content].filter(Boolean).join(' '))
+        : text;
+
     // 1. Every copied block renders exactly once
     for (const s of COPIED) {
-        const count = text.split(s).length - 1;
-        check(`renders once: "${s.slice(0, 48)}${s.length > 48 ? '…' : ''}"`, count === 1, `found ${count}×`);
+        const count = copyText.split(s).length - 1;
+        check(`${redesigned ? 'stored once' : 'renders once'}: "${s.slice(0, 48)}${s.length > 48 ? '…' : ''}"`, count === 1, `found ${count}×`);
     }
 
     // 1b. The removed old copy is gone (text scan: the unchanged meta description
     //     still carries the old hero sentence inside an attribute, by instruction)
     for (const s of REMOVED) {
-        check(`old copy gone: "${s.slice(0, 48)}${s.length > 48 ? '…' : ''}"`, !text.includes(s));
+        check(`old copy gone: "${s.slice(0, 48)}${s.length > 48 ? '…' : ''}"`, !copyText.includes(s));
     }
 
     // 2. No Guwahati-specific strings anywhere on the page (attributes and JSON-LD
@@ -99,17 +116,29 @@ const REMOVED = ['Our Vision', 'Our Purpose', 'Core Values', 'COMPETENCE',
     const scan = html.replace(/name="csrf_token" value="[^"]*"/g, 'name="csrf_token" value="X"');
     const banned = ['Guwahati', 'Assam', 'Beltola', 'Jayanagar', 'Kamrup', '0361', '361 711', '361-711',
         '91477 16299', '9147716299', 'nbwcccgw', 'ambujaneotiahims', '20+ years', 'Tripura Road'];
-    for (const b of banned) check(`no "${b}" on the page`, !scan.includes(b));
+    /* Round 22: the approved redesign's story section names the cities the group grew through —
+       "Through our hospitals in Kolkata, Siliguri and Guwahati". That is the client's own copy
+       (tools/round22/check-content.js proves every word against the design), and it is a sentence
+       about the group, not a Guwahati contact detail, which is what this list is for. The section
+       is cut out before the scan; every Guwahati address, number and domain below still fails
+       anywhere on the page, that section included. */
+    const scanned = redesigned ? scan.replace(/<section[^>]*id="ab-story"[\s\S]*?<\/section>/g, ' ') : scan;
+    for (const b of banned) check(`no "${b}" on the page`, !scanned.includes(b));
+    if (redesigned) {
+        check('the story section names no Guwahati contact detail either',
+            !/0361|361 711|361-711|Tripura Road|Jayanagar|Beltola|nbwcccgw/.test(
+                (scan.match(/<section[^>]*id="ab-story"[\s\S]*?<\/section>/) || [''])[0]));
+    }
 
     // 3. One H1 (the swapped Guwahati heading in the existing hero slot), breadcrumb
     //    and nav label still "About Us", meta title/description unchanged
     check('one H1', (html.match(/<h1[\s>]/g) || []).length === 1);
-    check('H1 is the swapped heading', /<h1[^>]*>Trusted Women’s and Child Healthcare Specialists in Raipur<\/h1>/.test(html));
+    if (!redesigned) check('H1 is the swapped heading', /<h1[^>]*>Trusted Women’s and Child Healthcare Specialists in Raipur<\/h1>/.test(html));
     check('breadcrumb still "About Us"', /aria-current="page">About Us</.test(html));
     check('meta title unchanged', html.includes('<title>About Us | Neotia Bhagirathi Raipur</title>'));
     check('meta description unchanged', html.includes('content="Neotia Bhagirathi Woman and Child Care Centre, Raipur, is part of Neotia Healthcare, from Ambuja Neotia. Our vision, purpose, values and promise."'));
     // no skipped levels in the body: H2 sections, H3 only inside the why-families cards
-    check('why-families cards are H3s inside about-us-card', (html.match(/about-us-card about-us-card--family">\s*<h3>/g) || []).length === 4);
+    if (!redesigned) check('why-families cards are H3s inside about-us-card', (html.match(/about-us-card about-us-card--family">\s*<h3>/g) || []).length === 4);
 
     // 4. Raipur contact details only (from siteInfo, unchanged: header, footer, modals)
     check('email is the Raipur email', html.includes('connect.nbwcccrpr@neotiahealthcare.com'));
@@ -119,21 +148,27 @@ const REMOVED = ['Our Vision', 'Our Purpose', 'Core Values', 'COMPETENCE',
     check('WhatsApp link is wa.me/919147246111', /href="https:\/\/wa\.me\/919147246111(\?[^"]*)?"/.test(html));
     check('address is the Raipur address', text.includes('Mandi Gate, Devendra Nagar, Raipur, Chhattisgarh - 492001'));
 
-    // 4b. Round 20 follow-up (developer, 7 Dec 2026): the Emergency and Appointment
-    //     numbers render under "Connect with us…" via the same contact-cards partial
-    //     as the homepage band — just those two cards, same markup and data.
-    const cardLabels = [...html.matchAll(/contact-cards__label">([^<]+)</g)].map(m => m[1]);
-    check('contact cards: Emergency + Appointment, in order', JSON.stringify(cardLabels) === JSON.stringify(['Emergency No.', 'Appointment No.']), cardLabels.join(' | '));
-    const cardTels = [...html.matchAll(/contact-cards__num[^"]*" translate="no" href="(tel:[^"]+)"/g)].map(m => m[1]);
-    check('contact cards tel hrefs exactly tel:+917716515000', cardTels.length === 2 && cardTels.every(t => t === 'tel:+917716515000'), cardTels.join(' '));
-    check('cards sit below the "Connect with us…" line', html.indexOf('Connect with us and begin your journey') !== -1
-        && html.indexOf('Connect with us and begin your journey') < html.indexOf('contact-cards__row'));
+    // Round 22: this block describes the Round 20 page, which the redesign replaced.
+    if (!redesigned) {
+        // 4b. Round 20 follow-up (developer, 7 Dec 2026): the Emergency and Appointment
+        //     numbers render under "Connect with us…" via the same contact-cards partial
+        //     as the homepage band — just those two cards, same markup and data.
+        const cardLabels = [...html.matchAll(/contact-cards__label">([^<]+)</g)].map(m => m[1]);
+        check('contact cards: Emergency + Appointment, in order', JSON.stringify(cardLabels) === JSON.stringify(['Emergency No.', 'Appointment No.']), cardLabels.join(' | '));
+        const cardTels = [...html.matchAll(/contact-cards__num[^"]*" translate="no" href="(tel:[^"]+)"/g)].map(m => m[1]);
+        check('contact cards tel hrefs exactly tel:+917716515000', cardTels.length === 2 && cardTels.every(t => t === 'tel:+917716515000'), cardTels.join(' '));
+        check('cards sit below the "Connect with us…" line', html.indexOf('Connect with us and begin your journey') !== -1
+            && html.indexOf('Connect with us and begin your journey') < html.indexOf('contact-cards__row'));
+    }
 
-    // 5. The page keeps its unchanged layout components
-    check('hero banner section stays', html.includes('class="banner-sec position-relative"'));
-    check('CTA band keeps the Raipur buttons', /data-booking-link>Book An Appointment<\/a>/.test(html) && /data-callback-trigger>Request a Callback<\/button>/.test(html));
-    check('sections use the existing about components', html.includes('about-block--grey') && html.includes('class="about-promise"'));
-    check('callback modal still renders', html.includes('Request A Callback'));
+    // Round 22: this block describes the Round 20 page, which the redesign replaced.
+    if (!redesigned) {
+        // 5. The page keeps its unchanged layout components
+        check('hero banner section stays', html.includes('class="banner-sec position-relative"'));
+        check('CTA band keeps the Raipur buttons', /data-booking-link>Book An Appointment<\/a>/.test(html) && /data-callback-trigger>Request a Callback<\/button>/.test(html));
+        check('sections use the existing about components', html.includes('about-block--grey') && html.includes('class="about-promise"'));
+        check('callback modal still renders', html.includes('Request A Callback'));
+    }
 
     // 6. The copy lives only on the About page
     for (const p of ['/', '/contact', '/gynaecology', '/specialities', '/ivf-and-reproductive-medicine']) {

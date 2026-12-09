@@ -1,0 +1,440 @@
+/**
+ * Round 22: the speciality pages rebuilt to the approved redesign (content version 5).
+ *
+ * This suite carries the coverage that test_round17.js and test_round21.js no longer apply to a
+ * rebuilt page, because those assert the version-4 markup. It runs against every department whose
+ * stored content is version 5, so each page is covered from the moment it is converted and no
+ * check has to be edited when the next page lands.
+ *
+ * What it proves: section order, the content actually stored for the page is what renders, the
+ * copy is word for word the approved design's, the key-facts band wording is unchanged, the
+ * interactive parts carry the ARIA the styling and assistive technology both rely on, the FAQ
+ * JSON-LD equals the visible FAQs and the stored data, the booking form keeps its own backend,
+ * every image variant the srcset names is actually served, and the page adds no inline script.
+ *
+ * Needs the server on localhost:3000 (PORT overrides), like the other suites.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const BASE = 'http://localhost:' + (process.env.PORT || 3000);
+
+let failures = 0, passed = 0;
+const check = (label, ok, detail) => {
+    if (ok) passed++; else failures++;
+    console.log(`[${ok ? 'PASS' : 'FAIL'}] ${label}${ok ? '' : ' -> ' + String(detail === undefined ? '' : detail).slice(0, 200)}`);
+};
+const get = async p => (await fetch(BASE + p)).text();
+
+const KEY_FACTS = ['Level 3 NICU Newborn intensive care', '100 beds Woman and Child Care Centre',
+    '24x7 Emergency cover', 'Since 2002 Neotia Bhagirathi, Kolkata'];
+
+// The design file each page was converted from, for the word-for-word copy check.
+const DESIGNS = {
+    gynaecology: 'gynaecology/Gynaecology.dc.html',
+    'maternity-and-obstetrics': 'maternity-and-obstetrics/Maternity.dc.html',
+    'paediatrics-and-neonatology': 'paediatrics-and-neonatology/Paediatrics.dc.html'
+};
+
+const decode = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ')
+    .replace(/&middot;/g, '·').replace(/&rsquo;/g, '’');
+const squash = s => decode(s).replace(/\s+/g, ' ').trim();
+// How EJS writes a stored string into markup, for comparing against the HTML itself.
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+(async () => {
+    console.log('--- Round 22 checks against', BASE, '---');
+
+    const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.json'), 'utf8'));
+    const seed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.seed.json'), 'utf8'));
+    const v5 = db.departments.filter(d => d.content && d.content.version === 5 && d.status !== 'draft');
+
+    check(`at least one page is on content version 5 (${v5.map(d => d.slug).join(', ') || 'none'})`, v5.length > 0);
+
+    for (const dept of v5) {
+        const slug = dept.slug;
+        const c = dept.content;
+        const h = await get('/' + slug);
+        const L = `/${slug}`;
+
+        // ---- the seed carries the same content, so preview and a fresh clone match ----
+        const sd = seed.departments.find(d => d.slug === slug);
+        check(`${L} seed carries the same version-5 content`,
+            sd && sd.content && sd.content.version === 5 && JSON.stringify(sd.content) === JSON.stringify(c));
+        check(`${L} seed carries the same FAQs`, sd && JSON.stringify(sd.faqs) === JSON.stringify(dept.faqs));
+
+        // ---- shell ----
+        check(`${L} version-5 hero renders`, /class="rd rd-hero"/.test(h));
+        check(`${L} loads css/redesign.css`, /\/css\/redesign\.css/.test(h));
+        check(`${L} does not load the version-4 sheet`, !/speciality-v4\.css/.test(h));
+        check(`${L} loads js/redesign.js with defer`, /<script src="\/js\/redesign\.js[^"]*" defer>/.test(h));
+        check(`${L} exactly one H1, the design's`, (h.match(/<h1[\s>]/g) || []).length === 1
+            && h.includes(`<h1 class="rd-h1">${esc(c.h1)}</h1>`));
+        check(`${L} breadcrumb present with a BreadcrumbList`, /class="rd-crumb"/.test(h) && h.includes('"BreadcrumbList"'));
+        check(`${L} MedicalWebPage JSON-LD present`, h.includes('"MedicalWebPage"'));
+
+        // ---- key facts: the client-confirmed wording, unchanged ----
+        const facts = [...h.matchAll(/rd-band-title">([^<]+)<\/b><span class="rd-band-note">([^<]+)</g)]
+            .map(m => squash(m[1] + ' ' + m[2]));
+        check(`${L} key-facts band: exact facts, in order`, JSON.stringify(facts) === JSON.stringify(KEY_FACTS), facts.join(' | '));
+
+        // ---- hero photo: srcset, preload and every file served ----
+        const hero = h.slice(h.indexOf('id="specialityHero"'), h.indexOf('</section>', h.indexOf('id="specialityHero"')));
+        check(`${L} hero photo uses the stored image`, hero.includes(`src="${c.hero.image}"`) && /class="rd-photo"/.test(hero));
+        check(`${L} hero photo is eager with fetchpriority high`, /class="rd-photo"[^>]*fetchpriority="high"/.test(hero) && !/class="rd-photo"[^>]*loading="lazy"/.test(hero));
+        check(`${L} hero photo has the design's alt text`, hero.includes(`alt="${c.hero.alt}"`));
+        check(`${L} hero keeps the plus-mnemonic badge`, /class="rd-hero-badge"/.test(hero));
+        const avif = (hero.match(/<source type="image\/avif" srcset="([^"]+)"/) || [])[1] || '';
+        const webp = (hero.match(/<source type="image\/webp" srcset="([^"]+)"/) || [])[1] || '';
+        check(`${L} hero has both AVIF and WebP srcsets`, !!avif && !!webp, avif + ' || ' + webp);
+        const pre = h.match(/<link rel="preload" as="image" type="image\/avif" imagesrcset="([^"]+)"/);
+        check(`${L} the AVIF srcset is preloaded, exactly once`, !!pre && pre[1] === avif
+            && (h.match(/<link rel="preload" as="image"/g) || []).length === 1, pre && pre[1]);
+        const files = [...new Set([avif, webp].join(', ').split(',').map(x => x.trim().split(/\s+/)[0]).filter(Boolean))];
+        const bad = [];
+        for (const f of files) { if ((await fetch(BASE + f)).status !== 200) bad.push(f); }
+        check(`${L} every image variant in the srcsets is served (${files.length} files)`, !bad.length, bad.join(' '));
+
+        // ---- section order follows the stored content ----
+        const anchors = Object.values(c)
+            .filter(v => v && typeof v === 'object' && !Array.isArray(v) && v.anchor)
+            .map(v => v.anchor);
+        const idx = ['class="rd rd-hero"', 'class="rd rd-band"', ...anchors.map(a => `id="${a}"`)].map(k => h.indexOf(k));
+        check(`${L} sections in the stored order (${anchors.length} anchors)`,
+            idx.every(i => i !== -1) && idx.every((v, i, a) => i === 0 || v > a[i - 1]), idx.join(','));
+
+        // ---- every piece of stored copy actually reaches the page ----
+        const text = squash(h.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' '));
+        // Keys that are machine values or render as an attribute rather than as page text.
+        // tabsLabel and filtersLabel are accessible names and are asserted on their own below.
+        // 'k' (a card's filter category) and 'tint' (its background name) are internal ids, not copy.
+        const SKIP = new Set(['version', 'source', 'importedOn', 'anchor', 'id', 'icon', 'href', 'image',
+            'src', 'alt', 'width', 'height', 'lap', 'hero', 'tabsLabel', 'filtersLabel', 'k', 'tint']);
+        const strings = [];
+        (function walk(node, key) {
+            if (typeof node === 'string') {
+                if (!SKIP.has(key) && node.trim() && !/^[#/]/.test(node)) strings.push(node);
+                return;
+            }
+            if (Array.isArray(node)) return node.forEach(v => walk(v, key));
+            if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) if (!SKIP.has(k)) walk(v, k);
+        }(c, null));
+        const absent = strings.filter(t => !text.includes(squash(t)));
+        check(`${L} every stored string renders on the page (${strings.length} checked)`, !absent.length, absent.slice(0, 3).join(' | '));
+
+        // ---- and that copy is word for word the approved design's ----
+        if (DESIGNS[slug]) {
+            const dfile = path.join(ROOT, 'import', 'redesign', DESIGNS[slug]);
+            if (fs.existsSync(dfile)) {
+                const design = squash(fs.readFileSync(dfile, 'utf8'));
+                const notInDesign = strings.filter(t => !design.includes(squash(t)));
+                check(`${L} stored copy is word for word from the approved design`, !notInDesign.length, notInDesign.slice(0, 3).join(' | '));
+            } else {
+                check(`${L} design file available for the copy check`, false, DESIGNS[slug] + ' not found (import/ is git-ignored)');
+            }
+        }
+
+        // ---- interactive parts: the ARIA the CSS and screen readers both depend on ----
+        const chips = [...h.matchAll(/class="rd-chip" aria-pressed="(true|false)" data-rd-chip="([^"]+)"/g)];
+        if (chips.length) {
+            check(`${L} filter chips: exactly one pressed at load (${chips.length} chips)`,
+                chips.filter(m => m[1] === 'true').length === 1);
+            const noteNeeded = !!(c.conditions && c.conditions.filterCaption);
+            check(`${L} filter caption starts hidden`, !noteNeeded || /data-rd-filter-note hidden/.test(h));
+        }
+        const tabs = [...h.matchAll(/role="tab" class="rd-tab" id="([^"]+)" aria-selected="(true|false)" aria-controls="([^"]+)"/g)];
+        if (tabs.length) {
+            const lab = Object.values(c).map(v => v && v.tabsLabel).find(Boolean);
+            if (lab) check(`${L} tablist carries the stored accessible name`, h.includes(`role="tablist" aria-label="${esc(lab)}"`), lab);
+            const flab = Object.values(c).map(v => v && v.filtersLabel).find(Boolean);
+            if (flab) check(`${L} chip group carries the stored accessible name`, h.includes(`role="group" aria-label="${esc(flab)}"`), flab);
+            check(`${L} tabs: one selected, every tab points at a panel that exists (${tabs.length} tabs)`,
+                tabs.filter(m => m[2] === 'true').length === 1 && tabs.every(m => h.includes(`id="${m[3]}"`)));
+            const panels = [...h.matchAll(/role="tabpanel" id="([^"]+)" aria-labelledby="([^"]+)"/g)];
+            check(`${L} tabs: every panel names its own tab, and all but one are hidden`,
+                panels.length === tabs.length && panels.every(m => h.includes(`id="${m[2]}"`))
+                && (h.match(/role="tabpanel"[^>]*\shidden/g) || []).length === panels.length - 1);
+        }
+        const rows = [...h.matchAll(/class="rd-sg-item" data-rd-open="(true|false)"/g)];
+        if (rows.length) {
+            check(`${L} accordion: one row open at load (${rows.length} rows)`, rows.filter(m => m[1] === 'true').length === 1);
+            const btns = [...h.matchAll(/class="rd-sg-btn" aria-expanded="(true|false)" aria-controls="([^"]+)"/g)];
+            check(`${L} accordion: data-rd-open and aria-expanded agree, and every region exists`,
+                btns.length === rows.length && btns.every((m, i) => m[1] === rows[i][1] && h.includes(`id="${m[2]}"`)));
+        }
+
+        // ---- FAQ: native details, and the JSON-LD equals both the page and the data ----
+        const wanted = (dept.faqs || []).filter(f => f && f.question && f.answer);
+        const details = (h.match(/<details[\s>]/g) || []).length;
+        check(`${L} FAQ renders ${wanted.length} native <details>`, details === wanted.length, details);
+        check(`${L} first FAQ open, the rest closed`, (h.match(/<details open>/g) || []).length === (wanted.length ? 1 : 0));
+        const ldRaw = (h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [])
+            .map(x => x.replace(/<\/?script[^>]*>/g, '')).find(t => t.includes('FAQPage'));
+        if (wanted.length) {
+            let ok = false;
+            if (ldRaw) {
+                const ld = JSON.parse(ldRaw);
+                ok = Array.isArray(ld.mainEntity) && ld.mainEntity.length === wanted.length
+                    && ld.mainEntity.every((q, i) => q.name === wanted[i].question && q.acceptedAnswer.text === wanted[i].answer);
+            }
+            check(`${L} FAQPage JSON-LD matches the visible FAQs and the stored data exactly`, ok);
+        } else {
+            check(`${L} no FAQPage JSON-LD when the page has no FAQs`, !ldRaw);
+        }
+
+        // ---- doctors come from shared data, and no profile links are offered ----
+        const names = [...h.matchAll(/class="rd-doc-name">([^<]+)</g)].map(m => decode(m[1]).trim());
+        const expected = db.doctors
+            .filter(d => Array.isArray(d.departments) && d.departments.includes(slug))
+            .filter(d => d.status !== 'draft')
+            .map(d => d.name);
+        if (expected.length) {
+            check(`${L} doctor cards come from the shared doctor data (${names.length})`,
+                names.length > 0 && names.every(n => expected.includes(n)), names.join(' | ') + '  expected: ' + expected.join(' | '));
+            check(`${L} no "View Profile" link and no /doctor/ link in the doctors section`,
+                !/View Profile/i.test(h) && !/href="\/doctor\//.test(h.slice(h.indexOf('class="rd-doc-list"'))));
+            check(`${L} "View all doctors" points at /find-a-doctor`, /class="rd-lnk" href="\/find-a-doctor"/.test(h));
+        }
+
+        // ---- the booking form is the site's own, with its backend intact ----
+        check(`${L} booking form appears once, with the real endpoint ids`,
+            (h.match(/id="book-appointment-form-step-1"/g) || []).length === 1
+            && (h.match(/id="book-appointment-form-step-2"/g) || []).length === 1);
+        check(`${L} form keeps its CSRF token on both steps`,
+            (h.match(/name="csrf_token" value="[^"]+"/g) || []).length >= 2);
+        check(`${L} form keeps its field names`,
+            /name="fname"/.test(h) && /name="mobile"/.test(h) && /name="department"/.test(h)
+            && /name="consultant"/.test(h) && /name="preffered_date"/.test(h));
+        check(`${L} form carries this page as hlink`, h.includes(`name="hlink" value="/${slug}"`));
+        check(`${L} department pre-selected`, new RegExp(`value="${dept.id}##[^"]*" selected`).test(h));
+        check(`${L} the design's static form was not used`, !/id="g-name"|id="g-mob"|id="g-spec"/.test(h));
+
+        // ---- the phone number is the site's, not the design file's ----
+        // Scope this to the call line itself: the page also carries the contact cards, whose
+        // own tel: links would otherwise satisfy a page-wide match.
+        const callLine = (h.match(/<p class="rd-hero-call">[\s\S]*?<\/p>/) || [''])[0];
+        check(`${L} call line uses siteInfo's number, in full international form`,
+            /Prefer to talk\?/.test(callLine)
+            && /href="tel:\+917716515000"/.test(callLine)
+            && callLine.includes('Call 0771 6515000'));
+
+    }
+
+    // ---- the redesign's own partials add no inline executable script ----
+    // (the two inline scripts on the page come from the shared header, untouched this round)
+    {
+        const dir = path.join(ROOT, 'frontend', 'views', 'partials', 'speciality', 'v5');
+        const walk = d => fs.readdirSync(d, { withFileTypes: true })
+            .flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+        const offenders = [];
+        for (const f of walk(dir)) {
+            for (const m of fs.readFileSync(f, 'utf8').matchAll(/<script([^>]*)>/g)) {
+                const a = m[1];
+                if (!/\ssrc=/.test(a) && !/application\/ld\+json/.test(a)) offenders.push(path.relative(ROOT, f));
+            }
+        }
+        check(`version-5 partials add no inline executable script (${walk(dir).length} files)`, !offenders.length, [...new Set(offenders)].join(', '));
+
+        // ---- no phone number is written into a v5 partial: they all read siteInfo ----
+        const hard = [];
+        for (const f of walk(dir)) {
+            const src = fs.readFileSync(f, 'utf8');
+            // strip EJS comments, where the design's wording is quoted for the reader
+            const code = src.replace(/<%#[\s\S]*?%>/g, '');
+            if (/\b0771[\s-]?6515000\b|\+?91[\s-]?7716515000|\b9147246111\b/.test(code)) hard.push(path.relative(ROOT, f));
+        }
+        check('no phone number is hard-coded in a version-5 partial', !hard.length, hard.join(', '));
+    }
+
+    // ---- About Us: the approved redesign (pages[].redesign, version 5) ----
+    {
+        const dbFile = path.join(ROOT, 'data', 'database.json');
+        const page = (JSON.parse(fs.readFileSync(dbFile, 'utf8')).pages || []).find(x => x.slug === 'about');
+        const rd = page && page.redesign;
+        check('About: the /about page entry carries version-5 redesign content', !!rd && rd.version === 5);
+
+        if (rd) {
+            const h = await get('/about');
+            const A = 'About:';
+            check(`${A} the Round 20 CMS content blob is still on the entry, so the page reverts`,
+                typeof page.content === 'string' && page.content.includes('about-legacy'));
+            check(`${A} the old markup does not render while the redesign is live`, !/class="about-block/.test(h));
+            check(`${A} the page is wrapped in the .rd scope and loads the redesign layer`,
+                /<div class="rd rd-about">/.test(h) && /redesign\.css/.test(h) && /redesign\.js/.test(h));
+
+            // every stored string renders
+            const strings = [];
+            (function walk(v) {
+                if (typeof v === 'string') { if (v && !v.startsWith('/') && !/^\d+$/.test(v)) strings.push(v); }
+                else if (Array.isArray(v)) v.forEach(walk);
+                else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) {
+                    if (['src', 'alt', 'href', 'icon', 'id', 'anchor', 'style', 'source', 'importedOn', 'tabsLabel'].includes(k)) continue;
+                    walk(x);
+                }
+            })(rd);
+            const flat = h.replace(/\s+/g, ' ');
+            const missing = strings.filter(t => !flat.includes(esc(t).replace(/\s+/g, ' ')));
+            check(`${A} every stored string renders on the page (${strings.length})`, !missing.length, missing.slice(0, 3).join(' | '));
+
+            // structure, in the design's order
+            const order = ['rd-ab-hero', 'rd-road', 'rd-promise', 'rd-seg', 'rd-bento', 'rd-cta'];
+            let at = -1, ordered = true;
+            for (const cls of order) { const i = h.indexOf(cls); if (i < at) ordered = false; at = i; }
+            check(`${A} the six sections render in the design's order`, ordered && order.every(c => h.includes(c)));
+            check(`${A} three journey stops, the last marked as now`,
+                (h.match(/class="rd-stop(?!-)/g) || []).length === 3 && /rd-stop rd-stop--now/.test(h));
+            check(`${A} eight facility tiles, the head and the last one spanning two columns`,
+                (h.match(/class="rd-tile/g) || []).length === 8
+                && /rd-tile rd-tile--head/.test(h) && /rd-tile rd-tile--wide/.test(h));
+
+            // the two-tab speciality list
+            const tabs = h.match(/<button type="button" role="tab"[\s\S]*?<\/button>/g) || [];
+            check(`${A} two tabs, the first selected, each pointing at its panel and its count`,
+                tabs.length === 2 && /aria-selected="true"[\s\S]*?aria-controls="ab-panel-women"/.test(tabs[0])
+                && /aria-selected="false"/.test(tabs[1])
+                && tabs.every(t => /data-rd-also="ab-count-/.test(t)));
+            check(`${A} the tablist carries the stored label`,
+                h.includes(`aria-label="${esc(rd.specialities.tabsLabel)}"`));
+            check(`${A} the second panel and the second count start hidden`,
+                /id="ab-panel-children"[^>]*hidden/.test(h) && /id="ab-count-children"[^>]*hidden/.test(h));
+            check(`${A} the lists hold 8 and 6 items, as the counts say`,
+                (h.match(/<li style="animation-delay[^>]*>/g) || []).length === 14
+                && rd.specialities.groups[0].items.length === 8 && rd.specialities.groups[1].items.length === 6);
+
+            // shared data, not the design's static copy
+            const cta = (h.match(/<div class="rd-cta-top">[\s\S]*?<\/div>\s*<div class="rd-cta-bot"/) || [''])[0];
+            check(`${A} the closing number is siteInfo's, as a dialable tel: value`,
+                /href="tel:\+917716515000"/.test(cta) && cta.includes('0771 6515000'));
+            check(`${A} no telephone number is written into the About partial`,
+                !/\b0771[\s-]?6515000\b|\+?91[\s-]?7716515000/.test(
+                    fs.readFileSync(path.join(ROOT, 'frontend', 'views', 'partials', 'about', 'v5', 'page.ejs'), 'utf8')
+                        .replace(/<%#[\s\S]*?%>/g, '')));
+            check(`${A} both booking buttons keep the site's booking hook`,
+                (h.match(/class="rd-btn"[^>]*data-booking-link/g) || []).length === 2);
+            check(`${A} both photos are served with AVIF and WebP twins`,
+                (h.match(/<picture>/g) || []).length === 2
+                && (h.match(/type="image\/avif"/g) || []).length === 2
+                && (h.match(/type="image\/webp"/g) || []).length === 2);
+        }
+    }
+
+    // ---- an attribute built in EJS must never be escaped (it stops the attribute working) ----
+    {
+        const pages = ['/about', '/gynaecology', '/maternity-and-obstetrics', '/paediatrics-and-neonatology'];
+        for (const p of pages) {
+            const h = await get(p);
+            const bad = (h.match(/\s[a-z-]+=&#(34|39);/g) || []).length;
+            check(`${p}: no HTML-escaped attribute (an icon size or class that would not apply)`, bad === 0, bad + ' found');
+        }
+    }
+
+    // ---- Phase 3: the client's final doctor list ----
+    {
+        const D = 'Doctors:';
+        const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'round22', 'content', 'doctors.json'), 'utf8'));
+        const live = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.json'), 'utf8'));
+        const seed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.seed.json'), 'utf8'));
+        const onList = spec.doctors.map(d => d.slug);
+
+        for (const [name, db] of [['live data', live], ['the seed', seed]]) {
+            const docs = db.doctors || [];
+            const shown = docs.filter(d => d.status !== 'draft');
+            check(`${D} ${name} shows exactly the five on the client's list`,
+                shown.length === 5 && onList.every(s => shown.some(d => d.slug === s)),
+                shown.map(d => d.slug).join(', '));
+            check(`${D} ${name} keeps the two who are not on it, hidden rather than deleted`,
+                spec.hide.every(s => docs.some(d => d.slug === s && d.status === 'draft')));
+            check(`${D} ${name} gives every listed doctor their field of expertise`,
+                spec.doctors.every(w => (docs.find(d => d.slug === w.slug) || {}).expertise === w.expertise));
+            check(`${D} ${name} leaves every bio blank, as the client did`,
+                shown.every(d => !d.overview));
+            check(`${D} ${name} stores an OPD time but no OPD days`,
+                shown.every(d => (d.opdSchedule || []).every(sl => !sl.days && sl.time)));
+            check(`${D} ${name} has Dr. Nikita Agarwal at 6 years`,
+                (docs.find(d => d.slug === 'dr-nikita-agarwal') || {}).experience === '6 years');
+        }
+
+        // the originals are kept, so all of this is reversible
+        const backup = path.join(ROOT, 'import', 'redesign', 'old-doctors-backup.json');
+        check(`${D} every record as it was is kept outside the repo`,
+            fs.existsSync(backup) && (JSON.parse(fs.readFileSync(backup, 'utf8')).doctors || []).length === 7);
+
+        // the profile pages are hidden, and everything that linked to one now points somewhere real
+        for (const slug of [...onList, ...spec.hide]) {
+            const r = await fetch(BASE + '/doctor/' + slug, { redirect: 'manual' });
+            const to = r.headers.get('location') || '';
+            check(`${D} /doctor/${slug} 301s to the list${onList.includes(slug) ? ", to the doctor's card" : ''}`,
+                r.status === 301 && to === '/find-a-doctor' + (onList.includes(slug) ? '#' + slug : ''),
+                r.status + ' ' + to);
+        }
+        check(`${D} an unknown slug still 404s`,
+            (await fetch(BASE + '/doctor/no-such-doctor', { redirect: 'manual' })).status === 404);
+
+        const fad = await get('/find-a-doctor');
+        check(`${D} every listed doctor has a card with an anchor to land on`,
+            onList.every(s => fad.includes(`id="${s}"`)));
+        check(`${D} each card shows the field of expertise`,
+            (fad.match(/class="doctor-expertise"/g) || []).length === 5);
+        check(`${D} no hidden doctor appears on the list`,
+            spec.hide.every(s => !fad.includes(s)));
+        check(`${D} a card's only action is Quick Booking`,
+            !/View Profile</.test(fad) && (fad.match(/aria-label="Quick Booking with /g) || []).length === 5);
+
+        const home = await get('/');
+        check(`${D} the homepage cards carry Quick Booking alone`,
+            (home.match(/class="dc-card__actions"/g) || []).length === 5
+            && !/View Profile</.test(home)
+            && !/href="\/doctor\//.test(home));
+        check(`${D} the footer Doctors column points at the list`,
+            (home.match(/href="\/find-a-doctor#dr-/g) || []).length === 5);
+
+        for (const p of ['/', '/find-a-doctor', '/gynaecology', '/maternity-and-obstetrics',
+                         '/paediatrics-and-neonatology', '/ivf-and-reproductive-medicine',
+                         '/about', '/specialities', '/contact']) {
+            check(`${D} ${p} links to no doctor profile`, !(await get(p)).includes('href="/doctor/'));
+        }
+        check(`${D} the sitemap lists no doctor profile`, !(await get('/sitemap.xml')).includes('/doctor/'));
+
+        // a hidden doctor must not leak through the speciality fallback in getDoctors()
+        const ivf = await get('/ivf-and-reproductive-medicine');
+        check(`${D} the IVF page, which has no doctor of its own, still lists none`,
+            !/v4-doc__name/.test(ivf) && spec.hide.every(s => !ivf.includes(s)));
+
+        const book = await get('/book-an-appointment');
+        check(`${D} the booking dropdowns offer only the five`,
+            onList.every(s => book.includes(s) || book.includes(
+                (live.doctors.find(d => d.slug === s) || {}).name))
+            && spec.hide.every(s => !book.includes(
+                (live.doctors.find(d => d.slug === s) || {}).name)));
+    }
+
+    // Round 22: every image the redesign adds carries its intrinsic width and height. Without
+    // them the browser reserves no space, and the About page measured CLS 0.251 against a 0.1
+    // budget until they were added. Checked on the rendered page so a missing data field, a
+    // dropped template attribute or an escaped one all fail here.
+    {
+        const D = 'IMG';
+        for (const p of ['/about', '/gynaecology', '/maternity-and-obstetrics',
+                         '/paediatrics-and-neonatology']) {
+            const html = await get(p);
+            const imgs = html.match(/<img\b[^>]*>/g) || [];
+            const rd = imgs.filter(t => /\/img\/(redesign|[a-z-]*hero)/.test(t));
+            check(`${D} ${p} serves redesign images`, rd.length > 0);
+            const bare = rd.filter(t => !/\bwidth="\d+"/.test(t) || !/\bheight="\d+"/.test(t));
+            check(`${D} ${p}: all ${rd.length} redesign image(s) give width and height`,
+                bare.length === 0, bare.slice(0, 2).join(' | '));
+        }
+        // the design keeps the hero telephone number inline inside its sentence; the site's own
+        // stylesheet makes every <a> inline-block, which both broke that and pushed the link
+        // under the 24px target size the inline exception exempts it from
+        const css = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'public', 'css',
+            'redesign.css'), 'utf8');
+        check(`${D} .rd-hero-tel is declared inline, as in the design`,
+            /\.rd-hero-tel\s*\{[^}]*display:\s*inline;/.test(css));
+    }
+
+    console.log(`\nROUND 22: ${passed} passed, ${failures} failed`);
+    process.exit(failures ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

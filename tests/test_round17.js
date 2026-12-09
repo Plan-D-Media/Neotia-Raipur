@@ -1,6 +1,13 @@
 /**
  * Round 17: brochure content, contact-cards band, phone/WhatsApp numbers, address.
  * Needs the server on localhost:3000 (PORT overrides), like the other suites.
+ *
+ * Round 22: a page rebuilt to the approved redesign (content version 5) no longer carries the
+ * Round-17 brochure copy or the shared brochure partial — the client approved new copy for it.
+ * Those two checks are therefore version-aware: for a version-5 page this asserts that the page
+ * really is on version 5 and that the brochure copy is gone, which is the state the client signed
+ * off; tests/test_round22.js covers the new copy. The key-facts band and the FAQ JSON-LD are
+ * still checked on every page, through whichever markup that page renders.
  */
 const path = require('path');
 const ejs = require('ejs');
@@ -12,6 +19,8 @@ const check = (label, ok, detail) => {
     console.log(`[${ok ? 'PASS' : 'FAIL'}] ${label}${ok ? '' : ' -> ' + String(detail || '').slice(0, 160)}`);
 };
 const get = async p => { const r = await fetch(BASE + p); return { status: r.status, html: await r.text() }; };
+const db = require(path.join(__dirname, '..', 'backend', 'database.js'));
+const versionOf = slug => { const d = db.getDepartments().find(x => x.slug === slug); return (d && d.content && d.content.version) || 0; };
 
 const PUBLIC_PAGES = ['/', '/maternity-and-obstetrics', '/gynaecology', '/paediatrics-and-neonatology',
     '/ivf-and-reproductive-medicine', '/find-a-doctor', '/doctor/dr-veronica-yuel', '/contact', '/about', '/events'];
@@ -59,21 +68,42 @@ const PUBLIC_PAGES = ['/', '/maternity-and-obstetrics', '/gynaecology', '/paedia
     };
     for (const [p, needles] of Object.entries(marks)) {
         const html = (await get(p)).html;
+        const ver = versionOf(p.replace(/^\//, ''));
         check(`${p} has one H1`, (html.match(/<h1[\s>]/g) || []).length === 1);
-        check(`${p} carries the brochure copy`, needles.every(n => html.includes(n)));
-        check(`${p} renders the shared brochure partial`, html.includes('v4-dept-shared') && html.includes('KHAAS CARE, SABSE KHAAS KE LIYE') && html.includes('How we grew up'));
+        if (ver === 5) {
+            // What must be gone on a rebuilt page is the Round 17 brochure STRUCTURE: the shared
+            // v4-dept-shared partial and its two blocks. Individual sentences are not checked here,
+            // because the client's approved redesign is free to keep wording from their brochure —
+            // the Maternity design opens on "The Department of Obstetrics & Gynaecology…" and keeps
+            // a "Painless Delivery" section. That the copy is the design's, word for word, is
+            // proved by tools/round22/check-content.js and tests/test_round22.js.
+            const retired = ['v4-dept-shared', 'KHAAS CARE, SABSE KHAAS KE LIYE', 'How we grew up']
+                .filter(n => html.includes(n));
+            check(`${p} rebuilt to the approved redesign (version 5), brochure structure retired`,
+                !retired.length, retired.join(' | '));
+        } else {
+            check(`${p} carries the brochure copy`, needles.every(n => html.includes(n)));
+            check(`${p} renders the shared brochure partial`, html.includes('v4-dept-shared') && html.includes('KHAAS CARE, SABSE KHAAS KE LIYE') && html.includes('How we grew up'));
+        }
         // Round 21 fix (client instruction): the pre-Round-17 FAQs were restored, so these
         // pages carry FAQPage JSON-LD again (its match with the visible FAQs is checked below)
         check(`${p} has FAQPage JSON-LD (FAQs restored, Round 21 fix)`, html.includes('"FAQPage"'));
         // Round 17 follow-up: the client asked for the key-facts band back, exact facts in order
-        const factPairs = [...html.matchAll(/v4-facts__title">([^<]+)<\/b><span class="v4-facts__note">([^<]+)</g)]
-            .map(m => (m[1] + ' ' + m[2]).trim());
+        const factRx = ver === 5
+            ? /rd-band-title">([^<]+)<\/b><span class="rd-band-note">([^<]+)</g
+            : /v4-facts__title">([^<]+)<\/b><span class="v4-facts__note">([^<]+)</g;
+        const factPairs = [...html.matchAll(factRx)].map(m => (m[1] + ' ' + m[2]).trim());
         check(`${p} key-facts band restored (exact facts, in order)`,
             JSON.stringify(factPairs) === JSON.stringify(['Level 3 NICU Newborn intensive care', '100 beds Woman and Child Care Centre', '24x7 Emergency cover', 'Since 2002 Neotia Bhagirathi, Kolkata']),
             factPairs.join(' | '));
     }
-    const paedsHtml = (await get('/paediatrics-and-neonatology')).html;
-    check('"Neonatology Chest Care Cardiology" is one list item', /<li>Neonatology Chest Care Cardiology<\/li>/.test(paedsHtml));
+    // Round 17 fixed a brochure list that had been split across three items. Round 22 rebuilt this
+    // page to the approved design, which has no such list, so the fix only applies while the page
+    // still carries the brochure content.
+    if (versionOf('paediatrics-and-neonatology') !== 5) {
+        const paedsHtml = (await get('/paediatrics-and-neonatology')).html;
+        check('"Neonatology Chest Care Cardiology" is one list item', /<li>Neonatology Chest Care Cardiology<\/li>/.test(paedsHtml));
+    }
 
     // 5. IVF page untouched this round
     const ivf = (await get('/ivf-and-reproductive-medicine')).html;
@@ -100,7 +130,10 @@ const PUBLIC_PAGES = ['/', '/maternity-and-obstetrics', '/gynaecology', '/paedia
     for (const p of ['/maternity-and-obstetrics', '/gynaecology', '/paediatrics-and-neonatology', '/ivf-and-reproductive-medicine']) {
         const html = (await get(p)).html;
         const hasSchema = html.includes('"FAQPage"');
-        const visible = (html.match(/faq-accordion-button/g) || []).length;
+        // Round 22: the rebuilt FAQ is a native <details> list (no accordion button markup)
+        const visible = versionOf(p.replace(/^\//, '')) === 5
+            ? (html.match(/<details[\s>]/g) || []).length
+            : (html.match(/faq-accordion-button/g) || []).length;
         if (hasSchema) {
             const schema = JSON.parse((html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [])
                 .map(s => s.replace(/<\/?script[^>]*>/g, '')).find(t => t.includes('FAQPage')));

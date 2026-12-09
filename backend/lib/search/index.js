@@ -139,7 +139,10 @@ function buildIndex({ departments = [], doctors = [], campaigns = [], pages = PA
         if (d.speciality) terms.push(term(d.speciality, 'speciality', 0.65));
         if (d.designation && d.designation !== d.speciality && !/years?/i.test(d.designation)) terms.push(term(d.designation, 'speciality', 0.65));
         const keywords = keywordTerm([d.qualifications, Array.isArray(d.expertise) ? d.expertise.join(' ') : d.expertise].map(stripHtml));
-        push({ type: 'doctor', id: d.id, slug: d.slug, title: d.name, url: '/doctor/' + d.slug, subtitle: d.speciality || '', image: d.image ? (d.image.startsWith('http') || d.image.startsWith('/') ? d.image : '/' + d.image) : '/img/about-img.png', departments: doctorDepartments ? (doctorDepartments.get(String(d.id)) || []) : [], terms, keywords });
+        push({ type: 'doctor', id: d.id, slug: d.slug, title: d.name, url: '/find-a-doctor#' + d.slug,
+            /* ROUND-22 HIDDEN: doctor profile pages (restore by putting back '/doctor/' + d.slug).
+               A search result must not land on a redirect, so a doctor result goes straight to their
+               card on Find a Doctor. */ subtitle: d.speciality || '', image: d.image ? (d.image.startsWith('http') || d.image.startsWith('/') ? d.image : '/' + d.image) : '/img/about-img.png', departments: doctorDepartments ? (doctorDepartments.get(String(d.id)) || []) : [], terms, keywords });
     }
     for (const c of campaigns) {
         if (!c || c.placeholder || !c.title) continue;

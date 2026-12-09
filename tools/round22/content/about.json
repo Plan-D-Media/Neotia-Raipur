@@ -1,0 +1,149 @@
+{
+  "_note": "Round 22. Copy is taken word for word from the approved design import/redesign/about/About.dc.html. This page is not a department: the copy is stored as pages[].redesign on the /about entry, and the Round 20 CMS content blob on that same entry is left untouched, so nothing the client wrote is lost and the page can be put back by removing `redesign`. The CTA telephone number is not stored: it comes from siteInfo through `contact`.",
+  "redesign": {
+    "version": 5,
+    "source": "Approved redesign (Round 22)",
+    "importedOn": "2026-12-10",
+    "hero": {
+      "kick": "About Neotia Bhagirathi",
+      "h1Lines": [
+        "Khaas Care,",
+        "Sabse Khaas",
+        "Ke Liye"
+      ],
+      "lead": "Neotia Bhagirathi Woman and Child Care Centre, Raipur",
+      "buttons": [
+        {
+          "label": "Book An Appointment",
+          "href": "/book"
+        },
+        {
+          "label": "Our story",
+          "href": "#ab-story",
+          "style": "white"
+        }
+      ],
+      "image": {
+        "src": "/img/redesign/about-building.webp",
+        "alt": "Neotia Bhagirathi Woman and Child Care Centre building in Raipur",
+        "width": 1267,
+        "height": 1090
+      }
+    },
+    "story": {
+      "anchor": "ab-story",
+      "kick": "Our story",
+      "heading": "How we grew up",
+      "year": "2002",
+      "yearNote": "Where it all began",
+      "stops": [
+        {
+          "icon": "pin",
+          "when": "2002 · Rawdon Street, Kolkata",
+          "body": "Our journey began at Rawdon Street, Kolkata, in 2002, with a commitment to caring for women and children."
+        },
+        {
+          "icon": "hospital",
+          "when": "Kolkata · Siliguri · Guwahati",
+          "body": "Through our hospitals in Kolkata, Siliguri and Guwahati, we have continued to bring together medical expertise, thoughtful facilities and compassionate care."
+        },
+        {
+          "icon": "star",
+          "when": "Raipur · Now",
+          "lead": "Now, this journey reaches Raipur.",
+          "now": true
+        }
+      ]
+    },
+    "promise": {
+      "quote": "At Neotia Bhagirathi, experienced specialists, advanced technology and personal attention come together to care for mothers and children through pregnancy, birth, recovery and the growing years.",
+      "image": {
+        "src": "/img/redesign/about-promise.webp",
+        "alt": "Smiling mother holding her newborn baby close",
+        "width": 1400,
+        "height": 747
+      }
+    },
+    "specialities": {
+      "anchor": "ab-specialities",
+      "kick": "Our specialities",
+      "heading": "Here is what we do well",
+      "tabsLabel": "Specialities by group",
+      "groups": [
+        {
+          "id": "women",
+          "label": "For Women",
+          "count": "8",
+          "note": "specialities for women",
+          "items": [
+            "Maternity & Birthing",
+            "24×7 Normal & Caesarean Delivery",
+            "High-Risk Pregnancy Care",
+            "Gynaecology & PCOS Care",
+            "Fertility Care & IVF",
+            "Laparoscopy & Hysteroscopy",
+            "Foetal Medicine & Pregnancy Scans",
+            "Adolescent & Menopause Care"
+          ]
+        },
+        {
+          "id": "children",
+          "label": "For Children",
+          "count": "6",
+          "note": "specialities for children",
+          "items": [
+            "Neonatology & Level III NICU",
+            "Paediatric Consultations",
+            "Paediatric Surgery",
+            "Vaccination & Growth Monitoring",
+            "Breastfeeding & Newborn Support",
+            "24×7 Paediatric & Neonatal Urgent Care"
+          ]
+        }
+      ]
+    },
+    "facilities": {
+      "anchor": "ab-facilities",
+      "kick": "Facilities",
+      "heading": "What we have built for better care",
+      "items": [
+        {
+          "icon": "incubator",
+          "t": "Advanced Incubators & Newborn Warmers"
+        },
+        {
+          "icon": "lungs",
+          "t": "Neonatal Ventilation, including HFOV"
+        },
+        {
+          "icon": "sun",
+          "t": "LED Phototherapy"
+        },
+        {
+          "icon": "pulse",
+          "t": "Obstetric Ultrasound & Foetal Echo"
+        },
+        {
+          "icon": "search",
+          "t": "Laparoscopy & Hysteroscopy Facilities"
+        },
+        {
+          "icon": "clock",
+          "t": "24×7 Obstetric & Anaesthesia Support"
+        },
+        {
+          "icon": "heart",
+          "t": "Epidural Pain Relief for Eligible Mothers",
+          "wide": true
+        }
+      ]
+    },
+    "cta": {
+      "lead": "For appointments and enquiries",
+      "button": {
+        "label": "Book An Appointment",
+        "href": "/book"
+      }
+    }
+  }
+}

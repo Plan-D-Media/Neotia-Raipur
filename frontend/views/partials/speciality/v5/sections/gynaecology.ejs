@@ -1,0 +1,148 @@
+<%#
+  Round 22 Gynaecology sections, in the order of the approved design
+  (import/redesign/gynaecology/Gynaecology.dc.html) and docs/DESIGN_SYSTEM.md 5.2:
+    1 Introduction        photo + lead and body
+    2 What we look after  10 condition cards, 5 per row, with the two filter chips
+    3 Laparoscopy and hysteroscopy   text + beige tab panel, then 5 advantage cards
+    4 Facility & technology  beside  When to see a gynaecologist (accordion)
+  Doctors and FAQ follow from the shared partials.
+
+  All copy comes from departments[].content (version 5); every string is proved to be
+  word for word from the design by tools/round22/check-content.js.
+%>
+<% const intro = c5.intro || {}, cond = c5.conditions || {}, lap = c5.laparoscopy || {},
+     fac = c5.facility || {}, see = c5.whenToSee || {}; %>
+
+<%# 1. Introduction %>
+<section class="rd-sec rd-sec--blob">
+    <span class="rd-blob rd-blob--intro-tr" aria-hidden="true"></span>
+    <div class="rd-wrap rd-g2 rd-g2--center">
+        <div class="rd-frame-wrap">
+            <span class="rd-blob rd-blob--intro-bl" aria-hidden="true"></span>
+            <% const ii = intro.image || {}; const ib = (ii.src || '').replace(/\.(webp|png|jpe?g)$/i, '');
+               const iw = [376, 520, 768, 1040];
+               const iav = (ii.src && typeof heroVariants === 'function') ? heroVariants(ib, iw, 'avif', Number(ii.width) || 0) : '';
+               const iwe = (ii.src && typeof heroVariants === 'function') ? heroVariants(ib, iw, 'webp', Number(ii.width) || 0) : '';
+               const isz = '(max-width: 640px) calc(100vw - 40px), (max-width: 991px) min(calc(100vw - 48px), 560px), 520px'; %>
+            <% if (ii.src) { %>
+            <picture>
+                <% if (iav) { %><source type="image/avif" srcset="<%= iav %>" sizes="<%= isz %>"><% } %>
+                <% if (iwe) { %><source type="image/webp" srcset="<%= iwe %>" sizes="<%= isz %>"><% } %>
+                <img class="rd-frame rd-frame--intro" src="<%= ii.src %>" alt="<%= ii.alt || '' %>" width="<%= ii.width || '' %>" height="<%= ii.height || '' %>" loading="lazy" decoding="async">
+            </picture>
+            <% } %>
+        </div>
+        <div class="rd-stack rd-stack--22">
+            <% if (intro.eyebrow) { %><span class="rd-eyebrow"><%= intro.eyebrow %></span><% } %>
+            <h2 class="rd-h2"><%= intro.heading %></h2>
+            <% if (intro.lead) { %><p class="rd-lead"><%= intro.lead %></p><% } %>
+            <% (intro.paras || []).forEach(p => { %><p class="rd-bp"><%= p %></p><% }); %>
+            <% if (intro.button) { %><div class="rd-stack-btn"><a class="rd-btn" href="<%= intro.button.href %>"><%= intro.button.label %></a></div><% } %>
+        </div>
+    </div>
+</section>
+
+<%# 2. What we look after %>
+<section id="<%= cond.anchor || 'conditions' %>" class="rd-sec rd-sec--alt">
+    <div class="rd-wrap rd-stack rd-stack--32">
+        <div class="rd-stack rd-stack--14 rd-center">
+            <% if (cond.eyebrow) { %><span class="rd-eyebrow"><%= cond.eyebrow %></span><% } %>
+            <h2 class="rd-h2"><%= cond.heading %></h2>
+        </div>
+        <div class="rd-stack rd-stack--14 rd-center" data-rd-filter="conditions">
+            <div class="rd-chips" role="group" aria-label="Filter conditions">
+                <% (cond.filters || []).forEach((f, i) => { %>
+                <button type="button" class="rd-chip" aria-pressed="<%= i === 0 ? 'true' : 'false' %>" data-rd-chip="<%= f.id %>"><%= f.label %></button>
+                <% }); %>
+            </div>
+            <% if (cond.filterCaption) { %>
+            <p class="rd-cx rd-filter-note" data-rd-filter-note hidden><%= cond.filterCaption %></p>
+            <% } %>
+        </div>
+        <ul class="rd-g5 rd-cond-list" role="list">
+            <% (cond.items || []).forEach((c, i) => { %>
+            <li class="rd-cond rd-cond--<%= i % 2 ? 'tb' : 'ta' %>" data-rd-key="<%= c.lap ? 'lap' : '' %>">
+                <p class="rd-ct rd-cond-t"><%= c.t %></p>
+                <% if (c.lap) { %><span class="rd-ltag"><%- include('../icon', { name: 'search', size: 13, strokeWidth: 2.4 }) %><%= cond.lapTagLabel %></span><% } %>
+            </li>
+            <% }); %>
+        </ul>
+    </div>
+</section>
+
+<%# 3. Laparoscopy and hysteroscopy %>
+<section id="<%= lap.anchor || 'laparoscopy' %>" class="rd-sec">
+    <div class="rd-wrap rd-stack rd-stack--64">
+        <div class="rd-g-lap">
+            <div class="rd-stack rd-stack--20">
+                <% if (lap.eyebrow) { %><span class="rd-eyebrow"><%= lap.eyebrow %></span><% } %>
+                <h2 class="rd-h2"><%= lap.heading %></h2>
+                <% if (lap.lead) { %><p class="rd-lead"><%= lap.lead %></p><% } %>
+                <% (lap.paras || []).forEach(p => { %><p class="rd-bp"><%= p %></p><% }); %>
+            </div>
+            <div class="rd-tabwrap" data-rd-tabs="lap">
+                <div class="rd-tabs" role="tablist" aria-label="<%= lap.tabsLabel || lap.heading %>">
+                    <% (lap.tabs || []).forEach((t, i) => { %>
+                    <button type="button" role="tab" class="rd-tab" id="rd-tab-<%= t.id %>" aria-selected="<%= i === 0 ? 'true' : 'false' %>" aria-controls="rd-panel-<%= t.id %>" tabindex="<%= i === 0 ? '0' : '-1' %>"><%= t.label %></button>
+                    <% }); %>
+                </div>
+                <% (lap.tabs || []).forEach((t, i) => { %>
+                <div class="rd-jpanel" role="tabpanel" id="rd-panel-<%= t.id %>" aria-labelledby="rd-tab-<%= t.id %>"<%= i === 0 ? '' : ' hidden' %>>
+                    <span class="rd-bub rd-bub--white"><%- include('../icon', { name: t.icon }) %></span>
+                    <h3 class="rd-ct"><%= t.heading %></h3>
+                    <p class="rd-bp"><%= t.body %></p>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+
+        <div class="rd-stack rd-stack--28">
+            <h3 class="rd-h2 rd-h2--sm rd-center"><%= lap.advantagesHeading %></h3>
+            <ul class="rd-g5 rd-adv-list" role="list">
+                <% (lap.advantages || []).forEach(a => { %>
+                <li class="rd-soft rd-adv">
+                    <span class="rd-bub"><%- include('../icon', { name: a.icon }) %></span>
+                    <p class="rd-ct rd-adv-t"><%= a.t %></p>
+                </li>
+                <% }); %>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<%# 4. Facility & technology  |  When to see a gynaecologist %>
+<section id="<%= fac.anchor || 'facility' %>" class="rd-sec rd-sec--alt">
+    <div class="rd-wrap rd-g2 rd-g2--start">
+        <div class="rd-stack rd-stack--26">
+            <% if (fac.eyebrow) { %><span class="rd-eyebrow"><%= fac.eyebrow %></span><% } %>
+            <h2 class="rd-h2"><%= fac.heading %></h2>
+            <ul class="rd-fac-list" role="list">
+                <% (fac.items || []).forEach(f => { %>
+                <li class="rd-soft rd-fac">
+                    <span class="rd-bub rd-bub--48"><%- include('../icon', { name: f.icon }) %></span>
+                    <p class="rd-ct rd-fac-t"><%= f.t %></p>
+                </li>
+                <% }); %>
+            </ul>
+        </div>
+        <div class="rd-stack rd-stack--26">
+            <% if (see.eyebrow) { %><span class="rd-eyebrow"><%= see.eyebrow %></span><% } %>
+            <h2 class="rd-h2"><%= see.heading %></h2>
+            <ul class="rd-sg" role="list" data-rd-accordion="when-to-see">
+                <% (see.items || []).forEach((t, i) => { %>
+                <li class="rd-sg-item" data-rd-open="<%= i === 0 ? 'true' : 'false' %>">
+                    <h3 class="rd-sg-h">
+                        <button type="button" class="rd-sg-btn" aria-expanded="<%= i === 0 ? 'true' : 'false' %>" aria-controls="rd-sg-<%= i %>">
+                            <span><%= t %></span>
+                            <span class="rd-sg-ic" aria-hidden="true"><%- include('../icon', { name: 'chevron-right', size: 18, strokeWidth: 2.2 }) %></span>
+                        </button>
+                    </h3>
+                    <div class="rd-sg-more" id="rd-sg-<%= i %>"<%= i === 0 ? '' : ' hidden' %>>
+                        <a class="rd-btn" href="<%= (see.cta && see.cta.href) || '#book-form' %>"><%= (see.cta && see.cta.label) || 'Book an appointment' %></a>
+                    </div>
+                </li>
+                <% }); %>
+            </ul>
+        </div>
+    </div>
+</section>

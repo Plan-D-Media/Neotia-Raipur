@@ -1,0 +1,17 @@
+<%#
+  Round 22 speciality body (content version 5). Section order per page is set by the approved
+  design and recorded in docs/DESIGN_SYSTEM.md section 5; each page has its own file under
+  sections/, and the doctors and FAQ blocks at the end are shared by all four pages.
+
+  Behaviour (filter chips, tab panels, the "when to see" accordion) is in public/js/redesign.js,
+  an external module so the page needs no inline script. Every state is expressed with ARIA
+  attributes, which is also what css/redesign.css styles on.
+%>
+<% const c5 = department.content; %>
+<link rel="stylesheet" href="<%- asset('/css/redesign.css') %>">
+<div class="rd">
+    <%- include('sections/' + department.slug, { c5 }) %>
+    <%- include('doctors', { c5 }) %>
+    <%- include('faq', { c5 }) %>
+</div>
+<script src="<%- asset('/js/redesign.js') %>" defer></script>

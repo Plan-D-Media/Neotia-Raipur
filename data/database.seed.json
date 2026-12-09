@@ -17,15 +17,16 @@
       ],
       "opdSchedule": [
         {
-          "days": "All days",
+          "days": "",
           "time": "10 AM to 5 PM",
           "type": ""
         }
       ],
-      "overview": "<p>Dr. Veronica Yuel is Clinical Head of Obstetrics &amp; Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. She has 25 years of experience in obstetrics and gynaecology, with a focus on gynaecology. She holds MBBS, MD and DNB degrees and leads the centre's women's health team.</p>\n<h4>Area of expertise</h4>\n<p>Gynaecology</p>",
+      "overview": "",
       "seoTitle": "Dr. Veronica Yuel | Clinical Head, Obstetrics & Gynaecology | Neotia Bhagirathi Raipur",
       "seoDescription": "Dr. Veronica Yuel, Clinical Head in Obstetrics & Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, MD, DNB. Book a consultation.",
-      "awards": []
+      "awards": [],
+      "expertise": "Gynaecology"
     },
     {
       "id": 2,
@@ -53,7 +54,8 @@
       "seoTitle": "Dr. Ritu S Haripriya | Senior Consultant, Obstetrics & Gynaecology | Neotia Bhagirathi Raipur",
       "seoDescription": "Dr. Ritu S Haripriya, Senior Consultant in Obstetrics & Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, DNB. Book a consultation.",
       "awards": [],
-      "publishedLive": true
+      "publishedLive": true,
+      "status": "draft"
     },
     {
       "id": 3,
@@ -72,15 +74,16 @@
       ],
       "opdSchedule": [
         {
-          "days": "All days",
+          "days": "",
           "time": "10 AM to 5 PM",
           "type": ""
         }
       ],
-      "overview": "<p>Dr. Geeta Agrawal is a Consultant in Obstetrics &amp; Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. She has 17 years of experience and is a laparoscopic surgeon. She holds MBBS and MD degrees.</p>\n<h4>Area of expertise</h4>\n<p>Laparoscopic surgery</p>",
+      "overview": "",
       "seoTitle": "Dr. Geeta Agrawal | Consultant, Obstetrics & Gynaecology | Neotia Bhagirathi Raipur",
       "seoDescription": "Dr. Geeta Agrawal, Consultant in Obstetrics & Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, MD. Book a consultation.",
-      "awards": []
+      "awards": [],
+      "expertise": "Laparoscopic Surgery"
     },
     {
       "id": 4,
@@ -99,15 +102,16 @@
       ],
       "opdSchedule": [
         {
-          "days": "All days",
+          "days": "",
           "time": "10 AM to 5 PM",
           "type": ""
         }
       ],
-      "overview": "<p>Dr. Aanchal Agrawal is a Consultant in Obstetrics &amp; Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. She has 7 years of experience in obstetrics and gynaecology. She holds MBBS and DGO qualifications.</p>\n<h4>Area of expertise</h4>\n<p>Obstetrics &amp; Gynaecology</p>",
+      "overview": "",
       "seoTitle": "Dr. Aanchal Agrawal | Consultant, Obstetrics & Gynaecology | Neotia Bhagirathi Raipur",
       "seoDescription": "Dr. Aanchal Agrawal, Consultant in Obstetrics & Gynaecology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, DGO. Book a consultation.",
-      "awards": []
+      "awards": [],
+      "expertise": "Obstetrics & Gynaecology"
     },
     {
       "id": 5,
@@ -125,15 +129,16 @@
       ],
       "opdSchedule": [
         {
-          "days": "All days",
+          "days": "",
           "time": "4 PM to 6 PM",
           "type": ""
         }
       ],
-      "overview": "<p>Dr. Anuj Gautam is a Consultant in Paediatrics at Neotia Bhagirathi Woman and Child Care Centre, Raipur. He has 8 years of experience, with a focus on neonatal and paediatric intensive care (NICU and PICU). He holds MBBS and MD degrees.</p>\n<h4>Area of expertise</h4>\n<p>Neonatal and paediatric intensive care (NICU &amp; PICU)</p>",
+      "overview": "",
       "seoTitle": "Dr. Anuj Gautam | Consultant, Paediatrics & Neonatology | Neotia Bhagirathi Raipur",
       "seoDescription": "Dr. Anuj Gautam, Consultant in Paediatrics & Neonatology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, MD. Book a consultation.",
-      "awards": []
+      "awards": [],
+      "expertise": "Level 3 NICU & PICU"
     },
     {
       "id": 6,
@@ -141,7 +146,7 @@
       "name": "Dr. Nikita Agarwal",
       "speciality": "Paediatrics & Neonatology",
       "designation": "Consultant",
-      "experience": "10 years",
+      "experience": "6 years",
       "qualifications": "MBBS, DNB, DAA",
       "regNo": "CGMC 7047/2016",
       "image": "/img/doctor-placeholder.svg",
@@ -151,15 +156,16 @@
       ],
       "opdSchedule": [
         {
-          "days": "All days",
+          "days": "",
           "time": "10 AM to 6 PM",
           "type": ""
         }
       ],
-      "overview": "<p>Dr. Nikita Agarwal is a Consultant in Paediatrics at Neotia Bhagirathi Woman and Child Care Centre, Raipur. She cares for newborns, children and adolescents. She holds MBBS, DNB and DAA qualifications.</p>\n<h4>Area of expertise</h4>\n<p>Paediatrics</p>",
+      "overview": "",
       "seoTitle": "Dr. Nikita Agarwal | Consultant, Paediatrics & Neonatology | Neotia Bhagirathi Raipur",
       "seoDescription": "Dr. Nikita Agarwal, Consultant in Paediatrics & Neonatology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, DNB, DAA. Book a consultation.",
-      "awards": []
+      "awards": [],
+      "expertise": "Paediatrics"
     },
     {
       "id": 7,
@@ -193,7 +199,8 @@
       "overview": "<p>Dr. Parul Koumarya is a Radiologist at Neotia Bhagirathi Woman and Child Care Centre, Raipur. She has 6 years of experience in radiology and diagnostic imaging. She holds MBBS, DMRD and DNB (Radiodiagnosis) qualifications.</p>\n<h4>Area of expertise</h4>\n<p>Radiology</p>",
       "seoTitle": "Dr. Parul Koumarya | Radiologist, Radiology | Neotia Bhagirathi Raipur",
       "seoDescription": "Dr. Parul Koumarya, Radiologist in Radiology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, DMRD, DNB (Radiodiagnosis). Book a consultation.",
-      "awards": []
+      "awards": [],
+      "status": "draft"
     }
   ],
   "departments": [
@@ -2828,285 +2835,245 @@
         {
           "question": "Can my child’s paediatrician see the baby after birth?",
           "answer": "Yes. Babies born here are examined by our paediatric team after birth."
+        },
+        {
+          "question": "Do you provide specialised care for premature babies?",
+          "answer": "Yes. Our neonatal care services provide specialised monitoring and treatment for premature and low birth weight babies."
+        },
+        {
+          "question": "What services are included in paediatric care?",
+          "answer": "Paediatric care includes newborn care, vaccination programmes, treatment of childhood illnesses, growth monitoring and developmental assessments."
+        },
+        {
+          "question": "How often should children have routine health check-ups?",
+          "answer": "Infants require regular visits during their first year, while older children should have periodic health check-ups as recommended by their paediatrician."
         }
       ],
       "testimonials": [],
       "content": {
-        "version": 4,
-        "source": "Raipur brochures, December deck (Round 17)",
-        "importedOn": "2026-12-06",
+        "version": 5,
+        "source": "Approved redesign (Round 22)",
+        "importedOn": "2026-12-10",
         "h1": "Paediatrics & Neonatology",
-        "heroLine": "",
-        "buttons": [
-          "Book a consultation",
-          "Call 0771 6515000"
-        ],
-        "cardsHeading": "",
-        "sharedDept": true,
+        "hero": {
+          "image": "/img/redesign/paed-hero.webp",
+          "alt": "Baby wrapped in a soft white towel looking up curiously",
+          "width": 1081,
+          "height": 1455
+        },
         "intro": {
-          "heading": "Paediatrics & Neonatology",
+          "eyebrow": "Paediatrics & Neonatology",
+          "heading": "Introduction",
+          "lead": "From the first cry to the teenage years, with a NICU in the same building.",
           "paras": [
-            "The Department of Paediatrics & Neonatology at Neotia Bhagirathi Woman and Child Care Centre, Raipur, has carved out a niche for itself since its inception.",
-            "The department is providing excellent care at par with international standards in a wide range of complicated cases, some of which have been referred from far-flung areas.",
-            "The department has round-the-clock coverage of experienced resident medical officers, senior paediatricians and paramedical staff to tackle any high-risk case.",
-            "The department is equipped with critical care resuscitation trolley, suction apparatus, centralised oxygen supply, intubation sets, emergency drugs, nebulizers, cardiac monitor, pulse oximeter and infusion pump.",
-            "The Paediatric ward is brightly coloured with a view to make the children feel happy. There is also a library within the ward from where children can take books or their parents can read out to them. There is also a canvas for admitted children so that they can paint and put up their paintings for display. Such activities entertain children while they undergo treatment and they do not feel the discomfort of staying away from home."
-          ]
-        },
-        "lookAfter": {
-          "heading": "Here is what we do well – For Children",
-          "anchor": "do-well",
-          "items": [
-            "Neonatology & Level III NICU",
-            "Paediatric Consultations",
-            "Paediatric Surgery",
-            "Vaccination & Growth Monitoring",
-            "Breastfeeding & Newborn Support",
-            "24×7 Paediatric & Neonatal Urgent Care"
-          ]
-        },
-        "cards": [
-          {
-            "id": "nicu-scbu",
-            "level": 2,
-            "heading": "Department of NICU (Neonatal Intensive Care Unit) and SCBU (Special Care Baby Unit)",
-            "blocks": [
-              {
-                "type": "para",
-                "text": "New parents eagerly look forward to bringing their baby home, so it can be frightening if the newborn needs to be admitted to the Neonatal Intensive Care Unit."
-              },
-              {
-                "type": "para",
-                "text": "Babies from birth to 30 days are admitted to the NICU if they are born prematurely or they show signs of a problem in the first few days of life or there is any difficulty during the delivery."
-              },
-              {
-                "type": "para",
-                "text": "The department provides and coordinates medical care including High Frequency Ventilation and a full range of neonatal subspeciality services for high-risk newborns."
-              },
-              {
-                "type": "sub",
-                "text": "The NICU at NBWCCC is a Level III (tertiary) provider of newborn services, offering various levels of care covering:"
-              },
-              {
-                "type": "list",
-                "text": "Intensive"
-              },
-              {
-                "type": "list",
-                "text": "Intermediate"
-              },
-              {
-                "type": "list",
-                "text": "Isolation"
-              },
-              {
-                "type": "list",
-                "text": "Continuing Care"
-              },
-              {
-                "type": "sub",
-                "text": "In addition to conventional aspects of newborn Intensive care, other capabilities include:"
-              },
-              {
-                "type": "list",
-                "text": "Bedside pulmonary function testing"
-              },
-              {
-                "type": "list",
-                "text": "High frequency oscillatory ventilation"
-              },
-              {
-                "type": "list",
-                "text": "Parent liaison services in a compassionate and developmental environment"
-              },
-              {
-                "type": "list",
-                "text": "24-hour in-house coverage by experienced and certified neonatologists"
-              },
-              {
-                "type": "sub",
-                "text": "Babies are admitted to NICU post-delivery in the following instances:"
-              },
-              {
-                "type": "list",
-                "text": "Prematurely born"
-              },
-              {
-                "type": "list",
-                "text": "Low birth weight"
-              },
-              {
-                "type": "list",
-                "text": "Bleeding in the brain"
-              },
-              {
-                "type": "list",
-                "text": "Gut and digestive disorders"
-              },
-              {
-                "type": "list",
-                "text": "Eye problems"
-              },
-              {
-                "type": "list",
-                "text": "Jaundice"
-              },
-              {
-                "type": "list",
-                "text": "Anaemia"
-              },
-              {
-                "type": "list",
-                "text": "Infections"
-              },
-              {
-                "type": "list",
-                "text": "Any congenital anomaly"
-              },
-              {
-                "type": "para",
-                "text": "The NICU at NBWCCC is equipped with warmer and air conditioners to maintain a thermoneutral environment and all the beds at NICU are supported with individual servo-controlled radiant warmers. The NICU has neonatal trolleys, ventilators, vital signs monitor, blood saturation monitors, phototherapy units, centralised oxygen supply, pulse oximeter, apnea monitor, cardiac monitor, CPAP, syringe pumps and infusion pumps."
-              },
-              {
-                "type": "para",
-                "text": "The phototherapy effectively treats babies born with jaundice. At NBWCCC we use high-efficiency phototherapy units to treat jaundice in newborns. In addition to this, there is a facility for exchange transfusion for even more serious jaundice in babies."
-              },
-              {
-                "type": "para",
-                "text": "We have ventilators in 1:1 ratio, Dräger Babylog 8000 plus at NICU, which are most suitable for premature babies who require ventilator care, surfactant therapy as required in critical cases supplemented with availability of round-the-clock portable X-ray facility. All of these have helped improve the survival rate of pre-term babies with respiratory problems."
-              },
-              {
-                "type": "para",
-                "text": "Our excellent team of highly trained nursing staff and post graduate qualified doctors provide evidence-based care to our babies including critical procedures such as abdominal paracentesis, chest tube drainage, central line insertion, umbilical arterial and venous catheterisation as and when required."
-              },
-              {
-                "type": "para",
-                "text": "At NBWCCC, we have specially skilled and trained nursing staff in the ratio of 1:1 who provide round-the-clock-care to these critical newborns."
-              },
-              {
-                "type": "para",
-                "text": "The department is supported round-the-clock by Postgraduate Medical Officers who extend assistance to the consultants. The nursing staff is specifically trained to handle babies in this department and each one of them is selected after passing through a stringent selection process."
-              },
-              {
-                "type": "para",
-                "text": "NBWCCC runs the Neonatal Programme by which a transport team comprising of a neonatologist and a NICU registered nurse retrieves a baby born outside and brings it to the NICU for intensive care."
-              }
-            ]
+            "Children are not small adults. Our paediatricians and neonatologists look after newborns, infants, children and teenagers, and take time to explain things to parents.",
+            "The Department of Paediatrics & Neonatology at Neotia Bhagirathi Woman and Child Care Centre, Raipur, provides comprehensive care for newborns and children, including complex and high-risk cases. Supported by experienced paediatricians, resident medical officers and trained paramedical staff, the department offers round-the-clock medical attention, backed by advanced equipment for emergency and critical care."
+          ],
+          "button": {
+            "label": "Book an appointment",
+            "href": "#book-form"
           },
-          {
-            "id": "key-features",
-            "level": 2,
-            "heading": "Key features",
-            "blocks": [
-              {
-                "type": "list",
-                "text": "Continuous monitoring with sophisticated multi-parameter monitors"
-              },
-              {
-                "type": "list",
-                "text": "Neonatal incubators (both open and closed care systems)"
-              },
-              {
-                "type": "list",
-                "text": "Sophisticated high-frequency neonatal ventilators"
-              },
-              {
-                "type": "list",
-                "text": "CPAP: Dedicated Nasal CPAP drivers"
-              },
-              {
-                "type": "list",
-                "text": "Neonatal Emergency Transport System"
-              },
-              {
-                "type": "list",
-                "text": "Blood gas analyser to assist in ventilator management"
-              },
-              {
-                "type": "list",
-                "text": "Digital syringe and Infusion pumps"
-              },
-              {
-                "type": "list",
-                "text": "Piped medical gases and Suction Transport Incubator"
-              },
-              {
-                "type": "para",
-                "text": "The NICU is complemented by a Special Care Baby Unit (SCBU) where relatively well babies are admitted. The SCBU has precision infant warmers, photo therapy equipment, accurate fluid and oxygen delivery systems."
-              }
-            ]
-          },
-          {
-            "id": "specialities",
-            "level": 2,
-            "heading": "Paediatric Specialities at NBWCCC Raipur include the following:",
-            "blocks": [
-              {
-                "type": "list",
-                "text": "Clinical Psychology"
-              },
-              {
-                "type": "list",
-                "text": "Endocrinology"
-              },
-              {
-                "type": "list",
-                "text": "Surgery"
-              },
-              {
-                "type": "list",
-                "text": "Haematology"
-              },
-              {
-                "type": "list",
-                "text": "Neonatology Chest Care Cardiology"
-              },
-              {
-                "type": "list",
-                "text": "Neurology"
-              },
-              {
-                "type": "list",
-                "text": "Plastic and Reconstructive Surgery"
-              },
-              {
-                "type": "list",
-                "text": "Parenting Class"
-              },
-              {
-                "type": "list",
-                "text": "Counselling"
-              }
-            ]
+          "image": {
+            "src": "/img/redesign/paed-intro.webp",
+            "alt": "Paediatrician checking a young boy with a stethoscope while his mother holds his shoulder",
+            "width": 1400,
+            "height": 1002
           }
-        ],
-        "facility": {
-          "heading": "What we have built for better care",
+        },
+        "services": {
+          "anchor": "p-services",
+          "eyebrow": "Services",
+          "heading": "What we look after",
+          "filtersLabel": "Filter services by age",
+          "filters": [
+            {
+              "id": "all",
+              "label": "All services"
+            },
+            {
+              "id": "nb",
+              "label": "Newborns"
+            },
+            {
+              "id": "ch",
+              "label": "Children"
+            }
+          ],
           "items": [
-            "Advanced Incubators & Newborn Warmers",
-            "Neonatal Ventilation, including HFOV",
-            "LED Phototherapy"
+            {
+              "t": "Newborn care, including the NICU and SCBU",
+              "k": "nb"
+            },
+            {
+              "t": "Breastfeeding and newborn support",
+              "k": "nb"
+            },
+            {
+              "t": "Vaccination and growth monitoring",
+              "k": "nb ch"
+            },
+            {
+              "t": "Coughs, fevers, infections and everyday illness",
+              "k": "ch"
+            },
+            {
+              "t": "Paediatric surgery",
+              "k": "nb ch"
+            },
+            {
+              "t": "Paediatric specialist clinics",
+              "k": "ch"
+            },
+            {
+              "t": "Parenting classes and counselling",
+              "k": "nb ch"
+            }
+          ],
+          "icon": "/img/redesign/paed-service-icon.webp",
+          "note": {
+            "icon": "syringe",
+            "title": "Vaccination and growth",
+            "body": "We keep your child’s vaccinations on schedule, track growth at every visit and answer feeding and development questions as they come up."
+          }
+        },
+        "nicu": {
+          "anchor": "p-nicu",
+          "eyebrow": "How we care for you",
+          "heading": "NICU and SCBU",
+          "paras": [
+            "Some babies need extra care in their first days. Our Neonatal Intensive Care Unit (NICU) looks after newborns who are born early, are unwell or need breathing support. Babies who are more stable are cared for in the Special Care Baby Unit (SCBU), with warmers, phototherapy and close monitoring."
+          ],
+          "level": {
+            "lead": "The NICU at NBWCCC is a Level III (tertiary) provider of newborn services, offering various levels of care covering:",
+            "items": [
+              "Intensive",
+              "Intermediate",
+              "Isolation",
+              "Continuing Care"
+            ]
+          },
+          "tabsLabel": "NICU details",
+          "tabs": [
+            {
+              "id": "n0",
+              "label": "Admissions",
+              "heading": "Babies are admitted to NICU post-delivery in the following instances:",
+              "list": [
+                "Prematurely born",
+                "Low birth weight",
+                "Bleeding in the brain",
+                "Gut and digestive disorders",
+                "Eye problems",
+                "Jaundice",
+                "Anaemia",
+                "Infections",
+                "Any congenital anomaly"
+              ]
+            },
+            {
+              "id": "n1",
+              "label": "Equipment",
+              "heading": "What the NICU has:",
+              "list": [
+                "Continuous multi-parameter monitoring",
+                "Open and closed incubators",
+                "High-frequency neonatal ventilators (HFOV) and nasal CPAP",
+                "Servo-controlled radiant warmers",
+                "Blood gas analyser",
+                "Digital syringe and infusion pumps",
+                "Piped medical gases and suction",
+                "LED phototherapy",
+                "Transport incubator"
+              ]
+            },
+            {
+              "id": "n2",
+              "label": "Treatments",
+              "rows": [
+                {
+                  "icon": "sun",
+                  "t": "The department provides specialised treatment for neonatal jaundice, including phototherapy and exchange transfusion when required."
+                },
+                {
+                  "icon": "lungs",
+                  "t": "Advanced respiratory support, surfactant therapy and round-the-clock X-ray facilities help manage premature babies and newborns with critical respiratory conditions."
+                },
+                {
+                  "icon": "pulse",
+                  "t": "Bedside pulmonary function testing."
+                }
+              ]
+            },
+            {
+              "id": "n3",
+              "label": "Team & support",
+              "rows": [
+                {
+                  "icon": "people",
+                  "t": "A dedicated team of experienced neonatologists, postgraduate doctors and specially trained nursing staff provides round-the-clock, personalised care and performs specialised procedures as needed."
+                },
+                {
+                  "icon": "heart",
+                  "t": "Parent liaison services in a compassionate and developmental environment."
+                },
+                {
+                  "icon": "ambulance",
+                  "t": "The department also offers a Neonatal Transport Programme, ensuring the safe transfer of newborns from other facilities to the NICU for advanced medical care."
+                }
+              ]
+            }
           ]
         },
-        "alert": null,
-        "jumpLinks": [
-          {
-            "href": "#nicu-scbu",
-            "label": "NICU and SCBU"
-          },
-          {
-            "href": "#key-features",
-            "label": "Key features"
-          },
-          {
-            "href": "#specialities",
-            "label": "Paediatric Specialities"
+        "ward": {
+          "anchor": "p-ward",
+          "eyebrow": "Our ward",
+          "heading": "A child-friendly paediatric ward",
+          "lead": "The child-friendly paediatric ward features:",
+          "items": [
+            {
+              "icon": "brain",
+              "t": "Colourful interiors",
+              "tint": "beige"
+            },
+            {
+              "icon": "book",
+              "t": "A library",
+              "tint": "sky"
+            },
+            {
+              "icon": "brush",
+              "t": "Creative activities such as painting",
+              "tint": "beige"
+            }
+          ],
+          "closing": "These keep young patients engaged and comfortable during their stay. Our focus is on providing quality medical care in a safe, supportive and welcoming environment."
+        },
+        "whenToSee": {
+          "eyebrow": "Don't wait",
+          "heading": "When to see a paediatrician promptly",
+          "items": [
+            "Fever in a baby under three months",
+            "Fast or difficult breathing",
+            "Not feeding, or fewer wet nappies than usual",
+            "Unusual drowsiness, a fit, or a rash that does not fade when pressed",
+            "Yellowness of the skin that is spreading"
+          ],
+          "cta": {
+            "prefix": "Call Emergency",
+            "tel": true,
+            "icon": "phone"
           }
-        ],
-        "book": {
-          "heading": "Book a consultation",
-          "buttonLabel": "Book a consultation",
-          "anyDoctorLabel": "Any available paediatrics doctor"
+        },
+        "doctors": {
+          "anchor": "p-doctors",
+          "eyebrow": "Our specialists",
+          "heading": "Our doctors in Raipur",
+          "allLabel": "View all doctors"
+        },
+        "faq": {
+          "anchor": "p-faq",
+          "eyebrow": "FAQ",
+          "heading": "Frequently asked questions"
         }
       },
       "layoutVariant": "",
@@ -3935,195 +3902,206 @@
         {
           "question": "Is laparoscopic surgery right for me?",
           "answer": "It depends on your condition. Your surgeon will explain whether keyhole surgery is suitable, and its benefits and risks."
+        },
+        {
+          "question": "Is endometriosis treatable?",
+          "answer": "Yes. With proper diagnosis and treatment, symptoms of endometriosis can be managed effectively."
+        },
+        {
+          "question": "How can I book a consultation?",
+          "answer": "Appointments can be scheduled online or by contacting the hospital to consult an experienced gynaecologist in Raipur."
+        },
+        {
+          "question": "Can ovarian cysts be treated?",
+          "answer": "Yes. Many ovarian cysts can be managed through medication and monitoring, while certain cases may require medical procedures."
+        },
+        {
+          "question": "What are the common symptoms of PCOS?",
+          "answer": "Irregular periods, acne, weight gain and excessive hair growth are common symptoms of PCOS."
         }
       ],
       "testimonials": [],
       "content": {
-        "version": 4,
-        "source": "Raipur brochures, December deck (Round 17)",
-        "importedOn": "2026-12-06",
+        "version": 5,
+        "source": "Approved redesign (Round 22)",
+        "importedOn": "2026-12-10",
         "h1": "Gynaecology",
-        "heroLine": "",
-        "buttons": [
-          "Book a consultation",
-          "Call 0771 6515000"
-        ],
-        "cardsHeading": "",
-        "sharedDept": true,
+        "hero": {
+          "image": "/img/redesign/gyn-hero.webp",
+          "alt": "Gynaecologist reviewing results on a tablet with a smiling pregnant patient",
+          "width": 1303,
+          "height": 1207
+        },
         "intro": {
-          "heading": "Obstetrics & Gynaecology",
+          "eyebrow": "Gynaecology",
+          "heading": "Introduction",
+          "lead": "Care for every woman, at every age, from the first period to menopause.",
           "paras": [
-            "The Dept. of Obstetrics & Gynaecology offers the most innovative world-class care available for women with minor as well as complicated medical problems."
-          ]
-        },
-        "lookAfter": {
-          "heading": "Here is what we do well – For Women",
-          "anchor": "do-well",
-          "items": [
-            "Gynaecology & PCOS Care",
-            "Laparoscopy & Hysteroscopy",
-            "Adolescent & Menopause Care"
-          ]
-        },
-        "cards": [
-          {
-            "id": "deals-with",
-            "level": 3,
-            "heading": "The Obs & Gynae Department deals with the following:",
-            "blocks": [
-              {
-                "type": "list",
-                "text": "Maternity"
-              },
-              {
-                "type": "list",
-                "text": "High Risk Maternity including gestational diabetes, hypertension, late age pregnancy and any other related complications"
-              },
-              {
-                "type": "list",
-                "text": "Diagnostic, Operative and Advanced Laparoscopy"
-              },
-              {
-                "type": "list",
-                "text": "Hysterectomy, if need arises"
-              },
-              {
-                "type": "list",
-                "text": "Myomectomy"
-              },
-              {
-                "type": "list",
-                "text": "Hysteroscopy & Laparoscopy"
-              },
-              {
-                "type": "list",
-                "text": "Abdominal Surgery"
-              },
-              {
-                "type": "list",
-                "text": "Day care Surgery"
-              },
-              {
-                "type": "list",
-                "text": "General Surgery"
-              }
-            ]
+            "Many women live with symptoms for years before they ask. Our team finds the cause and explains your options, from medicines to surgery, in plain language."
+          ],
+          "button": {
+            "label": "Book an appointment",
+            "href": "#book-form"
           },
-          {
-            "id": "laparoscopy",
-            "level": 2,
-            "heading": "The Department of Laparoscopic Surgery treats all forms of gynaecological disorders a woman may face at any stage of her life.",
-            "blocks": [
-              {
-                "type": "para",
-                "text": "Laparoscopy is a procedure to look inside the abdomen by using a Laparoscope. A Laparoscope is like a thin telescope with a light source. It is used to light up and magnify the structures inside the abdomen. A Laparoscope is passed into the abdomen through a small incision (cut) in the skin."
-              },
-              {
-                "type": "para",
-                "text": "Frequent problems that cannot be discovered by external physical examination can be discovered by Laparoscopy & Hysteroscopy, which provide a direct look into the pelvic organs. These procedures are recommended for both diagnostic (looking into) and operative (looking and treating) purposes."
-              },
-              {
-                "type": "para",
-                "text": "Diagnostic Laparoscopy is suggested to look at the outside of the uterus, ovaries, fallopian tubes and internal pelvic area."
-              },
-              {
-                "type": "para",
-                "text": "Diagnostic Hysteroscopy is used to look inside the uterine cavity. If an abnormal condition is detected during the diagnostic procedure, operative laparoscopy or hysteroscopy can be performed to correct it and avoid a second surgery."
-              },
-              {
-                "type": "para",
-                "text": "Diagnostic Hysteroscopy is a useful procedure to evaluate women with infertility, recurrent miscarriage and abnormal uterine bleeding. Diagnostic Hysteroscopy is used to examine the uterine cavity and is helpful in diagnosing abnormal uterine conditions such as fibroids, scarring, polyps and congenital malformations."
-              },
-              {
-                "type": "para",
-                "text": "Diagnostic Laparoscopy helps surgeons diagnose many gynaecological problems including Endometriosis, Uterine Fibroids & other structural abnormalities, Ovarian Cysts, Adhesions and Ectopic Pregnancy."
-              },
-              {
-                "type": "para",
-                "text": "Operative Laparoscopy helps in the removal of adhesions from around the fallopian tubes and ovaries, opening blocked tubes, removing ovarian cysts and treating ectopic pregnancy. Endometriosis can also be removed or ablated from the outside of the ovaries, uterus and the peritoneum. Operative laparoscopy can also be used to remove diseased ovaries and can assist in the performance of Hysterectomy."
-              }
-            ]
-          },
-          {
-            "id": "conditions",
-            "level": 3,
-            "heading": "Some common conditions which can be viewed by laparoscopy include:",
-            "blocks": [
-              {
-                "type": "list",
-                "text": "Endometriosis"
-              },
-              {
-                "type": "list",
-                "text": "Pelvic inflammatory diseases"
-              },
-              {
-                "type": "list",
-                "text": "Ectopic pregnancy"
-              },
-              {
-                "type": "list",
-                "text": "Ovarian cysts"
-              },
-              {
-                "type": "list",
-                "text": "Uterine fibroids / Polyps"
-              }
-            ]
-          },
-          {
-            "id": "advantages",
-            "level": 3,
-            "heading": "Advantages of Laparoscopic Surgery:",
-            "blocks": [
-              {
-                "type": "list",
-                "text": "Less pain following the procedure"
-              },
-              {
-                "type": "list",
-                "text": "Less risk of complications"
-              },
-              {
-                "type": "list",
-                "text": "A shorter hospital stay"
-              },
-              {
-                "type": "list",
-                "text": "A quicker recovery"
-              },
-              {
-                "type": "list",
-                "text": "A much smaller scar"
-              }
-            ]
+          "image": {
+            "src": "/img/redesign/gyn-intro.webp",
+            "alt": "Gynaecologist talking with a teenager, her mother and grandmother",
+            "width": 1402,
+            "height": 1122
           }
-        ],
+        },
+        "conditions": {
+          "anchor": "g-conditions",
+          "eyebrow": "Conditions",
+          "heading": "What we look after",
+          "lapTagLabel": "Laparoscopy",
+          "filterCaption": "Some common conditions which can be viewed by laparoscopy include:",
+          "filters": [
+            {
+              "id": "all",
+              "label": "All conditions"
+            },
+            {
+              "id": "lap",
+              "label": "Viewed by laparoscopy"
+            }
+          ],
+          "items": [
+            {
+              "t": "Periods that are painful, heavy or irregular",
+              "lap": false
+            },
+            {
+              "t": "PCOS",
+              "lap": false
+            },
+            {
+              "t": "Fibroids, polyps and ovarian cysts",
+              "lap": true
+            },
+            {
+              "t": "Endometriosis",
+              "lap": true
+            },
+            {
+              "t": "Pelvic infections (PID)",
+              "lap": true
+            },
+            {
+              "t": "Ectopic pregnancy",
+              "lap": true
+            },
+            {
+              "t": "Adolescent gynaecology",
+              "lap": false
+            },
+            {
+              "t": "Menopause care",
+              "lap": false
+            },
+            {
+              "t": "Hysterectomy and myomectomy, when needed",
+              "lap": false
+            },
+            {
+              "t": "Day-care procedures",
+              "lap": false
+            }
+          ]
+        },
+        "laparoscopy": {
+          "anchor": "g-lap",
+          "eyebrow": "How we care for you",
+          "heading": "Laparoscopy and hysteroscopy",
+          "lead": "The Department of Laparoscopic Surgery offers advanced minimally invasive diagnosis and treatment for a wide range of gynaecological conditions.",
+          "paras": [
+            "A laparoscope is a thin telescope with a light. Through a small cut, it lets the surgeon see inside the abdomen. A hysteroscope does the same inside the womb, without any cut.",
+            "Our focus is on providing effective treatment with minimal surgical intervention and faster recovery."
+          ],
+          "tabsLabel": "Laparoscopy and hysteroscopy uses",
+          "tabs": [
+            {
+              "id": "dx",
+              "label": "To find a cause",
+              "icon": "search-plus",
+              "heading": "Diagnostic",
+              "body": "Looks at the womb, tubes and ovaries to find endometriosis, fibroids, cysts, adhesions or ectopic pregnancy. Hysteroscopy also helps with repeated miscarriage, abnormal bleeding and infertility."
+            },
+            {
+              "id": "tx",
+              "label": "To treat",
+              "icon": "shield-check",
+              "heading": "Operative",
+              "body": "Removes cysts, fibroids, polyps and adhesions, opens blocked tubes, and treats endometriosis or ectopic pregnancy. Often the problem is treated in the same sitting as the diagnosis, which can avoid a second surgery."
+            }
+          ],
+          "advantagesHeading": "Advantages of Laparoscopic Surgery",
+          "advantages": [
+            {
+              "icon": "heart",
+              "t": "Less pain following the procedure"
+            },
+            {
+              "icon": "shield",
+              "t": "Less risk of complications"
+            },
+            {
+              "icon": "bed",
+              "t": "A shorter hospital stay"
+            },
+            {
+              "icon": "trend-up",
+              "t": "A quicker recovery"
+            },
+            {
+              "icon": "scar",
+              "t": "A much smaller scar"
+            }
+          ]
+        },
         "facility": {
-          "heading": "What we have built for better care",
+          "anchor": "g-facility",
+          "eyebrow": "Our facilities",
+          "heading": "Facility & technology",
           "items": [
-            "Laparoscopy & Hysteroscopy Facilities"
+            {
+              "icon": "search",
+              "t": "Laparoscopy and hysteroscopy facilities"
+            },
+            {
+              "icon": "stethoscope",
+              "t": "Operation theatres with anaesthesia support"
+            },
+            {
+              "icon": "bed",
+              "t": "Day-care beds"
+            }
           ]
         },
-        "alert": null,
-        "jumpLinks": [
-          {
-            "href": "#deals-with",
-            "label": "The Obs & Gynae Department deals with the following"
+        "whenToSee": {
+          "eyebrow": "Is it time?",
+          "heading": "When to see a gynaecologist",
+          "cta": {
+            "label": "Book an appointment",
+            "href": "#book-form"
           },
-          {
-            "href": "#conditions",
-            "label": "Some common conditions"
-          },
-          {
-            "href": "#advantages",
-            "label": "Advantages of Laparoscopic Surgery"
-          }
-        ],
-        "book": {
-          "heading": "Book a consultation",
-          "buttonLabel": "Book a consultation",
-          "anyDoctorLabel": "Any available gynaecology doctor"
+          "items": [
+            "Periods that are very heavy, very painful or have stopped",
+            "Bleeding between periods or after menopause",
+            "Pelvic pain that keeps coming back",
+            "Trying for a baby for a year without success"
+          ]
+        },
+        "doctors": {
+          "anchor": "g-doctors",
+          "eyebrow": "Our specialists",
+          "heading": "Our doctors in Raipur",
+          "allLabel": "View all doctors"
+        },
+        "faq": {
+          "anchor": "g-faq",
+          "eyebrow": "FAQ",
+          "heading": "Frequently asked questions"
         }
       },
       "layoutVariant": "",
@@ -4858,173 +4836,265 @@
           "answer": "As soon as you know you are pregnant, ideally within the first two to three months."
         },
         {
-          "question": "Do you offer painless delivery?",
-          "answer": "Yes, for mothers who are suitable for it. Your doctor will discuss it with you during your pregnancy."
+          "question": "Can I opt for painless delivery?",
+          "answer": "Yes. Epidural options are available to help reduce pain during labour while ensuring safe delivery."
         },
         {
           "question": "Is there a NICU in the same building?",
           "answer": "Yes. Newborns who need intensive care are looked after by our neonatal team without moving to another hospital."
         },
         {
-          "question": "Can you tell us whether it is a boy or a girl?",
-          "answer": "No. Sex determination is prohibited under the PC&PNDT Act and is not done at this centre."
-        },
-        {
           "question": "Will I have a normal delivery or a caesarean?",
           "answer": "Most women can plan for a normal delivery. Your doctor will recommend a caesarean only if it is safer for you or your baby, and will explain why."
+        },
+        {
+          "question": "How often should I visit the doctor during pregnancy?",
+          "answer": "Regular antenatal visits are recommended throughout pregnancy to monitor the health of both mother and baby."
+        },
+        {
+          "question": "Do you provide postnatal care?",
+          "answer": "Yes. Our maternity team provides comprehensive postnatal care for both mother and newborn to support recovery and early development."
         }
       ],
       "testimonials": [],
       "content": {
-        "version": 4,
-        "source": "Raipur brochures, December deck (Round 17)",
-        "importedOn": "2026-12-06",
+        "version": 5,
+        "source": "Approved redesign (Round 22)",
+        "importedOn": "2026-12-10",
         "h1": "Maternity & Obstetrics",
-        "heroLine": "",
-        "buttons": [
-          "Book a consultation",
-          "Call 0771 6515000"
-        ],
-        "cardsHeading": "",
-        "sharedDept": true,
+        "hero": {
+          "image": "/img/redesign/mat-hero.webp",
+          "alt": "Mother tenderly holding her newborn baby close",
+          "width": 1254,
+          "height": 1254
+        },
         "intro": {
-          "heading": "Obstetrics & Gynaecology",
+          "eyebrow": "Maternity & Obstetrics",
+          "heading": "Introduction",
+          "lead": "Your khushkhabri deserves care that feels like good news.",
           "paras": [
-            "The Dept. of Obstetrics & Gynaecology offers the most innovative world-class care available for women with minor as well as complicated medical problems."
-          ]
-        },
-        "lookAfter": {
-          "heading": "Here is what we do well – For Women",
-          "anchor": "do-well",
-          "items": [
-            "Maternity & Birthing",
-            "High-Risk Pregnancy Care",
-            "Foetal Medicine & Pregnancy Scans"
-          ]
-        },
-        "cards": [
-          {
-            "id": "department-of-obstetrics",
-            "level": 2,
-            "heading": "Department of Obstetrics",
-            "blocks": [
-              {
-                "type": "para",
-                "text": "This department is run by renowned specialists who deal with all forms of pregnancy and their related complications, especially with late age, hypertension and stress becoming an inseparable part of our lives."
-              },
-              {
-                "type": "para",
-                "text": "Our doctors will guide and help you sail through this lifetime experience, smoothly and healthily."
-              },
-              {
-                "type": "para",
-                "text": "At NBWCCC, Raipur we believe that pregnancy is an exciting time of major change. From the very start, your baby-to-be alters your body and the way you live your daily life. The best way to approach pregnancy, labour, delivery and the postpartum period is to be informed. If you are planning to become pregnant, see your doctor for a preconception care visit. As soon as you suspect you are pregnant, call your doctor, get regular prenatal care, make sure you are well-informed when making decisions and follow a healthy lifestyle. You will be helping your baby have a healthy start in life and also helping yourself feel your best."
-              },
-              {
-                "type": "sub",
-                "text": "The department also treats pregnancy cases such as:"
-              },
-              {
-                "type": "list",
-                "text": "Late maternal age"
-              },
-              {
-                "type": "list",
-                "text": "Overweight or underweight"
-              },
-              {
-                "type": "list",
-                "text": "Past history of miscarriages and still birth"
-              },
-              {
-                "type": "list",
-                "text": "Pre-existing health conditions, such as high blood pressure, diabetes, etc."
-              },
-              {
-                "type": "para",
-                "text": "In order to avoid any unforeseen complications, we, at NBWCCC, Raipur, advise you to follow Prenatal Care with your chosen doctor. We conduct Parent Craft Class for expectant mothers where we advise them on diet & nutrition, exercise and lifestyle during the course of pregnancy. Prenatal visits allow the doctor to closely watch your health and your baby’s progress. During these visits, you will undergo examination and the growth of the baby will be monitored. The check-up includes a detailed health history, a physical exam (as may be required), investigations and calculation of expected date of delivery. These prenatal visits will provide a good chance to discuss any questions of concern/apprehensions and learn more about your pregnancy."
-              },
-              {
-                "type": "sub",
-                "text": "The Obs & Gynae Department deals with the following:"
-              },
-              {
-                "type": "list",
-                "text": "Maternity"
-              },
-              {
-                "type": "list",
-                "text": "High Risk Maternity including gestational diabetes, hypertension, late age pregnancy and any other related complications"
-              },
-              {
-                "type": "list",
-                "text": "Diagnostic, Operative and Advanced Laparoscopy"
-              },
-              {
-                "type": "list",
-                "text": "Hysterectomy, if need arises"
-              },
-              {
-                "type": "list",
-                "text": "Myomectomy"
-              },
-              {
-                "type": "list",
-                "text": "Hysteroscopy & Laparoscopy"
-              },
-              {
-                "type": "list",
-                "text": "Abdominal Surgery"
-              },
-              {
-                "type": "list",
-                "text": "Day care Surgery"
-              },
-              {
-                "type": "list",
-                "text": "General Surgery"
-              }
-            ]
+            "The Department of Obstetrics & Gynaecology offers comprehensive, world-class care for women at every stage of life, addressing both routine and complex medical conditions. Led by renowned specialists, the department provides expert care for pregnancy, childbirth and related complications, including high-risk pregnancies associated with advanced maternal age, hypertension and other health concerns.",
+            "Understanding that pregnancy is a life-changing journey, our doctors offer personalised guidance and support from preconception through pregnancy, labour, delivery and postpartum recovery. We emphasise regular prenatal check-ups, informed decision-making and a healthy lifestyle to ensure the best possible outcomes for both mother and baby."
+          ],
+          "callout": "Our commitment is to make every woman's journey to motherhood safe, healthy and reassuring.",
+          "button": {
+            "label": "Book an appointment",
+            "href": "#book-form"
           },
-          {
-            "id": "painless-delivery",
-            "level": 2,
-            "heading": "Painless Delivery",
-            "blocks": [
-              {
-                "type": "para",
-                "text": "The facility also offers painless delivery options, ensuring a comfortable and stress-free birthing experience for mothers. Equipped with advanced medical technology and a team of highly experienced healthcare professionals, the centre prioritises both the mother and baby’s safety. Personalised care, along with the latest pain management techniques such as epidural and other anaesthesia options, ensures minimal discomfort. The facility is dedicated to providing compassionate and comprehensive maternal and child care in a soothing environment. Painless delivery, often achieved through epidural anaesthesia, offers significant advantages for expecting mothers. It provides effective pain relief during labour, allowing women to remain alert and active participants in the birth process. This method helps reduce stress and anxiety, contributing to a more positive childbirth experience. It also facilitates smoother deliveries by relaxing the pelvic muscles, potentially shortening labour duration. Additionally, painless delivery can be beneficial in managing high blood pressure and reducing the risk of complications for both mother and baby. By minimising pain, women can conserve energy, making it easier to cope with labour and recover postpartum. Overall, painless delivery enhances maternal comfort and supports a safer, more controlled birthing process."
-              }
-            ]
+          "image": {
+            "src": "/img/redesign/mat-intro.webp",
+            "alt": "Expecting mother smiling with her obstetrician during a consultation",
+            "width": 1335,
+            "height": 1178
           }
-        ],
+        },
+        "services": {
+          "anchor": "m-services",
+          "eyebrow": "Services",
+          "heading": "What we look after",
+          "filtersLabel": "Filter services by stage",
+          "filters": [
+            {
+              "id": "all",
+              "label": "All services"
+            },
+            {
+              "id": "preg",
+              "label": "Pregnancy"
+            },
+            {
+              "id": "del",
+              "label": "Delivery"
+            },
+            {
+              "id": "after",
+              "label": "After birth"
+            }
+          ],
+          "items": [
+            {
+              "t": "Pregnancy care from the first visit to delivery",
+              "k": "preg"
+            },
+            {
+              "t": "High-risk pregnancy care",
+              "k": "preg"
+            },
+            {
+              "t": "Foetal medicine, pregnancy scans and foetal echo",
+              "k": "preg"
+            },
+            {
+              "t": "Antenatal (parent craft) classes",
+              "k": "preg"
+            },
+            {
+              "t": "Normal and caesarean delivery",
+              "k": "del"
+            },
+            {
+              "t": "Painless delivery (epidural), for eligible mothers",
+              "k": "del"
+            },
+            {
+              "t": "Breastfeeding and newborn support",
+              "k": "after"
+            },
+            {
+              "t": "Care after delivery",
+              "k": "after"
+            }
+          ],
+          "icon": "/img/redesign/mat-service-icon.webp"
+        },
+        "journey": {
+          "anchor": "m-journey",
+          "eyebrow": "Your care, step by step",
+          "heading": "How we care for you",
+          "tabsLabel": "Stages of care",
+          "stages": [
+            {
+              "id": "j0",
+              "label": "Before and during pregnancy",
+              "icon": "calendar-check",
+              "heading": "Before and during pregnancy",
+              "paras": [
+                "At each visit your doctor checks your health and your baby’s growth. The first visit includes your health history, an examination, the tests you need and your expected date of delivery. Regular visits are a good time to ask any questions or share any worries about your pregnancy."
+              ],
+              "note": "Planning a pregnancy? A visit before you conceive helps you start healthy."
+            },
+            {
+              "id": "j1",
+              "label": "High-risk pregnancy",
+              "icon": "shield-alert",
+              "heading": "High-risk pregnancy",
+              "paras": [
+                "Some pregnancies need closer watching from the start. Our obstetricians plan extra check-ups and scans when a mother:"
+              ],
+              "risks": [
+                "is pregnant later in life",
+                "is overweight or underweight",
+                "has had a miscarriage or stillbirth before",
+                "has high blood pressure, diabetes or another condition from before pregnancy",
+                "develops gestational diabetes or high blood pressure during pregnancy"
+              ]
+            },
+            {
+              "id": "j2",
+              "label": "Foetal medicine and pregnancy scans",
+              "icon": "pulse",
+              "heading": "Foetal medicine and pregnancy scans",
+              "paras": [
+                "Obstetric ultrasound and foetal echo let your doctor check your baby’s growth, heart and wellbeing at each stage. If a scan shows something that needs a closer look, our foetal medicine team explains what it means and what happens next."
+              ],
+              "notice": "Sex determination of the foetus is not done at this centre. It is prohibited under the PC&PNDT Act."
+            },
+            {
+              "id": "j3",
+              "label": "Antenatal classes",
+              "icon": "people",
+              "heading": "Antenatal classes",
+              "paras": [
+                "Our parent craft classes help you get ready for birth and the first weeks at home: diet and nutrition, safe exercise, breathing for labour, breastfeeding and newborn care. Ask at your visit for the next batch."
+              ]
+            },
+            {
+              "id": "j4",
+              "label": "After delivery",
+              "icon": "heart",
+              "heading": "After delivery",
+              "paras": [
+                "Our nurses help you with breastfeeding, newborn care and your own recovery before you go home, and your doctor sees you again for your postnatal check-up."
+              ]
+            }
+          ]
+        },
+        "painless": {
+          "anchor": "m-painless",
+          "eyebrow": "Labour care",
+          "heading": "Painless Delivery",
+          "paras": [
+            "The centre offers painless delivery options to make childbirth a more comfortable and reassuring experience for mothers. With advanced medical technology and a team of experienced healthcare professionals, it provides personalised care using modern pain management techniques, including epidural anaesthesia and other suitable options."
+          ],
+          "benefitsHeading": "These techniques help:",
+          "benefits": [
+            {
+              "icon": "heart",
+              "t": "Minimise labour pain"
+            },
+            {
+              "icon": "smile",
+              "t": "Reduce stress and anxiety"
+            },
+            {
+              "icon": "eye",
+              "t": "Remain alert and actively take part in the birthing process"
+            },
+            {
+              "icon": "bolt",
+              "t": "Conserve energy during labour"
+            },
+            {
+              "icon": "trend-up",
+              "t": "Support a smoother delivery and recovery"
+            }
+          ],
+          "closing": "Throughout the process, the centre prioritises the safety and well-being of both mother and baby, ensuring compassionate and comprehensive maternity care.",
+          "image": {
+            "src": "/img/redesign/mat-painless.webp",
+            "alt": "Newborn's tiny hand holding a mother's finger",
+            "width": 1400,
+            "height": 1002
+          }
+        },
         "facility": {
-          "heading": "What we have built for better care",
+          "anchor": "m-facility",
+          "eyebrow": "Our facilities",
+          "heading": "Facility & technology",
           "items": [
-            "Obstetric Ultrasound & Foetal Echo",
-            "24×7 Obstetric & Anaesthesia Support",
-            "Epidural Pain Relief for Eligible Mothers"
+            {
+              "icon": "bed",
+              "t": "Labour and delivery suites"
+            },
+            {
+              "icon": "pulse",
+              "t": "Obstetric ultrasound and foetal echo"
+            },
+            {
+              "icon": "hospital",
+              "t": "NICU and Special Care Baby Unit (SCBU) in the same building"
+            },
+            {
+              "icon": "incubator",
+              "t": "Advanced incubators and newborn warmers"
+            }
           ]
         },
-        "alert": null,
-        "jumpLinks": [
-          {
-            "href": "#department-of-obstetrics",
-            "label": "Department of Obstetrics"
-          },
-          {
-            "href": "#painless-delivery",
-            "label": "Painless Delivery"
-          },
-          {
-            "href": "#facility",
-            "label": "What we have built for better care"
+        "whenToSee": {
+          "eyebrow": "Don't wait",
+          "heading": "When to come to hospital without waiting",
+          "items": [
+            "Bleeding or fluid leaking from the vagina",
+            "Severe headache, blurred vision or sudden swelling of the face and hands",
+            "Your baby moving less than usual",
+            "Severe abdominal pain, fits or high fever"
+          ],
+          "cta": {
+            "prefix": "Call Emergency",
+            "tel": true,
+            "icon": "phone"
           }
-        ],
-        "book": {
-          "heading": "Book a consultation",
-          "buttonLabel": "Book a consultation",
-          "anyDoctorLabel": "Any available maternity doctor"
+        },
+        "doctors": {
+          "anchor": "m-doctors",
+          "eyebrow": "Our specialists",
+          "heading": "Our doctors in Raipur",
+          "allLabel": "View all doctors"
+        },
+        "faq": {
+          "anchor": "m-faq",
+          "eyebrow": "FAQ",
+          "heading": "Frequently asked questions"
         }
       },
       "layoutVariant": "",
@@ -8371,7 +8441,153 @@
         "subheading": "",
         "content": ""
       },
-      "contentSource": "guwahati.neotiahospital.com/about-us (client-approved, Round 20)"
+      "contentSource": "guwahati.neotiahospital.com/about-us (client-approved, Round 20)",
+      "redesign": {
+        "version": 5,
+        "source": "Approved redesign (Round 22)",
+        "importedOn": "2026-12-10",
+        "hero": {
+          "kick": "About Neotia Bhagirathi",
+          "h1Lines": [
+            "Khaas Care,",
+            "Sabse Khaas",
+            "Ke Liye"
+          ],
+          "lead": "Neotia Bhagirathi Woman and Child Care Centre, Raipur",
+          "buttons": [
+            {
+              "label": "Book An Appointment",
+              "href": "/book"
+            },
+            {
+              "label": "Our story",
+              "href": "#ab-story",
+              "style": "white"
+            }
+          ],
+          "image": {
+            "src": "/img/redesign/about-building.webp",
+            "alt": "Neotia Bhagirathi Woman and Child Care Centre building in Raipur",
+            "width": 1267,
+            "height": 1090
+          }
+        },
+        "story": {
+          "anchor": "ab-story",
+          "kick": "Our story",
+          "heading": "How we grew up",
+          "year": "2002",
+          "yearNote": "Where it all began",
+          "stops": [
+            {
+              "icon": "pin",
+              "when": "2002 · Rawdon Street, Kolkata",
+              "body": "Our journey began at Rawdon Street, Kolkata, in 2002, with a commitment to caring for women and children."
+            },
+            {
+              "icon": "hospital",
+              "when": "Kolkata · Siliguri · Guwahati",
+              "body": "Through our hospitals in Kolkata, Siliguri and Guwahati, we have continued to bring together medical expertise, thoughtful facilities and compassionate care."
+            },
+            {
+              "icon": "star",
+              "when": "Raipur · Now",
+              "lead": "Now, this journey reaches Raipur.",
+              "now": true
+            }
+          ]
+        },
+        "promise": {
+          "quote": "At Neotia Bhagirathi, experienced specialists, advanced technology and personal attention come together to care for mothers and children through pregnancy, birth, recovery and the growing years.",
+          "image": {
+            "src": "/img/redesign/about-promise.webp",
+            "alt": "Smiling mother holding her newborn baby close",
+            "width": 1400,
+            "height": 747
+          }
+        },
+        "specialities": {
+          "anchor": "ab-specialities",
+          "kick": "Our specialities",
+          "heading": "Here is what we do well",
+          "tabsLabel": "Specialities by group",
+          "groups": [
+            {
+              "id": "women",
+              "label": "For Women",
+              "count": "8",
+              "note": "specialities for women",
+              "items": [
+                "Maternity & Birthing",
+                "24×7 Normal & Caesarean Delivery",
+                "High-Risk Pregnancy Care",
+                "Gynaecology & PCOS Care",
+                "Fertility Care & IVF",
+                "Laparoscopy & Hysteroscopy",
+                "Foetal Medicine & Pregnancy Scans",
+                "Adolescent & Menopause Care"
+              ]
+            },
+            {
+              "id": "children",
+              "label": "For Children",
+              "count": "6",
+              "note": "specialities for children",
+              "items": [
+                "Neonatology & Level III NICU",
+                "Paediatric Consultations",
+                "Paediatric Surgery",
+                "Vaccination & Growth Monitoring",
+                "Breastfeeding & Newborn Support",
+                "24×7 Paediatric & Neonatal Urgent Care"
+              ]
+            }
+          ]
+        },
+        "facilities": {
+          "anchor": "ab-facilities",
+          "kick": "Facilities",
+          "heading": "What we have built for better care",
+          "items": [
+            {
+              "icon": "incubator",
+              "t": "Advanced Incubators & Newborn Warmers"
+            },
+            {
+              "icon": "lungs",
+              "t": "Neonatal Ventilation, including HFOV"
+            },
+            {
+              "icon": "sun",
+              "t": "LED Phototherapy"
+            },
+            {
+              "icon": "pulse",
+              "t": "Obstetric Ultrasound & Foetal Echo"
+            },
+            {
+              "icon": "search",
+              "t": "Laparoscopy & Hysteroscopy Facilities"
+            },
+            {
+              "icon": "clock",
+              "t": "24×7 Obstetric & Anaesthesia Support"
+            },
+            {
+              "icon": "heart",
+              "t": "Epidural Pain Relief for Eligible Mothers",
+              "wide": true
+            }
+          ]
+        },
+        "cta": {
+          "lead": "For appointments and enquiries",
+          "button": {
+            "label": "Book An Appointment",
+            "href": "/book"
+          }
+        }
+      }
     },
     {
       "id": 39,

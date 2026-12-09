@@ -97,7 +97,9 @@
                 <a href="<%= d.url %>" class="result-card__link">
                     <img class="result-card__photo" src="<%= d.image %>" alt="" width="56" height="56" loading="lazy" onerror="this.src='/img/about-img.png'">
                     <span><strong><%= d.title %></strong><small class="result-card__why"><%= d.subtitle %></small></span>
-                    <span class="ms-auto d-flex gap-2 flex-wrap justify-content-end"><span class="btn btn-brand-secondary btn-sm">View Profile</span></span>
+                    <%# ROUND-22 HIDDEN: doctor profile pages. To restore, put back a span with
+                        class "btn btn-brand-secondary btn-sm" reading View Profile, in a right-aligned
+                        wrapper, before the closing link. The card already links to the doctor. %>
                 </a>
                 <a href="/book-an-appointment?doctor=<%= encodeURIComponent(d.slug) %>" class="btn btn-brand-primary btn-sm result-card__book" aria-label="Quick Booking with <%= d.title %>">Quick Booking</a>
             </li>
@@ -109,7 +111,9 @@
                 <a href="<%= d.url %>" class="result-card__link">
                     <img class="result-card__photo" src="<%= d.image %>" alt="" width="56" height="56" loading="lazy" onerror="this.src='/img/about-img.png'">
                     <span><strong><%= d.title %></strong><small class="result-card__why"><%= d.subtitle %></small></span>
-                    <span class="ms-auto d-flex gap-2 flex-wrap justify-content-end"><span class="btn btn-brand-secondary btn-sm">View Profile</span></span>
+                    <%# ROUND-22 HIDDEN: doctor profile pages. To restore, put back a span with
+                        class "btn btn-brand-secondary btn-sm" reading View Profile, in a right-aligned
+                        wrapper, before the closing link. The card already links to the doctor. %>
                 </a>
                 <a href="/book-an-appointment?doctor=<%= encodeURIComponent(d.slug) %>" class="btn btn-brand-primary btn-sm result-card__book" aria-label="Quick Booking with <%= d.title %>">Quick Booking</a>
             </li>

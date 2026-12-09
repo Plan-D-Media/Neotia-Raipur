@@ -1,0 +1,142 @@
+<%#
+  Round 22: the approved About Us redesign.
+
+  Copy comes from pages[].redesign on the /about entry (written by tools/round22/sync-content.js
+  from tools/round22/content/about.json, proved word for word against the design by
+  tools/round22/check-content.js). The Round 20 CMS `content` blob on that same entry is left
+  where it is, so deleting `redesign` puts the old page back.
+
+  Shared data, never from the design file: the telephone number and its tel: href come from
+  siteInfo through `contact`. The header, footer, WhatsApp float and modals are the site's own.
+
+  Locals: rd (the redesign object), contact, breadcrumb helpers from the caller.
+%>
+<% const heroImg = (rd.hero && rd.hero.image) || {}; %>
+<% const promiseImg = (rd.promise && rd.promise.image) || {}; %>
+
+<section class="rd-ab-hero">
+    <span class="rd-ab-blue" aria-hidden="true"></span>
+    <span class="rd-ab-orange" aria-hidden="true"></span>
+    <svg class="rd-ab-line rd-hide-md" aria-hidden="true" viewBox="0 0 400 600" style="left: 44%; top: 0; width: 320px; height: 100%;">
+        <path d="M380 0 L60 520" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.5" fill="none"></path>
+        <path d="M300 120 L240 210" stroke="#F7931D" stroke-width="3" fill="none"></path>
+    </svg>
+    <div class="rd-wrap rd-ab-grid">
+        <div class="rd-ab-copy">
+            <nav class="rd-ab-crumb" aria-label="Breadcrumb">
+                <a href="/">Home</a><span aria-hidden="true">/</span><span style="color: var(--white); font-weight: 700;" aria-current="page">About Us</span>
+            </nav>
+            <span class="rd-kick" style="color: var(--white);"><i></i><%= rd.hero.kick %></span>
+            <h1 class="rd-h1 rd-ab-h1"><% rd.hero.h1Lines.forEach(function (line, i) { %><span<%- i === 0 ? ' class="rd-ab-h1-1"' : '' %>><%= line %></span><% if (i < rd.hero.h1Lines.length - 1) { %><br><% } %><% }); %></h1>
+            <p class="rd-lead rd-ab-lead"><%= rd.hero.lead %></p>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px;">
+                <% rd.hero.buttons.forEach(function (b) { %>
+                <a class="<%= b.style === 'white' ? 'rd-btn-w' : 'rd-btn' %>" href="<%= b.href %>"<%- b.style === 'white' ? '' : ' data-booking-link' %>><%= b.label %></a>
+                <% }); %>
+            </div>
+        </div>
+        <div style="position: relative;">
+            <%- include('../../speciality/v5/picture', { img: heroImg, cls: 'rd-ab-bld', widths: [1320, 992, 660, 400], sizes: '(max-width: 991px) 92vw, 660px' }) %>
+        </div>
+    </div>
+</section>
+
+<section id="<%= rd.story.anchor %>" class="rd-sec">
+    <div class="rd-wrap rd-jy">
+        <div style="display: flex; flex-direction: column; gap: 20px; position: relative;">
+            <span class="rd-kick"><i></i><%= rd.story.kick %></span>
+            <h2 class="rd-h2" style="font-size: 36px;"><%= rd.story.heading %></h2>
+            <div style="margin-top: 12px; display: flex; align-items: baseline; gap: 14px;">
+                <span class="rd-ab-year"><%= rd.story.year %></span>
+                <span class="rd-ab-year-note"><%= rd.story.yearNote %></span>
+            </div>
+            <span class="rd-slash" aria-hidden="true"></span>
+        </div>
+        <ol class="rd-road">
+            <% rd.story.stops.forEach(function (s) { %>
+            <li class="rd-stop<%= s.now ? ' rd-stop--now' : '' %>">
+                <span class="rd-pin"><%- include('../../speciality/v5/icon', { name: s.icon, size: 26 }) %></span>
+                <div class="rd-stop-card">
+                    <p class="rd-when"><%= s.when %></p>
+                    <% if (s.lead) { %><p class="rd-lead" style="font-size: 19px;"><%= s.lead %></p><% } else { %><p class="rd-bp"><%= s.body %></p><% } %>
+                </div>
+            </li>
+            <% }); %>
+        </ol>
+    </div>
+</section>
+
+<section class="rd-promise">
+    <%- include('../../speciality/v5/picture', { img: promiseImg, cls: '', widths: [1200, 900, 640, 420], sizes: '(max-width: 991px) 100vw, 60vw' }) %>
+    <div class="rd-wrap rd-promise-in">
+        <div class="rd-promise-card">
+            <span class="rd-promise-q" aria-hidden="true">&ldquo;</span>
+            <p class="rd-lead rd-promise-quote"><%= rd.promise.quote %></p>
+            <span class="rd-slash rd-slash--sm" aria-hidden="true"></span>
+        </div>
+    </div>
+</section>
+
+<% const sp = rd.specialities; const first = sp.groups[0]; %>
+<section id="<%= sp.anchor %>" class="rd-sec" data-rd-tabs>
+    <div class="rd-wrap rd-wwd">
+        <div class="rd-wwd-side">
+            <span class="rd-kick" style="color: var(--white);"><i></i><%= sp.kick %></span>
+            <h2 class="rd-h2" style="color: var(--white);"><%= sp.heading %></h2>
+            <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 12px;">
+                <% sp.groups.forEach(function (g, i) { %>
+                <div id="ab-count-<%= g.id %>" <%= i ? 'hidden' : '' %>>
+                    <p class="rd-wwd-n"><%= g.count %></p>
+                    <p class="rd-wwd-note"><%= g.note %></p>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="rd-seg" role="tablist" aria-label="<%= sp.tabsLabel %>">
+                <% sp.groups.forEach(function (g, i) { %>
+                <button type="button" role="tab" id="ab-tab-<%= g.id %>" aria-selected="<%= i === 0 %>" aria-controls="ab-panel-<%= g.id %>" tabindex="<%= i === 0 ? 0 : -1 %>" data-rd-also="ab-count-<%= g.id %>"><%= g.label %> <span class="rd-n"><%= g.count %></span></button>
+                <% }); %>
+            </div>
+            <% sp.groups.forEach(function (g, i) { %>
+            <ul class="rd-svc" role="tabpanel" id="ab-panel-<%= g.id %>" aria-labelledby="ab-tab-<%= g.id %>" <%= i ? 'hidden' : '' %>>
+                <% g.items.forEach(function (item, n) { %>
+                <li style="animation-delay: <%= (n * 0.04).toFixed(2) %>s"><a href="/specialities"><span class="rd-sq" aria-hidden="true"></span><%= item %><span class="rd-go" aria-hidden="true">&rarr;</span></a></li>
+                <% }); %>
+            </ul>
+            <% }); %>
+        </div>
+    </div>
+</section>
+
+<section id="<%= rd.facilities.anchor %>" class="rd-sec" style="background: var(--bg-alt2); padding-top: 96px;">
+    <div class="rd-wrap">
+        <ul class="rd-bento">
+            <li class="rd-tile rd-tile--head">
+                <span class="rd-kick"><i></i><%= rd.facilities.kick %></span>
+                <h2 class="rd-h2" style="font-size: 34px;"><%= rd.facilities.heading %></h2>
+            </li>
+            <% rd.facilities.items.forEach(function (f) { %>
+            <li class="rd-tile<%= f.wide ? ' rd-tile--wide' : '' %>">
+                <span class="rd-tic"><%- include('../../speciality/v5/icon', { name: f.icon, size: 26 }) %></span>
+                <p class="rd-ct" style="font-size: 18px;"><%= f.t %></p>
+            </li>
+            <% }); %>
+        </ul>
+    </div>
+</section>
+
+<section class="rd-sec" style="padding-top: 88px;">
+    <div class="rd-wrap">
+        <div class="rd-cta">
+            <div class="rd-cta-top">
+                <div style="display: flex; flex-direction: column; gap: 8px; position: relative;">
+                    <p class="rd-cta-lead"><%= rd.cta.lead %></p>
+                    <% if (phoneDisplay) { %><a class="rd-cta-tel" href="tel:<%= phoneHref %>"><%= phoneDisplay %></a><% } %>
+                </div>
+                <a class="rd-btn" href="<%= rd.cta.button.href %>" style="position: relative;" data-booking-link><%= rd.cta.button.label %></a>
+            </div>
+            <div class="rd-cta-bot" aria-hidden="true"></div>
+        </div>
+    </div>
+</section>

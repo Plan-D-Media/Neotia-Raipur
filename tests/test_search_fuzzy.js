@@ -126,12 +126,12 @@ const HAND = [
     ['pcos', 'speciality:gynaecology'], ['pap smear', 'speciality:gynaecology'], ['cancer screening', 'speciality:gynaecology'], ['irregular periods', 'speciality:gynaecology'],
     ['pediatric surgen', 'speciality:paediatrics-and-neonatology'], ['child surgery', 'speciality:paediatrics-and-neonatology'], ['hernia', 'speciality:paediatrics-and-neonatology'],
     ['veronica yuel', 'doctor:dr-veronica-yuel'], ['yuel veronica', 'doctor:dr-veronica-yuel'], ['veronika yuel', 'doctor:dr-veronica-yuel'], ['dr veronica', 'doctor:dr-veronica-yuel'], ['veronca yuel', 'doctor:dr-veronica-yuel'],
-    ['ritu haripriya', 'doctor:dr-ritu-s-haripriya'], ['ritu s haripriya', 'doctor:dr-ritu-s-haripriya'], ['haripriya ritu', 'doctor:dr-ritu-s-haripriya'], ['haripria', 'doctor:dr-ritu-s-haripriya'],
+    // Round 22: Dr. Ritu S Haripriya and Dr. Parul Koumarya are not on the client's final list
+    // and are hidden, so they are no longer in the index and their name cases are gone with them.
     ['geeta agrawal', 'doctor:dr-geeta-agrawal'], ['gita agrawal', 'doctor:dr-geeta-agrawal'], ['geeta agarwal', 'doctor:dr-geeta-agrawal'],
     ['aanchal agrawal', 'doctor:dr-aanchal-agrawal'], ['anchal agrawal', 'doctor:dr-aanchal-agrawal'],
     ['anuj gautam', 'doctor:dr-anuj-gautam'], ['anuj gautham', 'doctor:dr-anuj-gautam'], ['goutam anuj', 'doctor:dr-anuj-gautam'], ['dr anuj', 'doctor:dr-anuj-gautam'],
     ['nikita agarwal', 'doctor:dr-nikita-agarwal'], ['nikitha agarwal', 'doctor:dr-nikita-agarwal'],
-    ['parul koumarya', 'doctor:dr-parul-koumarya'], ['parul kumarya', 'doctor:dr-parul-koumarya'], ['radiologist', 'doctor:dr-parul-koumarya'],
     ['pcos awareness', 'event:event-fx-1'], ['pcos awarenes class', 'event:event-fx-1'], ['pcod class', 'event:event-fx-1'],
     ['childrens day vacination drive', 'event:event-fx-2'], ['children day vaccination', 'event:event-fx-2'], ['vaccination drive', 'event:event-fx-2'],
     ['breastfeeding week', 'event:event-fx-3'], ['brestfeeding workshop', 'event:event-fx-3'],
@@ -152,12 +152,10 @@ const RECALL_CASES = [
     ['ginaecologist', ['speciality:gynaecology', ...deptDoctors('gynaecology')]],
     // Round 7 roster: single-name and variant-spelling searches
     ['veronica', ['doctor:dr-veronica-yuel']], ['veronika', ['doctor:dr-veronica-yuel']], ['yuel', ['doctor:dr-veronica-yuel']], ['dr yuel', ['doctor:dr-veronica-yuel']],
-    ['haripriya', ['doctor:dr-ritu-s-haripriya']],
     ['gita', ['doctor:dr-geeta-agrawal']], ['geetha', ['doctor:dr-geeta-agrawal']],
     ['anchal', ['doctor:dr-aanchal-agrawal']],
     ['gautham', ['doctor:dr-anuj-gautam']], ['goutam', ['doctor:dr-anuj-gautam']],
     ['nikitha', ['doctor:dr-nikita-agarwal']],
-    ['koumarya', ['doctor:dr-parul-koumarya']], ['kumarya', ['doctor:dr-parul-koumarya']], ['parul', ['doctor:dr-parul-koumarya']],
     ['agarwal', doctorsMatching(/agrawal|agarwal/i)], ['agrawal', doctorsMatching(/agrawal|agarwal/i)],
     ['peadiatrishun', ['speciality:paediatrics-and-neonatology', ...deptDoctors('paediatrics-and-neonatology')]],
     ['obste', ['speciality:maternity-and-obstetrics', ...deptDoctors('maternity-and-obstetrics')]]

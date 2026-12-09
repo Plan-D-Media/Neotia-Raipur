@@ -1,0 +1,255 @@
+{
+  "_note": "Round 22. Copy is taken word for word from the approved design import/redesign/paediatrics-and-neonatology/Paediatrics.dc.html. The 'when to see a paediatrician promptly' button stores only its prefix 'Call Emergency'; the number after it, and its tel: value, come from siteInfo so shared data stays the single source.",
+  "content": {
+    "version": 5,
+    "source": "Approved redesign (Round 22)",
+    "importedOn": "2026-12-10",
+    "h1": "Paediatrics & Neonatology",
+    "hero": {
+      "image": "/img/redesign/paed-hero.webp",
+      "alt": "Baby wrapped in a soft white towel looking up curiously",
+      "width": 1081,
+      "height": 1455
+    },
+    "intro": {
+      "eyebrow": "Paediatrics & Neonatology",
+      "heading": "Introduction",
+      "lead": "From the first cry to the teenage years, with a NICU in the same building.",
+      "paras": [
+        "Children are not small adults. Our paediatricians and neonatologists look after newborns, infants, children and teenagers, and take time to explain things to parents.",
+        "The Department of Paediatrics & Neonatology at Neotia Bhagirathi Woman and Child Care Centre, Raipur, provides comprehensive care for newborns and children, including complex and high-risk cases. Supported by experienced paediatricians, resident medical officers and trained paramedical staff, the department offers round-the-clock medical attention, backed by advanced equipment for emergency and critical care."
+      ],
+      "button": {
+        "label": "Book an appointment",
+        "href": "#book-form"
+      },
+      "image": {
+        "src": "/img/redesign/paed-intro.webp",
+        "alt": "Paediatrician checking a young boy with a stethoscope while his mother holds his shoulder",
+        "width": 1400,
+        "height": 1002
+      }
+    },
+    "services": {
+      "anchor": "p-services",
+      "eyebrow": "Services",
+      "heading": "What we look after",
+      "filtersLabel": "Filter services by age",
+      "filters": [
+        {
+          "id": "all",
+          "label": "All services"
+        },
+        {
+          "id": "nb",
+          "label": "Newborns"
+        },
+        {
+          "id": "ch",
+          "label": "Children"
+        }
+      ],
+      "items": [
+        {
+          "t": "Newborn care, including the NICU and SCBU",
+          "k": "nb"
+        },
+        {
+          "t": "Breastfeeding and newborn support",
+          "k": "nb"
+        },
+        {
+          "t": "Vaccination and growth monitoring",
+          "k": "nb ch"
+        },
+        {
+          "t": "Coughs, fevers, infections and everyday illness",
+          "k": "ch"
+        },
+        {
+          "t": "Paediatric surgery",
+          "k": "nb ch"
+        },
+        {
+          "t": "Paediatric specialist clinics",
+          "k": "ch"
+        },
+        {
+          "t": "Parenting classes and counselling",
+          "k": "nb ch"
+        }
+      ],
+      "icon": "/img/redesign/paed-service-icon.webp",
+      "note": {
+        "icon": "syringe",
+        "title": "Vaccination and growth",
+        "body": "We keep your child’s vaccinations on schedule, track growth at every visit and answer feeding and development questions as they come up."
+      }
+    },
+    "nicu": {
+      "anchor": "p-nicu",
+      "eyebrow": "How we care for you",
+      "heading": "NICU and SCBU",
+      "paras": [
+        "Some babies need extra care in their first days. Our Neonatal Intensive Care Unit (NICU) looks after newborns who are born early, are unwell or need breathing support. Babies who are more stable are cared for in the Special Care Baby Unit (SCBU), with warmers, phototherapy and close monitoring."
+      ],
+      "level": {
+        "lead": "The NICU at NBWCCC is a Level III (tertiary) provider of newborn services, offering various levels of care covering:",
+        "items": [
+          "Intensive",
+          "Intermediate",
+          "Isolation",
+          "Continuing Care"
+        ]
+      },
+      "tabsLabel": "NICU details",
+      "tabs": [
+        {
+          "id": "n0",
+          "label": "Admissions",
+          "heading": "Babies are admitted to NICU post-delivery in the following instances:",
+          "list": [
+            "Prematurely born",
+            "Low birth weight",
+            "Bleeding in the brain",
+            "Gut and digestive disorders",
+            "Eye problems",
+            "Jaundice",
+            "Anaemia",
+            "Infections",
+            "Any congenital anomaly"
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "Equipment",
+          "heading": "What the NICU has:",
+          "list": [
+            "Continuous multi-parameter monitoring",
+            "Open and closed incubators",
+            "High-frequency neonatal ventilators (HFOV) and nasal CPAP",
+            "Servo-controlled radiant warmers",
+            "Blood gas analyser",
+            "Digital syringe and infusion pumps",
+            "Piped medical gases and suction",
+            "LED phototherapy",
+            "Transport incubator"
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "Treatments",
+          "rows": [
+            {
+              "icon": "sun",
+              "t": "The department provides specialised treatment for neonatal jaundice, including phototherapy and exchange transfusion when required."
+            },
+            {
+              "icon": "lungs",
+              "t": "Advanced respiratory support, surfactant therapy and round-the-clock X-ray facilities help manage premature babies and newborns with critical respiratory conditions."
+            },
+            {
+              "icon": "pulse",
+              "t": "Bedside pulmonary function testing."
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "label": "Team & support",
+          "rows": [
+            {
+              "icon": "people",
+              "t": "A dedicated team of experienced neonatologists, postgraduate doctors and specially trained nursing staff provides round-the-clock, personalised care and performs specialised procedures as needed."
+            },
+            {
+              "icon": "heart",
+              "t": "Parent liaison services in a compassionate and developmental environment."
+            },
+            {
+              "icon": "ambulance",
+              "t": "The department also offers a Neonatal Transport Programme, ensuring the safe transfer of newborns from other facilities to the NICU for advanced medical care."
+            }
+          ]
+        }
+      ]
+    },
+    "ward": {
+      "anchor": "p-ward",
+      "eyebrow": "Our ward",
+      "heading": "A child-friendly paediatric ward",
+      "lead": "The child-friendly paediatric ward features:",
+      "items": [
+        {
+          "icon": "brain",
+          "t": "Colourful interiors",
+          "tint": "beige"
+        },
+        {
+          "icon": "book",
+          "t": "A library",
+          "tint": "sky"
+        },
+        {
+          "icon": "brush",
+          "t": "Creative activities such as painting",
+          "tint": "beige"
+        }
+      ],
+      "closing": "These keep young patients engaged and comfortable during their stay. Our focus is on providing quality medical care in a safe, supportive and welcoming environment."
+    },
+    "whenToSee": {
+      "eyebrow": "Don't wait",
+      "heading": "When to see a paediatrician promptly",
+      "items": [
+        "Fever in a baby under three months",
+        "Fast or difficult breathing",
+        "Not feeding, or fewer wet nappies than usual",
+        "Unusual drowsiness, a fit, or a rash that does not fade when pressed",
+        "Yellowness of the skin that is spreading"
+      ],
+      "cta": {
+        "prefix": "Call Emergency",
+        "tel": true,
+        "icon": "phone"
+      }
+    },
+    "doctors": {
+      "anchor": "p-doctors",
+      "eyebrow": "Our specialists",
+      "heading": "Our doctors in Raipur",
+      "allLabel": "View all doctors"
+    },
+    "faq": {
+      "anchor": "p-faq",
+      "eyebrow": "FAQ",
+      "heading": "Frequently asked questions"
+    }
+  },
+  "faqs": [
+    {
+      "question": "Can parents be with their baby in the NICU?",
+      "answer": "Yes. Parents are encouraged to visit, hold their baby when it is safe, and help with feeding and skin-to-skin care."
+    },
+    {
+      "question": "Do I need an appointment for a routine check-up or vaccination?",
+      "answer": "Booking ahead saves waiting time. Call 0771 6515000 or book online."
+    },
+    {
+      "question": "Can my child’s paediatrician see the baby after birth?",
+      "answer": "Yes. Babies born here are examined by our paediatric team after birth."
+    },
+    {
+      "question": "Do you provide specialised care for premature babies?",
+      "answer": "Yes. Our neonatal care services provide specialised monitoring and treatment for premature and low birth weight babies."
+    },
+    {
+      "question": "What services are included in paediatric care?",
+      "answer": "Paediatric care includes newborn care, vaccination programmes, treatment of childhood illnesses, growth monitoring and developmental assessments."
+    },
+    {
+      "question": "How often should children have routine health check-ups?",
+      "answer": "Infants require regular visits during their first year, while older children should have periodic health check-ups as recommended by their paediatrician."
+    }
+  ]
+}

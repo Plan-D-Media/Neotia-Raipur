@@ -231,7 +231,7 @@
                             <% if (doc.image) { %><img src="<%= doc.image %>" alt="" width="64" height="64" loading="lazy" decoding="async"><% } %>
                         </span>
                         <span class="v4-doc__body">
-                            <a class="v4-doc__name notranslate" translate="no" href="/doctor/<%= doc.slug %>"><%= doc.name %></a>
+                            <%# ROUND-22 HIDDEN: doctor profile pages (restore by uncommenting) %><span class="v4-doc__name notranslate" translate="no"><%= doc.name %></span>
                             <% if (doc.designation || doc.qualifications) { %>
                             <span class="v4-doc__meta"><%= [doc.designation, doc.qualifications].filter(Boolean).join(' · ') %></span>
                             <% } %>

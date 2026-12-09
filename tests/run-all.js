@@ -42,6 +42,7 @@ const SUITES = [
     { name: 'round19', file: 'test_round19.js', what: 'IVF page: Guwahati content with Raipur details only' },
     { name: 'round20', file: 'test_round20.js', what: 'About page: Guwahati content with Raipur details only' },
     { name: 'round21', file: 'test_round21.js', what: 'Design uniformity: campaigns, no dashes, cards, chips, contacts' },
+    { name: 'round22', file: 'test_round22.js', what: 'Approved redesign (content version 5): copy, order, ARIA, images, form backend' },
     { name: 'cache', file: 'test_cache.js', what: 'Asset cache: dev recomputes ?v= + no-cache, production immutable' },
     {
         name: 'tbc', file: 'test_tbc.js', what: '[TBC] gaps render as chips; production must not ship with any',
