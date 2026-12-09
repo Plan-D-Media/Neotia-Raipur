@@ -100,7 +100,7 @@ check('recipientList trims each address', /\.map\(function \(s\) \{ return s\.tr
 // ---- 6. buildRow sends exactly the website's columns ----------------------------------------
 const lead = {
     created_at: new Date('2026-12-04T09:15:00Z'), lead_id: 'NBR-20261204-0042', priority: 'High',
-    name: 'Test Patient', phone_e164: '+919876543210', concern: 'Pregnancy care', duration: '2 weeks',
+    name: 'TEST Sheet Patient', phone_e164: '+919000000013', concern: 'Pregnancy care', duration: '2 weeks',
     preferred_doctor: 'Any Doctor', form_location: 'Booking band – /maternity-and-obstetrics',
     source: 'google', medium: 'organic', campaign: 'brand', utm_term: 'maternity raipur',
     utm_content: 'ad-1', gclid: '', fbclid: '', landing_page: '/maternity-and-obstetrics',
@@ -115,7 +115,7 @@ check('buildRow sends no staff column', EXPECTED.slice(WEBSITE_COLUMNS).every(c 
 check('Preferred Doctor is a human label', row['Preferred Doctor'] === 'No preference', row['Preferred Doctor']);
 check('Status is New', row['Status'] === 'New');
 check('Device is capitalised', row['Device'] === 'Mobile', row['Device']);
-check('Phone is formatted', row['Phone'] === '+91 98765 43210', row['Phone']);
+check('Phone is formatted', row['Phone'] === '+91 90000 00013', row['Phone']);
 check('Referrer is a label, not the raw URL', row['Referrer'] === 'Google – organic', row['Referrer']);
 
 // ---- 7. the Referrer labels ------------------------------------------------------------------

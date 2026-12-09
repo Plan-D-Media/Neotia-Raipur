@@ -76,8 +76,9 @@ function authHeaders(body) {
 /** Deliver one lead to the CRM. 10-second timeout; throws to retry. */
 async function attempt(lead) {
     if (!isEnabled()) throw new Error('CRM is disabled (CRM_ENABLED=false)');
-    // Hard lock: an automated test never reaches a real CRM, whatever .env holds (crm/channels/test-guard.js)
-    testGuard.assertNotLive('CRM', env('CRM_URL'));
+    // Hard lock: real delivery needs LIVE_DELIVERY=true, and an automated test never reaches
+    // a real CRM, whatever .env holds (crm/channels/test-guard.js)
+    testGuard.assertDeliveryAllowed('CRM', env('CRM_URL'));
     const body = JSON.stringify(mapLead(lead));
     const res = await fetch(env('CRM_URL'), {
         method: 'POST',

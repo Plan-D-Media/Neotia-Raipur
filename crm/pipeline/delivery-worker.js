@@ -12,6 +12,7 @@
  */
 const db = require('../db/client');
 const store = require('./lead-store');
+const testGuard = require('../channels/test-guard');
 const appsScript = require('../channels/apps-script-client');
 const channels = {
     sheet: require('../channels/sheet'),
@@ -27,9 +28,13 @@ const QUOTA_ALERT_THRESHOLD = 20;
 
 /** Channels that can actually be attempted right now; others stay untouched (pending). */
 function deliverableChannels() {
+    // Round 22: a channel is deliverable only if its own target is allowed right now — a loopback
+    // mock always is, a real target needs LIVE_DELIVERY=true and no test mode
+    // (crm/channels/test-guard.js). The channels refuse as well; this is the cheaper outer check,
+    // so a machine without the opt-in never even claims a delivery row.
     const list = [];
-    if (appsScript.isConfigured()) list.push('sheet', 'email');
-    if (channels.crm.isEnabled()) list.push('crm');
+    if (appsScript.isConfigured() && testGuard.isDeliveryAllowed(process.env.APPS_SCRIPT_URL)) list.push('sheet', 'email');
+    if (channels.crm.isEnabled() && testGuard.isDeliveryAllowed(process.env.CRM_URL)) list.push('crm');
     return list;
 }
 
@@ -65,7 +70,12 @@ async function attemptOne(client, delivery, lead) {
 async function runOnce({ leadUuid = null, limit = 10 } = {}) {
     if (!db.isConfigured()) return { attempted: 0 };
     const list = deliverableChannels();
-    if (!list.length) return { attempted: 0, note: 'no channel configured' };
+    if (!list.length) {
+        const configured = appsScript.isConfigured() || channels.crm.isEnabled();
+        return { attempted: 0, note: configured
+            ? 'live delivery not enabled (LIVE_DELIVERY unset) - leads are saved and held'
+            : 'no channel configured' };
+    }
     const summary = { attempted: 0, delivered: 0, failed: 0, dead: 0 };
     try {
         await db.tx(async client => {

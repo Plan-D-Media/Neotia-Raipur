@@ -34,8 +34,8 @@ async function main() {
         // [1] Contact Us form (enquiry)
         const kContact = `${RUN}-contact`;
         const contactRes = await client.post('/form-sub/enquiry_submit.php', {
-            name: 'Rajesh Mukherjee (Test Contact)',
-            phone: '9876543210',
+            name: 'TEST Contact Enquiry',
+            phone: '9000000005',
             email: 'rajesh.test@example.com',
             department: 'Gynaecology',
             message: 'Inquiring about advanced facilities.',
@@ -49,8 +49,8 @@ async function main() {
         // [2] Callback modal (callback)
         const kCallback = `${RUN}-callback`;
         const callbackRes = await client.post('/form-sub/enquiry_submit.php', {
-            name: 'Sneha Roy (Test Callback)',
-            phone: '9830012345',
+            name: 'TEST Callback Request',
+            phone: '9000000006',
             department: 'Maternity & Obstetrics',
             source: 'Website Header Callback Modal',
             nbr_key: kCallback, nbr_tts: '9000'
@@ -62,8 +62,8 @@ async function main() {
         // [3] Doctor appointment popup (appointment)
         const kAppt = `${RUN}-appt`;
         const apptRes = await client.post('/form-sub/appointment_submit.php', {
-            fname: 'Ananya Gupta (Test Child)',
-            mobile: '9831198765',
+            fname: 'TEST Child Enquiry',
+            mobile: '9000000007',
             email: 'gupta.parent@example.com',
             department: 'Paediatrics & Neonatology',
             consultant: 'Dr. Veronica Yuel',
@@ -84,14 +84,14 @@ async function main() {
 
         const c = by(kContact);
         check('contact lead stored as enquiry, phone E.164, status New',
-            !!c && c.lead_type === 'enquiry' && c.phone === '+919876543210' && c.department === 'Gynaecology' && c.status === 'New',
+            !!c && c.lead_type === 'enquiry' && c.phone === '+919000000005' && c.department === 'Gynaecology' && c.status === 'New',
             JSON.stringify(c));
         check('contact lead id matches the response',
             !!c && contactRes.json && c.lead_id === contactRes.json.leadId, c && c.lead_id);
 
         const cb = by(kCallback);
         check('callback lead stored as callback with its department',
-            !!cb && cb.lead_type === 'callback' && cb.phone === '+919830012345' && cb.department === 'Maternity & Obstetrics',
+            !!cb && cb.lead_type === 'callback' && cb.phone === '+919000000006' && cb.department === 'Maternity & Obstetrics',
             JSON.stringify(cb));
 
         const a = by(kAppt);

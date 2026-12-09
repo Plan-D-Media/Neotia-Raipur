@@ -17,6 +17,11 @@
  *      refuses to deliver it to Google. This is the exact shape of the original bug.
  *   5. Every suite that submits a lead goes through the harness, so none of them can post one to a
  *      server started from .env.
+ *   6. Round 22: real delivery is opt-in. With LIVE_DELIVERY unset, NO process delivers anything
+ *      — not the form server, not a separate worker, not a plain `npm start` — even with a live
+ *      APPS_SCRIPT_URL, and the lead's deliveries are parked as 'held' and never retried. This
+ *      closes the hole that test mode alone left: the pipeline saves first and delivers
+ *      asynchronously, so a second process used to pick the lead up and send it for real.
  *
  * No network call leaves this machine: the "live" URL below is a sentinel that must never be hit.
  */
@@ -121,6 +126,66 @@ async function rejected(promise) {
     check('the email channel delivers through the Apps Script client (so the same lock covers it)',
         /require\(['"]\.\/apps-script-client['"]\)/.test(emailSource));
 
+    // ---- 2b. Round 22: real delivery is opt-in (LIVE_DELIVERY) ---------------------------------
+    // Every case below has NBR_TEST_MODE unset, so it is the shape of a plain `npm start` on a
+    // developer's machine with the client's live Apps Script URL in .env.
+    const liveOff = { NBR_TEST_MODE: undefined, LIVE_DELIVERY: undefined, PREVIEW_MODE: 'false', VERCEL: undefined };
+
+    msg = await withEnv(
+        { ...liveOff, APPS_SCRIPT_URL: SENTINEL, APPS_SCRIPT_SECRET: 'x' },
+        () => rejected(appsScript.call('sheet', { leadId: 'TEST' }))
+    );
+    check('LIVE_DELIVERY unset: the Apps Script client refuses, even outside test mode',
+        !!msg && /LIVE_DELIVERY/.test(msg), msg || 'the call was attempted');
+
+    msg = await withEnv(
+        { ...liveOff, LIVE_DELIVERY: 'false', APPS_SCRIPT_URL: SENTINEL, APPS_SCRIPT_SECRET: 'x' },
+        () => rejected(appsScript.call('sheet', { leadId: 'TEST' }))
+    );
+    check('LIVE_DELIVERY=false is not an opt-in either',
+        !!msg && /LIVE_DELIVERY/.test(msg), msg || 'the call was attempted');
+
+    msg = await withEnv(
+        { ...liveOff, CRM_ENABLED: 'true', CRM_URL: SENTINEL, CRM_API_KEY: 'x' },
+        () => rejected(crm.attempt({ lead_id: 'TEST', name: 'T', phone_e164: '+910000000000' }))
+    );
+    check('LIVE_DELIVERY unset: the CRM channel refuses, even outside test mode',
+        !!msg && /LIVE_DELIVERY/.test(msg), msg || 'the call was attempted');
+
+    // the loopback mock must stay reachable, or the rest of the suite could not run
+    check('a loopback target is still allowed with LIVE_DELIVERY unset (the mock keeps working)',
+        !withEnv(liveOff, () => threw(() => guard.assertDeliveryAllowed('sheet', 'http://127.0.0.1:4599/exec'))));
+
+    // the worker must not even claim a row
+    const worker = require('../crm/pipeline/delivery-worker');
+    check('LIVE_DELIVERY unset: no channel is deliverable, even with a live Apps Script URL',
+        withEnv({ ...liveOff, APPS_SCRIPT_URL: SENTINEL, APPS_SCRIPT_SECRET: 'x', CRM_ENABLED: 'true', CRM_URL: SENTINEL },
+            () => worker.deliverableChannels()).length === 0);
+    check('a loopback mock stays deliverable without the opt-in (the delivery suites still run)',
+        withEnv({ NBR_TEST_MODE: 'true', LIVE_DELIVERY: undefined, APPS_SCRIPT_URL: 'http://127.0.0.1:4599/exec', APPS_SCRIPT_SECRET: 'x', CRM_ENABLED: 'false' },
+            () => worker.deliverableChannels()).join(',') === 'sheet,email');
+    check('LIVE_DELIVERY=true restores the channels, so production still delivers',
+        withEnv({ NBR_TEST_MODE: undefined, LIVE_DELIVERY: 'true', APPS_SCRIPT_URL: SENTINEL, APPS_SCRIPT_SECRET: 'x', CRM_ENABLED: 'true', CRM_URL: SENTINEL, CRM_API_KEY: 'x' },
+            () => worker.deliverableChannels()).join(',') === 'sheet,email,crm');
+    check('LIVE_DELIVERY=true still does not let an automated test reach a live target',
+        !!withEnv({ NBR_TEST_MODE: 'true', LIVE_DELIVERY: 'true' },
+            () => threw(() => guard.assertDeliveryAllowed('sheet', SENTINEL))));
+    const runNote = await withEnv({ ...liveOff, APPS_SCRIPT_URL: SENTINEL, APPS_SCRIPT_SECRET: 'x' },
+        () => worker.runOnce({ limit: 5 }));
+    check('LIVE_DELIVERY unset: runOnce attempts nothing and says why',
+        runNote.attempted === 0 && /live delivery not enabled/i.test(String(runNote.note)),
+        JSON.stringify(runNote));
+
+    // and the rows are parked, not queued
+    const storeSource = fs.readFileSync(path.join(__dirname, '..', 'crm', 'pipeline', 'lead-store.js'), 'utf8');
+    check("a lead taken without the opt-in gets 'held' delivery rows",
+        /const sheetHeld = !testGuard\.isDeliveryAllowed\(process\.env\.APPS_SCRIPT_URL\)/.test(storeSource)
+        && /skipDeliveries \? 'skipped' : sheetHeld \? 'held' : 'pending'/.test(storeSource));
+    check("'held' is never claimed for an attempt (claimDueDeliveries takes only pending/failed)",
+        /status IN \('pending', 'failed'\)/.test(storeSource) && !/status IN \([^)]*'held'/.test(storeSource));
+    check("admin \"Retry now\" cannot re-arm a held row",
+        /status NOT IN \('delivered', 'held'\)/.test(storeSource));
+
     // ---- 3. the harness forces it --------------------------------------------------------------
     const harnessSource = fs.readFileSync(path.join(__dirname, 'helpers', 'test-harness.js'), 'utf8');
     const envBlock = harnessSource.slice(harnessSource.indexOf('const env = {'), harnessSource.indexOf('const child = spawn'));
@@ -152,7 +217,7 @@ async function rejected(promise) {
         const client = createClient(server.base);
         await client.visit('/contact');
         const res = await client.post('/form-sub/enquiry_submit.php', {
-            name: 'Isolation Guard Check', phone: '9876500000', department: 'General',
+            name: 'TEST Isolation Guard', phone: '9000000011', department: 'General',
             message: 'delivery isolation test', nbr_key: client.key('isolation'), nbr_tts: '5000'
         });
         const logs = server.logs();

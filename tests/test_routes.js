@@ -74,7 +74,7 @@ async function run() {
       const client = createClient(server.base);
       await client.visit('/contact');
       const enq = await client.post('/form-sub/enquiry_submit.php', {
-        name: 'Test Parent', phone: '9876543210', department: 'General Paediatrics',
+        name: 'TEST Route Parent', phone: '9000000012', department: 'General Paediatrics',
         message: 'Checking facilities', nbr_key: client.key('routes'), nbr_tts: '5000'
       });
       const ok = enq.json && enq.json.rettype === 'success';

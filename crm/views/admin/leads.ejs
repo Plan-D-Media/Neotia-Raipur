@@ -109,7 +109,7 @@
                             const d = (lead.deliveries || {})[ch] || {};
                             const icon = ch === 'sheet' ? 'table' : ch === 'email' ? 'envelope' : 'plug';
                             const cls = d.status === 'delivered' ? 'text-success' : d.status === 'dead' ? 'text-danger'
-                                : d.status === 'failed' ? 'text-warning' : d.status === 'skipped' ? 'text-muted opacity-50' : 'text-secondary';
+                                : d.status === 'failed' ? 'text-warning' : (d.status === 'skipped' || d.status === 'held') ? 'text-muted opacity-50' : 'text-secondary';
                         %>
                         <i class="fas fa-<%= icon %> <%= cls %> me-1" title="<%= ch %>: <%= d.status || '—' %> (<%= d.attempts || 0 %> attempts)"></i>
                         <% }); %>

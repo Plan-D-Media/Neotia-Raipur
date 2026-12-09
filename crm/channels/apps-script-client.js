@@ -30,8 +30,9 @@ async function call(action, data, { timeoutMs = 20000, url = null } = {}) {
     const target = url || env('APPS_SCRIPT_URL');
     const secret = env('APPS_SCRIPT_SECRET');
     if (!target || !secret) throw new Error('Apps Script not configured (APPS_SCRIPT_URL / APPS_SCRIPT_SECRET)');
-    // Hard lock: an automated test never reaches the real hub, whatever .env holds (crm/channels/test-guard.js)
-    testGuard.assertNotLive('Apps Script', target);
+    // Hard lock: real delivery needs LIVE_DELIVERY=true, and an automated test never reaches
+    // the real hub, whatever .env holds (crm/channels/test-guard.js)
+    testGuard.assertDeliveryAllowed('Apps Script', target);
 
     // Apps Script's Utilities.computeHmacSha256Signature(string, …) disagrees with Node's
     // UTF-8 HMAC for non-ASCII characters, so the signed string must stay pure ASCII.
