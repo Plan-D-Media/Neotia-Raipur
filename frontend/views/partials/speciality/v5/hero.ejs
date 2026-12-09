@@ -1,0 +1,83 @@
+<%#
+  Round 22 speciality hero (content version 5), built to the approved design
+  (import/redesign/<page>/*.dc.html) and docs/DESIGN_SYSTEM.md 3.3.
+
+  Breadcrumb -> H1 -> the site's working 2-step booking form -> "Prefer to talk?" line on the
+  left; the photo with its two offset colour blocks and the plus-mnemonic badge on the right.
+
+  The booking form is the shared partials/booking-form.ejs, unchanged: same endpoint, CSRF
+  token, field names, validation and lead pipeline. The design's own static form is NOT used.
+  It is restyled by the .rd rules in css/redesign.css, which target the form's real class
+  names (.bk-form, .bk-steps, .bk-field ...). The form's copy already matches the design word
+  for word, so nothing in it was rewritten.
+
+  The phone number comes from siteInfo through `contact`, never from the design file. The design
+  shows a call link only; WhatsApp stays available through the site-wide floating button.
+
+  Content: departments[].content (version 5) - content.h1 and content.hero.
+%>
+<%
+  const c5 = department.content;
+  const h1 = c5.h1 || department.name;
+  const hero = c5.hero || {};
+  const img = hero.image || '';
+  const base = img.replace(/\.(webp|png|jpe?g)$/i, '');
+  const ext = (img.match(/\.(webp|png|jpe?g)$/i) || ['', 'webp'])[0] || '.webp';
+  // The widths tools/round22/make-images.js writes. heroVariants lists only files that exist,
+  // so a missing size is never put in a srcset.
+  const widths = [376, 520, 768, 1024, 1040];
+  const fullW = Number(hero.width) || 0;
+  const setFor = (fmt) => {
+      if (!img || typeof heroVariants !== 'function') return '';
+      return heroVariants(base, widths, fmt, fullW);
+  };
+  const avif = setFor('avif'), webp = setFor('webp');
+  // Photo is 488x424 CSS on desktop; below 992px it fills the column, capped by the design.
+  const sizes = '(max-width: 640px) calc(100vw - 40px), (max-width: 991px) min(calc(100vw - 48px), 520px), 488px';
+  const phone = (contact && contact.appointmentDisplay) || '';
+  const phoneHref = (contact && contact.appointmentTel) || phone.replace(/[^0-9+]/g, '');
+%>
+<section class="rd rd-hero" id="specialityHero">
+    <div class="rd-wrap">
+        <div class="rd-hero-grid">
+            <div class="rd-hero-main">
+                <div class="rd-crumb">
+                    <%- include('../../breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Specialities', url: '/specialities' }, { name: h1 }] }) %>
+                </div>
+                <h1 class="rd-h1"><%= h1 %></h1>
+
+                <div class="rd-form-card" id="book-form">
+                    <%- include('../../booking-form', { formVariant: 'card', formHlink: '/' + department.slug, showEmail: false, formHeading: 'Book an appointment' }) %>
+                </div>
+
+                <% if (phone) { %>
+                <p class="rd-hero-call">Prefer to talk? <a href="tel:<%= phoneHref %>" class="rd-hero-tel notranslate" translate="no">Call <%= phone %></a></p>
+                <% } %>
+            </div>
+
+            <div class="rd-hero-art" aria-hidden="<%= img ? 'false' : 'true' %>">
+                <span class="rd-deco rd-deco--orange" aria-hidden="true"></span>
+                <span class="rd-deco rd-deco--blue" aria-hidden="true"></span>
+                <% if (img) { %>
+                <picture>
+                    <% if (avif) { %><source type="image/avif" srcset="<%= avif %>" sizes="<%= sizes %>"><% } %>
+                    <% if (webp) { %><source type="image/webp" srcset="<%= webp %>" sizes="<%= sizes %>"><% } %>
+                    <img class="rd-photo" src="<%= img %>" alt="<%= hero.alt || '' %>" width="<%= hero.width || 1303 %>" height="<%= hero.height || 1207 %>" fetchpriority="high" decoding="async">
+                </picture>
+                <% } %>
+                <span class="rd-hero-badge" aria-hidden="true"><%- include('../../plus-mnemonic') %></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<% const facts = (typeof sharedBlocks !== 'undefined' && sharedBlocks && sharedBlocks.keyFacts) || []; %>
+<% if (facts.length) { %>
+<section class="rd rd-band" aria-label="Key facts">
+    <ul class="rd-wrap rd-band-grid" role="list">
+        <% facts.forEach(f => { %>
+        <li class="rd-band-item"><b class="rd-band-title"><%= f.title %></b><span class="rd-band-note"><%= f.note %></span></li>
+        <% }); %>
+    </ul>
+</section>
+<% } %>

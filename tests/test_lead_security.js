@@ -23,7 +23,7 @@ async function main() {
         await client.visit('/contact');
 
         const baseFields = key => ({
-            name: 'Security Test', phone: '9876523456', department: 'Gynaecology',
+            name: 'TEST Security', phone: '9000000010', department: 'Gynaecology',
             message: 'security test', source: 'Callback Modal', nbr_key: key, nbr_tts: '9000'
         });
 

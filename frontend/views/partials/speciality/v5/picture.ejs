@@ -1,0 +1,20 @@
+<%#
+  Round 22: one <picture> with the AVIF and WebP twins tools/round22/make-images.js builds.
+
+  The section files carry their own framePicture() helper for the frames they share; this partial
+  is for a one-off image whose widths and sizes differ, such as the two on About Us.
+
+  Locals: img { src, alt, width, height } (required), cls (optional class on the <img>),
+          widths (optional array of built widths), sizes (optional sizes attribute),
+          eager (optional: load it at once rather than lazily)
+%>
+<%
+  const o = img || {};
+  if (o.src) {
+      const base = o.src.replace(/\.(webp|png|jpe?g)$/i, '');
+      const w = Array.isArray(widths) && widths.length ? widths : [1200, 900, 640, 420];
+      const sz = typeof sizes === 'string' && sizes ? sizes : '100vw';
+      const av = typeof heroVariants === 'function' ? heroVariants(base, w, 'avif', Number(o.width) || 0) : '';
+      const we = typeof heroVariants === 'function' ? heroVariants(base, w, 'webp', Number(o.width) || 0) : '';
+      const lazy = (typeof eager !== 'undefined' && eager) ? '' : ' loading="lazy"';
+%><picture><% if (av) { %><source type="image/avif" srcset="<%= av %>" sizes="<%= sz %>"><% } %><% if (we) { %><source type="image/webp" srcset="<%= we %>" sizes="<%= sz %>"><% } %><img<%- (typeof cls === 'string' && cls) ? ' class="' + cls + '"' : '' %> src="<%= o.src %>" alt="<%= o.alt || '' %>"<%- o.width ? ' width="' + o.width + '"' : '' %><%- o.height ? ' height="' + o.height + '"' : '' %><%- lazy %> decoding="async"></picture><% } %>

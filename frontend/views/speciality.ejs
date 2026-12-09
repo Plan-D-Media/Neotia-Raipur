@@ -5,13 +5,28 @@
   Round 8 (content version 4): the client's final document on the approved design —
   partials/speciality/v4/hero.ejs + partials/speciality/v4/body.ejs.
   Earlier versions keep partials/speciality/hero.ejs + partials/speciality/sections.ejs.
+
+  Round 22 (content version 5): the approved redesign —
+  partials/speciality/v5/hero.ejs + partials/speciality/v5/body.ejs, which picks the page's own
+  section file from v5/sections/<slug>.ejs. A page is converted by storing version-5 content
+  (tools/round22/sync-content.js); a page still on version 4 keeps rendering exactly as before,
+  so the four pages can be converted one at a time.
 %>
 <%
+  const v5 = !!(department.content && department.content.version === 5);
   const v4 = !!(department.content && department.content.version === 4);
   // Round 5: the client's Hindi SEO fields when the page is viewed in Hindi (content version 3).
   // Round 8 pages are English only: Hindi comes from the site's translation fallback.
   const pageHi = !v4 && currentLang === 'hi' && department.content && department.content.version === 3 && department.content.hi;
-  const pageName = v4 ? (department.content.h1 || department.name) : (pageHi && department.nameHi ? department.nameHi : department.name);
+  const pageName = (v5 || v4) ? (department.content.h1 || department.name) : (pageHi && department.nameHi ? department.nameHi : department.name);
+  // Round 22: the version-5 hero photo is the LCP element. Its AVIF srcset is preloaded the same
+  // way the v4 one is, type-gated so only AVIF-capable browsers fetch it; the widths and sizes
+  // match partials/speciality/v5/hero.ejs exactly, or the browser would download a second copy.
+  const v5Hero = v5 ? (department.content.hero || {}) : {};
+  const v5Base = (v5Hero.image || '').replace(/\.(webp|png|jpe?g)$/i, '');
+  const v5Set = (v5 && v5Base && typeof heroVariants === 'function')
+      ? heroVariants(v5Base, [376, 520, 768, 1024, 1040], 'avif', Number(v5Hero.width) || 0) : '';
+  const v5Sizes = '(max-width: 640px) calc(100vw - 40px), (max-width: 991px) min(calc(100vw - 48px), 520px), 488px';
   const pageTitle = (pageHi && department.seoTitleHi) || department.seoTitle || (department.name + ' in Raipur | Neotia Bhagirathi');
   const heroPreloadSet = (v4 && department.heroImage && typeof heroSrcset === 'function')
       ? heroSrcset(department.heroImage, department.heroImageWidth || 620, 'avif') : '';
@@ -20,17 +35,24 @@
 <%- include('partials/header', {
     title: pageTitle,
     description: pageDescription,
-    bodyClass: v4 ? 'speciality-page speciality-page--v4' : 'speciality-page',
+    bodyClass: v5 ? 'speciality-page speciality-page--v5' : (v4 ? 'speciality-page speciality-page--v4' : 'speciality-page'),
     // Round 16: the v4 hero image is the LCP on these pages — start it with the HTML.
     // Round 21 fix: preload the AVIF srcset (type-gated, so only AVIF-capable browsers fetch it
     // and nothing is downloaded twice); the sizes match partials/speciality/v4/hero.ejs. A page
     // whose image has no AVIF twin keeps the single WebP/original preload.
-    preloads: v4 && heroPreloadSet ? [{ type: 'image/avif', imagesrcset: heroPreloadSet, imagesizes: '(max-width: 991px) min(calc(100vw - 24px), 346px), 488px' }] : [],
-    preloadImage: v4 && department.heroImage && !heroPreloadSet ? ((typeof webpFor === 'function' && webpFor(department.heroImage)) || department.heroImage) : ''
+    preloads: v5 && v5Set
+        ? [{ type: 'image/avif', imagesrcset: v5Set, imagesizes: v5Sizes }]
+        : (v4 && heroPreloadSet ? [{ type: 'image/avif', imagesrcset: heroPreloadSet, imagesizes: '(max-width: 991px) min(calc(100vw - 24px), 346px), 488px' }] : []),
+    preloadImage: !v5 && v4 && department.heroImage && !heroPreloadSet ? ((typeof webpFor === 'function' && webpFor(department.heroImage)) || department.heroImage) : ''
 }) %>
-<% if (!v4) { %><script src="/js/i18n-content.js?v=1.0"></script><% } %>
+<% if (!v4 && !v5) { %><script src="/js/i18n-content.js?v=1.0"></script><% } %>
 
-<% if (v4) { %>
+<% if (v5) { %>
+<%- include('partials/speciality/v5/hero') %>
+<main id="main">
+<%- include('partials/speciality/v5/body') %>
+</main>
+<% } else if (v4) { %>
 <%- include('partials/speciality/v4/hero') %>
 <main id="main">
 <%- include('partials/speciality/v4/body') %>

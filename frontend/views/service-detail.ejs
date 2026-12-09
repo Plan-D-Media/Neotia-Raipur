@@ -211,13 +211,15 @@
                         <div class="card-body p-4 d-flex flex-column justify-content-between">
                             <div>
                                 <h4 style="font-size: 17px; font-weight: 700; color: var(--brand-blue-2-tint-3); margin-bottom: 4px;">
-                                    <a href="/doctor/<%= doc.slug %>" style="color: inherit; text-decoration: none;"><%= doc.name %></a>
+                                    <%# ROUND-22 HIDDEN: doctor profile pages (restore by uncommenting) %><%= doc.name %>
                                 </h4>
                                 <p style="color: var(--theme-color); font-size: 13px; font-weight: 700; margin-bottom: 8px;"><%= doc.speciality %></p>
                                 <p class="text-muted small mb-3"><%= doc.qualifications || 'Consultant Specialist' %></p>
                             </div>
                             <div class="pt-2 d-grid gap-2">
-                                <a href="/doctor/<%= doc.slug %>" class="btn btn-outline-primary btn-sm" style="border-radius: 20px;">View Profile</a>
+                                <%# ROUND-22 HIDDEN: doctor profile pages. To restore, put back:
+                                    a link to /doctor/ + doc.slug, class "btn btn-outline-primary btn-sm",
+                                    border-radius 20px, labelled View Profile. %>
                                 <a href="/book-an-appointment?doctor=<%= encodeURIComponent(doc.name) %>" class="btn btn-sm" style="background: var(--snd-color); color: var(--brand-blue-2-tint-3); border-radius: 20px; font-weight: 700;">Book OPD</a>
                             </div>
                         </div>

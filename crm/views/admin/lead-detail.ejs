@@ -71,15 +71,16 @@
                     <tr>
                         <td class="text-capitalize"><%= d.channel %></td>
                         <td>
-                            <% const cls = d.status === 'delivered' ? 'success' : d.status === 'dead' ? 'danger' : d.status === 'failed' ? 'warning text-dark' : d.status === 'skipped' ? 'secondary' : 'info text-dark'; %>
-                            <span class="badge bg-<%= cls %>"><%= d.status %></span>
+                            <% const cls = d.status === 'delivered' ? 'success' : d.status === 'dead' ? 'danger' : d.status === 'failed' ? 'warning text-dark' : (d.status === 'skipped' || d.status === 'held') ? 'secondary' : 'info text-dark'; %>
+                            <span class="badge bg-<%= cls %>"><%= d.status === 'held' ? 'held (dev)' : d.status %></span>
+                            <% if (d.status === 'held') { %><div class="small text-muted">saved but not delivered: this environment has not opted in to live delivery</div><% } %>
                             <% if (d.delivered_at) { %><div class="small text-muted"><%= fmtIST(d.delivered_at) %></div><% } %>
                             <% if (d.external_ref) { %><div class="small text-muted"><%= d.external_ref %></div><% } %>
                             <% if (d.last_error && d.status !== 'delivered') { %><div class="small text-danger"><%= d.last_error.slice(0, 160) %></div><% } %>
                         </td>
                         <td><%= d.attempts %></td>
                         <td>
-                            <% if (d.status !== 'delivered' && d.status !== 'skipped') { %>
+                            <% if (d.status !== 'delivered' && d.status !== 'skipped' && d.status !== 'held') { %>
                             <form method="post" action="/admin/leads/<%= lead.id %>/retry/<%= d.channel %>" class="d-inline">
                                 <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
                                 <button class="btn btn-sm btn-outline-primary" type="submit">Retry now</button>

@@ -1,0 +1,198 @@
+<%#
+  Round 22 Maternity & Obstetrics sections, in the order of the approved design
+  (import/redesign/maternity-and-obstetrics/Maternity.dc.html):
+    1 Introduction            photo + lead, body and the beige highlight line
+    2 What we look after      8 service cards, 4 per row, with the four stage chips
+    3 How we care for you     5 numbered stages (vertical tablist) + beige panel
+    4 Painless Delivery       text + 5 benefit rows beside the photo
+    5 Facility & technology   beside  When to come to hospital without waiting
+  Doctors and FAQ follow from the shared partials.
+
+  All copy comes from departments[].content (version 5); every string is proved to be
+  word for word from the design by tools/round22/check-content.js. The one deliberate
+  wording change (the accordion button) is recorded in that page's content file.
+%>
+<% const intro = c5.intro || {}, svc = c5.services || {}, jr = c5.journey || {},
+     pain = c5.painless || {}, fac = c5.facility || {}, see = c5.whenToSee || {}; %>
+
+<%# --- a photo in a rounded frame, used by sections 1 and 4 --- %>
+<%
+  function framePicture(img, cls) {
+      const o = img || {};
+      if (!o.src) return '';
+      const base = (o.src || '').replace(/\.(webp|png|jpe?g)$/i, '');
+      const w = [376, 520, 768, 1040];
+      const av = typeof heroVariants === 'function' ? heroVariants(base, w, 'avif', Number(o.width) || 0) : '';
+      const we = typeof heroVariants === 'function' ? heroVariants(base, w, 'webp', Number(o.width) || 0) : '';
+      const sz = '(max-width: 640px) calc(100vw - 40px), (max-width: 991px) min(calc(100vw - 48px), 560px), 520px';
+      let h = '<picture>';
+      if (av) h += '<source type="image/avif" srcset="' + av + '" sizes="' + sz + '">';
+      if (we) h += '<source type="image/webp" srcset="' + we + '" sizes="' + sz + '">';
+      h += '<img class="' + cls + '" src="' + o.src + '" alt="' + (o.alt || '').replace(/"/g, '&quot;') + '"'
+         + ' width="' + (o.width || '') + '" height="' + (o.height || '') + '" loading="lazy" decoding="async">';
+      return h + '</picture>';
+  }
+%>
+
+<%# 1. Introduction %>
+<section class="rd-sec rd-sec--blob">
+    <span class="rd-blob rd-blob--intro-tr" aria-hidden="true"></span>
+    <div class="rd-wrap rd-g2 rd-g2--center">
+        <div class="rd-frame-wrap">
+            <span class="rd-blob rd-blob--intro-bl" aria-hidden="true"></span>
+            <%- framePicture(intro.image, 'rd-frame rd-frame--soft-98') %>
+        </div>
+        <div class="rd-stack rd-stack--22">
+            <% if (intro.eyebrow) { %><span class="rd-eyebrow"><%= intro.eyebrow %></span><% } %>
+            <h2 class="rd-h2"><%= intro.heading %></h2>
+            <% if (intro.lead) { %><p class="rd-lead"><%= intro.lead %></p><% } %>
+            <% (intro.paras || []).forEach(p => { %><p class="rd-bp"><%= p %></p><% }); %>
+            <% if (intro.callout) { %><p class="rd-bp rd-bp--hl"><%= intro.callout %></p><% } %>
+            <% if (intro.button) { %><div class="rd-stack-btn"><a class="rd-btn" href="<%= intro.button.href %>"><%= intro.button.label %></a></div><% } %>
+        </div>
+    </div>
+</section>
+
+<%# 2. What we look after %>
+<section id="<%= svc.anchor || 'services' %>" class="rd-sec rd-sec--alt">
+    <div class="rd-wrap rd-stack rd-stack--32">
+        <div class="rd-stack rd-stack--14 rd-center">
+            <% if (svc.eyebrow) { %><span class="rd-eyebrow"><%= svc.eyebrow %></span><% } %>
+            <h2 class="rd-h2"><%= svc.heading %></h2>
+        </div>
+        <div class="rd-stack rd-stack--14 rd-center" data-rd-filter="services">
+            <div class="rd-chips" role="group" aria-label="<%= svc.filtersLabel || 'Filter services' %>">
+                <% (svc.filters || []).forEach((f, i) => { %>
+                <button type="button" class="rd-chip" aria-pressed="<%= i === 0 ? 'true' : 'false' %>" data-rd-chip="<%= f.id %>"><%= f.label %></button>
+                <% }); %>
+            </div>
+        </div>
+        <ul class="rd-g4 rd-cond-list" role="list">
+            <% (svc.items || []).forEach((c, i) => { %>
+            <li class="rd-cond rd-cond--<%= ((i % 4) + Math.floor(i / 4)) % 2 ? 'tb' : 'ta' %>" data-rd-key="<%= c.k %>">
+                <% if (svc.icon) { %>
+                <span class="rd-cond-ic"><img src="<%= typeof asset === 'function' ? asset(svc.icon) : svc.icon %>" alt="" width="32" height="32" loading="lazy" decoding="async"></span>
+                <% } %>
+                <p class="rd-ct rd-cond-t"><%= c.t %></p>
+            </li>
+            <% }); %>
+        </ul>
+    </div>
+</section>
+
+<%# 3. How we care for you %>
+<section id="<%= jr.anchor || 'journey' %>" class="rd-sec">
+    <div class="rd-wrap rd-stack rd-stack--40">
+        <div class="rd-stack rd-stack--14">
+            <% if (jr.eyebrow) { %><span class="rd-eyebrow"><%= jr.eyebrow %></span><% } %>
+            <h2 class="rd-h2"><%= jr.heading %></h2>
+        </div>
+        <div class="rd-care" data-rd-tabs="care">
+            <ul class="rd-care-list" role="tablist" aria-label="<%= jr.tabsLabel || jr.heading %>">
+                <% (jr.stages || []).forEach((st, i) => { %>
+                <li role="presentation">
+                    <button type="button" role="tab" class="rd-care-tab" id="rd-tab-<%= st.id %>"
+                            aria-selected="<%= i === 0 ? 'true' : 'false' %>" aria-controls="rd-panel-<%= st.id %>"
+                            tabindex="<%= i === 0 ? '0' : '-1' %>">
+                        <span class="rd-care-n" aria-hidden="true"><%= String(i + 1).padStart(2, '0') %></span>
+                        <span><%= st.label %></span>
+                    </button>
+                </li>
+                <% }); %>
+            </ul>
+            <div>
+                <% (jr.stages || []).forEach((st, i) => { %>
+                <div class="rd-care-panel" role="tabpanel" id="rd-panel-<%= st.id %>" aria-labelledby="rd-tab-<%= st.id %>"<%= i === 0 ? '' : ' hidden' %>>
+                    <span class="rd-bub rd-bub--white"><%- include('../icon', { name: st.icon }) %></span>
+                    <h3 class="rd-ct rd-ct--22"><%= st.heading %></h3>
+                    <% (st.paras || []).forEach(p => { %><p class="rd-bp"><%= p %></p><% }); %>
+                    <% if (st.note) { %><p class="rd-bp rd-bp--note"><%= st.note %></p><% } %>
+                    <% if (st.risks) { %>
+                    <ul class="rd-risk" role="list">
+                        <% st.risks.forEach(r => { %>
+                        <li><span class="rd-risk-dot" aria-hidden="true"></span><%= r %></li>
+                        <% }); %>
+                    </ul>
+                    <% } %>
+                    <% if (st.notice) { %>
+                    <p class="rd-notice rd-cx">
+                        <%- include('../icon', { name: 'info', size: 20 }) %>
+                        <span><%= st.notice %></span>
+                    </p>
+                    <% } %>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%# 4. Painless Delivery %>
+<section id="<%= pain.anchor || 'painless' %>" class="rd-sec rd-sec--alt rd-sec--blob">
+    <span class="rd-blob rd-blob--pain-bl" aria-hidden="true"></span>
+    <div class="rd-wrap rd-g2 rd-g2--center">
+        <div class="rd-stack rd-stack--20">
+            <% if (pain.eyebrow) { %><span class="rd-eyebrow"><%= pain.eyebrow %></span><% } %>
+            <h2 class="rd-h2"><%= pain.heading %></h2>
+            <% (pain.paras || []).forEach(p => { %><p class="rd-bp"><%= p %></p><% }); %>
+            <% if (pain.benefitsHeading) { %><p class="rd-ct rd-ct--17 rd-ct--lead"><%= pain.benefitsHeading %></p><% } %>
+            <ul class="rd-ben" role="list">
+                <% (pain.benefits || []).forEach(b => { %>
+                <li class="rd-soft">
+                    <span class="rd-bub"><%- include('../icon', { name: b.icon }) %></span>
+                    <span class="rd-cx rd-ben-t"><%= b.t %></span>
+                </li>
+                <% }); %>
+            </ul>
+            <% if (pain.closing) { %><p class="rd-bp"><%= pain.closing %></p><% } %>
+        </div>
+        <div class="rd-frame-wrap">
+            <span class="rd-blob rd-blob--pain-tr" aria-hidden="true"></span>
+            <%- framePicture(pain.image, 'rd-frame rd-frame--leaf-43') %>
+        </div>
+    </div>
+</section>
+
+<%# 5. Facility & technology  |  When to come to hospital without waiting %>
+<section id="<%= fac.anchor || 'facility' %>" class="rd-sec">
+    <div class="rd-wrap rd-g2 rd-g2--start">
+        <div class="rd-stack rd-stack--26">
+            <% if (fac.eyebrow) { %><span class="rd-eyebrow"><%= fac.eyebrow %></span><% } %>
+            <h2 class="rd-h2"><%= fac.heading %></h2>
+            <ul class="rd-fac-list" role="list">
+                <% (fac.items || []).forEach(f => { %>
+                <li class="rd-soft rd-fac">
+                    <span class="rd-bub rd-bub--48"><%- include('../icon', { name: f.icon }) %></span>
+                    <p class="rd-ct rd-fac-t"><%= f.t %></p>
+                </li>
+                <% }); %>
+            </ul>
+        </div>
+        <div class="rd-stack rd-stack--26">
+            <% if (see.eyebrow) { %><span class="rd-eyebrow"><%= see.eyebrow %></span><% } %>
+            <h2 class="rd-h2"><%= see.heading %></h2>
+            <ul class="rd-sg" role="list" data-rd-accordion="when-to-come">
+                <% (see.items || []).forEach((t, i) => { %>
+                <li class="rd-sg-item" data-rd-open="<%= i === 0 ? 'true' : 'false' %>">
+                    <h3 class="rd-sg-h">
+                        <button type="button" class="rd-sg-btn" aria-expanded="<%= i === 0 ? 'true' : 'false' %>" aria-controls="rd-sg-<%= i %>">
+                            <span><%= t %></span>
+                            <span class="rd-sg-ic" aria-hidden="true"><%- include('../icon', { name: 'chevron-right', size: 18, strokeWidth: 2.2 }) %></span>
+                        </button>
+                    </h3>
+                    <div class="rd-sg-more" id="rd-sg-<%= i %>"<%= i === 0 ? '' : ' hidden' %>>
+                        <%# The design's "Call Emergency 0771 6515000". The number and its tel: value
+                            come from siteInfo (contact), never from the design file. %>
+                        <% const cta = see.cta || {};
+                           const ctaPhone = (contact && (contact.emergency || [])[0]) || (contact && contact.appointmentDisplay) || '';
+                           const ctaHref = cta.tel && ctaPhone ? 'tel:' + ((contact && contact.appointmentTel) || ctaPhone.replace(/[^0-9+]/g, '')) : (cta.href || '#book-form'); %>
+                        <a class="rd-btn-b" href="<%= ctaHref %>">
+                            <% if (cta.icon) { %><%- include('../icon', { name: cta.icon, size: 18 }) %><% } %><%= cta.prefix ? cta.prefix + ' ' + ctaPhone : (cta.label || 'Book an appointment') %>
+                        </a>
+                    </div>
+                </li>
+                <% }); %>
+            </ul>
+        </div>
+    </div>
+</section>

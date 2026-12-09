@@ -6,6 +6,7 @@
  * - Lead ids NBR-YYYYMMDD-0001: per-IST-day counter incremented by an atomic upsert.
  */
 const db = require('../db/client');
+const testGuard = require('../channels/test-guard');
 
 const BACKOFF_SECONDS = [60, 120, 300, 900, 3600, 21600]; // 1m 2m 5m 15m 1h 6h, then every 6h
 const MAX_ATTEMPTS = 10;
@@ -63,9 +64,16 @@ async function createLead(input, { crmEnabled = false, skipDeliveries = false } 
             return { lead: winner.rows[0], created: false };
         }
         const lead = inserted.rows[0];
-        // Historical imports must never re-send old leads to the Sheet or by email
-        const normal = skipDeliveries ? 'skipped' : 'pending';
-        const crmStatus = crmEnabled && !skipDeliveries ? 'pending' : 'skipped';
+        // Historical imports must never re-send old leads to the Sheet or by email.
+        //
+        // Round 22: unless the environment has opted in to real delivery (LIVE_DELIVERY=true,
+        // production only), the rows go in as 'held'. claimDueDeliveries only ever takes
+        // 'pending' and 'failed', so a held delivery is never attempted and never retried --
+        // not by this process, and not by a worker in any other process on this database.
+        const sheetHeld = !testGuard.isDeliveryAllowed(process.env.APPS_SCRIPT_URL);
+        const crmHeld = !testGuard.isDeliveryAllowed(process.env.CRM_URL);
+        const normal = skipDeliveries ? 'skipped' : sheetHeld ? 'held' : 'pending';
+        const crmStatus = crmEnabled && !skipDeliveries ? (crmHeld ? 'held' : 'pending') : 'skipped';
         await client.query(`
             INSERT INTO leads.lead_deliveries (lead_uuid, channel, status)
             VALUES ($1, 'sheet', $2), ($1, 'email', $2), ($1, 'crm', $3)
@@ -195,12 +203,18 @@ async function markFailed(client, delivery, errorMessage) {
     return dead ? 'dead' : 'failed';
 }
 
-/** Re-arm a delivery for an immediate attempt (admin "Retry now", including dead rows). */
+/**
+ * Re-arm a delivery for an immediate attempt (admin "Retry now", including dead rows).
+ *
+ * Round 22: a 'held' row is left alone. It was parked because the machine that took the lead had
+ * not opted in to real delivery, so it is dev or test data; re-arming it would make it 'pending'
+ * and a later opted-in worker would send it. Held means held.
+ */
 async function requeueDelivery(leadUuid, channel) {
     const { rows } = await db.query(`
         UPDATE leads.lead_deliveries
         SET status = 'pending', next_retry_at = now(), updated_at = now()
-        WHERE lead_uuid = $1 AND channel = $2 AND status <> 'delivered'
+        WHERE lead_uuid = $1 AND channel = $2 AND status NOT IN ('delivered', 'held')
         RETURNING *`, [leadUuid, channel]);
     return rows[0] || null;
 }

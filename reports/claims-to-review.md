@@ -207,3 +207,20 @@ The copy is the client's own draft, placed word for word. These lines contain a 
 | /ivf-and-reproductive-medicine | FAQ | "What is your success rate? Any honest answer depends on age… rather than quote a general figure." | the words "success rate" appear; no figure is given |
 | /ivf-and-reproductive-medicine | FAQ, footer | "Under the ART (Regulation) Act, 2021, ART services are available to women aged 21 to 50 and men aged 21 to 55." / "Outcomes of fertility treatment vary from person to person and cannot be guaranteed." | legal statement, attributed; disclaimer |
 | all four | Book a consultation, meta descriptions | "Call 0771 6515000" / "Book on 0771 6515000" | hospital phone from the document; never labelled "Emergency" |
+
+## Round 22 — the approved redesign (added 10 Dec 2026)
+
+The four speciality pages and About Us were rebuilt word for word from the designs the client
+approved; `node tools/round22/check-content.js` proves every stored string appears in its design
+file. These are the claim-type words that copy carries. Nothing was reworded — the client decides.
+`tests/test_seo.js` does not fail a version-5 page on them, for the same reason it does not fail
+the Round 17 brochure copy: the words are the client's own.
+
+| Page | Where | Text | Flagged words |
+|---|---|---|---|
+| /maternity-and-obstetrics | Introduction, opening line | "The Department of Obstetrics & Gynaecology offers comprehensive, world-class care for women at every stage of life, addressing both routine and complex medical conditions." | comprehensive, world-class (superlative) |
+| /maternity-and-obstetrics | Introduction | "Led by renowned specialists, the department provides expert care for pregnancy, childbirth and related complications…" | renowned, expert (superlative) |
+| /maternity-and-obstetrics | Painless Delivery | "With advanced medical technology and a team of experienced healthcare professionals, it provides personalised care using modern pain management techniques…" | advanced, modern |
+| /maternity-and-obstetrics | Facility & technology | "Advanced incubators and newborn warmers" | advanced |
+| /maternity-and-obstetrics | Care journey, stage 3 | "Sex determination of the foetus is not done at this centre. It is prohibited under the PC&PNDT Act." | legal statement, attributed |
+| /maternity-and-obstetrics | When to come to hospital… | "Call Emergency 0771 6515000" | the design labels the hospital number as the emergency number; `siteInfo.emergencyNumbers` is already set to it, and the footer has shown it that way since Round 14 |

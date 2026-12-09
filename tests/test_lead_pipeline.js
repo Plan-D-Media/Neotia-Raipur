@@ -25,7 +25,7 @@ async function main() {
         await client.visit('/contact');
 
         const submitCallback = (key, extra = {}) => client.post('/form-sub/enquiry_submit.php', {
-            name: 'Pipeline Test', phone: '9876512345', department: 'Gynaecology',
+            name: 'TEST Pipeline', phone: '9000000008', department: 'Gynaecology',
             message: 'pipeline test', source: 'Callback Modal', nbr_key: key, nbr_tts: '9000', ...extra
         });
 
@@ -136,7 +136,7 @@ async function main() {
         await client2.visit('/contact');
         const kFb = client2.key('dbdown');
         const fbRes = await client2.post('/form-sub/enquiry_submit.php', {
-            name: 'DB Down Test', phone: '9876598765', department: 'Maternity & Obstetrics',
+            name: 'TEST DB Down', phone: '9000000009', department: 'Maternity & Obstetrics',
             message: 'db down test', source: 'Callback Modal', nbr_key: kFb, nbr_tts: '9000'
         });
         check('DB down: visitor still gets success (durable copy at Google)', fbRes.json && fbRes.json.rettype === 'success' && /^NBR-F-/.test(fbRes.json.leadId), JSON.stringify(fbRes.json));

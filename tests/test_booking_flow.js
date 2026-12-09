@@ -53,9 +53,9 @@ async function main() {
 
         const kStep = `${RUN}-twostep`;
         const step2 = await client.post('/form-sub/book_appointment_submit_step.php', {
-            name: 'Aarav Sharma',
-            phone: '9876543210',
-            email: 'aarav.sharma@example.com',
+            name: 'TEST Two Step Booking',
+            phone: '9000000001',
+            email: 'test.twostep@example.com',
             query: 'Routine checkup',
             nbr_key: kStep, nbr_tts: '9000'
         });
@@ -67,15 +67,15 @@ async function main() {
         check('two-step lead stored with the step-1 department, doctor and time',
             !!stepLead && stepLead.lead_type === 'appointment' && stepLead.department === 'Gynaecology' &&
             stepLead.preferred_doctor === 'Dr. Veronica Yuel' && stepLead.appointment_time === 'Morning (9:00 AM - 1:00 PM)' &&
-            stepLead.phone === '+919876543210',
+            stepLead.phone === '+919000000001',
             JSON.stringify(stepLead));
 
         // ---------- 2. single-step booking ----------
         const kSingle = `${RUN}-single`;
         const single = await client.post('/form-sub/book_appointment_submit.php', {
-            name: 'Priya Verma',
-            phone: '9876501234',
-            email: 'priya.verma@example.com',
+            name: 'TEST Single Step Booking',
+            phone: '9000000002',
+            email: 'test.singlestep@example.com',
             department_id: '3##Paediatrics & Neonatology',
             doctor_id: '5##Dr. Anuj Gautam',
             appointment_date: '2026-12-23',
@@ -96,8 +96,8 @@ async function main() {
         // ---------- 3. no-JS fallback: direct POST /book-an-appointment ----------
         const kNoJs = `${RUN}-nojs`;
         const noJs = await client.post('/book-an-appointment', {
-            name: 'Kavita Singh',
-            phone: '9876512340',
+            name: 'TEST No JS Booking',
+            phone: '9000000003',
             department: 'IVF & Reproductive Medicine',
             nbr_key: kNoJs, nbr_tts: '9000'
         }, { raw: true });
@@ -113,9 +113,9 @@ async function main() {
         // ---------- 4. enquiry submission ----------
         const kEnq = `${RUN}-enquiry`;
         const enquiry = await client.post('/form-sub/enquiry_submit.php', {
-            name: 'Priyanka Sen',
-            phone: '9123456789',
-            email: 'priyanka@example.com',
+            name: 'TEST Enquiry',
+            phone: '9000000004',
+            email: 'test.enquiry@example.com',
             department: 'Paediatrics & Neonatology',
             message: 'Need info regarding admission requirements.',
             nbr_key: kEnq, nbr_tts: '9000'

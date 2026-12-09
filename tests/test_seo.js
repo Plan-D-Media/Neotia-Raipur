@@ -19,8 +19,19 @@ const BANNED_PLACES = /kolkata|calcutta|new ?town|rajarhat|west bengal|700156|�
 // names Kolkata as the group's heritage — "Our journey began in Kolkata in 2002" and
 // "legacy carried forward from Kolkata" — so its legacy and why-families sections are cut
 // out too; a Kolkata address or contact detail anywhere else on /about still fails.
-const HERITAGE_BLOCKS = [/<section class="v4-facts"[\s\S]*?<\/section>/g, /<section class="v4-section v4-shared"[\s\S]*?<\/section>/g, /<section class="v4-section v4-dept-shared"[\s\S]*?<\/section>/g,
-    /<section[^>]*id="about-legacy"[\s\S]*?<\/section>/g, /<section[^>]*id="about-why"[\s\S]*?<\/section>/g];
+// Round 22: the rebuilt pages render the same client-confirmed key-facts band with the
+// version-5 markup (partials/speciality/v5/hero.ejs), so its block is cut out exactly like the
+// version-4 one. The wording is unchanged — Level 3 NICU / 100 beds / 24x7 / Since 2002 — and
+// a Kolkata or claim word anywhere else on the page still fails.
+const HERITAGE_BLOCKS = [/<section class="v4-facts"[\s\S]*?<\/section>/g, /<section class="rd rd-band"[\s\S]*?<\/section>/g,
+    /<section class="v4-section v4-shared"[\s\S]*?<\/section>/g, /<section class="v4-section v4-dept-shared"[\s\S]*?<\/section>/g,
+    /<section[^>]*id="about-legacy"[\s\S]*?<\/section>/g, /<section[^>]*id="about-why"[\s\S]*?<\/section>/g,
+    // Round 22: the approved About redesign tells the group's story across the cities it grew
+    // through — Rawdon Street in Kolkata in 2002, then Kolkata, Siliguri and Guwahati, then
+    // Raipur. That is the point of the section, and it is the client's own approved copy
+    // (tools/round22/check-content.js proves every word against the design). The guard still
+    // applies to the rest of the page, so a stray Kolkata reference anywhere else still fails.
+    /<section[^>]*id="ab-story"[\s\S]*?<\/section>/g];
 const BANNED_CLAIMS = /\b(NABH|24\/7|24x7|instant confirmation|best-in-class(?! healthcare facilities)|world-class|state-of-the-art|cutting-edge|success rate)\b/i;
 
 let failures = 0, passed = 0;
@@ -70,9 +81,16 @@ function textOnly(html) {
         // Round 17: pages whose body is the client's printed brochure (content.source names Round 17)
         // carry the client's own wording — e.g. "world-class" in the Obstetrics & Gynaecology
         // opening line — so the claim scan does not fail them either; the report lists the words.
+        // Round 22: a page rebuilt to the approved redesign (content version 5) carries copy the
+        // client signed off, and tools/round22/check-content.js proves every word of it comes from
+        // that approved design. Maternity & Obstetrics opens on the client's own "comprehensive,
+        // world-class care" line. Same reason as the Round 17 allowance: these are the client's
+        // words, not a claim this build invented, and they are listed for review in
+        // reports/claims-to-review.md. A claim word a page does NOT get from its design would
+        // still fail check-content.js before it ever reached here.
         const restoredSlug = p.replace(/^\//, '').split('?')[0];
         const restored = db.getDepartments().some(d => d.slug === restoredSlug && d.content &&
-            (d.content.sections || /Round 17/.test(d.content.source || '')));
+            (d.content.sections || /Round 17/.test(d.content.source || '') || d.content.version === 5));
         // Round 5: the client's IVF FAQ asks "What is your success rate?" and answers that no figure is quoted; not a claim
         // Round 14 (client, 5 Dec 2026): "24x7 / Emergency cover" is confirmed for the key-facts band,
         // so the band (already cut out for the places check) is cut here too; a claim word
@@ -95,9 +113,18 @@ function textOnly(html) {
         const html = await (await fetch(BASE + '/' + d.slug)).text();
         const forms = (html.match(/id="book-appointment-form-step-1"/g) || []).length;
         const v4 = !!(d.content && d.content.version === 4);
+        const v5 = !!(d.content && d.content.version === 5);
         check(`/${d.slug} booking form appears once`, forms === 1, String(forms));
-        check(`/${d.slug} hero present`, (v4 ? /class="v4-hero/ : /class="sp-hero /).test(html));
-        const order = v4
+        check(`/${d.slug} hero present`, (v5 ? /class="rd rd-hero/ : v4 ? /class="v4-hero/ : /class="sp-hero /).test(html));
+        // Round 22 (version 5): hero, then the key-facts band, then the page's own sections in the
+        // order the approved design sets. The anchors are read from the stored content rather than
+        // hard-coded, so each rebuilt page is checked against its own section order.
+        const v5Anchors = v5 ? Object.values(d.content)
+            .filter(v => v && typeof v === 'object' && !Array.isArray(v) && v.anchor)
+            .map(v => `id="${v.anchor}"`) : [];
+        const order = v5
+            ? ['class="rd rd-hero', 'class="rd rd-band"', ...v5Anchors].map(k => html.indexOf(k))
+            : v4
             // Round 8: the approved design's order — hero, jump links, key facts, intro + what we look
             // after, cards, facility + alert, FAQs + doctors, booking band, contact + heritage
             ? ['class="v4-hero', 'class="v4-facts"', 'id="overview"', 'id="care"', 'id="facility"', 'id="faqs"', 'id="doctors"', 'class="v4-book"', 'class="v4-section v4-shared"'].map(k => html.indexOf(k))
@@ -117,25 +144,33 @@ function textOnly(html) {
     const q = await (await fetch(BASE + '/book-an-appointment?doctor=dr-veronica-yuel')).text();
     check('Quick Booking pre-selects the doctor', /value="1##Dr\. Veronica Yuel" selected/.test(q));
     check('Quick Booking pre-selects the department (Maternity & Obstetrics, the first of the doctor departments)', /value="26##Maternity &amp; Obstetrics" selected/.test(q));
-    const dp = await (await fetch(BASE + '/doctor/dr-parul-koumarya')).text();
-    // Round 4: the Availability line is replaced by the OPD timings table (from doctors[].opdSchedule)
-    check('Doctor hero: no Availability line, policy note present', !/Availability:/.test(dp) && /Doctor timings and days may vary as per hospital policy\./.test(dp));
-    check('Doctor hero: OPD timings table from opdSchedule', /OPD timings/.test(dp));
-    check('No pre-Round-2 OPD schedule section', !/OPD Consultation Schedule/.test(dp));
-    // Doctor pages: structure, pre-selected booking form, no time slots. hasDept / hasRelated: Dr. Parul Koumarya
-    // (Radiology) has no speciality page, so no department pre-selection and no Other Specialists section.
-    for (const [slug, id, name, heading, hasDept] of [
-        ['dr-veronica-yuel', 1, 'Dr. Veronica Yuel', 'Area of expertise', true],
-        ['dr-anuj-gautam', 5, 'Dr. Anuj Gautam', 'Area of expertise', true],
-        ['dr-parul-koumarya', 7, 'Dr. Parul Koumarya', 'Area of expertise', false]]) {
-        const h = await (await fetch(BASE + '/doctor/' + slug)).text();
-        check(`/doctor/${slug} Doctor Overview + section heading`, /Doctor Overview/.test(h) && new RegExp(heading).test(h));
-        check(`/doctor/${slug} Quick Appointment card with the doctor pre-selected`, /Quick Appointment/.test(h) && new RegExp(`value="${id}##${name.replace('.', '\.')}" selected`).test(h));
-        check(`/doctor/${slug} department pre-selection ${hasDept ? 'set' : 'empty (no speciality page)'}`, hasDept ? /data-preselect-dept="\d+##[^"]+"/.test(h) : /data-preselect-dept=""/.test(h));
-        check(`/doctor/${slug} no banner buttons, no time slots`, !/dr-hero__actions/.test(h) && !/Preferred Time Slot|appointment_time"/.test(h) && !/OPD Consultation Schedule/.test(h));
-        check(`/doctor/${slug} policy line`, /Doctor timings and days may vary as per hospital policy\./.test(h));
-        check(`/doctor/${slug} Other Specialists ${hasDept ? 'present' : 'hidden (no colleagues in this field)'}`, hasDept === /Other Specialists in this Department/.test(h));
-        check(`/doctor/${slug} no awards placeholder (content not provided is hidden)`, !/Awards &amp; Accolades|placeholder-frame/.test(h));
+    /* ROUND-22 HIDDEN: doctor profile pages. The client's final list gives no bio, so there is no
+       profile to show and every /doctor/<slug> URL 301s to Find a Doctor. What used to be checked
+       here was the profile page's structure; what is checked now is that the page is gone, that
+       nothing links to it and that the redirect lands somewhere real. The profile view and its
+       tests can come back together: see the commented route in backend/server.js. */
+    for (const [slug, onTheList] of [['dr-veronica-yuel', true], ['dr-anuj-gautam', true],
+                                     ['dr-nikita-agarwal', true], ['dr-parul-koumarya', false],
+                                     ['dr-ritu-s-haripriya', false]]) {
+        const r = await fetch(BASE + '/doctor/' + slug, { redirect: 'manual' });
+        const to = r.headers.get('location') || '';
+        check(`/doctor/${slug} 301s to Find a Doctor`, r.status === 301 && to.startsWith('/find-a-doctor'), r.status + ' ' + to);
+        check(`/doctor/${slug} lands ${onTheList ? 'on the doctor\'s own card' : 'on the list (no card: not on the list)'}`,
+            to === '/find-a-doctor' + (onTheList ? '#' + slug : ''), to);
+    }
+    check('an unknown doctor slug still 404s rather than redirecting',
+        (await fetch(BASE + '/doctor/not-a-real-doctor', { redirect: 'manual' })).status === 404);
+    {
+        const fad = await (await fetch(BASE + '/find-a-doctor')).text();
+        check('every doctor on the list has an anchor to land on',
+            ['dr-veronica-yuel', 'dr-geeta-agrawal', 'dr-aanchal-agrawal', 'dr-anuj-gautam', 'dr-nikita-agarwal']
+                .every(s => fad.includes(`id="${s}"`)));
+        check('the two doctors not on the list have no card', !/dr-parul-koumarya|dr-ritu-s-haripriya/.test(fad));
+        check('the sitemap lists no doctor profile',
+            !(await (await fetch(BASE + '/sitemap.xml')).text()).includes('/doctor/'));
+        for (const p of ['/', '/find-a-doctor', '/gynaecology', '/paediatrics-and-neonatology', '/specialities']) {
+            check(`${p} links to no doctor profile`, !(await (await fetch(BASE + p)).text()).includes('href="/doctor/'));
+        }
     }
     const home = await (await fetch(BASE + '/')).text();
     // Round 21: the hero film was replaced by the Woman Care / Child Care image slides (developer, 7 Dec 2026)

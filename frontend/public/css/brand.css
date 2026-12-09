@@ -1298,6 +1298,9 @@ main:focus { outline: none; }
    the same height on every card in a grid row. */
 .dc-card__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 18px 18px; margin-top: auto; }
 .dc-card__actions .btn { flex: 1 1 0; min-width: max-content; white-space: nowrap; margin: 0; }
+/* ROUND-22 HIDDEN: doctor profile pages — with View Profile gone, the single Quick Booking
+   button sits at its own width in the centre rather than stretching across the card. */
+.dc-card__actions .btn:only-child { flex: 0 0 auto; }
 .dc-carousel .owl-stage { display: flex; padding: 6px 0 12px; }
 .dc-carousel .owl-item { display: flex; }
 .dc-carousel .owl-item > * { width: 100%; }
@@ -1841,6 +1844,10 @@ footer .social-icons a:focus-visible { outline: 2px solid var(--brand-blue-2); o
 .dc-card__actions .btn { font-size: 17px; font-weight: 700; padding: 10px 12px; }
 .dc-card__actions .btn-brand-secondary:hover, .dc-card__actions .btn-brand-secondary:focus-visible { background: var(--brand-blue-2); border-color: var(--brand-blue-2); color: var(--white); box-shadow: 0 0 0 3px rgba(var(--brand-blue-1-rgb), 0.3); }
 .row > [class*="col-"] > .dc-card { height: 100%; }
+/* Round 22: every hidden doctor-profile URL, footer link and search result lands on the doctor's
+   card here, so the card clears the sticky header when the browser scrolls to it. */
+.doctor-card-col { scroll-margin-top: 120px; }
+.doctor-expertise { margin: 2px 0 6px; font-weight: 700; color: var(--brand-blue-1); }
 /* find-a-doctor list cards */
 .sec001-item .doctor-name { font-size: 22px; font-weight: 700; line-height: 1.25; }
 .sec001-item .doctor-content h5 { font-size: 19px; font-weight: 700; color: var(--brand-blue-2); line-height: 1.3; overflow-wrap: anywhere; }

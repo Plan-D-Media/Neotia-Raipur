@@ -55,6 +55,9 @@ reports/**/*.jpg
 reports/**/*.jpeg
 reports/**/*.webp
 reports/**/*.gif
+# Measurements written by the Round 22 check scripts (tools/round22/checks/): generated output,
+# regenerated on demand; the findings live in the round log, not here.
+reports/**/*-compare.json
 
 # Lead import drop folder (CSV/JSON exports land here for db:import-leads; may hold PII)
 import/

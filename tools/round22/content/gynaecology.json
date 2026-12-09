@@ -1,0 +1,129 @@
+{
+  "_note": "Round 22. Copy is taken word for word from the approved design (import/redesign/gynaecology/Gynaecology.dc.html). Do not reword. Section order matches docs/DESIGN_SYSTEM.md section 5.2.",
+  "content": {
+    "version": 5,
+    "source": "Approved redesign (Round 22)",
+    "importedOn": "2026-12-10",
+    "h1": "Gynaecology",
+    "hero": {
+      "image": "/img/redesign/gyn-hero.webp",
+      "alt": "Gynaecologist reviewing results on a tablet with a smiling pregnant patient",
+      "width": 1303,
+      "height": 1207
+    },
+    "intro": {
+      "eyebrow": "Gynaecology",
+      "heading": "Introduction",
+      "lead": "Care for every woman, at every age, from the first period to menopause.",
+      "paras": [
+        "Many women live with symptoms for years before they ask. Our team finds the cause and explains your options, from medicines to surgery, in plain language."
+      ],
+      "button": { "label": "Book an appointment", "href": "#book-form" },
+      "image": {
+        "src": "/img/redesign/gyn-intro.webp",
+        "alt": "Gynaecologist talking with a teenager, her mother and grandmother",
+        "width": 1402,
+        "height": 1122
+      }
+    },
+    "conditions": {
+      "anchor": "g-conditions",
+      "eyebrow": "Conditions",
+      "heading": "What we look after",
+      "lapTagLabel": "Laparoscopy",
+      "filterCaption": "Some common conditions which can be viewed by laparoscopy include:",
+      "filters": [
+        { "id": "all", "label": "All conditions" },
+        { "id": "lap", "label": "Viewed by laparoscopy" }
+      ],
+      "items": [
+        { "t": "Periods that are painful, heavy or irregular", "lap": false },
+        { "t": "PCOS", "lap": false },
+        { "t": "Fibroids, polyps and ovarian cysts", "lap": true },
+        { "t": "Endometriosis", "lap": true },
+        { "t": "Pelvic infections (PID)", "lap": true },
+        { "t": "Ectopic pregnancy", "lap": true },
+        { "t": "Adolescent gynaecology", "lap": false },
+        { "t": "Menopause care", "lap": false },
+        { "t": "Hysterectomy and myomectomy, when needed", "lap": false },
+        { "t": "Day-care procedures", "lap": false }
+      ]
+    },
+    "laparoscopy": {
+      "anchor": "g-lap",
+      "eyebrow": "How we care for you",
+      "heading": "Laparoscopy and hysteroscopy",
+      "lead": "The Department of Laparoscopic Surgery offers advanced minimally invasive diagnosis and treatment for a wide range of gynaecological conditions.",
+      "paras": [
+        "A laparoscope is a thin telescope with a light. Through a small cut, it lets the surgeon see inside the abdomen. A hysteroscope does the same inside the womb, without any cut.",
+        "Our focus is on providing effective treatment with minimal surgical intervention and faster recovery."
+      ],
+      "tabsLabel": "Laparoscopy and hysteroscopy uses",
+      "tabs": [
+        {
+          "id": "dx",
+          "label": "To find a cause",
+          "icon": "search-plus",
+          "heading": "Diagnostic",
+          "body": "Looks at the womb, tubes and ovaries to find endometriosis, fibroids, cysts, adhesions or ectopic pregnancy. Hysteroscopy also helps with repeated miscarriage, abnormal bleeding and infertility."
+        },
+        {
+          "id": "tx",
+          "label": "To treat",
+          "icon": "shield-check",
+          "heading": "Operative",
+          "body": "Removes cysts, fibroids, polyps and adhesions, opens blocked tubes, and treats endometriosis or ectopic pregnancy. Often the problem is treated in the same sitting as the diagnosis, which can avoid a second surgery."
+        }
+      ],
+      "advantagesHeading": "Advantages of Laparoscopic Surgery",
+      "advantages": [
+        { "icon": "heart", "t": "Less pain following the procedure" },
+        { "icon": "shield", "t": "Less risk of complications" },
+        { "icon": "bed", "t": "A shorter hospital stay" },
+        { "icon": "trend-up", "t": "A quicker recovery" },
+        { "icon": "scar", "t": "A much smaller scar" }
+      ]
+    },
+    "facility": {
+      "anchor": "g-facility",
+      "eyebrow": "Our facilities",
+      "heading": "Facility & technology",
+      "items": [
+        { "icon": "search", "t": "Laparoscopy and hysteroscopy facilities" },
+        { "icon": "stethoscope", "t": "Operation theatres with anaesthesia support" },
+        { "icon": "bed", "t": "Day-care beds" }
+      ]
+    },
+    "whenToSee": {
+      "eyebrow": "Is it time?",
+      "heading": "When to see a gynaecologist",
+      "cta": { "label": "Book an appointment", "href": "#book-form" },
+      "items": [
+        "Periods that are very heavy, very painful or have stopped",
+        "Bleeding between periods or after menopause",
+        "Pelvic pain that keeps coming back",
+        "Trying for a baby for a year without success"
+      ]
+    },
+    "doctors": {
+      "anchor": "g-doctors",
+      "eyebrow": "Our specialists",
+      "heading": "Our doctors in Raipur",
+      "allLabel": "View all doctors"
+    },
+    "faq": {
+      "anchor": "g-faq",
+      "eyebrow": "FAQ",
+      "heading": "Frequently asked questions"
+    }
+  },
+  "faqs": [
+    { "question": "Can an unmarried woman or a teenager see a gynaecologist?", "answer": "Yes. Any woman or girl can see a gynaecologist, and your consultation is private." },
+    { "question": "Will I always need an internal examination?", "answer": "No. Your doctor will explain if one is needed and why, and will ask for your consent first." },
+    { "question": "Is laparoscopic surgery right for me?", "answer": "It depends on your condition. Your surgeon will explain whether keyhole surgery is suitable, and its benefits and risks." },
+    { "question": "Is endometriosis treatable?", "answer": "Yes. With proper diagnosis and treatment, symptoms of endometriosis can be managed effectively." },
+    { "question": "How can I book a consultation?", "answer": "Appointments can be scheduled online or by contacting the hospital to consult an experienced gynaecologist in Raipur." },
+    { "question": "Can ovarian cysts be treated?", "answer": "Yes. Many ovarian cysts can be managed through medication and monitoring, while certain cases may require medical procedures." },
+    { "question": "What are the common symptoms of PCOS?", "answer": "Irregular periods, acne, weight gain and excessive hair growth are common symptoms of PCOS." }
+  ]
+}

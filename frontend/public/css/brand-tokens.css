@@ -95,6 +95,63 @@
     --chip-pad: 10px 18px;
     --chip-gap: 10px;
 
+    /* Round 22 (approved redesign, docs/DESIGN_SYSTEM.md section 2).
+       The design system's own token names, so the approved CSS can be followed literally.
+       Where a design token is the same hex as a brand token it is an ALIAS, never a second
+       copy of the value: there is exactly one place to change any colour.
+       The five --shadow-* tokens are NOT here. The site already has a --shadow-card with a
+       different value, used 17 times by other pages, so redefining it at :root would restyle
+       them. They are declared inside the .rd scope in css/redesign.css instead. */
+
+    /* 2.1 Core colours: every one already exists in the palette above */
+    --blue-2: var(--brand-blue-2);              /* #0E4E95 */
+    --blue-1: var(--brand-blue-1);              /* #0061AE */
+    --blue-hero: var(--brand-blue-1-tint-2);    /* #16469D */
+    --orange: var(--brand-orange);              /* #F7931D */
+    --ink: var(--grey-900);                     /* #222222 */
+    --btn-ink: var(--brand-blue-2-tint-3);      /* #093153 */
+    --text: var(--grey-700);                    /* #4D4D4D */
+    --text-2: var(--grey-600);                  /* #666666 */
+    --bg: var(--white);                         /* #FFFFFF */
+    --bg-alt: var(--grey-bg);                   /* #F5F5F5 */
+    --border: var(--grey-200);                  /* #DDDDDD */
+    /* new: the one core colour the brand sheet has no token for */
+    --orange-hover: #F9A443;
+
+    /* 2.2 Soft tints, derived from the palette for the soft tone. All new. */
+    --beige: #FFF3E3;
+    --beige-hover: #FFF6EC;
+    --beige-border: #F3DFC6;
+    --sky: #E6F2FB;
+    --sky-hover: #EEF5FB;
+    --sky-border: #CFE0F0;
+    --sky-line: #C9DCEE;
+    --orange-soft: #FFF4E6;
+    --orange-soft-hover: #FFE9CF;
+    --photo-fallback: #DCE6F0;
+
+    /* 2.3 Font: aliases --font-brand, which keeps the 'Zen Maru Fallback' metrics face and the
+       Noto Sans Devanagari fallback for Hindi. The design system's literal stack is not used,
+       because dropping Noto would break Hindi rendering. Weights stay 400 and 700 only. */
+    --font: var(--font-brand);
+
+    /* 2.6 Radii: --r-sm and --r-md alias the existing control and card radii */
+    --r-xs: 4px;
+    --r-sm: var(--radius-control);              /* 12px */
+    --r-md: var(--radius-card);                 /* 16px */
+    --r-lg: 20px;
+    --r-xl: 24px;
+    --r-2xl: 28px;
+    --r-3xl: 32px;
+    --r-pill: 999px;
+
+    /* 2.7 Motion */
+    --ease: ease;
+    --ease-out: cubic-bezier(.22, .61, .36, 1);
+    --t-fast: .3s;
+    --t-base: .4s;
+    --t-slow: .6s;
+
     /* Legacy names still used across the stylesheets */
     --theme-color: var(--brand-blue-2);
     --snd-color: var(--brand-orange);

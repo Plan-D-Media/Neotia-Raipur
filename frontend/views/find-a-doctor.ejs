@@ -318,7 +318,8 @@
     margin-bottom: 4px;
     line-height: 1.4;
 }
-/* Round 21 fix: View Profile + Quick Booking use the shared doctor-card button row
+/* Round 21 fix: the card actions use the shared doctor-card button row
+   (ROUND-22 HIDDEN: doctor profile pages. Quick Booking is now the only button in it)
    (.dc-card__actions in brand.css), so they line up the same way as the homepage */
 .doction-lise-sec .doctor-content { border-bottom: none; }
 .doction-lise-sec .sec001-item .dc-card__actions { padding-top: 4px; }
@@ -425,7 +426,7 @@
             <div class="row" id="doctorItemsGrid">
                 <% if (doctors && doctors.length > 0) { %>
                     <% doctors.forEach(function(doctor) { %>
-                    <div class="col-md-6 col-lg-4 doctor-card-col mb-4" data-name="<%= doctor.name.toLowerCase() %>" data-speciality="<%= (doctor.speciality || '').toLowerCase() %>" data-qual="<%= (doctor.qualifications || doctor.qualification || '').toLowerCase() %>">
+                    <div class="col-md-6 col-lg-4 doctor-card-col mb-4" id="<%= doctor.slug %>" data-name="<%= doctor.name.toLowerCase() %>" data-speciality="<%= (doctor.speciality || '').toLowerCase() %>" data-qual="<%= (doctor.qualifications || doctor.qualification || '').toLowerCase() %>">
                         <div class="sec001-item fadeInUp">
                             <div class="img-doctor">
                                 <% const docWebp = webpFor(doctor.image || ''); %>
@@ -436,6 +437,10 @@
                                 <%# Review-only doctors are served solely in preview mode; the label says so to the client %>
                                 <% if (previewMode && doctor.publishedLive === false) { %><span class="nyp-badge">Not yet published</span><% } %>
                                 <h5><%= doctor.speciality %></h5>
+                                <%# Round 22: the client's "fields of expertise" column %>
+                                <% if (doctor.expertise) { %>
+                                    <p class="doctor-expertise"><%= doctor.expertise %></p>
+                                <% } %>
                                 <% if (doctor.experience) { %>
                                     <span class="exp-badge"><%- tbc(doctor.experience) %></span>
                                 <% } else { %>
@@ -449,7 +454,9 @@
                                 <% } %>
                             </div>
                             <div class="dc-card__actions">
-                                <a href="/doctor/<%= doctor.slug %>" class="btn btn-brand-secondary btn-sm">View Profile</a>
+                                <%# ROUND-22 HIDDEN: doctor profile pages. To restore, put back:
+                                    a link to /doctor/ + doctor.slug, class "btn btn-brand-secondary btn-sm",
+                                    labelled View Profile, before the Quick Booking button. %>
                                 <a href="/book-an-appointment?doctor=<%= encodeURIComponent(doctor.slug) %>" class="btn btn-brand-primary btn-sm" aria-label="Quick Booking with <%= doctor.name %>">Quick Booking</a>
                             </div>
                         </div>

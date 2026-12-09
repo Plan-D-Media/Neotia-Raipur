@@ -1,0 +1,269 @@
+{
+  "_note": "Round 22. Copy is taken word for word from the approved design import/redesign/maternity-and-obstetrics/Maternity.dc.html. The stage numbers 01-05 are derived in the template, exactly as the design computes them, so they are not stored as copy. The 'when to come to hospital' button stores only its prefix 'Call Emergency'; the number after it, and its tel: value, come from siteInfo (emergencyNumbers / appointmentNumberDisplay) so shared data stays the single source.",
+  "content": {
+    "version": 5,
+    "source": "Approved redesign (Round 22)",
+    "importedOn": "2026-12-10",
+    "h1": "Maternity & Obstetrics",
+    "hero": {
+      "image": "/img/redesign/mat-hero.webp",
+      "alt": "Mother tenderly holding her newborn baby close",
+      "width": 1254,
+      "height": 1254
+    },
+    "intro": {
+      "eyebrow": "Maternity & Obstetrics",
+      "heading": "Introduction",
+      "lead": "Your khushkhabri deserves care that feels like good news.",
+      "paras": [
+        "The Department of Obstetrics & Gynaecology offers comprehensive, world-class care for women at every stage of life, addressing both routine and complex medical conditions. Led by renowned specialists, the department provides expert care for pregnancy, childbirth and related complications, including high-risk pregnancies associated with advanced maternal age, hypertension and other health concerns.",
+        "Understanding that pregnancy is a life-changing journey, our doctors offer personalised guidance and support from preconception through pregnancy, labour, delivery and postpartum recovery. We emphasise regular prenatal check-ups, informed decision-making and a healthy lifestyle to ensure the best possible outcomes for both mother and baby."
+      ],
+      "callout": "Our commitment is to make every woman's journey to motherhood safe, healthy and reassuring.",
+      "button": {
+        "label": "Book an appointment",
+        "href": "#book-form"
+      },
+      "image": {
+        "src": "/img/redesign/mat-intro.webp",
+        "alt": "Expecting mother smiling with her obstetrician during a consultation",
+        "width": 1335,
+        "height": 1178
+      }
+    },
+    "services": {
+      "anchor": "m-services",
+      "eyebrow": "Services",
+      "heading": "What we look after",
+      "filtersLabel": "Filter services by stage",
+      "filters": [
+        {
+          "id": "all",
+          "label": "All services"
+        },
+        {
+          "id": "preg",
+          "label": "Pregnancy"
+        },
+        {
+          "id": "del",
+          "label": "Delivery"
+        },
+        {
+          "id": "after",
+          "label": "After birth"
+        }
+      ],
+      "items": [
+        {
+          "t": "Pregnancy care from the first visit to delivery",
+          "k": "preg"
+        },
+        {
+          "t": "High-risk pregnancy care",
+          "k": "preg"
+        },
+        {
+          "t": "Foetal medicine, pregnancy scans and foetal echo",
+          "k": "preg"
+        },
+        {
+          "t": "Antenatal (parent craft) classes",
+          "k": "preg"
+        },
+        {
+          "t": "Normal and caesarean delivery",
+          "k": "del"
+        },
+        {
+          "t": "Painless delivery (epidural), for eligible mothers",
+          "k": "del"
+        },
+        {
+          "t": "Breastfeeding and newborn support",
+          "k": "after"
+        },
+        {
+          "t": "Care after delivery",
+          "k": "after"
+        }
+      ],
+      "icon": "/img/redesign/mat-service-icon.webp"
+    },
+    "journey": {
+      "anchor": "m-journey",
+      "eyebrow": "Your care, step by step",
+      "heading": "How we care for you",
+      "tabsLabel": "Stages of care",
+      "stages": [
+        {
+          "id": "j0",
+          "label": "Before and during pregnancy",
+          "icon": "calendar-check",
+          "heading": "Before and during pregnancy",
+          "paras": [
+            "At each visit your doctor checks your health and your baby’s growth. The first visit includes your health history, an examination, the tests you need and your expected date of delivery. Regular visits are a good time to ask any questions or share any worries about your pregnancy."
+          ],
+          "note": "Planning a pregnancy? A visit before you conceive helps you start healthy."
+        },
+        {
+          "id": "j1",
+          "label": "High-risk pregnancy",
+          "icon": "shield-alert",
+          "heading": "High-risk pregnancy",
+          "paras": [
+            "Some pregnancies need closer watching from the start. Our obstetricians plan extra check-ups and scans when a mother:"
+          ],
+          "risks": [
+            "is pregnant later in life",
+            "is overweight or underweight",
+            "has had a miscarriage or stillbirth before",
+            "has high blood pressure, diabetes or another condition from before pregnancy",
+            "develops gestational diabetes or high blood pressure during pregnancy"
+          ]
+        },
+        {
+          "id": "j2",
+          "label": "Foetal medicine and pregnancy scans",
+          "icon": "pulse",
+          "heading": "Foetal medicine and pregnancy scans",
+          "paras": [
+            "Obstetric ultrasound and foetal echo let your doctor check your baby’s growth, heart and wellbeing at each stage. If a scan shows something that needs a closer look, our foetal medicine team explains what it means and what happens next."
+          ],
+          "notice": "Sex determination of the foetus is not done at this centre. It is prohibited under the PC&PNDT Act."
+        },
+        {
+          "id": "j3",
+          "label": "Antenatal classes",
+          "icon": "people",
+          "heading": "Antenatal classes",
+          "paras": [
+            "Our parent craft classes help you get ready for birth and the first weeks at home: diet and nutrition, safe exercise, breathing for labour, breastfeeding and newborn care. Ask at your visit for the next batch."
+          ]
+        },
+        {
+          "id": "j4",
+          "label": "After delivery",
+          "icon": "heart",
+          "heading": "After delivery",
+          "paras": [
+            "Our nurses help you with breastfeeding, newborn care and your own recovery before you go home, and your doctor sees you again for your postnatal check-up."
+          ]
+        }
+      ]
+    },
+    "painless": {
+      "anchor": "m-painless",
+      "eyebrow": "Labour care",
+      "heading": "Painless Delivery",
+      "paras": [
+        "The centre offers painless delivery options to make childbirth a more comfortable and reassuring experience for mothers. With advanced medical technology and a team of experienced healthcare professionals, it provides personalised care using modern pain management techniques, including epidural anaesthesia and other suitable options."
+      ],
+      "benefitsHeading": "These techniques help:",
+      "benefits": [
+        {
+          "icon": "heart",
+          "t": "Minimise labour pain"
+        },
+        {
+          "icon": "smile",
+          "t": "Reduce stress and anxiety"
+        },
+        {
+          "icon": "eye",
+          "t": "Remain alert and actively take part in the birthing process"
+        },
+        {
+          "icon": "bolt",
+          "t": "Conserve energy during labour"
+        },
+        {
+          "icon": "trend-up",
+          "t": "Support a smoother delivery and recovery"
+        }
+      ],
+      "closing": "Throughout the process, the centre prioritises the safety and well-being of both mother and baby, ensuring compassionate and comprehensive maternity care.",
+      "image": {
+        "src": "/img/redesign/mat-painless.webp",
+        "alt": "Newborn's tiny hand holding a mother's finger",
+        "width": 1400,
+        "height": 1002
+      }
+    },
+    "facility": {
+      "anchor": "m-facility",
+      "eyebrow": "Our facilities",
+      "heading": "Facility & technology",
+      "items": [
+        {
+          "icon": "bed",
+          "t": "Labour and delivery suites"
+        },
+        {
+          "icon": "pulse",
+          "t": "Obstetric ultrasound and foetal echo"
+        },
+        {
+          "icon": "hospital",
+          "t": "NICU and Special Care Baby Unit (SCBU) in the same building"
+        },
+        {
+          "icon": "incubator",
+          "t": "Advanced incubators and newborn warmers"
+        }
+      ]
+    },
+    "whenToSee": {
+      "eyebrow": "Don't wait",
+      "heading": "When to come to hospital without waiting",
+      "items": [
+        "Bleeding or fluid leaking from the vagina",
+        "Severe headache, blurred vision or sudden swelling of the face and hands",
+        "Your baby moving less than usual",
+        "Severe abdominal pain, fits or high fever"
+      ],
+      "cta": {
+        "prefix": "Call Emergency",
+        "tel": true,
+        "icon": "phone"
+      }
+    },
+    "doctors": {
+      "anchor": "m-doctors",
+      "eyebrow": "Our specialists",
+      "heading": "Our doctors in Raipur",
+      "allLabel": "View all doctors"
+    },
+    "faq": {
+      "anchor": "m-faq",
+      "eyebrow": "FAQ",
+      "heading": "Frequently asked questions"
+    }
+  },
+  "faqs": [
+    {
+      "question": "When should I have my first pregnancy visit?",
+      "answer": "As soon as you know you are pregnant, ideally within the first two to three months."
+    },
+    {
+      "question": "Can I opt for painless delivery?",
+      "answer": "Yes. Epidural options are available to help reduce pain during labour while ensuring safe delivery."
+    },
+    {
+      "question": "Is there a NICU in the same building?",
+      "answer": "Yes. Newborns who need intensive care are looked after by our neonatal team without moving to another hospital."
+    },
+    {
+      "question": "Will I have a normal delivery or a caesarean?",
+      "answer": "Most women can plan for a normal delivery. Your doctor will recommend a caesarean only if it is safer for you or your baby, and will explain why."
+    },
+    {
+      "question": "How often should I visit the doctor during pregnancy?",
+      "answer": "Regular antenatal visits are recommended throughout pregnancy to monitor the health of both mother and baby."
+    },
+    {
+      "question": "Do you provide postnatal care?",
+      "answer": "Yes. Our maternity team provides comprehensive postnatal care for both mother and newborn to support recovery and early development."
+    }
+  ]
+}

@@ -1,9 +1,31 @@
+<%#
+  Round 22: when the /about pages entry carries a `redesign` object (version 5), this page is the
+  approved redesign and the Round 20 markup below is skipped. That CMS copy is kept untouched:
+  delete pages[].redesign and the old page is back, exactly as it was.
+%>
+<% const rd = (typeof page !== 'undefined' && page && page.redesign && page.redesign.version === 5) ? page.redesign : null; %>
 <%- include('partials/header', {
     title: (typeof page !== 'undefined' && page && page.seoTitle) ? page.seoTitle : 'About Us | Neotia Bhagirathi Raipur',
     description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Neotia Bhagirathi Woman and Child Care Centre, Raipur, is part of Neotia Healthcare, from Ambuja Neotia.',
-    bodyClass: 'about-page'
+    bodyClass: rd ? 'about-page about-page--v5' : 'about-page'
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'About Us' }], ldOnly: true }) %>
+
+<% if (rd) { %>
+<link rel="stylesheet" href="<%- asset('/css/redesign.css') %>">
+<div class="rd rd-about">
+<main id="main">
+<%- include('partials/about/v5/page', {
+    rd,
+    phoneDisplay: (contact && contact.appointmentDisplay) || '',
+    phoneHref: (contact && contact.appointmentTel) || ''
+}) %>
+</main>
+</div>
+<script src="<%- asset('/js/redesign.js') %>" defer></script>
+<%- include('partials/modals') %>
+<%- include('partials/footer') %>
+<% } else { %>
 
 <%# Round 20: the body copy is the client-approved Guwahati About Us content with "Guwahati" replaced
     by "Raipur", stored in the /about pages entry (heading = hero H1, subheading = hero line,
@@ -116,3 +138,4 @@
 
 <%- include('partials/modals') %>
 <%- include('partials/footer') %>
+<% } %>
