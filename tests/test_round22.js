@@ -442,6 +442,62 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
             /\.rd-hero-tel\s*\{[^}]*display:\s*inline;/.test(css));
     }
 
+    // ---- Round 22 continued, Part A + B3 ----
+    {
+        const D = 'Part A:';
+        const css = f => fs.readFileSync(path.join(ROOT, 'frontend', 'public', 'css', f), 'utf8');
+        // A1: the hero search pill is 580px (and 46px tall) from 768px; phones keep their rules
+        const style = css('style.css');
+        check(`${D} A1 hero search pill 580px wide from 768px, 76% of the column on tablets`,
+            /@media \(min-width: 768px\) \{\s*\.banner-main-form \{\s*width: 580px;/.test(style)
+            && /@media \(min-width: 768px\) and \(max-width: 991px\) \{\s*\.banner-main-form \{\s*max-width: 76%;/.test(style));
+        check(`${D} A1 the Child Care photo moves (object-position), not the content, from 1200px and 1600px`,
+            /@media \(min-width: 1200px\) \{\s*#home-banner \.banner-slide--child img \{\s*object-position: 55% 30%;/.test(style)
+            && /@media \(min-width: 1600px\) \{\s*#home-banner \.banner-slide--child img \{\s*object-position: 75% 30%;/.test(style));
+
+        // A3: the client's sheet, word for word, on every doctor card
+        const SHEET = [
+            ['Dr. Veronica Yuel', 'Clinical Head', '25 years', 'MBBS, MD, DNB', '344/2011', 'Gynaecology', '10 AM to 5 PM'],
+            ['Dr. Geeta Agrawal', 'Consultant', '17 years', 'MBBS, MD', '302/2005', 'Laparoscopic Surgeon', '10 AM to 5 PM'],
+            ['Dr. Aanchal Agrawal', 'Consultant', '7 years', 'MBBS, DGO', '137/2021', 'Obstetrics &amp; Gynaecology', '10 AM to 5 PM'],
+            ['Dr. Anuj Gautam', 'Consultant', '8 years', 'MBBS, MD', 'CGMC 11298/2021', 'Level 3 NICU &amp; PICU', '1 PM to 4 PM'],
+            ['Dr. Nikita Agarwal', 'Consultant', '6 years', 'MBBS, DNB, DAA', 'CGMC 7047/2016', 'Paediatrics', '10 AM to 6 PM']];
+        const RD = /<li class="rd-soft rd-doc">[\s\S]*?Quick Booking<\/a>/g;   // each card, up to its one button
+        const CARD = { '/find-a-doctor': /<div class="sec001-item[\s\S]*?Quick Booking<\/a>/g, '/': /<article class="dc-card">[\s\S]*?<\/article>/g,
+            '/gynaecology': RD, '/maternity-and-obstetrics': RD, '/paediatrics-and-neonatology': RD };
+        for (const [p, re] of Object.entries(CARD)) {
+            const cards = (await get(p)).match(re) || [];
+            check(`${D} A3 ${p} renders doctor cards`, cards.length > 0, String(cards.length));
+            for (const card of cards) {
+                const row = SHEET.find(r => card.includes(r[0]));
+                if (!row) { check(`${D} A3 ${p}: card for a doctor on the client's list`, false, card.slice(0, 120)); continue; }
+                const missing = row.slice(1).filter(v => !card.includes(v));
+                const buttons = (card.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) || []).map(a => a.replace(/<[^>]+>/g, '').trim());
+                check(`${D} A3 ${p} ${row[0]}: designation, experience, qualifications, Reg. No., expertise, OPD`, !missing.length, missing.join(' | '));
+                check(`${D} A3 ${p} ${row[0]}: one Quick Booking button (doctor pre-selected), name not a link, placeholder photo only`,
+                    buttons.length === 1 && buttons[0] === 'Quick Booking' && /href="\/book-an-appointment\?doctor=dr-/.test(card)
+                    && !/<h[34][^>]*>\s*<a\b/.test(card)
+                    && !/<img\b(?![^>]*doctor-placeholder)[^>]*>/.test(card), buttons.join(','));
+            }
+        }
+        // A4: the Maternity introduction names the department it is on
+        const mat = await get('/maternity-and-obstetrics');
+        check(`${D} A4 Maternity intro reads "The Department of Maternity & Obstetrics offers"`,
+            mat.includes('The Department of Maternity &amp; Obstetrics offers comprehensive') && !mat.includes('The Department of Obstetrics &amp; Gynaecology offers'));
+        // A5 (current IVF page): no unit/city slip; H1 "Fertility care"; no doctors section
+        const ivf = await get('/ivf-and-reproductive-medicine');
+        check(`${D} A5 IVF: H1 "Fertility care", no "Women and Child", no "Care Centre, Guwahati", no doctor cards`,
+            /<h1[^>]*>\s*Fertility care\s*<\/h1>/.test(ivf) && !/Women and Child/.test(ivf)
+            && !/Care Centre,?\s*Guwahati/.test(ivf) && !/rd-doc-list|class="dc-card"/.test(ivf));
+
+        // B3: decorative blobs paint behind the content (geometry is checked in the browser)
+        const rd = css('redesign.css'), brand = css('brand.css');
+        check(`${D} B3 .rd-blob sits at z-index 0 and every blob section's content above it`,
+            /\.rd-blob \{[^}]*z-index: 0;/.test(rd) && /\.rd-sec--blob > \.rd-wrap \{ position: relative; z-index: 1; \}/.test(rd));
+        check(`${D} B3 homepage decorations (.abs-2, .img-testi) behind their section's content`,
+            /\.about-sec > :not\(\.abs-2\), \.about-tab-section > :not\(\.img-testi\) \{ position: relative; z-index: 1; \}/.test(brand));
+    }
+
     console.log(`\nROUND 22: ${passed} passed, ${failures} failed`);
     process.exit(failures ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

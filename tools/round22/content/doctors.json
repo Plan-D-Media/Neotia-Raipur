@@ -1,11 +1,35 @@
 {
-  "_note": "Round 22, Phase 3a. The client's final doctor list, typed from their table. The five below are the only doctors the site shows; the two in `hide` stay in the data as drafts. `expertise` is the client's 'fields of expertise' column: Dr. Geeta Agrawal's cell reads 'LAPROSCOPIC SURGE...' (misspelt and truncated in the client's sheet) and is written here as 'Laparoscopic Surgery' - flagged for confirmation. No OPD days are stored: the client gave none, and the designs' 'All days' / 'Mon to Sat' is the designer's filler. Bios are left blank because the client left them blank; the originals are in import/redesign/old-doctors-backup.json.",
+  "_note": "Round 22, Phase 3a. The client's final doctor list, typed from their table. The five below are the only doctors the site shows; the two in `hide` stay in the data as drafts. `expertise` is the client's 'fields of expertise' column: Dr. Geeta Agrawal's cell reads 'LAPROSCOPIC SURGE...' (misspelt and truncated in the client's sheet) and is written here as 'Laparoscopic Surgery' - flagged for confirmation. No OPD days are stored: the client gave none, and the designs' 'All days' / 'Mon to Sat' is the designer's filler. Bios are left blank because the client left them blank; the originals are in import/redesign/old-doctors-backup.json. Updated (client brief, Round 22 continued): Dr. Geeta Agrawal's field is 'Laparoscopic Surgeon' as the client wrote it, and each doctor's OPD time is stored from the client's sheet as `opdTime` (Dr. Anuj Gautam: 1 PM to 4 PM, replacing 4 PM to 6 PM).",
   "doctors": [
-    { "slug": "dr-veronica-yuel",  "expertise": "Gynaecology" },
-    { "slug": "dr-geeta-agrawal",  "expertise": "Laparoscopic Surgery" },
-    { "slug": "dr-aanchal-agrawal", "expertise": "Obstetrics & Gynaecology" },
-    { "slug": "dr-anuj-gautam",    "expertise": "Level 3 NICU & PICU" },
-    { "slug": "dr-nikita-agarwal", "expertise": "Paediatrics", "experience": "6 years" }
+    {
+      "slug": "dr-veronica-yuel",
+      "expertise": "Gynaecology",
+      "opdTime": "10 AM to 5 PM"
+    },
+    {
+      "slug": "dr-geeta-agrawal",
+      "expertise": "Laparoscopic Surgeon",
+      "opdTime": "10 AM to 5 PM"
+    },
+    {
+      "slug": "dr-aanchal-agrawal",
+      "expertise": "Obstetrics & Gynaecology",
+      "opdTime": "10 AM to 5 PM"
+    },
+    {
+      "slug": "dr-anuj-gautam",
+      "expertise": "Level 3 NICU & PICU",
+      "opdTime": "1 PM to 4 PM"
+    },
+    {
+      "slug": "dr-nikita-agarwal",
+      "expertise": "Paediatrics",
+      "experience": "6 years",
+      "opdTime": "10 AM to 6 PM"
+    }
   ],
-  "hide": ["dr-ritu-s-haripriya", "dr-parul-koumarya"]
+  "hide": [
+    "dr-ritu-s-haripriya",
+    "dr-parul-koumarya"
+  ]
 }
