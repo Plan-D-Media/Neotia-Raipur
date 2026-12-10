@@ -2,7 +2,11 @@
         <div class="container">
             <div class="row">
                 <!-- Logo + Contact -->
-                <div class="col-lg-5 col-md-6 mb-4">
+                <%# ROUND-22: with the Doctors column hidden the three columns share the row evenly
+                    (4 / 4 / 4 from 992px); on tablets the contact block takes the full width above
+                    Specialities and Quick Links (6 / 6); phones stack as before.
+                    Before ROUND-22: col-lg-5 col-md-6 / col-lg-3 col-md-6 / col-lg-2 col-md-6. %>
+                <div class="col-lg-4 col-md-12 mb-4">
                     <div class="footer-logo">
                         <a href="/"><img src="/img/neotia-raipur-logo.svg" alt="Neotia Bhagirathi Woman and Child Care Centre Raipur Logo" width="195" height="80" class="img-fluid"></a>
                     </div>
@@ -25,7 +29,7 @@
                 </div>
 
                 <!-- Excellence & Specialties -->
-                <div class="col-lg-3 col-md-6 mb-4">
+                <div class="col-lg-4 col-md-6 mb-4">
                     <h2 class="footer-title">Specialities</h2>
                     <ul class="list-unstyled">
                         <% departments.forEach(dept => { %>
@@ -34,6 +38,9 @@
                     </ul>
                 </div>
 
+                <% /* ROUND-22 HIDDEN: footer Doctors column (restore by uncommenting: delete this line and the
+                   "ROUND-22 HIDDEN: footer Doctors column — end" line, and put the column classes back as
+                   noted above). Doctor data is unchanged. %>
                 <!-- Doctors -->
                 <div class="col-lg-2 col-md-6 mb-4">
                     <h2 class="footer-title">Doctors</h2>
@@ -46,9 +53,10 @@
                         <% }); %>
                     </ul>
                 </div>
+                <% ROUND-22 HIDDEN: footer Doctors column — end */ %>
 
                 <!-- Quick Links -->
-                <div class="col-lg-2 col-md-6 mb-4">
+                <div class="col-lg-4 col-md-6 mb-4">
                     <h2 class="footer-title">Quick Links</h2>
                     <ul class="list-unstyled">
                         <li><a href="/book-an-appointment">Appointment</a></li>
