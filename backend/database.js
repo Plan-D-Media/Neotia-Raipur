@@ -48,22 +48,26 @@ class Database {
     this.init();
   }
 
-  // First admin account comes from ADMIN_USERNAME / ADMIN_PASSWORD; there is no built-in password
+  // The admin account comes from ADMIN_USERNAME / ADMIN_PASSWORD; there is no built-in password.
+  // Checked on every boot: when no account has that username (a fresh data file, e.g. a host
+  // without a persistent disk) it is created. An existing account is never changed.
   ensureAdmin() {
-    if (this.data.admins && this.data.admins.length > 0) return;
-    this.data.admins = [];
+    if (!Array.isArray(this.data.admins)) this.data.admins = [];
+    const username = process.env.ADMIN_USERNAME || 'admin';
+    if (this.data.admins.some(a => a.username === username)) return;
     if (!process.env.ADMIN_PASSWORD) {
       console.warn('[Database] No admin account: set ADMIN_PASSWORD (and ADMIN_USERNAME) in .env and restart to create one.');
       return;
     }
+    const id = this.data.admins.reduce((max, a) => Math.max(max, Number(a.id) || 0), 0) + 1;
     this.data.admins.push({
-      id: 1,
-      username: process.env.ADMIN_USERNAME || 'admin',
+      id,
+      username,
       passwordHash: hashPassword(process.env.ADMIN_PASSWORD),
       name: 'Hospital Administrator',
       role: 'SuperAdmin'
     });
-    console.log(`[Database] Created admin account "${this.data.admins[0].username}" from environment settings.`);
+    console.log(`[Database] Created admin account "${username}" from environment settings.`);
   }
 
   init() {

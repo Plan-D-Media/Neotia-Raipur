@@ -58,6 +58,12 @@ const PREVIEW_MESSAGE = "Preview mode: changes aren't saved";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Health check for the host (Render: Health Check Path /healthz). Registered before every other
+// middleware, so it sets no cookie, opens no session and reads or writes no database.
+app.get('/healthz', (req, res) => {
+    res.set('Cache-Control', 'no-store').type('text/plain').send('ok');
+});
+
 // Round 6: security headers (helmet) — CSP limited to the domains the site actually uses,
 // frame-ancestors 'none', nosniff, Referrer-Policy, Permissions-Policy, HSTS in production.
 security.applySecurity(app, { isProduction: IS_PRODUCTION });
@@ -480,7 +486,10 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
 // Sessions live in a signed cookie (no server-side store), so admin login works on stateless hosts like Vercel
-if (process.env.VERCEL) app.set('trust proxy', 1);
+// Vercel and Render (RENDER=true) end HTTPS at their proxy and forward plain HTTP. Trusting that one
+// proxy lets Express see the request as secure; without it the Secure session cookie is never sent,
+// so the step-1 booking data is lost before step 2 and admin login cannot keep a session.
+if (process.env.VERCEL || process.env.RENDER) app.set('trust proxy', 1);
 // Round 6 hardening: 12-hour expiry, SameSite=Strict, Secure in production
 app.use(cookieSession({
     name: 'neotia_session',
@@ -875,6 +884,14 @@ app.get(['/blog', '/blog-details/:slug'], (req, res, next) => {
     if (BLOGS_HIDDEN) return res.redirect(301, '/');
     const post = req.params.slug ? db.getBlogBySlug(req.params.slug) : null;
     if (post && post.status === 'draft') return res.redirect(301, '/');
+    next();
+});
+
+// The client's post files link to /blog/<slug>; posts live at /blog-details/<slug>. A published post
+// answers 301 straight to its page (no chain); a draft or unknown slug falls through to the 404.
+app.get('/blog/:slug', (req, res, next) => {
+    const post = BLOGS_HIDDEN ? null : db.getBlogBySlug(req.params.slug);
+    if (post && post.status !== 'draft') return res.redirect(301, '/blog-details/' + encodeURIComponent(post.slug));
     next();
 });
 
