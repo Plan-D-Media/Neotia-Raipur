@@ -437,6 +437,10 @@
                                 <%# Review-only doctors are served solely in preview mode; the label says so to the client %>
                                 <% if (previewMode && doctor.publishedLive === false) { %><span class="nyp-badge">Not yet published</span><% } %>
                                 <h5><%= doctor.speciality %></h5>
+                                <%# Round 22 (A3): designation and OPD timing from the client's sheet %>
+                                <% if (doctor.designation && doctor.designation.trim()) { %>
+                                    <p class="doctor-designation"><%= doctor.designation.trim() %></p>
+                                <% } %>
                                 <%# Round 22: the client's "fields of expertise" column %>
                                 <% if (doctor.expertise) { %>
                                     <p class="doctor-expertise"><%= doctor.expertise %></p>
@@ -450,7 +454,11 @@
                                     <p class="notranslate" translate="no"><%= doctor.qualifications || doctor.qualification %></p>
                                 <% } %>
                                 <% if (doctor.regNo) { %>
-                                    <p class="notranslate" translate="no"><%- tbc(doctor.regNo.startsWith('Reg') ? doctor.regNo : 'Reg. No. : ' + doctor.regNo) %></p>
+                                    <p class="notranslate" translate="no"><%- tbc(doctor.regNo.startsWith('Reg') ? doctor.regNo : 'Reg. No. ' + doctor.regNo) %></p>
+                                <% } %>
+                                <% const fadOpd = Array.isArray(doctor.opdSchedule) && doctor.opdSchedule.find(s => s && s.time); %>
+                                <% if (fadOpd) { %>
+                                    <p class="doctor-opd">OPD Timings: <%= fadOpd.time %></p>
                                 <% } %>
                             </div>
                             <div class="dc-card__actions">

@@ -12,6 +12,7 @@
  *   - drops the OPD *days*, keeping the time, because the client gave no days. The designs'
  *     "All days" / "Mon to Sat" is the designer's filler, not the client's data;
  *   - sets Dr. Nikita Agarwal's experience to the client's 6 years;
+ *   - sets each OPD time from `opdTime` in the content file (the client's sheet), where given;
  *   - hides the two doctors who are not on the list (status: "draft"), which is how the rest of
  *     the site already hides a doctor. Nothing is deleted.
  *
@@ -70,9 +71,11 @@ for (const target of [{ p: LIVE, n: 'data/database.json' }, { p: SEED, n: 'data/
             doc.expertise = want.expertise;
             if (want.experience) doc.experience = want.experience;
             doc.overview = '';                                   // the client left the bio blank
-            doc.opdSchedule = (doc.opdSchedule || [])
-                .filter(s => s && s.time && !/^closed$/i.test(String(s.time).trim()))
-                .map(s => ({ days: '', time: s.time, type: s.type || '' }));
+            doc.opdSchedule = want.opdTime                       // the client's sheet: one OPD time, no days
+                ? [{ days: '', time: want.opdTime, type: '' }]
+                : (doc.opdSchedule || [])
+                    .filter(s => s && s.time && !/^closed$/i.test(String(s.time).trim()))
+                    .map(s => ({ days: '', time: s.time, type: s.type || '' }));
             if (doc.status === 'draft') delete doc.status;       // in case it was hidden before
             kept++;
         } else if (HIDE.includes(doc.slug)) {

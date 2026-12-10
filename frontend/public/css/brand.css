@@ -1847,7 +1847,19 @@ footer .social-icons a:focus-visible { outline: 2px solid var(--brand-blue-2); o
 /* Round 22: every hidden doctor-profile URL, footer link and search result lands on the doctor's
    card here, so the card clears the sticky header when the browser scrolls to it. */
 .doctor-card-col { scroll-margin-top: 120px; }
+/* Round 22 (B3, homepage): the faint plus (.abs-2) and the testimonial shape (.img-testi) are
+   decorations; the section's content paints above them, so they never cover text (they did at
+   1024-1280px: the start of "Your journey to motherhood…" and the speciality cards). */
+.about-sec > .abs-2, .about-tab-section > .img-testi { z-index: 0; pointer-events: none; }
+.about-sec > :not(.abs-2), .about-tab-section > :not(.img-testi) { position: relative; z-index: 1; }
 .doctor-expertise { margin: 2px 0 6px; font-weight: 700; color: var(--brand-blue-1); }
+/* Round 22 (A3): the client's sheet in full on every card. Homepage card: designation, then
+   expertise / Reg. No. / OPD as small labelled lines; Find a Doctor: designation and OPD. */
+.dc-card__role { font-size: 16px; font-weight: 700; color: var(--grey-800); margin: 0 0 6px; }
+.dc-card__line { font-size: 15px; line-height: 1.45; color: var(--grey-800); margin: 6px 0 0; }
+.dc-card__label { font-weight: 700; color: var(--brand-blue-2); }
+.sec001-item .doctor-content .doctor-designation { font-weight: 700; margin-bottom: 4px; }
+.sec001-item .doctor-content .doctor-opd { font-weight: 700; color: var(--brand-blue-2); }
 /* find-a-doctor list cards */
 .sec001-item .doctor-name { font-size: 22px; font-weight: 700; line-height: 1.25; }
 .sec001-item .doctor-content h5 { font-size: 19px; font-weight: 700; color: var(--brand-blue-2); line-height: 1.3; overflow-wrap: anywhere; }

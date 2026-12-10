@@ -205,7 +205,7 @@
 
 /* ----------------------------------------------------- key facts band (3.4) */
 .rd-band { background: var(--blue-hero); }
-.rd-band-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 14px; padding-bottom: 14px; list-style: none; margin: 0; }
+.rd-band-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 14px; padding-bottom: 14px; list-style: none; margin: 0 auto; }   /* margin 0 auto, not 0: this <ul> is also .rd-wrap, and "margin: 0" here cancelled the wrap's auto side margins, pinning the 1200px group to the band's left edge */
 .rd-band-item { text-align: center; padding: 0 12px; }
 .rd-band-item + .rd-band-item { border-left: 1px solid rgba(255, 255, 255, .25); }
 .rd-band-title { display: block; font-size: 21px; font-weight: 700; color: var(--white); line-height: normal; }
@@ -220,7 +220,13 @@
 .rd-bub--white { background: var(--white); }
 .rd-soft:hover .rd-bub { background: var(--white); }
 
-.rd-blob { position: absolute; border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%; pointer-events: none; }
+.rd-blob { position: absolute; z-index: 0; border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%; pointer-events: none; }
+/* Round 22 (B3): blobs always paint BEHIND the content. A positioned blob paints above static text,
+   which hid the end of the Painless Delivery paragraph on Maternity. Every column of a blob section
+   is lifted above the section's own blobs; a blob inside a media column stays behind its image
+   (it precedes the image in the DOM, same layer). Fixed once, for every page that uses .rd-blob. */
+.rd-sec--blob > .rd-wrap { position: relative; z-index: 1; }
+.rd-sec--blob > .rd-wrap > * { position: relative; }
 .rd-blob--intro-tr { width: 420px; height: 420px; right: -160px; top: -140px; background: var(--beige-hover); }
 .rd-blob--intro-bl { width: 82%; height: 82%; left: -24px; bottom: -24px; background: var(--sky-hover); }
 
@@ -298,6 +304,9 @@
 .rd-doc-role { font-weight: 700; color: var(--blue-1); }
 .rd-doc .rd-meta { display: flex; gap: 8px; align-items: center; padding: 10px 14px; background: var(--bg-alt); border-radius: 14px; }
 .rd-doc-act { margin-top: auto; padding-top: 12px; }
+/* Round 22 (A3): experience, expertise and Reg. No. from the client's sheet, one labelled line each */
+.rd-doc-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14.5px; line-height: 1.55; color: var(--text); }
+.rd-doc-k { font-weight: 700; color: var(--blue-2); margin-right: 4px; }
 
 /* ----------------------------------------------------------- FAQ (3.14) */
 .rd-faq { display: flex; flex-direction: column; gap: 14px; }

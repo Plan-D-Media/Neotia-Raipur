@@ -368,6 +368,54 @@ a.spl {
     height: 19px;
 }
 
+/* Round 22 (A1): a narrower, lower-profile search pill so the faces in the hero photos stay
+   visible at 1280-1920px. The 700px x 54px pill ran across the baby's face on the Child Care
+   slide. Desktop 580px; tablets the same proportion (76% of the column); 46px tall instead of
+   54px. Phones (< 768px) keep their own rules in responsive.css, unchanged. The suggestions and
+   trending boxes follow the pill's width (max-width: 100% of .banner-main-form). */
+@media (min-width: 768px) {
+    .banner-main-form {
+        width: 580px;
+        max-width: 92%;
+    }
+
+    .banner-form {
+        padding: 3px 3px 3px 20px;
+    }
+
+    .banner-form input {
+        padding: 8px 8px 8px 0;
+    }
+
+    .banner-form .srh-btn {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .banner-main-form {
+        max-width: 76%;
+    }
+}
+
+/* Round 22 (A1): with the pill centred, the Child Care photo is nudged so the baby's face sits
+   clear of the pill's left end from 1200px (the photo moves, the content does not). */
+@media (min-width: 1200px) {
+    #home-banner .banner-slide--child img {
+        object-position: 55% 30%;
+    }
+}
+
+/* wider screens have less spare photo to shift, so a stronger bias keeps the face clear of the
+   pill and of the H1 (measured at 1600-1920px) */
+@media (min-width: 1600px) {
+    #home-banner .banner-slide--child img {
+        object-position: 75% 30%;
+    }
+}
+
 /* Action CTA Buttons */
 .from-pera.home_button {
     margin-top: 26px;

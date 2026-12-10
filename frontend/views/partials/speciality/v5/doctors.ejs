@@ -8,6 +8,11 @@
   No "View Profile" link: individual doctor profile pages are hidden this round, so the name is
   plain text and the only action is the booking button. "View all doctors" goes to /find-a-doctor.
 
+  Round 22 (A3): every card carries the client's sheet in full (designation, qualifications,
+  experience, Reg. No., fields of expertise, OPD timing), and the one button is "Quick Booking":
+  round2.js pre-selects this department and doctor in the page's booking form
+  ([data-quick-book]); without JavaScript the link opens /book-an-appointment?doctor=<slug>.
+
   Locals: department, specialityDoctors (from specialityLocals in backend/server.js), c5
 %>
 <% const docs = (typeof specialityDoctors !== 'undefined' && Array.isArray(specialityDoctors)) ? specialityDoctors : [];
@@ -33,10 +38,18 @@
                 <div class="rd-doc-body">
                     <h3 class="rd-ct"><span class="rd-doc-name"><%= doc.name %></span></h3>
                     <% if (line) { %><p class="rd-cx rd-doc-role"><%= line %></p><% } %>
+                    <% const reg = (doc.regNo || '').trim(); %>
+                    <% if (doc.experience || reg || doc.expertise) { %>
+                    <ul class="rd-doc-facts" role="list">
+                        <% if (doc.experience) { %><li><span class="rd-doc-k">Experience</span> <%- tbc(String(doc.experience).trim()) %></li><% } %>
+                        <% if (doc.expertise) { %><li><span class="rd-doc-k">Expertise</span> <%= doc.expertise %></li><% } %>
+                        <% if (reg) { %><li class="notranslate" translate="no"><span class="rd-doc-k">Reg. No.</span> <%- tbc(reg.replace(/^reg\.?\s*no\.?\s*:?\s*/i, '')) %></li><% } %>
+                    </ul>
+                    <% } %>
                     <% if (opd && opd.time) { %>
                     <p class="rd-meta"><%- include('icon', { name: 'clock', size: 17 }) %>OPD Timings: <%= opd.time %></p>
                     <% } %>
-                    <div class="rd-doc-act"><a class="rd-btn rd-btn--full" href="#book-form">Book Appointment</a></div>
+                    <div class="rd-doc-act"><a class="rd-btn rd-btn--full" href="/book-an-appointment?doctor=<%= encodeURIComponent(doc.slug) %>" data-quick-book="<%= doc.id %>##<%= doc.name %>"<% if (department && department.id != null) { %> data-quick-book-dept="<%= department.id %>##<%= department.name %>"<% } %> aria-label="Quick Booking with <%= doc.name %>">Quick Booking</a></div>
                 </div>
             </li>
             <% }); %>

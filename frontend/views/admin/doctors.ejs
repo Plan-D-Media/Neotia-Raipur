@@ -42,10 +42,12 @@
                             <div class="text-muted" style="max-width: 280px; line-height: 1.4;"><%= doc.qualifications || 'Consultant Specialist' %></div>
                         </td>
                         <td>
-                            <code>/doctor/<%= doc.slug %></code>
+                            <%# ROUND-22 HIDDEN: doctor profile pages (restore by putting back /doctor/<slug> here and
+                                in the link below, titled View Profile). The card on Find a Doctor is the public page. %>
+                            <code>/find-a-doctor#<%= doc.slug %></code>
                         </td>
                         <td>
-                            <a href="/doctor/<%= doc.slug %>" target="_blank" class="btn btn-sm btn-outline-secondary me-1" title="View Profile">
+                            <a href="/find-a-doctor#<%= doc.slug %>" target="_blank" class="btn btn-sm btn-outline-secondary me-1" title="View on Find a Doctor">
                                 <i class="fas fa-external-link-alt"></i>
                             </a>
                             <a href="/admin/doctors/<%= doc.id %>/edit" class="btn btn-sm btn-outline-primary me-1" title="Edit Doctor">
