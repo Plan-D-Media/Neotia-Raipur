@@ -2213,6 +2213,10 @@ footer .social-icons a:focus-visible { outline: 2px solid var(--brand-blue-2); o
    section above is flush-bottom, so the band's own top padding is the gap. */
 .contact-cards.section-padding { padding-bottom: 0; }
 #home-page .contact-cards.section-padding { padding-top: 0; }
+/* BLOGS HIDDEN: with What's New hidden, the next homepage section is the grey Rainbow Bridge band,
+   whose padding is grey, so the cards would sit flush on its edge. Give the band its own token gap
+   only in that case; when What's New is restored the selector stops matching by itself. */
+#home-page .contact-cards.section-padding:has(+ .width-banner-sec) { padding-bottom: var(--space-section); }
 .contact-cards__row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
 .contact-cards__item { position: relative; display: flex; align-items: center; gap: 16px; flex: 0 1 calc((100% - 3 * 24px) / 4); padding: 16px 20px; border-radius: 10px; color: var(--white); transition: box-shadow 0.2s ease; }
 .contact-cards__item--blue { background: var(--brand-blue-1); }

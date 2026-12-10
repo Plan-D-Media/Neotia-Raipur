@@ -233,7 +233,7 @@
         <div class="whats-new-area owl-carousel">
             <% blogs.slice(0, 9).forEach(b => { %>
             <div class="card custom-card fadeInUp animatable">
-                <img src="<%= b.image ? (b.image.startsWith('http') ? b.image : (b.image.startsWith('/') ? b.image : '/' + b.image)) : '/img/landing.webp' %>" class="card-img" alt="<%= b.title %>" width="400" height="300" loading="lazy" decoding="async" onerror="this.src='/img/landing.webp'">
+                <img src="<%= b.image ? (b.image.startsWith('http') ? b.image : (b.image.startsWith('/') ? b.image : '/' + b.image)) : '/img/landing.webp' %>" class="card-img" alt="<%= b.imageAlt || b.title %>" width="400" height="300" loading="lazy" decoding="async" onerror="this.src='/img/landing.webp'">
                 <div class="card-overlay">
                     <div class="card-date"><%- b.date %></div>
                     <div class="card-title text-uppercase"><%= b.title %></div>

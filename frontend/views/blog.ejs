@@ -32,7 +32,7 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="card h-100 border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; border: 1px solid var(--grey-100); transition: transform 0.2s ease;">
                         <div style="height: 220px; overflow: hidden; background: var(--grey-bg);">
-                            <img src="<%= b.image ? (b.image.startsWith('http') ? b.image : (b.image.startsWith('/') ? b.image : '/' + b.image)) : '/img/about-img.png' %>" alt="<%= b.title %>" class="w-100 h-100" style="object-fit: cover;" onerror="this.src='/img/about-img.png'">
+                            <img src="<%= b.image ? (b.image.startsWith('http') ? b.image : (b.image.startsWith('/') ? b.image : '/' + b.image)) : '/img/about-img.png' %>" alt="<%= b.imageAlt || b.title %>" class="w-100 h-100" style="object-fit: cover;" onerror="this.src='/img/about-img.png'">
                         </div>
                         <div class="card-body p-4 d-flex flex-column justify-content-between">
                             <div>

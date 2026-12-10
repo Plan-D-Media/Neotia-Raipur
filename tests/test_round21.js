@@ -149,7 +149,10 @@ const renderHidden = (block, locals) => ejsLib.render(block, locals, { filename:
         && !/View Profile/.test(fad)
         && /class="btn btn-brand-primary btn-sm" aria-label="Quick Booking with /.test(fad)
         && !/class="profile-link"|class="book-app"/.test(fad));
-    check("What's New: no flush-bottom, contains its cards", /<section class="whats-new section-padding">/.test(home));
+    // BLOGS HIDDEN: while index.ejs keeps What's New commented out, the section must not render at all
+    const whatsNewHidden = INDEX_SRC.includes("BLOGS HIDDEN: What's New (restore");
+    check(whatsNewHidden ? "What's New: hidden (BLOGS HIDDEN)" : "What's New: no flush-bottom, contains its cards",
+        /<section class="whats-new section-padding">/.test(home) === !whatsNewHidden);
 
     // ---- Round 21 fix: no em dash renders anywhere public (visible output; HTML
     // comments stripped — code comments are allowed to keep them)
@@ -367,8 +370,12 @@ const renderHidden = (block, locals) => ejsLib.render(block, locals, { filename:
         const h = await (await fetch(BASE + '/about')).text();
         const foot = h.slice(h.indexOf('<footer'), h.indexOf('</footer>'));
         const quick = [...foot.slice(foot.indexOf('>Quick Links<')).matchAll(/<li><a href="([^"]+)">/g)].map(m => m[1]);
-        check('footer: Quick Links wording, links and order unchanged',
-            JSON.stringify(quick.slice(0, 9)) === JSON.stringify(['/book-an-appointment', '/specialities', '/find-a-doctor', '/about', '/experience', '/blog', '/faq', '/contact', '/admin/login']), quick.join(' '));
+        // BLOGS HIDDEN: while footer.ejs keeps the Blog link commented out, the list is the same minus /blog
+        const blogLinkHidden = fs.readFileSync(path.join(ROOT, 'frontend', 'views', 'partials', 'footer.ejs'), 'utf8').includes('BLOGS HIDDEN: Blog footer link (restore');
+        const quickWant = ['/book-an-appointment', '/specialities', '/find-a-doctor', '/about', '/experience', '/blog', '/faq', '/contact', '/admin/login']
+            .filter(u => !(blogLinkHidden && u === '/blog'));
+        check('footer: Quick Links wording, links and order unchanged' + (blogLinkHidden ? ' (Blog link BLOGS HIDDEN)' : ''),
+            JSON.stringify(quick.slice(0, quickWant.length)) === JSON.stringify(quickWant), quick.join(' '));
         // ROUND-22 HIDDEN: the footer Doctors column (no heading, no doctor names); the others share the row evenly
         check('footer: column headings Specialities + Quick Links, no Doctors column (ROUND-22 HIDDEN)',
             ['Specialities', 'Quick Links'].every(t => foot.includes(`<h2 class="footer-title">${t}</h2>`))
