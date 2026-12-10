@@ -65,3 +65,5 @@ import/
 # Database file variants (test backups etc.) — only the seed ships with the repo
 data/database.*.json
 !data/database.seed.json
+# Timestamped backups (data/backups/database-*.json, blogs-removed-*.json)
+data/backups/

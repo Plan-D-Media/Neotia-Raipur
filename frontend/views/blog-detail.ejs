@@ -1,6 +1,6 @@
 <%- include('partials/header', { 
-    title: blog.title + ' | Neotia Bhagirathi Hospital Blog',
-    description: blog.excerpt || blog.title
+    title: blog.seoTitle || (blog.title + ' | Neotia Bhagirathi Hospital Blog'),
+    description: blog.seoDescription || blog.excerpt || blog.title
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Health Articles', url: '/blog' }, { name: blog.title }], ldOnly: true }) %>
 
@@ -33,7 +33,7 @@
                 <article class="pe-lg-4">
                     <% if (blog.image) { %>
                         <div class="mb-4 rounded-4 overflow-hidden shadow-sm" style="max-height: 420px;">
-                            <img src="<%= blog.image.startsWith('http') ? blog.image : (blog.image.startsWith('/') ? blog.image : '/' + blog.image) %>" alt="<%= blog.title %>" class="w-100 h-100" style="object-fit: cover;" onerror="this.src='/img/about-img.png'">
+                            <img src="<%= blog.image.startsWith('http') ? blog.image : (blog.image.startsWith('/') ? blog.image : '/' + blog.image) %>" alt="<%= blog.imageAlt || blog.title %>" class="w-100 h-100" style="object-fit: cover; max-height: 420px;" onerror="this.src='/img/about-img.png'">
                         </div>
                     <% } %>
 

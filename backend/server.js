@@ -821,12 +821,12 @@ app.get('/search', (req, res) => {
 // 4e. Sitemap and robots (Part I4): public, published pages only
 app.get('/sitemap.xml', (req, res) => {
     const origin = siteOrigin(req);
-    const urls = ['/', '/specialities', '/find-a-doctor', '/book-an-appointment', '/about', /* ROUND-21 HIDDEN: Events & Outreach (restore by uncommenting) '/events', ROUND-21 HIDDEN — end */ '/contact', '/experience', '/blog', '/faq', '/privacy-and-policies', '/disclaimer'];
+    const urls = ['/', '/specialities', '/find-a-doctor', '/book-an-appointment', '/about', /* ROUND-21 HIDDEN: Events & Outreach (restore by uncommenting) '/events', ROUND-21 HIDDEN — end */ '/contact', '/experience', /* BLOGS HIDDEN: '/blog' is listed only while BLOGS_HIDDEN is false */ ...(BLOGS_HIDDEN ? [] : ['/blog']), '/faq', '/privacy-and-policies', '/disclaimer'];
     visibleDepartments().forEach(d => urls.push('/' + d.slug));
     /* ROUND-22 HIDDEN: doctor profile pages (restore by uncommenting) — those URLs 301 now, and a
        sitemap must only list pages that return 200.
     publicDoctors().forEach(d => urls.push('/doctor/' + d.slug)); */
-    db.getBlogs().forEach(b => urls.push('/blog-details/' + b.slug));
+    if (!BLOGS_HIDDEN) db.getBlogs().forEach(b => urls.push('/blog-details/' + b.slug)); // BLOGS HIDDEN: no post URLs while hidden
     db.getPages().filter(p => p.status === 'published' && !p.isSystem && p.url && !urls.includes(p.url)).forEach(p => urls.push(p.url));
     const esc = v => v.replace(/&/g, '&amp;');
     const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -866,6 +866,18 @@ app.get('/experience', (req, res) => {
 });
 
 // 7. Blog & Health Insights
+// BLOGS HIDDEN (Dec 2026): the one switch for hiding the whole blog. While true, /blog and every
+// /blog-details/<slug> answer 301 -> / and the sitemap lists no blog URL. It is false since the
+// three Raipur posts went live (10 Dec 2026). The 62 older posts stay drafts, and a draft post's
+// URL keeps answering 301 -> / (not a 404) so their old links still land somewhere useful.
+const BLOGS_HIDDEN = false;
+app.get(['/blog', '/blog-details/:slug'], (req, res, next) => {
+    if (BLOGS_HIDDEN) return res.redirect(301, '/');
+    const post = req.params.slug ? db.getBlogBySlug(req.params.slug) : null;
+    if (post && post.status === 'draft') return res.redirect(301, '/');
+    next();
+});
+
 app.get('/blog', (req, res) => {
     const blogs = db.getBlogs();
     res.render('blog', { blogs });

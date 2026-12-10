@@ -73,7 +73,9 @@ async function testLanguages() {
   }
 
   // Test 6: Cross-Page Matrix
-  console.log('\n[6] Testing 20 page-language combinations across the site...');
+  console.log('\n[6] Testing the page-language combinations across the site...');
+  // BLOGS HIDDEN: while BLOGS_HIDDEN is true in backend/server.js, /blog 301s to / and is left out here
+  const blogsHidden = /const BLOGS_HIDDEN = true;/.test(require('fs').readFileSync(require('path').join(__dirname, '..', 'backend', 'server.js'), 'utf8'));
   const pages = [
     '/',
     '/contact',
@@ -85,7 +87,7 @@ async function testLanguages() {
     '/blog',
     '/gynaecology',
     '/paediatrics-and-neonatology'
-  ];
+  ].filter(p => !(blogsHidden && p === '/blog'));
   const langs = ['en', 'hi'];
   let passed = 0;
   let total = 0;

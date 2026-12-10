@@ -6666,7 +6666,7 @@
       "image": "/upload/fileManager/blog/blog2-feb26-A-Parent___s-Guide-banner.webp",
       "excerpt": "Vaccines Every Child Needs from Birth to 18 Years: A Parent’s Guide",
       "content": "<p>Vaccines Every Child Needs from Birth to 18 Years: A Parent’s Guide</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 3,
@@ -6676,7 +6676,7 @@
       "image": "/upload/fileManager/blog/blog-3-jan26-bnn.webp",
       "excerpt": "Transforming Paediatric Cardiac Care: Challenges, Triumphs, and the Road Ahead",
       "content": "<p>Transforming Paediatric Cardiac Care: Challenges, Triumphs, and the Road Ahead</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 4,
@@ -6686,7 +6686,7 @@
       "image": "/upload/fileManager/blog/blog2-oct26-bnn-mental-health.webp",
       "excerpt": "Mental Health in Children: Warning Signs Parents Should Not Ignore",
       "content": "<p>Mental Health in Children: Warning Signs Parents Should Not Ignore</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 5,
@@ -6706,7 +6706,7 @@
       "image": "/upload/fileManager/blog/blog2-sep2026-list_image.png",
       "excerpt": "10 Tips for Finding the Best Child Doctor",
       "content": "<p>10 Tips for Finding the Best Child Doctor</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 7,
@@ -6716,7 +6716,7 @@
       "image": "/upload/fileManager/blog/blog1-sep2026-list_image.png",
       "excerpt": "World Heart Day: Protecting Little Hearts",
       "content": "<p>World Heart Day: Protecting Little Hearts</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 8,
@@ -6746,7 +6746,7 @@
       "image": "/upload/fileManager/blog/WhatsApp_Image_2026-08-14_at_12.11.15_PM.jpeg",
       "excerpt": "Is Your Child’s Walking Pattern Normal?",
       "content": "<p>Is Your Child’s Walking Pattern Normal?</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 11,
@@ -6756,7 +6756,7 @@
       "image": "/upload/fileManager/blog/Untitled_design__18_.png",
       "excerpt": "Guide to Choosing a Child Specialist",
       "content": "<p>Guide to Choosing a Child Specialist</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 12,
@@ -6766,7 +6766,7 @@
       "image": "/upload/fileManager/blog/WhatsApp_Image_2026-08-14_at_11.34.14_AM__1_.jpeg",
       "excerpt": "Diabetes During Pregnancy",
       "content": "<p>Diabetes During Pregnancy</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 13,
@@ -6776,7 +6776,7 @@
       "image": "/upload/fileManager/blog/Untitled_design__15_.png",
       "excerpt": "Choosing the Best Paediatric Hospital",
       "content": "<p>Choosing the Best Paediatric Hospital</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 14,
@@ -6786,7 +6786,7 @@
       "image": "/upload/fileManager/blog/WhatsApp_Image_2026-08-12_at_7.16.38_PM.jpeg",
       "excerpt": "Treating Congenital Heart Defects: ASD, VSD & PDA",
       "content": "<p>Treating Congenital Heart Defects: ASD, VSD & PDA</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 15,
@@ -6806,7 +6806,7 @@
       "image": "/upload/fileManager/blog/blog2-july26-banner.webp",
       "excerpt": "Early Signs of Hearing Loss in Children: When to Test",
       "content": "<p>Early Signs of Hearing Loss in Children: When to Test</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 17,
@@ -6826,7 +6826,7 @@
       "image": "/upload/fileManager/blog/blog3-july26-banner.webp",
       "excerpt": "First Dental Visit Guide",
       "content": "<p>First Dental Visit Guide</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 19,
@@ -6836,7 +6836,7 @@
       "image": "/upload/fileManager/blog/blog2-july26-plan-d.webp",
       "excerpt": "How to Choose the Right Fertility Specialist",
       "content": "<p>How to Choose the Right Fertility Specialist</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 20,
@@ -6846,7 +6846,7 @@
       "image": "/upload/fileManager/blog/blog4-july26-banner-nutrition-tips_.webp",
       "excerpt": "Nutrition Tips for Toddlers Building Immunity During Monsoons",
       "content": "<p>Nutrition Tips for Toddlers Building Immunity During Monsoons</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 21,
@@ -6856,7 +6856,7 @@
       "image": "/upload/fileManager/blog/blog1-july26-plan-d.webp",
       "excerpt": "What Women Should Check Before Booking an Appointment",
       "content": "<p>What Women Should Check Before Booking an Appointment</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 22,
@@ -6866,7 +6866,7 @@
       "image": "/upload/fileManager/blog/blog1-july26-role-of-a-paediatric-endocrinologist.webp",
       "excerpt": "A Parent&#039;s Guide to Child Growth & Hormonal Disorders",
       "content": "<p>A Parent&#039;s Guide to Child Growth & Hormonal Disorders</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 23,
@@ -6886,7 +6886,7 @@
       "image": "/upload/fileManager/blog/blog4-june26-banner.webp",
       "excerpt": "Expert Kidney Care for Children",
       "content": "<p>Expert Kidney Care for Children</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 25,
@@ -6896,7 +6896,7 @@
       "image": "/upload/fileManager/blog/blog4-jun26-banner-pland.webp",
       "excerpt": "Women&#039;s Healthcare for Every Stage of Life",
       "content": "<p>Women&#039;s Healthcare for Every Stage of Life</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 26,
@@ -6906,7 +6906,7 @@
       "image": "/upload/fileManager/blog/blog3-jun26-banner.webp",
       "excerpt": "Paediatric Fatty Liver Disease Care",
       "content": "<p>Paediatric Fatty Liver Disease Care</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 27,
@@ -6916,7 +6916,7 @@
       "image": "/upload/fileManager/blog/Untitled_design__7_.png",
       "excerpt": "Why Parents Trust Neotia Bhagirathi",
       "content": "<p>Why Parents Trust Neotia Bhagirathi</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 28,
@@ -6956,7 +6956,7 @@
       "image": "/upload/fileManager/blog/Untitled_design__6_.png",
       "excerpt": "Child Gastro & Liver Care Guide for Parents",
       "content": "<p>Child Gastro & Liver Care Guide for Parents</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 32,
@@ -6966,7 +6966,7 @@
       "image": "/upload/fileManager/blog/blog3-may26-more-than-just-a-hospital.webp",
       "excerpt": "More than Just a Hospital: Building a Complete Ecosystem for Women and Child Care",
       "content": "<p>More than Just a Hospital: Building a Complete Ecosystem for Women and Child Care</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 33,
@@ -6976,7 +6976,7 @@
       "image": "/upload/fileManager/blog/blog2-may26-manage-growth-and-hormonal-disorders.webp",
       "excerpt": "How Paediatric Specialists Manage Growth and Hormonal Disorders in Children",
       "content": "<p>How Paediatric Specialists Manage Growth and Hormonal Disorders in Children</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 34,
@@ -7046,7 +7046,7 @@
       "image": "/upload/fileManager/blog/blog-1-apr-26.webp",
       "excerpt": "Child Growth Milestones – When to Worry & Consult a Doctor",
       "content": "<p>Child Growth Milestones – When to Worry & Consult a Doctor</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 41,
@@ -7056,7 +7056,7 @@
       "image": "/upload/fileManager/blog/blog-2-apr-26.webp",
       "excerpt": "Food Allergy in Kids – Finding the Right Paediatric Care",
       "content": "<p>Food Allergy in Kids – Finding the Right Paediatric Care</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 42,
@@ -7076,7 +7076,7 @@
       "image": "/upload/fileManager/blog/blog2-feb26-paediatric-cardiology-care.webp",
       "excerpt": "Compassionate Heart Care for Children",
       "content": "<p>Compassionate Heart Care for Children</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 44,
@@ -7106,7 +7106,7 @@
       "image": "/upload/fileManager/blog/purple-day-mar26.webp",
       "excerpt": "Purple Day: Why We Wear the Colour of Resilience",
       "content": "<p>Purple Day: Why We Wear the Colour of Resilience</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 47,
@@ -7116,7 +7116,7 @@
       "image": "/upload/fileManager/blog/blog2-mar26-banner.webp",
       "excerpt": "Why Pediatric Dentistry Is Important for Your Child’s Overall Health",
       "content": "<p>Why Pediatric Dentistry Is Important for Your Child’s Overall Health</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 48,
@@ -7126,7 +7126,7 @@
       "image": "/upload/fileManager/blog/blog3-mar26-banner.webp",
       "excerpt": "Child ENT Problems: When Should You See an ENT Specialist?",
       "content": "<p>Child ENT Problems: When Should You See an ENT Specialist?</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 49,
@@ -7136,7 +7136,7 @@
       "image": "/upload/fileManager/blog/blog1-march26-banner.webp",
       "excerpt": "How to Choose the Best Paediatrician",
       "content": "<p>How to Choose the Best Paediatrician</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 50,
@@ -7156,7 +7156,7 @@
       "image": "/upload/fileManager/blog/blog-2-jan26-2.webp",
       "excerpt": "A Neurologist’s Journey to Heal Little Minds",
       "content": "<p>A Neurologist’s Journey to Heal Little Minds</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 52,
@@ -7166,7 +7166,7 @@
       "image": "/upload/fileManager/blog/blog-1-jan26-ent-doctors.webp",
       "excerpt": "How to Choose the Best ENT Doctor for Your Child?",
       "content": "<p>How to Choose the Best ENT Doctor for Your Child?</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 53,
@@ -7176,7 +7176,7 @@
       "image": "/upload/fileManager/blog/Gastroenterologist.webp",
       "excerpt": "Pregnancy & Digestive Health: Expert Tips from Gastroenterologists at Neotia Bhagirathi Hospital",
       "content": "<p>Pregnancy & Digestive Health: Expert Tips from Gastroenterologists at Neotia Bhagirathi Hospital</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 54,
@@ -7226,7 +7226,7 @@
       "image": "/upload/fileManager/blog/Vaccination_Hospital_for_Kids.webp",
       "excerpt": "Building a Healthier Future for Your Child: Neotia Bhagirathi Woman and Child Care Centre",
       "content": "<p>Building a Healthier Future for Your Child: Neotia Bhagirathi Woman and Child Care Centre</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 59,
@@ -7236,7 +7236,7 @@
       "image": "/upload/fileManager/blog/pediatric_gynocology.webp",
       "excerpt": "Paediatric Gastroenterology, signs parents should never ignore",
       "content": "<p>Paediatric Gastroenterology, signs parents should never ignore</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 60,
@@ -7246,7 +7246,7 @@
       "image": "/upload/fileManager/blog/nicu.webp",
       "excerpt": "Why NICU facilities are critical for high-risk newborns",
       "content": "<p>Why NICU facilities are critical for high-risk newborns</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 61,
@@ -7256,7 +7256,7 @@
       "image": "/upload/fileManager/blog/advance_fecilities.webp",
       "excerpt": "Advanced healthcare facilities for high-risk newborns",
       "content": "<p>Advanced healthcare facilities for high-risk newborns</p>",
-      "status": "published"
+      "status": "draft"
     },
     {
       "id": 62,
@@ -7266,7 +7266,46 @@
       "image": "/upload/fileManager/blog/chcd_doc.webp",
       "excerpt": "CHD in children, early detection and treatment options",
       "content": "<p>CHD in children, early detection and treatment options</p>",
-      "status": "published"
+      "status": "draft"
+    },
+    {
+      "id": 63,
+      "title": "Maternity Hospital in Raipur: Choosing the Right Care for Pregnancy and Delivery",
+      "slug": "maternity-hospital-in-raipur-pregnancy-delivery-care",
+      "date": "10th December, 2026",
+      "image": "/upload/fileManager/blog/raipur-maternity-hospital-cover.webp",
+      "excerpt": "Pregnancy comes with a lot at once, excitement, a long list of questions, and some big decisions about your health and your baby's. Picking a maternity hospital in Raipur is one of the first. It shapes everything from your first consultation to the day you deliver.",
+      "content": "<p class=\"mb-3\">Pregnancy comes with a lot at once, excitement, a long list of questions, and some big decisions about your health and your baby's. Picking a maternity hospital in Raipur is one of the first. It shapes everything from your first consultation to the day you deliver.</p>\n<p class=\"mb-3\">And good care isn't only about the delivery day. It covers regular check-ups, monitoring, spotting complications early and understanding your options for birth. Whether you're after routine pregnancy care in Raipur or something more specialised, it helps to know what a hospital actually offers before you commit.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Why Does the Choice of Hospital Matter?</h2>\n<p class=\"mb-3\">You want a hospital that stays with you through pregnancy, labour and recovery. Look at its obstetrics and gynaecology services, the investigations it can run, how it handles emergencies and what newborn care is on hand.</p>\n<p class=\"mb-3\">Neotia Bhagirathi Woman and Child Care Centre in Raipur lists maternity and birthing, high-risk pregnancy care and foetal medicine among its services. Its website also mentions a 100-bed facility, round-the-clock emergency cover and a Level 3 Neonatal Intensive Care Unit (NICU).</p>\n<figure class=\"my-4\"><img src=\"/upload/fileManager/blog/raipur-maternity-hospital-consultation.webp\" alt=\"Pregnant woman in an antenatal consultation with a doctor showing an ultrasound scan on a tablet\" width=\"1200\" height=\"927\" loading=\"lazy\" decoding=\"async\" class=\"img-fluid rounded-4\"></figure>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">How Do Antenatal Consultations Help?</h2>\n<p class=\"mb-3\">Antenatal visits let your doctor keep track of how the pregnancy is going and adjust as things change. They can include a review of your health, examinations, tests and checks on the baby's growth. How often you go depends on how far along you are and your own medical needs.</p>\n<p class=\"mb-3\">The Raipur centre suggests seeing a doctor as soon as you suspect you're pregnant. Its prenatal visits cover health history, examination, investigations and growth monitoring. It also runs Parent Craft Classes on diet, nutrition, exercise and lifestyle during pregnancy.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">When Does a Pregnancy Need Closer Attention?</h2>\n<p class=\"mb-3\">Some pregnancies need a closer eye, whether because of an existing health condition, a previous pregnancy or something that comes up along the way. Gestational diabetes, high blood pressure and late maternal age are common examples.</p>\n<p class=\"mb-3\"><a href=\"https://raipur.neotiahospital.com\">High-risk pregnancy care in Raipur</a> means monitoring that fits both the mother's health and the baby's development. Neotia Bhagirathi lists care for gestational diabetes, hypertension, late-age pregnancy and related complications. Your doctor can tell you what follow-up makes sense for you.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">What Do Ultrasound and Foetal Medicine Add?</h2>\n<p class=\"mb-3\">Ultrasound scans show how the baby is growing, developing and positioned. Which scan you need, and when, depends on your stage of pregnancy and why it's being done. Foetal medicine steps in when a closer, more detailed look is needed.</p>\n<p class=\"mb-3\">The hospital's website lists foetal medicine, pregnancy scans, obstetric ultrasound and foetal echocardiography. Your gynaecologist can recommend the right investigations and walk you through the results.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Your Delivery Options</h2>\n<p class=\"mb-3\">No two deliveries are planned the same way. The decision rests on your health, your baby's condition and how things progress.</p>\n<ul class=\"mb-3\">\n<li><strong>Vaginal or normal delivery:</strong> Many women choosing normal delivery in Raipur labour naturally, with the mother and baby monitored throughout.</li>\n<li><strong>Caesarean delivery:</strong> A caesarean may be advised when a vaginal birth carries risks, for instance with a breech baby, placenta previa or labour that stalls.</li>\n<li><strong>Pain relief and medical support:</strong> Talk to your obstetric team early about pain relief, supervision and anaesthesia, so you know what's available when labour begins.</li>\n</ul>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Maternity and Newborn Facilities</h2>\n<p class=\"mb-3\">When facilities work together, mothers and babies are looked after smoothly during and after birth. At Neotia Bhagirathi Woman and Child Care Centre, Raipur, maternity care is backed by these services:</p>\n<ul class=\"mb-3\">\n<li><strong>Obstetric and gynaecological care:</strong> Experienced specialists for antenatal visits, delivery and gynaecological consultations.</li>\n<li><strong>Foetal medicine and diagnostics:</strong> A dedicated Foetal Medicine department supported by diagnostic and radiology services.</li>\n<li><strong>Labour and childbirth preparation:</strong> Modern labour and delivery suites, plus LAMAZE childbirth and care classes.</li>\n<li><strong>Newborn and neonatal care: </strong>A Level III NICU, a Special Care Baby Unit (SCBU), breastfeeding support and a paediatric check-up after birth.</li>\n<li><strong>24×7 emergency cover:</strong> Round-the-clock emergency support within a dedicated 100-bed woman and child hospital.</li>\n</ul>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Conclusion</h2>\n<p class=\"mb-3\">Good maternity care comes down to regular monitoring, honest advice from your doctors and a hospital that's ready when you need it. Whether your pregnancy is smooth or needs extra supervision, having a coordinated team makes the whole journey feel less daunting.</p>\n<p class=\"mb-3\">At <a href=\"https://www.instagram.com/neotiabhagirathiraipur/\">Neotia Bhagirathi Woman and Child Care Centre, Raipur</a>, families get obstetric, gynaecological, foetal medicine and neonatal care under one roof. The specialists take a patient-first approach: they listen, explain and support mothers and newborns in a calm, attentive setting.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Frequently Asked Questions</h2>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">1. How do I choose a maternity hospital in Raipur?</h3>\n<p class=\"mb-3\">Look for experienced obstetricians and gynaecologists, structured antenatal monitoring, modern labour and delivery suites and newborn care such as a NICU. Round-the-clock emergency cover matters too, as does a care team that communicates clearly and kindly.</p>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">2. When should antenatal check-ups begin?</h3>\n<p class=\"mb-3\">As soon as the pregnancy is confirmed, ideally within the first eight to ten weeks. Early visits set a health baseline, confirm your due date and make room for timely screening and nutritional guidance.</p>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">3. What counts as a high-risk pregnancy?</h3>\n<p class=\"mb-3\">A pregnancy may be high-risk if the mother has diabetes, hypertension or a thyroid disorder, or develops complications such as gestational diabetes or pre-eclampsia. Closer monitoring and foetal medicine assessments help manage these pregnancies safely.</p>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">4. How is it decided between normal and caesarean delivery?</h3>\n<p class=\"mb-3\">Doctors weigh the mother's overall health, pelvic suitability, previous births, placental position and the baby's heart rate, size and presentation. There's no fixed rule. The safest method is decided through ongoing clinical assessment.</p>",
+      "status": "published",
+      "seoTitle": "Best Maternity Hospital in Raipur | Neotia Bhagirathi Raipur",
+      "seoDescription": "Looking for a maternity hospital in Raipur? Explore antenatal check-ups, high-risk pregnancy care, normal delivery & Level III NICU at Neotia Bhagirathi Raipur.",
+      "imageAlt": "Doctor with a new mother holding her newborn baby in a hospital maternity room"
+    },
+    {
+      "id": 64,
+      "title": "Child Hospital in Raipur: What Parents Should Know Before Choosing Paediatric Care",
+      "slug": "child-hospital-in-raipur-paediatric-newborn-care",
+      "date": "10th December, 2026",
+      "image": "/upload/fileManager/blog/raipur-child-hospital-nicu-cover.webp",
+      "excerpt": "A child's illness rarely keeps clinic hours. A fever may peak after midnight, or a cough may worsen on a public holiday, and that is when parents realise how much it helps to know where they should go. Deciding on a child hospital in Raipur before the need arises means one less decision to make under pressure.",
+      "content": "<p class=\"mb-3\">A child's illness rarely keeps clinic hours. A fever may peak after midnight, or a cough may worsen on a public holiday, and that is when parents realise how much it helps to know where they should go. Deciding on a child hospital in Raipur before the need arises means one less decision to make under pressure.</p>\n<p class=\"mb-3\">Children are not simply smaller adults. Their bodies respond to illness, medication and injury differently, and newborns need specialised attention in their first weeks. Care from qualified paediatric professionals, supported by suitable facilities, allows assessment and treatment to be matched to the child's age and needs.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">What Should Parents Look for in a Child Hospital in Raipur?</h2>\n<p class=\"mb-3\">Beginning with paediatric expertise, doctors who see children every day are more likely to recognise how a condition presents at a particular age. Then consider practical access, including timely consultation, the facilities your child may need, emergency support and continuity of care. A team that knows your child's history makes follow-up far easier.</p>\n<p class=\"mb-3\">Needs differ widely. A child with asthma, a premature newborn and a toddler due for vaccines each require something different, so choose care around your own child rather than assumptions about any hospital.</p>\n<figure class=\"my-4\"><img src=\"/upload/fileManager/blog/raipur-child-hospital-nicu-care.webp\" alt=\"Nurse holding the hand of a newborn baby in a NICU incubator\" width=\"1200\" height=\"926\" loading=\"lazy\" decoding=\"async\" class=\"img-fluid rounded-4\"></figure>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">What Does Specialised Paediatric Care Include?</h2>\n<p class=\"mb-3\">Paediatric care follows a child from infancy to adolescence. A paediatrician in Raipur typically conducts routine health assessments, treats common childhood illnesses, keeps vaccinations on schedule and monitors growth and development, so that concerns about weight, speech or movement are noticed early.</p>\n<p class=\"mb-3\">Guidance for parents is part of the work. Questions about feeding, sleep or recurring illness deserve unhurried answers, and good child healthcare in Raipur treats parents as partners. Where a specialist is needed, the paediatrician usually coordinates the referral.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Why Is Specialised Newborn and Neonatal Care Important?</h2>\n<p class=\"mb-3\">The first weeks of life involve rapid adjustment. Newborns are assessed soon after birth, and monitoring of breathing, temperature, feeding and weight helps identify problems early. Most babies need only routine care.</p>\n<p class=\"mb-3\">Some need more. Babies born prematurely, or with low birth weight, breathing difficulty or infection, may require additional support, which is where neonatal care in Raipur becomes important. A neonatal intensive care unit provides close monitoring and specialised treatment, but a <a href=\"https://raipur.neotiahospital.com/paediatrics-and-neonatology\">NICU in Raipur</a>, like any other, is relevant only for babies whose condition calls for it.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">When Might a Child Need Emergency Medical Attention?</h2>\n<p class=\"mb-3\">Children can deteriorate faster than adults, and certain symptoms call for prompt medical assessment. These include:</p>\n<ul class=\"mb-3\">\n<li>Difficulty breathing or unusually rapid breathing.</li>\n<li>Persistent high fever, or fever with symptoms such as a rash, stiff neck or extreme lethargy.</li>\n<li>Seizures or loss of consciousness.</li>\n<li>Severe dehydration, persistent vomiting or being unable to keep fluids down.</li>\n<li>Serious injury, unusual drowsiness or a sudden change in responsiveness.</li>\n</ul>\n<p class=\"mb-3\">This list is not exhaustive. If your child seems seriously unwell, seek urgent medical attention rather than waiting or trying to identify the cause yourself.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">What Facilities Support Comprehensive Child Healthcare?</h2>\n<p class=\"mb-3\">Children's healthcare works when services are coordinated, so that assessment, treatment and follow-up happen without unnecessary delay. Depending on the hospital, relevant facilities may include:</p>\n<ul class=\"mb-3\">\n<li>Paediatric consultation and medical assessment.</li>\n<li>Newborn and neonatal care facilities.</li>\n<li>NICU support, where available.</li>\n<li>Diagnostic and monitoring facilities that support accurate assessment.</li>\n<li>Emergency medical support and other specialised services, where available.</li>\n</ul>\n<p class=\"mb-3\">It is reasonable to ask any hospital which of these it provides, and to confirm the details before you need them.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Conclusion</h2>\n<p class=\"mb-3\">Timely medical attention, specialised paediatric care, preventive healthcare and access to suitable facilities all contribute to a child's wellbeing. Knowing in advance where to go, and what to ask, takes some pressure off when it matters most.</p>\n<p class=\"mb-3\"><a href=\"https://www.youtube.com/@neotiabhagirathiraipur\">Neotia Bhagirathi Woman and Child Care Centre, Raipur</a> is a specialised woman and child care centre within the Ambuja Neotia Group's healthcare network, with a focus on the healthcare of children as well as women. Parents seeking paediatric or newborn care can contact the centre to ask about the services currently available.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">FAQs</h2>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">1.When should parents consult a paediatrician?</h3>\n<p class=\"mb-3\">Beyond regular check-ups and vaccinations, consult one whenever something concerns you: a lingering fever, feeding difficulties, slow weight gain, unusual behaviour or delayed milestones. Seeking early advice is rarely a waste of time.</p>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">2.What is the difference between paediatric and neonatal care?</h3>\n<p class=\"mb-3\">Paediatric care covers children from infancy through adolescence. Neonatal care focuses on newborns, generally the first 28 days of life, particularly babies born early, small or unwell.</p>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">3.When might a newborn need NICU care?</h3>\n<p class=\"mb-3\">Reasons may include premature birth, low birth weight, breathing difficulty, infection or jaundice needing close treatment. The neonatal team decides based on the baby's condition, and many newborns never need intensive care.</p>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">4.When should a child be taken to hospital for emergency medical attention?</h3>\n<p class=\"mb-3\">Go without delay if a child struggles to breathe, has a seizure, becomes unusually drowsy or unresponsive, or is seriously injured. If something feels seriously wrong, trust your instincts and seek help.</p>",
+      "status": "published",
+      "seoTitle": "Child Hospital in Raipur: Paediatric & Newborn Care",
+      "seoDescription": "Choosing a child hospital in Raipur? Learn what to look for in paediatric care, vaccinations, newborn & NICU support, and emergency signs at Neotia Bhagirathi.",
+      "imageAlt": "Nurse caring for a newborn baby in an incubator in a neonatal intensive care unit"
+    },
+    {
+      "id": 65,
+      "title": "IVF Treatment Hospital in Raipur: What Couples Should Consider Before Choosing Fertility Care",
+      "slug": "ivf-treatment-hospital-in-raipur-fertility-care",
+      "date": "10th December, 2026",
+      "image": "/upload/fileManager/blog/raipur-ivf-treatment-cover.webp",
+      "excerpt": "IVF treatment involves repeated hospital visits over several weeks, including consultations, scans, blood tests and procedures. For this reason, the choice of an IVF treatment hospital in Raipur is as important as the choice of doctor.",
+      "content": "<p class=\"mb-3\">IVF treatment involves repeated hospital visits over several weeks, including consultations, scans, blood tests and procedures. For this reason, the choice of an IVF treatment hospital in Raipur is as important as the choice of doctor.</p>\n<p class=\"mb-3\">Treatment is only one part of fertility care. Infertility may arise from a range of causes, and an <a href=\"https://raipur.neotiahospital.com/ivf-and-reproductive-medicine\">IVF specialist in Raipur</a> can advise appropriately only after both partners have been evaluated. Guidance tailored to the couple's medical history should come before any decision about IVF.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">What Should an IVF Treatment Hospital in Raipur Offer?</h2>\n<p class=\"mb-3\">A fertility hospital in Raipur should provide a clearly organised pathway from consultation to evaluation and treatment planning. Couples may reasonably expect access to the investigations their doctor recommends, test results explained in plain language, and a coordinated team of doctors, nurses and support staff. It is also appropriate to ask how follow-up is arranged and whom to contact between appointments.</p>\n<p class=\"mb-3\">The treating specialist plays a central role within this framework. A qualified fertility specialist will review the couple's history in detail and explain the reasoning behind each recommendation. No hospital or doctor can guarantee a successful outcome, and couples should treat any such assurance with caution.</p>\n<figure class=\"my-4\"><img src=\"/upload/fileManager/blog/raipur-ivf-treatment-consultation.webp\" alt=\"Doctor explaining an ultrasound image on a tablet to a woman during a fertility consultation\" width=\"1200\" height=\"926\" loading=\"lazy\" decoding=\"async\" class=\"img-fluid rounded-4\"></figure>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">When Should Couples Consider a Fertility Consultation?</h2>\n<p class=\"mb-3\">Couples are generally advised to seek medical advice after twelve months of trying to conceive without success, or after six months where the woman is 35 or older. Earlier consultation may be appropriate in cases of irregular menstrual cycles, endometriosis, previous pelvic surgery or recurrent pregnancy loss.</p>\n<p class=\"mb-3\">Fertility concerns may involve either partner or both, and assessment should be guided by a qualified medical professional. An IVF consultation in Raipur does not commit a couple to treatment. It offers an opportunity to understand their circumstances and the options available.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Why Is Fertility Evaluation Important Before IVF Treatment?</h2>\n<p class=\"mb-3\">Evaluation generally begins with a detailed medical history from both partners, covering the duration of attempts to conceive, menstrual patterns, past illnesses and surgeries. The specialist may then recommend investigations such as hormone tests, a pelvic ultrasound, semen analysis or an assessment of the fallopian tubes and uterus. The tests required differ from one couple to another.</p>\n<p class=\"mb-3\">The findings help a fertility specialist in Raipur identify possible contributing factors and discuss suitable options, which may include medication, intrauterine insemination (IUI) or IVF. Some couples do not require IVF at all, which is why infertility treatment in Raipur, as elsewhere, should follow a proper assessment.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">What Are the Main Stages of IVF Treatment?</h2>\n<p class=\"mb-3\">IVF is a multi-stage medical process, and the plan differs between individuals. In general, it may include:</p>\n<ul class=\"mb-3\">\n<li>Initial consultation and a review of both partners' medical history.</li>\n<li>Fertility assessment and any investigations the specialist recommends.</li>\n<li>Individualised treatment planning and, where indicated, ovarian stimulation with medication.</li>\n<li>Egg retrieval, followed by fertilisation in a laboratory setting.</li>\n<li>Embryo transfer and follow-up, where appropriate.</li>\n<li>Not every stage is necessary or suitable for every patient, and the specialist will determine the appropriate course.</li>\n</ul>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">What Should Couples Know Before Choosing IVF Treatment?</h2>\n<p class=\"mb-3\">Decisions about IVF should be based on medical assessment, clear information and realistic expectations. The following points are worth considering:</p>\n<ul class=\"mb-3\">\n<li>Understanding the proposed treatment plan and the purpose of each stage.</li>\n<li>Discussing the potential benefits, limitations and risks with the treating specialist, as they apply to the individual case.</li>\n<li>Recognising that care is individualised, so comparing treatment plans or outcomes with those of other couples can be misleading.</li>\n<li>Confirming how follow-up will be managed, and considering sources of emotional support, as treatment can be demanding for both partners.</li>\n</ul>\n<p class=\"mb-3\">IVF is one option among several and is not the appropriate course for every fertility concern.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Conclusion</h2>\n<p class=\"mb-3\">Timely evaluation, appropriate medical guidance and informed decision-making are central to any decision about IVF. The options available depend on each couple's individual assessment, and the initial consultation is largely about establishing what those options are.</p>\n<p class=\"mb-3\"><a href=\"https://www.facebook.com/profile.php?id=61596836771170\">Neotia Bhagirathi Woman and Child Care Centre, Raipur</a> is a specialised woman and child care centre within the Ambuja Neotia Group's healthcare network. Couples with fertility concerns may contact the centre to enquire about its consultation, evaluation and reproductive healthcare services.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">FAQs</h2>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">1.When should a couple consult an IVF specialist?</h3>\n<p class=\"mb-3\">Usually after twelve months of trying to conceive without success, or six months if the woman is 35 or older. Irregular cycles, known reproductive conditions or earlier pregnancy loss may warrant consultation sooner.</p>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">2.What happens during an initial IVF consultation?</h3>\n<p class=\"mb-3\">The doctor reviews your health, menstrual and reproductive history, may recommend an examination, and discusses which investigations could be useful. A treatment decision is not usually made at the first visit.</p>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">3.Are both partners assessed before IVF treatment?</h3>\n<p class=\"mb-3\">Generally, yes. Male factors contribute to a considerable proportion of fertility concerns, so semen analysis and the man's medical history are commonly assessed alongside the woman's investigations.</p>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">4.How long does the IVF process generally take?</h3>\n<p class=\"mb-3\">A single cycle typically takes four to six weeks from the start of stimulation to embryo transfer. Preliminary investigations, treatment planning or a later frozen embryo transfer may extend the overall timeline.</p>",
+      "status": "published",
+      "seoTitle": "IVF Treatment Hospital in Raipur: Fertility Care Guide",
+      "seoDescription": "Looking for an IVF treatment hospital in Raipur? Learn about fertility evaluation, consultation, IVF stages & care options at Neotia Bhagirathi Raipur.",
+      "imageAlt": "Couple in a fertility consultation with a doctor, with the caption Advanced IVF & Fertility Care, Raipur, Chhattisgarh"
     }
   ],
   "faqs": [
