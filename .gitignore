@@ -67,3 +67,11 @@ data/database.*.json
 !data/database.seed.json
 # Timestamped backups (data/backups/database-*.json, blogs-removed-*.json)
 data/backups/
+# Original client PNGs of the three Raipur blog posts (about 33 MB). The site serves only the
+# .webp versions next to them; the PNGs stay on the working machine and are not committed.
+frontend/public/upload/fileManager/blog/raipur-maternity-hospital-cover.png
+frontend/public/upload/fileManager/blog/raipur-maternity-hospital-consultation.png
+frontend/public/upload/fileManager/blog/raipur-child-hospital-nicu-cover.png
+frontend/public/upload/fileManager/blog/raipur-child-hospital-nicu-care.png
+frontend/public/upload/fileManager/blog/raipur-ivf-treatment-cover.png
+frontend/public/upload/fileManager/blog/raipur-ivf-treatment-consultation.png
