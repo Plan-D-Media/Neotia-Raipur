@@ -126,12 +126,15 @@
     </div>
 </section>
 
+<% /* ROUND-22 HIDDEN: Ongoing Campaigns (restore by uncommenting: delete this line and the
+   "ROUND-22 HIDDEN: Ongoing Campaigns — end" line). The data stays in siteInfo.homeCampaigns. %>
 <!-- 1b. Ongoing Campaigns (Round 21, carousel restored): CMS-driven slides from
      siteInfo.homeCampaigns, edited at /admin/settings. Only Active campaigns render;
      two or more auto-slide in the Round 21 card design (partials/home-campaigns.ejs);
      the section disappears entirely when none is active. homeSlides[] stays in the
      data for rollback. -->
 <%- include('partials/home-campaigns') %>
+<% ROUND-22 HIDDEN: Ongoing Campaigns — end */ %>
 
 <!-- 2. Woman & Child Care -->
 <section class="about-sec section-padding">
@@ -304,6 +307,8 @@
     </div>
 </section>
 
+<% /* ROUND-22 HIDDEN: Awards (restore by uncommenting: delete this line and the
+   "ROUND-22 HIDDEN: Awards — end" line). The data stays in awards[] (/admin/awards). %>
 <!-- 9. Awards: the active awards[] in their saved order (/admin/awards), rendered only when there is at
      least one. Brand-level awards: no unit name and no city on the cards (wording from the source page,
      reports/round-21.md "Awards"; photos: "Award images and IVF hero image"). Layout (brand.css "Awards section"): 3 across from 1024px, centred 2 + 1
@@ -350,6 +355,7 @@
     </div>
 </section>
 <% } %>
+<% ROUND-22 HIDDEN: Awards — end */ %>
 
 <script type="application/ld+json"><%- ld({
     '@context': 'https://schema.org',

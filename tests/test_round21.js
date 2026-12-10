@@ -43,30 +43,64 @@ const isV5 = slugOrPath => {
 const V4_SERVICE_PAGES = SERVICE_PAGES.filter(p => !isV5(p));
 const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/specialities', '/book-an-appointment', '/find-a-doctor', '/faq', '/blog'];
 
+// ROUND-22 HIDDEN (homepage "Ongoing Campaigns" and "Awards"): while index.ejs keeps a section commented out
+// between its markers, the page must not render it, and that section's own checks below run on the same
+// template block rendered straight from the data, so they still hold the day the section is restored.
+const ejsLib = require(path.join(ROOT, 'node_modules', 'ejs'));
+const INDEX_FILE = path.join(ROOT, 'frontend', 'views', 'index.ejs');
+const INDEX_SRC = fs.readFileSync(INDEX_FILE, 'utf8');
+const hiddenBlock = name => {
+    const a = INDEX_SRC.indexOf(`ROUND-22 HIDDEN: ${name} (restore`);
+    if (a < 0) return null;
+    const end = INDEX_SRC.indexOf(`<% ROUND-22 HIDDEN: ${name} \u2014 end`, a);
+    return end < 0 ? null : INDEX_SRC.slice(INDEX_SRC.indexOf('%>', a) + 2, end);
+};
+const CAMPAIGNS_BLOCK = hiddenBlock('Ongoing Campaigns');
+const AWARDS_BLOCK = hiddenBlock('Awards');
+const DATA = JSON.parse(fs.readFileSync(fs.existsSync(path.join(ROOT, 'data', 'database.json'))
+    ? path.join(ROOT, 'data', 'database.json') : path.join(ROOT, 'data', 'database.seed.json'), 'utf8'));
+const PUBLIC = path.join(ROOT, 'frontend', 'public');
+const twinFor = ext => src => {   // same rule as webpFor() / avifFor() in backend/server.js
+    if (!src || /^https?:/i.test(src) || !/\.(png|jpe?g)$/i.test(src)) return '';
+    const c = src.replace(/\.(png|jpe?g)$/i, '.' + ext);
+    return fs.existsSync(path.join(PUBLIC, c.replace(/^\//, ''))) ? c : '';
+};
+const renderHidden = (block, locals) => ejsLib.render(block, locals, { filename: INDEX_FILE });
+
 (async () => {
     console.log('ROUND 21 (design uniformity) CHECKS');
 
     // ---- 1. Ongoing Campaigns (Round 21 fix: auto-sliding carousel, both campaigns active)
     const home = await (await fetch(BASE + '/')).text();
-    const campSec = home.slice(home.indexOf('id="campaigns"'), home.indexOf('</section>', home.indexOf('id="campaigns"')));
-    check('campaigns: section present with the CMS heading', /id="campaigns"/.test(home) && />Ongoing Campaigns</.test(home));
+    if (CAMPAIGNS_BLOCK !== null) {
+        check('campaigns (ROUND-22 HIDDEN): no section, heading, slides or carousel script on the homepage (EN + HI)',
+            !/id="campaigns"|Ongoing Campaigns|campaignCarousel|class="campaign |data-camp-/.test(home)
+            && !/id="campaigns"|campaignCarousel|data-camp-/.test(await (await fetch(BASE + '/?lang=hi')).text()));
+        check('campaigns (ROUND-22 HIDDEN): data kept, two active campaigns in siteInfo.homeCampaigns',
+            ((DATA.siteInfo.homeCampaigns || {}).items || []).filter(c => c && c.active).length === 2);
+    }
+    // the section's checks: on the page, or (while hidden) on the block rendered from the data
+    const campHome = CAMPAIGNS_BLOCK === null ? home
+        : renderHidden(CAMPAIGNS_BLOCK, { siteInfo: DATA.siteInfo, webpFor: twinFor('webp'), avifFor: twinFor('avif') });
+    const campSec = campHome.slice(campHome.indexOf('id="campaigns"'), campHome.indexOf('</section>', campHome.indexOf('id="campaigns"')));
+    check('campaigns: section present with the CMS heading', /id="campaigns"/.test(campHome) && />Ongoing Campaigns</.test(campHome));
     check('campaigns: two active campaigns render as carousel slides',
-        (home.match(/class="campaign campaign--/g) || []).length === 2 && home.includes('campaignCarousel')
-        && /carousel-item active/.test(home));
+        (campHome.match(/class="campaign campaign--/g) || []).length === 2 && campHome.includes('campaignCarousel')
+        && /carousel-item active/.test(campHome));
     check('campaigns: Mother Care restored word for word (pre-Round-21 slide)',
-        home.includes('Care for Mothers, at Every Stage') && home.includes('Support through pregnancy, childbirth and beyond.')
-        && />Mother Care</.test(home) && /href="\/maternity-and-obstetrics"[^>]*>Explore Woman Care</.test(home));
+        campHome.includes('Care for Mothers, at Every Stage') && campHome.includes('Support through pregnancy, childbirth and beyond.')
+        && />Mother Care</.test(campHome) && /href="\/maternity-and-obstetrics"[^>]*>Explore Woman Care</.test(campHome));
     check('campaigns: child-care copy kept word for word',
-        home.includes('Caring for Your Child’s Health') && home.includes('Care for newborns, children and teenagers.') && home.includes('>Child Care<'));
-    check('campaigns: Child Care button label and URL kept', /href="\/paediatrics-and-neonatology"[^>]*>Explore Paediatrics &amp; Neonatology</.test(home));
+        campHome.includes('Caring for Your Child’s Health') && campHome.includes('Care for newborns, children and teenagers.') && campHome.includes('>Child Care<'));
+    check('campaigns: Child Care button label and URL kept', /href="\/paediatrics-and-neonatology"[^>]*>Explore Paediatrics &amp; Neonatology</.test(campHome));
     check('campaigns: old carousel order, Mother Care first',
-        home.indexOf('Care for Mothers, at Every Stage') < home.indexOf('Caring for Your Child’s Health'));
+        campHome.indexOf('Care for Mothers, at Every Stage') < campHome.indexOf('Caring for Your Child’s Health'));
     check('campaigns: carousel accessibility (roledescription, slide labels, inert, live region)',
-        home.includes('aria-roledescription="carousel"') && /aria-label="1 of 2"/.test(home)
-        && /aria-label="2 of 2" inert/.test(home) && home.includes('aria-live="off"'));
+        campHome.includes('aria-roledescription="carousel"') && /aria-label="1 of 2"/.test(campHome)
+        && /aria-label="2 of 2" inert/.test(campHome) && campHome.includes('aria-live="off"'));
     check('campaigns: labelled button controls (prev, 2 dots, next) and no pause/play button',
-        /data-camp-prev aria-label="Previous campaign"/.test(home) && /data-camp-next aria-label="Next campaign"/.test(home)
-        && (home.match(/data-camp-dot=/g) || []).length === 2 && !campSec.includes('data-camp-pause')
+        /data-camp-prev aria-label="Previous campaign"/.test(campHome) && /data-camp-next aria-label="Next campaign"/.test(campHome)
+        && (campHome.match(/data-camp-dot=/g) || []).length === 2 && !campSec.includes('data-camp-pause')
         && !campSec.includes('hero__pause') && !campSec.includes('pauseBtn'));
     check('campaigns: slide 2 lazy until page load; AVIF + WebP sources; explicit width/height',
         /data-camp-lazy/.test(campSec) && /type="image\/avif" srcset="\/upload\/fileManager\/banner\/foetal-medicine-ban\.avif"/.test(campSec)
@@ -238,10 +272,11 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
     // (geometry, colours, contrast and scrolling are checked in the browser: tools/checks/round21_checks.py)
     {
         const h = await (await fetch(BASE + '/')).text();
-        const slides = [...h.matchAll(/<div class="carousel-item[^"]*" role="group"[\s\S]*?<\/article>/g)].map(m => m[0]);
+        const campH = CAMPAIGNS_BLOCK === null ? h : campHome;   // ROUND-22 HIDDEN: the campaign markup rendered from the data
+        const slides = [...campH.matchAll(/<div class="carousel-item[^"]*" role="group"[\s\S]*?<\/article>/g)].map(m => m[0]);
         // Round 21 fix (campaign cross removed): no cross badge in any slide, and nothing left of it
         // in the styles (geometry and clipping at each width: tools/checks/round21_checks.py)
-        const campSecHtml = h.slice(h.indexOf('id="campaigns"'), h.indexOf('</section>', h.indexOf('id="campaigns"')));
+        const campSecHtml = campH.slice(campH.indexOf('id="campaigns"'), campH.indexOf('</section>', campH.indexOf('id="campaigns"')));
         const brandCss = fs.readFileSync(path.join(ROOT, 'frontend', 'public', 'css', 'brand.css'), 'utf8');
         check(`campaign cross removed: no badge or cross image in the campaign section (${slides.length} slides), none left in brand.css`,
             slides.length >= 2 && !/campaign__badge|big-plus|plus-mnemonic/.test(campSecHtml)
@@ -334,8 +369,14 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
         const quick = [...foot.slice(foot.indexOf('>Quick Links<')).matchAll(/<li><a href="([^"]+)">/g)].map(m => m[1]);
         check('footer: Quick Links wording, links and order unchanged',
             JSON.stringify(quick.slice(0, 9)) === JSON.stringify(['/book-an-appointment', '/specialities', '/find-a-doctor', '/about', '/experience', '/blog', '/faq', '/contact', '/admin/login']), quick.join(' '));
-        check('footer: column headings unchanged',
-            ['Specialities', 'Doctors', 'Quick Links'].every(t => foot.includes(`<h2 class="footer-title">${t}</h2>`)));
+        // ROUND-22 HIDDEN: the footer Doctors column (no heading, no doctor names); the others share the row evenly
+        check('footer: column headings Specialities + Quick Links, no Doctors column (ROUND-22 HIDDEN)',
+            ['Specialities', 'Quick Links'].every(t => foot.includes(`<h2 class="footer-title">${t}</h2>`))
+            && !foot.includes('<h2 class="footer-title">Doctors</h2>')
+            && !(DATA.doctors || []).some(d => d.name && foot.includes(d.name)));
+        check('footer: three equal columns from 992px (col-lg-4 x 3), contact full width on tablets',
+            (foot.match(/class="col-lg-4 col-md-(?:6|12) mb-4"/g) || []).length === 3 && foot.includes('class="col-lg-4 col-md-12 mb-4"')
+            && !/col-lg-[235] col-md/.test(foot));
     }
 
     // ---- Round 21 (Awards): the three brand-level awards from awards[] (tools/round21/sync-awards.js),
@@ -352,8 +393,19 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
         ];
         const esc = t => t.replace(/&/g, '&amp;');
         const sectionOf = h => { const i = h.indexOf('awards-section'); return i < 0 ? '' : h.slice(i, h.indexOf('</section>', i)); };
-        for (const p of ['/', '/?lang=hi']) {
-            const sec = sectionOf(await (await fetch(BASE + p)).text());
+        const awardsHome = AWARDS_BLOCK === null ? home : renderHidden(AWARDS_BLOCK, {
+            awards: (DATA.awards || []).filter(a => a && a.active && a.name),
+            awardImageSet: img => require(path.join(ROOT, 'backend', 'lib', 'award-images')).sources(img, PUBLIC) });
+        if (AWARDS_BLOCK !== null) {
+            for (const p of ['/', '/?lang=hi']) {
+                check(`awards (ROUND-22 HIDDEN): no Awards section or heading on ${p}`,
+                    !/awards-section|award-card|id="awardsTitle"|>Awards</.test(await (await fetch(BASE + p)).text()));
+            }
+            check('awards (ROUND-22 HIDDEN): data kept, the three awards still active in awards[]',
+                (DATA.awards || []).filter(a => a && a.active).length === 3);
+        }
+        for (const p of AWARDS_BLOCK === null ? ['/', '/?lang=hi'] : ['/ (rendered from the data while hidden)']) {
+            const sec = sectionOf(AWARDS_BLOCK === null ? await (await fetch(BASE + p)).text() : awardsHome);
             const cards = [...sec.matchAll(/<li class="award-card">([\s\S]*?)<\/li>/g)].map(m => ({
                 name: (m[1].match(/<h3 class="award-card__title">([^<]*)<\/h3>/) || [])[1],
                 detail: (m[1].match(/<p class="award-card__detail">([^<]*)<\/p>/) || [, ''])[1],
@@ -396,7 +448,7 @@ const ALL_PAGES = ['/', ...SERVICE_PAGES, '/about', '/contact', '/events', '/spe
             check('awards: every card phrase is on the source page word for word', !missing.length, missing.join(' | '));
         }
         // every award image file referenced on the homepage is served
-        const homeImgs = [...new Set([...sectionOf(home).matchAll(/\/img\/awards\/[a-z0-9-]+\.(?:avif|webp|jpg)/g)].map(m => m[0]))];
+        const homeImgs = [...new Set([...sectionOf(awardsHome).matchAll(/\/img\/awards\/[a-z0-9-]+\.(?:avif|webp|jpg)/g)].map(m => m[0]))];
         const missingImgs = [];
         for (const u of homeImgs) { const r = await fetch(BASE + u); if (r.status !== 200 || !/^image\//.test(r.headers.get('content-type') || '')) missingImgs.push(u + ' ' + r.status); }
         check(`awards: all ${homeImgs.length} award image files served (3 awards x 2 widths x AVIF/WebP/JPEG)`, homeImgs.length === 18 && !missingImgs.length, missingImgs.join(' '));

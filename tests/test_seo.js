@@ -1,6 +1,7 @@
 // SEO + content-rule checks across the public pages (Parts B1, I1-I4, K). Server on localhost:3000 (PORT=3001 for another).
 const BASE = 'http://localhost:' + (process.env.PORT || 3000);
 const path = require('path');
+const fs = require('fs');
 const db = require(path.join(__dirname, '..', 'backend', 'database'));
 
 const visible = db.getDepartments().filter(d => d.status !== 'draft').sort((a, b) => a.order - b.order);
@@ -178,13 +179,23 @@ function textOnly(html) {
         /hero_img\/hero-woman-desktop\.webp/.test(home) && /hero_img\/hero-child-desktop\.webp/.test(home)
         && /hero_img\/hero-woman-mobile\.webp/.test(home) && /hero_img\/hero-child-mobile\.webp/.test(home)
         && !/banner_video\.mp4/.test(home));
-    // Round 21 fix: the CMS-driven "Ongoing Campaigns" section auto-slides both active campaigns
-    check('home: Ongoing Campaigns carousel with two active campaigns', /id="campaigns"/.test(home)
-        && /Ongoing Campaigns/.test(home) && (home.match(/class="campaign campaign--/g) || []).length === 2
-        && /campaignCarousel/.test(home));
+    // Round 21 fix: the CMS-driven "Ongoing Campaigns" section auto-slides both active campaigns.
+    // ROUND-22 HIDDEN: while index.ejs keeps it commented out it must not render at all (its markup is
+    // checked from the data in tests/test_round21.js)
+    const homeSrc = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'views', 'index.ejs'), 'utf8');
+    if (homeSrc.includes('ROUND-22 HIDDEN: Ongoing Campaigns (restore')) {
+        check('home: Ongoing Campaigns hidden (ROUND-22), no section or carousel script', !/id="campaigns"|Ongoing Campaigns|campaignCarousel|data-camp-/.test(home));
+    } else {
+        check('home: Ongoing Campaigns carousel with two active campaigns', /id="campaigns"/.test(home)
+            && /Ongoing Campaigns/.test(home) && (home.match(/class="campaign campaign--/g) || []).length === 2
+            && /campaignCarousel/.test(home));
+    }
     check('home: Rainbow Bridge slider present', /data-rb-slider/.test(home) && /Rainbow Bridge/.test(home));
     // Round 21: the Awards section renders exactly when at least one award is active (no placeholders in any mode)
-    check('home: awards section shown only when an award is active', /awards-section/.test(home) === (db.getAwards() || []).some(a => a && a.active && a.name)
+    // ROUND-22 HIDDEN: while index.ejs keeps the Awards section commented out it renders in no case
+    const awardsHidden = homeSrc.includes('ROUND-22 HIDDEN: Awards (restore');
+    check(awardsHidden ? 'home: awards section hidden (ROUND-22)' : 'home: awards section shown only when an award is active',
+        /awards-section/.test(home) === (!awardsHidden && (db.getAwards() || []).some(a => a && a.active && a.name))
         && !/award-card--placeholder|to be provided/.test(home));
 
     // Sitemap and robots

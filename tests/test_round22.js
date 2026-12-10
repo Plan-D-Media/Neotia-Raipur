@@ -387,8 +387,15 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
             (home.match(/class="dc-card__actions"/g) || []).length === 5
             && !/View Profile</.test(home)
             && !/href="\/doctor\//.test(home));
-        check(`${D} the footer Doctors column points at the list`,
-            (home.match(/href="\/find-a-doctor#dr-/g) || []).length === 5);
+        // ROUND-22 HIDDEN: the footer Doctors column is commented out in partials/footer.ejs; restored,
+        // it points every doctor at the list (five links)
+        const footerSrc = require('fs').readFileSync(require('path').join(__dirname, '..', 'frontend', 'views', 'partials', 'footer.ejs'), 'utf8');
+        const footerDoctorsHidden = footerSrc.includes('ROUND-22 HIDDEN: footer Doctors column (restore');
+        check(footerDoctorsHidden ? `${D} the footer Doctors column is hidden (no heading, no doctor links)`
+                                  : `${D} the footer Doctors column points at the list`,
+            footerDoctorsHidden ? !/href="\/find-a-doctor#dr-/.test(home.slice(home.indexOf('<footer')))
+                                  && !home.includes('<h2 class="footer-title">Doctors</h2>')
+                                : (home.match(/href="\/find-a-doctor#dr-/g) || []).length === 5);
 
         for (const p of ['/', '/find-a-doctor', '/gynaecology', '/maternity-and-obstetrics',
                          '/paediatrics-and-neonatology', '/ivf-and-reproductive-medicine',
