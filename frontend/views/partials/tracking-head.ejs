@@ -1,0 +1,38 @@
+<%# Tracking codes, included once right after <head> by partials/header.ejs (every public page; admin
+    pages use their own layout and never get them). trackingEnabled is set in backend/server.js: only
+    in production, not in preview mode, and only for requests to the SITE_URL host, so localhost, the
+    Vercel preview and test visits never reach the ad accounts. adsConversion is true only on the first
+    view of a thank-you page after a successful form save (one-time session flag). Page views and the
+    conversion event only: no form data is ever sent. %>
+<% if (typeof trackingEnabled !== 'undefined' && trackingEnabled) { %>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TZ3VGLNS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<% if (typeof adsConversion !== 'undefined' && adsConversion) { %>
+<script>
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18624421511/5n0aCLub1MsdEIe96LBF',
+      'value': 1.0,
+      'currency': 'INR'
+  });
+</script>
+<% } %>
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '40714137618201136');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=40714137618201136&ev=PageView&noscript=1"
+/></noscript>
+<% } %>

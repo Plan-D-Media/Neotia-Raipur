@@ -562,6 +562,8 @@ app.use((req, res, next) => {
     res.locals.tel = telHref;
     // Public domain for canonical / og:url. Empty = relative links only (Raipur domain not final yet)
     res.locals.siteUrl = (process.env.SITE_URL || res.locals.siteInfo.siteUrl || '').replace(/\/+$/, '');
+    // Google tag / Meta Pixel (partials/tracking-head.ejs): live site only (see trackingEnabledFor)
+    res.locals.trackingEnabled = trackingEnabledFor(req);
     // Public reCAPTCHA v3 site key for the forms (public by design, but tied to a domain)
     res.locals.recaptchaSiteKey = process.env.RECAPTCHA_SITE_KEY || '';
     res.locals.currentPath = req.path;
@@ -933,12 +935,17 @@ app.get('/disclaimer', (req, res) => {
 });
 
 // 11. Confirmation Pages
+// The Google Ads conversion renders only on the first view after a successful save: takeConversion
+// reads and clears the one-time session flag, so a refresh or a direct visit sends nothing, and
+// no-store stops the browser from replaying the page (and the tag) from its cache.
 app.get('/thank-you-for-appointment', (req, res) => {
-    res.render('thank-you-appointment');
+    res.set('Cache-Control', 'no-store');
+    res.render('thank-you-appointment', { adsConversion: takeConversion(req, 'appointment') });
 });
 
 app.get('/thank-you-for-enquiry', (req, res) => {
-    res.render('thank-you-enquiry');
+    res.set('Cache-Control', 'no-store');
+    res.render('thank-you-enquiry', { adsConversion: takeConversion(req, 'enquiry') });
 });
 
 // ==========================================
@@ -1011,6 +1018,35 @@ function idemKey(body) {
     const k = String((body && body.nbr_key) || '').trim();
     return /^[A-Za-z0-9._:-]{8,100}$/.test(k) ? k : 'srv-' + crypto.randomUUID();
 }
+// Tracking codes run only on the live site: production, not preview / Vercel, and only for requests
+// to the SITE_URL host (never localhost or the onrender.com address), never on admin pages.
+const TRACKING_HOST = (() => {
+    try { return process.env.SITE_URL ? new URL(process.env.SITE_URL).hostname.toLowerCase() : ''; } catch (e) { return ''; }
+})();
+function trackingEnabledFor(req) {
+    return IS_PRODUCTION && !PREVIEW_MODE && !process.env.VERCEL && !!TRACKING_HOST &&
+        String(req.hostname || '').toLowerCase() === TRACKING_HOST && !req.path.startsWith('/admin');
+}
+// One-time Google Ads conversion flag: set in the session when a form that ends on a thank-you page
+// has saved its lead, cleared by the first view of that thank-you page (10-minute limit). The session
+// is a cookie, so each flag also carries a one-time id remembered here once used: a stale or replayed
+// cookie (an update the browser did not store, a second tab) can never fire the conversion twice.
+const CONVERSION_WINDOW_MS = 10 * 60 * 1000;
+const usedConversions = new Map(); // id -> time used
+function markConversion(req, page) {
+    req.session.adsConversion = { page, at: Date.now(), id: crypto.randomBytes(9).toString('hex') };
+}
+function takeConversion(req, page) {
+    const flag = req.session && req.session.adsConversion;
+    if (!flag) return false;
+    delete req.session.adsConversion;
+    const now = Date.now();
+    for (const [id, at] of usedConversions) if (now - at > CONVERSION_WINDOW_MS) usedConversions.delete(id);
+    if (flag.page !== page || !flag.id || !(now - flag.at < CONVERSION_WINDOW_MS) || usedConversions.has(flag.id)) return false;
+    usedConversions.set(flag.id, now);
+    return true;
+}
+
 // The visitor-facing failure line (only when not even a fallback copy could be made)
 function pleaseCallMessage() {
     const number = contactInfo(db.getSiteInfo()).appointmentDisplay || '0771 6515000';
@@ -1061,6 +1097,7 @@ app.post('/form-sub/book_appointment_submit_step.php', upload.none(), security.f
         return res.json({ rettype: 'error', status: 'error', retmessage: result.message || pleaseCallMessage() });
     }
     delete req.session.tempAppointment;
+    markConversion(req, 'appointment'); // the 2-step forms go on to /thank-you-for-appointment
     res.json({
         rettype: 'success',
         retmessage: 'Appointment booked successfully',
@@ -1090,6 +1127,7 @@ app.post('/form-sub/book_appointment_submit.php', upload.none(), security.formPr
     if (!result.ok) {
         return res.json({ rettype: 'error', status: 'error', retmessage: result.message || pleaseCallMessage() });
     }
+    markConversion(req, 'appointment'); // custom_form.js goes on to /thank-you-for-appointment
     res.json({
         rettype: 'success',
         status: 'success',
@@ -1192,6 +1230,9 @@ const handleEnquirySubmission = async (req, res) => {
         if (wantsJson) return res.json({ rettype: 'error', status: 'error', retmessage: result.message || pleaseCallMessage() });
         return res.redirect('/contact?error=phone');
     }
+    // Only the forms that end on /thank-you-for-enquiry: the callback modal (it sends no "source";
+    // the contact page and the Find a Doctor modal do, and confirm in place) and no-JS posts.
+    if (!wantsJson || !body.source) markConversion(req, 'enquiry');
     if (wantsJson) {
         return res.json({
             rettype: 'success',
@@ -1223,7 +1264,10 @@ app.post('/book-an-appointment', upload.none(), security.formProtection(), async
             page_path: '/book-an-appointment',
             idempotency_key: idemKey(body)
         }, leadMeta(req));
-        if (result.ok) return res.redirect('/thank-you-for-appointment');
+        if (result.ok) {
+            markConversion(req, 'appointment');
+            return res.redirect('/thank-you-for-appointment');
+        }
     }
     res.redirect('/book-an-appointment');
 });

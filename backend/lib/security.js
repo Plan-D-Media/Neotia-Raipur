@@ -35,16 +35,20 @@ function applySecurity(app, { isProduction = false } = {}) {
                 // its loader on translate.google.com, its main script and XHR API on
                 // translate.googleapis.com / translate-pa.googleapis.com, and its stylesheet
                 // on www.gstatic.com. Its images are covered by img-src https:.
-                'script-src': ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://www.google.com', 'https://www.gstatic.com', 'https://translate.google.com', 'https://translate.googleapis.com', 'https://translate-pa.googleapis.com'],
+                'script-src': ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://www.google.com', 'https://www.gstatic.com', 'https://translate.google.com', 'https://translate.googleapis.com', 'https://translate-pa.googleapis.com',
+                    // tracking codes (partials/tracking-head.ejs, live domain only): Google tag, Google Ads, Meta Pixel
+                    'https://*.googletagmanager.com', 'https://*.google-analytics.com', 'https://www.googleadservices.com', 'https://*.doubleclick.net', 'https://connect.facebook.net'],
                 'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://www.gstatic.com', 'https://translate.googleapis.com'],
                 'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com', 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com'],
                 // scheme-less translate.google.com: the widget's gen204 logging beacon follows the
                 // page scheme, so plain-http dev would otherwise log a CSP error (https: covers production)
                 'img-src': ["'self'", 'data:', 'https:', 'translate.google.com'],
-                'connect-src': ["'self'", 'https://www.google.com', 'https://translate.googleapis.com', 'https://translate-pa.googleapis.com', 'https://translate.google.com'],
+                'connect-src': ["'self'", 'https://www.google.com', 'https://translate.googleapis.com', 'https://translate-pa.googleapis.com', 'https://translate.google.com',
+                    'https://*.googletagmanager.com', 'https://*.google-analytics.com', 'https://www.googleadservices.com', 'https://*.doubleclick.net', 'https://connect.facebook.net', 'https://www.facebook.com'],
                 // 'self': the Translate widget frames the page itself while translating.
                 // maps.google.com: the /contact map embed (www.google.com/maps redirects there)
-                'frame-src': ["'self'", 'https://www.google.com', 'https://maps.google.com', 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://challenges.cloudflare.com', 'https://translate.google.com', 'https://translate.googleapis.com'],
+                'frame-src': ["'self'", 'https://www.google.com', 'https://maps.google.com', 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://challenges.cloudflare.com', 'https://translate.google.com', 'https://translate.googleapis.com',
+                    'https://*.googletagmanager.com', 'https://*.doubleclick.net', 'https://www.facebook.com'],
                 'frame-ancestors': ["'none'"],
                 'object-src': ["'none'"],
                 'base-uri': ["'self'"],
