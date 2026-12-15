@@ -75,3 +75,8 @@ frontend/public/upload/fileManager/blog/raipur-child-hospital-nicu-cover.png
 frontend/public/upload/fileManager/blog/raipur-child-hospital-nicu-care.png
 frontend/public/upload/fileManager/blog/raipur-ivf-treatment-cover.png
 frontend/public/upload/fileManager/blog/raipur-ivf-treatment-consultation.png
+
+# Client originals (large source files): only the optimised copies under frontend/public/ are served
+brand-assets/videos/campaign_banner_video.mp4
+brand-assets/doctors/Doctor's Photo/
+brand-assets/doctors/Edit photos/

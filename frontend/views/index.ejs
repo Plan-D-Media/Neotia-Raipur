@@ -160,8 +160,8 @@
                         thumbnail is the opener; the file itself only loads once the dialog opens. %>
                     <button type="button" class="video-thumb" data-video-open="#careVideoModal" aria-haspopup="dialog" aria-label="Play video: Compassionate care at every stage">
                         <picture>
-                            <source type="image/webp" srcset="/img/video-thumb-care-800.webp 800w, /img/video-thumb-care-1600.webp 1600w" sizes="(max-width: 991px) 94vw, 616px">
-                            <img src="/img/video-thumb-care-1600.jpg" alt="Children playing with balloons at Neotia Bhagirathi Woman and Child Care Centre – play video" width="1600" height="900" loading="lazy" decoding="async">
+                            <source type="image/webp" srcset="/video/campaign-banner-poster-800.webp 800w, /video/campaign-banner-poster-1600.webp 1600w" sizes="(max-width: 991px) 94vw, 616px">
+                            <img src="/video/campaign-banner-poster-1600.jpg" alt="Yellow knitted baby booties with the message: Raipur, good news is on its way. Ambuja Neotia, now in healthcare – play video" width="1600" height="900" loading="lazy" decoding="async">
                         </picture>
                         <span class="video-thumb__play" aria-hidden="true"><i class="fas fa-play"></i></span>
                     </button>
@@ -390,7 +390,7 @@
         <button type="button" class="video-modal__close" data-video-close aria-label="Close video"><i class="fas fa-times" aria-hidden="true"></i></button>
         <div class="video-modal__frame">
             <%# poster set on open too: as an attribute it would download with the page %>
-            <video id="careVideo" controls playsinline preload="none" data-poster="/img/video-thumb-care-1600.jpg" data-src="/video/neotia-raipur-care.mp4" data-video-name="neotia-raipur-care"></video>
+            <video id="careVideo" controls playsinline preload="none" data-poster="/video/campaign-banner-poster-1600.webp" data-src="/video/campaign-banner.mp4" data-video-name="neotia-raipur-care"></video>
             <p class="video-modal__error" hidden>Sorry, this video could not be played. Please try again later.</p>
         </div>
     </div>

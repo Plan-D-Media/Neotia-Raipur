@@ -474,10 +474,11 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
                 const missing = row.slice(1).filter(v => !card.includes(v));
                 const buttons = (card.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) || []).map(a => a.replace(/<[^>]+>/g, '').trim());
                 check(`${D} A3 ${p} ${row[0]}: designation, experience, qualifications, Reg. No., expertise, OPD`, !missing.length, missing.join(' | '));
-                check(`${D} A3 ${p} ${row[0]}: one Quick Booking button (doctor pre-selected), name not a link, placeholder photo only`,
+                // photo: the placeholder, or (media update, Dec 2026) the doctor's own supplied photo with alt text
+                check(`${D} A3 ${p} ${row[0]}: one Quick Booking button (doctor pre-selected), name not a link, placeholder or own photo only`,
                     buttons.length === 1 && buttons[0] === 'Quick Booking' && /href="\/book-an-appointment\?doctor=dr-/.test(card)
                     && !/<h[34][^>]*>\s*<a\b/.test(card)
-                    && !/<img\b(?![^>]*doctor-placeholder)[^>]*>/.test(card), buttons.join(','));
+                    && !/<img\b(?![^>]*doctor-placeholder)(?![^>]*src="\/upload\/fileManager\/doctor\/dr-[a-z-]+\.jpg"[^>]*alt="Dr\. [^"]+")[^>]*>/.test(card), buttons.join(','));
             }
         }
         // A4: the Maternity introduction names the department it is on

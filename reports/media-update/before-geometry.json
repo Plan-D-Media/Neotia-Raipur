@@ -1,0 +1,554 @@
+{
+ "home-1440": [
+  [
+   "banner-sec",
+   126,
+   900
+  ],
+  [
+   "about-sec section-padding",
+   1026,
+   542
+  ],
+  [
+   "about-tab-section p-bottom position-rela",
+   1568,
+   534
+  ],
+  [
+   "why-choose section-padding",
+   2102,
+   503
+  ],
+  [
+   "home-doctors section-padding",
+   2605,
+   900
+  ],
+  [
+   "contact-cards section-padding",
+   3505,
+   79
+  ],
+  [
+   "whats-new section-padding",
+   3585,
+   813
+  ],
+  [
+   "width-banner-sec section-padding",
+   4397,
+   548
+  ],
+  [
+   "",
+   4945,
+   479
+  ]
+ ],
+ "find-a-doctor-1440": [
+  [
+   "banner-sec",
+   193,
+   955
+  ],
+  [
+   "doction-lise-sec section-padding",
+   1148,
+   1461
+  ],
+  [
+   "",
+   2609,
+   479
+  ]
+ ],
+ "gynaecology-1440": [
+  [
+   "rd rd-hero",
+   177,
+   734
+  ],
+  [
+   "rd rd-band",
+   911,
+   82
+  ],
+  [
+   "rd-sec rd-sec--blob",
+   993,
+   637
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   1630,
+   644
+  ],
+  [
+   "rd-sec",
+   2274,
+   869
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   3144,
+   694
+  ],
+  [
+   "rd-sec",
+   3838,
+   896
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   4733,
+   1057
+  ],
+  [
+   "",
+   5790,
+   479
+  ]
+ ],
+ "maternity-1440": [
+  [
+   "rd rd-hero",
+   177,
+   734
+  ],
+  [
+   "rd rd-band",
+   911,
+   82
+  ],
+  [
+   "rd-sec rd-sec--blob",
+   993,
+   876
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   1870,
+   711
+  ],
+  [
+   "rd-sec",
+   2581,
+   684
+  ],
+  [
+   "rd-sec rd-sec--alt rd-sec--blob",
+   3265,
+   914
+  ],
+  [
+   "rd-sec",
+   4179,
+   708
+  ],
+  [
+   "rd-sec",
+   4886,
+   896
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   5782,
+   955
+  ],
+  [
+   "",
+   6737,
+   479
+  ]
+ ],
+ "ivf-1440": [
+  [
+   "v4-hero",
+   177,
+   638
+  ],
+  [
+   "v4-facts",
+   815,
+   82
+  ],
+  [
+   "v4-section v4-intro",
+   897,
+   430
+  ],
+  [
+   "v4-section v4-cards-section",
+   1327,
+   362
+  ],
+  [
+   "v4-section v4-facility-section",
+   1689,
+   231
+  ],
+  [
+   "v4-section v4-faq-section",
+   1920,
+   381
+  ],
+  [
+   "v4-book",
+   2301,
+   378
+  ],
+  [
+   "v4-section v4-shared",
+   2679,
+   382
+  ],
+  [
+   "",
+   3061,
+   479
+  ]
+ ],
+ "paediatrics-1440": [
+  [
+   "rd rd-hero",
+   177,
+   734
+  ],
+  [
+   "rd rd-band",
+   911,
+   82
+  ],
+  [
+   "rd-sec rd-sec--blob",
+   993,
+   724
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   1717,
+   965
+  ],
+  [
+   "rd-sec",
+   2682,
+   712
+  ],
+  [
+   "rd-sec rd-sec--alt rd-sec--blob",
+   3394,
+   780
+  ],
+  [
+   "rd-sec",
+   4174,
+   896
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   5069,
+   955
+  ],
+  [
+   "",
+   6024,
+   479
+  ]
+ ],
+ "video-1440": {
+  "src": "http://localhost:3001/video/neotia-raipur-care.mp4",
+  "poster": "/img/video-thumb-care-1600.jpg",
+  "paused": false,
+  "muted": false,
+  "loop": false,
+  "controls": true,
+  "preload": "none",
+  "w": 1280,
+  "h": 720,
+  "t": 1.626604
+ },
+ "video-thumb-box-1440": {
+  "x": 732,
+  "y": 356.78125,
+  "width": 576,
+  "height": 324
+ },
+ "console-errors-1440": [],
+ "home-390": [
+  [
+   "banner-sec",
+   91,
+   844
+  ],
+  [
+   "about-sec section-padding",
+   935,
+   737
+  ],
+  [
+   "about-tab-section p-bottom position-rela",
+   1672,
+   524
+  ],
+  [
+   "why-choose section-padding",
+   2196,
+   940
+  ],
+  [
+   "home-doctors section-padding",
+   3137,
+   912
+  ],
+  [
+   "contact-cards section-padding",
+   4049,
+   350
+  ],
+  [
+   "whats-new section-padding",
+   4399,
+   780
+  ],
+  [
+   "width-banner-sec section-padding",
+   5179,
+   520
+  ],
+  [
+   "",
+   5700,
+   1259
+  ]
+ ],
+ "find-a-doctor-390": [
+  [
+   "banner-sec",
+   0,
+   844
+  ],
+  [
+   "doction-lise-sec section-padding",
+   844,
+   3283
+  ],
+  [
+   "",
+   4127,
+   1259
+  ]
+ ],
+ "gynaecology-390": [
+  [
+   "rd rd-hero",
+   75,
+   983
+  ],
+  [
+   "rd rd-band",
+   1058,
+   164
+  ],
+  [
+   "rd-sec rd-sec--blob",
+   1222,
+   788
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   2010,
+   1327
+  ],
+  [
+   "rd-sec",
+   3337,
+   1997
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   5334,
+   1100
+  ],
+  [
+   "rd-sec",
+   6434,
+   2001
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   8435,
+   983
+  ],
+  [
+   "",
+   9418,
+   1259
+  ]
+ ],
+ "maternity-390": [
+  [
+   "rd rd-hero",
+   75,
+   983
+  ],
+  [
+   "rd rd-band",
+   1058,
+   164
+  ],
+  [
+   "rd-sec rd-sec--blob",
+   1222,
+   1333
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   2555,
+   1603
+  ],
+  [
+   "rd-sec",
+   4158,
+   1071
+  ],
+  [
+   "rd-sec rd-sec--alt rd-sec--blob",
+   5229,
+   1345
+  ],
+  [
+   "rd-sec",
+   6574,
+   1266
+  ],
+  [
+   "rd-sec",
+   7840,
+   2001
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   9840,
+   862
+  ],
+  [
+   "",
+   10702,
+   1259
+  ]
+ ],
+ "ivf-390": [
+  [
+   "v4-hero",
+   83,
+   894
+  ],
+  [
+   "v4-facts",
+   977,
+   158
+  ],
+  [
+   "v4-section v4-intro",
+   1135,
+   863
+  ],
+  [
+   "v4-section v4-cards-section",
+   1998,
+   829
+  ],
+  [
+   "v4-section v4-facility-section",
+   2827,
+   374
+  ],
+  [
+   "v4-section v4-faq-section",
+   3201,
+   571
+  ],
+  [
+   "v4-book",
+   3772,
+   635
+  ],
+  [
+   "v4-section v4-shared",
+   4407,
+   693
+  ],
+  [
+   "",
+   5100,
+   1259
+  ]
+ ],
+ "paediatrics-390": [
+  [
+   "rd rd-hero",
+   75,
+   983
+  ],
+  [
+   "rd rd-band",
+   1058,
+   164
+  ],
+  [
+   "rd-sec rd-sec--blob",
+   1222,
+   1014
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   2236,
+   1585
+  ],
+  [
+   "rd-sec",
+   3821,
+   1409
+  ],
+  [
+   "rd-sec rd-sec--alt rd-sec--blob",
+   5231,
+   1422
+  ],
+  [
+   "rd-sec",
+   6653,
+   1411
+  ],
+  [
+   "rd-sec rd-sec--alt",
+   8064,
+   901
+  ],
+  [
+   "",
+   8965,
+   1259
+  ]
+ ],
+ "video-390": {
+  "src": "http://localhost:3001/video/neotia-raipur-care.mp4",
+  "poster": "/img/video-thumb-care-1600.jpg",
+  "paused": false,
+  "muted": false,
+  "loop": false,
+  "controls": true,
+  "preload": "none",
+  "w": 1280,
+  "h": 720,
+  "t": 1.590872
+ },
+ "video-thumb-box-390": {
+  "x": 12,
+  "y": 332.5625,
+  "width": 366,
+  "height": 205.875
+ },
+ "console-errors-390": []
+}

@@ -2,8 +2,8 @@
   Round 22 doctor cards on a speciality page (DESIGN_SYSTEM.md 3.15).
 
   The doctor list is shared site data (departments[] on each doctor), never taken from the
-  design file. Photographs have not been supplied, so every card shows the design's placeholder
-  avatar; the tint alternates sky / beige / sky as the design does.
+  design file. A doctor with a supplied photograph shows it in the 4:3 frame; the others show the
+  design's placeholder avatar; the tint alternates sky / beige / sky as the design does.
 
   No "View Profile" link: individual doctor profile pages are hidden this round, so the name is
   plain text and the only action is the booking button. "View all doctors" goes to /find-a-doctor.
@@ -33,7 +33,9 @@
                  const line = [doc.designation, doc.qualifications].filter(Boolean).join(' \u00b7 '); %>
             <li class="rd-soft rd-doc">
                 <div class="rd-doc-photo rd-doc-photo--<%= i % 2 ? 'beige' : 'sky' %>">
-                    <div class="rd-doc-ph"><span class="rd-doc-av"><%- include('doctor-avatar') %></span></div>
+                    <%# A supplied photo fills the 4:3 frame; otherwise the design's placeholder avatar %>
+                    <% const photo = doc.image && doc.image !== '/img/doctor-placeholder.svg' ? doc.image : '', photoWebp = photo ? webpFor(photo) : ''; %>
+                    <div class="rd-doc-ph<%= photo ? ' rd-doc-ph--photo' : '' %>"><% if (photo) { %><picture><% if (photoWebp) { %><source type="image/webp" srcset="<%= photoWebp %>"><% } %><img src="<%= photo %>" alt="<%= doc.imageAlt || '' %>" width="960" height="720" loading="lazy" decoding="async"></picture><% } else { %><span class="rd-doc-av"><%- include('doctor-avatar') %></span><% } %></div>
                 </div>
                 <div class="rd-doc-body">
                     <h3 class="rd-ct"><span class="rd-doc-name"><%= doc.name %></span></h3>
