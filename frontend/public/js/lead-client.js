@@ -154,6 +154,7 @@
             if (i >= q.length) { replaying = false; return; }
             var item = q[i];
             postFields(item.url, item.fields).then(function (json) {
+                if (json && json.conversion && window.nbrConversion) window.nbrConversion(json.conversion);
                 if (json && (json.rettype === 'success' || json.success)) dequeue(item.fields.nbr_key);
                 // a server-side validation error will never succeed: drop it after 10 tries
                 else if (json && json.rettype === 'error') {
@@ -215,6 +216,11 @@
         if (!fields.nbr_key) fields.nbr_key = keyOf(formEl);
         return postFields(url, fields).then(function (json) {
             dequeue(fields.nbr_key);
+            // Forms that confirm in place: the server sends a one-time conversion token with a
+            // confirmed save, and the tracking partial fires the Google Ads conversion for it
+            // once (partials/tracking.ejs). Forms that end on a thank-you page get no token --
+            // that page records the conversion -- and a validation error carries none either.
+            if (json && json.conversion && window.nbrConversion) window.nbrConversion(json.conversion);
             // a confirmed success means this key is done: the next booking needs a new one
             if (json && (json.rettype === 'success' || json.success) && formEl) {
                 var keyInput = formEl.querySelector('input[name="nbr_key"]');
