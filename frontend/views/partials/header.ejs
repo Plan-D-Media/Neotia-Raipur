@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="<%= typeof currentLang !== 'undefined' ? currentLang : 'en' %>">
 <head>
-<%- include('tracking-head') %>
+<%- include('tracking', { slot: 'head-top' }) %>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><%= typeof title !== 'undefined' ? title : 'Paediatric & Child Hospital in Raipur | Neotia Bhagirathi' %></title>
@@ -122,8 +122,10 @@
         font-size: 12px;
       }
     </style>
+<%- include('tracking', { slot: 'head-end' }) %>
 </head>
 <body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>" id="<%= typeof bodyId !== 'undefined' ? bodyId : '' %>">
+<%- include('tracking', { slot: 'body-top' }) %>
 
     <header id="mainHeader">
         <div class="container">
