@@ -9,7 +9,8 @@
       "experience": "25 years",
       "qualifications": "MBBS, MD, DNB",
       "regNo": "344/2011",
-      "image": "/img/doctor-placeholder.svg",
+      "image": "/upload/fileManager/doctor/dr-veronica-yuel.jpg",
+      "imageAlt": "Dr. Veronica Yuel, Obstetrics & Gynaecology",
       "bannerImage": "",
       "departments": [
         "maternity-and-obstetrics",
@@ -66,7 +67,8 @@
       "experience": "17 years",
       "qualifications": "MBBS, MD",
       "regNo": "302/2005",
-      "image": "/img/doctor-placeholder.svg",
+      "image": "/upload/fileManager/doctor/dr-geeta-agrawal.jpg",
+      "imageAlt": "Dr. Geeta Agrawal, Obstetrics & Gynaecology",
       "bannerImage": "",
       "departments": [
         "maternity-and-obstetrics",
@@ -94,7 +96,8 @@
       "experience": "7 years",
       "qualifications": "MBBS, DGO",
       "regNo": "137/2021",
-      "image": "/img/doctor-placeholder.svg",
+      "image": "/upload/fileManager/doctor/dr-aanchal-agrawal.jpg",
+      "imageAlt": "Dr. Aanchal Agrawal, Obstetrics & Gynaecology",
       "bannerImage": "",
       "departments": [
         "maternity-and-obstetrics",
@@ -149,7 +152,8 @@
       "experience": "6 years",
       "qualifications": "MBBS, DNB, DAA",
       "regNo": "CGMC 7047/2016",
-      "image": "/img/doctor-placeholder.svg",
+      "image": "/upload/fileManager/doctor/dr-nikita-agarwal.jpg",
+      "imageAlt": "Dr. Nikita Agarwal, Paediatrics & Neonatology",
       "bannerImage": "",
       "departments": [
         "paediatrics-and-neonatology"

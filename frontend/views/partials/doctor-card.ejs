@@ -12,7 +12,7 @@
 <article class="dc-card">
     <div class="dc-card__photo">
         <% const imgWebp = webpFor(img); %>
-        <picture><% if (imgWebp) { %><source type="image/webp" srcset="<%= imgWebp %>"><% } %><img src="<%= img %>" alt="" width="320" height="240" loading="lazy" decoding="async" onerror="this.src='/img/doctor-placeholder.svg'"></picture>
+        <picture><% if (imgWebp) { %><source type="image/webp" srcset="<%= imgWebp %>"><% } %><img src="<%= img %>" alt="<%= doc.imageAlt || '' %>" width="320" height="240" loading="lazy" decoding="async" onerror="this.src='/img/doctor-placeholder.svg'"></picture>
     </div>
     <div class="dc-card__body">
         <%# Review-only doctors are served solely in preview mode; the label says so to the client %>

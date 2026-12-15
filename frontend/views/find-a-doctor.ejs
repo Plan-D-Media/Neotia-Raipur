@@ -430,7 +430,7 @@
                         <div class="sec001-item fadeInUp">
                             <div class="img-doctor">
                                 <% const docWebp = webpFor(doctor.image || ''); %>
-                                <picture><% if (docWebp) { %><source type="image/webp" srcset="<%= docWebp %>"><% } %><img src="<%= doctor.image %>" alt="<%= [doctor.name, (doctor.designation || '').trim(), 'Neotia Bhagirathi Raipur'].filter(Boolean).join(', ') %>" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/img/doctor-placeholder.svg';"></picture>
+                                <picture><% if (docWebp) { %><source type="image/webp" srcset="<%= docWebp %>"><% } %><img src="<%= doctor.image %>" alt="<%= doctor.imageAlt || [doctor.name, (doctor.designation || '').trim(), 'Neotia Bhagirathi Raipur'].filter(Boolean).join(', ') %>" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/img/doctor-placeholder.svg';"></picture>
                                 <h4 class="doctor-name notranslate" translate="no"><%= doctor.name %></h4>
                             </div>
                             <div class="doctor-content">
