@@ -177,34 +177,191 @@
       "name": "Dr. Parul Koumarya",
       "speciality": "Radiology",
       "designation": "Radiologist",
-      "experience": "6 years",
-      "qualifications": "MBBS, DMRD, DNB (Radiodiagnosis)",
-      "regNo": "6644/2016",
+      "experience": "11 years",
+      "qualifications": "MBBS, DMRD, DNB, CCFRG, FMF, IMF Certified",
+      "regNo": "CGMC 6644/2016",
       "image": "/img/doctor-placeholder.svg",
       "bannerImage": "",
       "departments": [],
       "opdSchedule": [
         {
-          "days": "Monday – Saturday",
-          "time": "11:00 AM – 2:00 PM",
-          "type": ""
-        },
-        {
-          "days": "Monday – Saturday",
-          "time": "6:00 PM – 8:00 PM",
-          "type": ""
-        },
-        {
-          "days": "Sunday",
-          "time": "Closed",
+          "days": "",
+          "time": "11 AM to 1 PM, 5 PM to 7 PM",
           "type": ""
         }
       ],
-      "overview": "<p>Dr. Parul Koumarya is a Radiologist at Neotia Bhagirathi Woman and Child Care Centre, Raipur. She has 6 years of experience in radiology and diagnostic imaging. She holds MBBS, DMRD and DNB (Radiodiagnosis) qualifications.</p>\n<h4>Area of expertise</h4>\n<p>Radiology</p>",
+      "overview": "",
       "seoTitle": "Dr. Parul Koumarya | Radiologist, Radiology | Neotia Bhagirathi Raipur",
       "seoDescription": "Dr. Parul Koumarya, Radiologist in Radiology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, DMRD, DNB (Radiodiagnosis). Book a consultation.",
       "awards": [],
-      "status": "draft"
+      "expertise": "Fetal Medicine Specialist, Fetal Imaging, Obstetric Ultrasound, Women's Imaging, Diagnostic Radiology",
+      "doctorType": "Full Time"
+    },
+    {
+      "id": 8,
+      "slug": "dr-shalini-jain-agrawal",
+      "name": "Dr. Shalini Jain Agrawal",
+      "speciality": "Obstetrics & Gynaecology",
+      "designation": "",
+      "experience": "23 years",
+      "qualifications": "MBBS, MD (O&G), FMAS, FICOG, CIMP, ACLS, Gold Medalist",
+      "regNo": "CGMC 2647/2009",
+      "image": "/img/doctor-placeholder.svg",
+      "bannerImage": "",
+      "departments": [
+        "maternity-and-obstetrics",
+        "gynaecology"
+      ],
+      "opdSchedule": [
+        {
+          "days": "",
+          "time": "On Call",
+          "type": ""
+        }
+      ],
+      "overview": "",
+      "seoTitle": "",
+      "seoDescription": "",
+      "awards": [],
+      "expertise": "Laparoscopy and Infertility Specialist, Gynae Endoscopy, Fetal Medicine",
+      "doctorType": "Visiting Consultant"
+    },
+    {
+      "id": 9,
+      "slug": "dr-shilpa-pawar",
+      "name": "Dr. Shilpa Pawar",
+      "speciality": "Obstetrics & Gynaecology",
+      "designation": "",
+      "experience": "17 years",
+      "qualifications": "MBBS, MD, Fellowship in Infertility",
+      "regNo": "CGMC 6851/2016",
+      "image": "/img/doctor-placeholder.svg",
+      "bannerImage": "",
+      "departments": [
+        "maternity-and-obstetrics",
+        "gynaecology"
+      ],
+      "opdSchedule": [
+        {
+          "days": "",
+          "time": "On Call",
+          "type": ""
+        }
+      ],
+      "overview": "",
+      "seoTitle": "",
+      "seoDescription": "",
+      "awards": [],
+      "expertise": "Infertility",
+      "doctorType": "Visiting Consultant"
+    },
+    {
+      "id": 10,
+      "slug": "dr-devraj-singh-rathore",
+      "name": "Dr. Devraj Singh Rathore",
+      "speciality": "Paediatrics & Neonatology",
+      "designation": "",
+      "experience": "4+ years",
+      "qualifications": "MBBS, MD, PDCC, Fellow in Interventional Paediatrics",
+      "regNo": "CGMS 6087/2015",
+      "image": "/img/doctor-placeholder.svg",
+      "bannerImage": "",
+      "departments": [
+        "paediatrics-and-neonatology"
+      ],
+      "opdSchedule": [
+        {
+          "days": "",
+          "time": "1 PM to 2 PM (Wednesday)",
+          "type": ""
+        }
+      ],
+      "overview": "",
+      "seoTitle": "",
+      "seoDescription": "",
+      "awards": [],
+      "expertise": "Paediatrics, Paediatric Cardiology and Paediatric Cardiac Intensive Care",
+      "doctorType": "Visiting Consultant"
+    },
+    {
+      "id": 11,
+      "slug": "dr-rupesh-kumar-jain",
+      "name": "Dr. Rupesh Kumar Jain",
+      "speciality": "Paediatrics & Neonatology",
+      "designation": "",
+      "experience": "25 years",
+      "qualifications": "MBBS, MD, FIPNA, Child Specialist, Paediatric Nephrologist",
+      "regNo": "CGMC 2494/2009",
+      "image": "/img/doctor-placeholder.svg",
+      "bannerImage": "",
+      "departments": [
+        "paediatrics-and-neonatology"
+      ],
+      "opdSchedule": [
+        {
+          "days": "",
+          "time": "On Call",
+          "type": ""
+        }
+      ],
+      "overview": "",
+      "seoTitle": "",
+      "seoDescription": "",
+      "awards": [],
+      "expertise": "Paediatric Nephrology",
+      "doctorType": "Visiting Consultant"
+    },
+    {
+      "id": 12,
+      "slug": "dr-anamika-gupta",
+      "name": "Dr. Anamika Gupta",
+      "speciality": "Anaesthesia & Pain",
+      "designation": "",
+      "experience": "5 years",
+      "qualifications": "MBBS, MD, CCEPC, PDCC - Critical Care, Anaesthesiology & Critical Care",
+      "regNo": "CGMC 14139/2023",
+      "image": "/img/doctor-placeholder.svg",
+      "bannerImage": "",
+      "departments": [],
+      "opdSchedule": [
+        {
+          "days": "",
+          "time": "As per Roster",
+          "type": ""
+        }
+      ],
+      "overview": "",
+      "seoTitle": "",
+      "seoDescription": "",
+      "awards": [],
+      "expertise": "",
+      "doctorType": "Full Time"
+    },
+    {
+      "id": 13,
+      "slug": "dr-avan-suryavanshi",
+      "name": "Dr. Avan Suryavanshi",
+      "speciality": "Anaesthesia & Pain",
+      "designation": "",
+      "experience": "8 years",
+      "qualifications": "MBBS, DNB, PDCC (AIIMS), FPCC in Pain & Palliative Medicine",
+      "regNo": "CGMC 14702/2024",
+      "image": "/img/doctor-placeholder.svg",
+      "bannerImage": "",
+      "departments": [],
+      "opdSchedule": [
+        {
+          "days": "",
+          "time": "As per Roster",
+          "type": ""
+        }
+      ],
+      "overview": "",
+      "seoTitle": "",
+      "seoDescription": "",
+      "awards": [],
+      "expertise": "",
+      "doctorType": "Full Time"
     }
   ],
   "departments": [
@@ -7281,7 +7438,7 @@
       "excerpt": "Pregnancy comes with a lot at once, excitement, a long list of questions, and some big decisions about your health and your baby's. Picking a maternity hospital in Raipur is one of the first. It shapes everything from your first consultation to the day you deliver.",
       "content": "<p class=\"mb-3\">Pregnancy comes with a lot at once, excitement, a long list of questions, and some big decisions about your health and your baby's. Picking a maternity hospital in Raipur is one of the first. It shapes everything from your first consultation to the day you deliver.</p>\n<p class=\"mb-3\">And good care isn't only about the delivery day. It covers regular check-ups, monitoring, spotting complications early and understanding your options for birth. Whether you're after routine pregnancy care in Raipur or something more specialised, it helps to know what a hospital actually offers before you commit.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Why Does the Choice of Hospital Matter?</h2>\n<p class=\"mb-3\">You want a hospital that stays with you through pregnancy, labour and recovery. Look at its obstetrics and gynaecology services, the investigations it can run, how it handles emergencies and what newborn care is on hand.</p>\n<p class=\"mb-3\">Neotia Bhagirathi Woman and Child Care Centre in Raipur lists maternity and birthing, high-risk pregnancy care and foetal medicine among its services. Its website also mentions a 100-bed facility, round-the-clock emergency cover and a Level 3 Neonatal Intensive Care Unit (NICU).</p>\n<figure class=\"my-4\"><img src=\"/upload/fileManager/blog/raipur-maternity-hospital-consultation.webp\" alt=\"Pregnant woman in an antenatal consultation with a doctor showing an ultrasound scan on a tablet\" width=\"1200\" height=\"927\" loading=\"lazy\" decoding=\"async\" class=\"img-fluid rounded-4\"></figure>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">How Do Antenatal Consultations Help?</h2>\n<p class=\"mb-3\">Antenatal visits let your doctor keep track of how the pregnancy is going and adjust as things change. They can include a review of your health, examinations, tests and checks on the baby's growth. How often you go depends on how far along you are and your own medical needs.</p>\n<p class=\"mb-3\">The Raipur centre suggests seeing a doctor as soon as you suspect you're pregnant. Its prenatal visits cover health history, examination, investigations and growth monitoring. It also runs Parent Craft Classes on diet, nutrition, exercise and lifestyle during pregnancy.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">When Does a Pregnancy Need Closer Attention?</h2>\n<p class=\"mb-3\">Some pregnancies need a closer eye, whether because of an existing health condition, a previous pregnancy or something that comes up along the way. Gestational diabetes, high blood pressure and late maternal age are common examples.</p>\n<p class=\"mb-3\"><a href=\"https://raipur.neotiahospital.com\">High-risk pregnancy care in Raipur</a> means monitoring that fits both the mother's health and the baby's development. Neotia Bhagirathi lists care for gestational diabetes, hypertension, late-age pregnancy and related complications. Your doctor can tell you what follow-up makes sense for you.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">What Do Ultrasound and Foetal Medicine Add?</h2>\n<p class=\"mb-3\">Ultrasound scans show how the baby is growing, developing and positioned. Which scan you need, and when, depends on your stage of pregnancy and why it's being done. Foetal medicine steps in when a closer, more detailed look is needed.</p>\n<p class=\"mb-3\">The hospital's website lists foetal medicine, pregnancy scans, obstetric ultrasound and foetal echocardiography. Your gynaecologist can recommend the right investigations and walk you through the results.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Your Delivery Options</h2>\n<p class=\"mb-3\">No two deliveries are planned the same way. The decision rests on your health, your baby's condition and how things progress.</p>\n<ul class=\"mb-3\">\n<li><strong>Vaginal or normal delivery:</strong> Many women choosing normal delivery in Raipur labour naturally, with the mother and baby monitored throughout.</li>\n<li><strong>Caesarean delivery:</strong> A caesarean may be advised when a vaginal birth carries risks, for instance with a breech baby, placenta previa or labour that stalls.</li>\n<li><strong>Pain relief and medical support:</strong> Talk to your obstetric team early about pain relief, supervision and anaesthesia, so you know what's available when labour begins.</li>\n</ul>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Maternity and Newborn Facilities</h2>\n<p class=\"mb-3\">When facilities work together, mothers and babies are looked after smoothly during and after birth. At Neotia Bhagirathi Woman and Child Care Centre, Raipur, maternity care is backed by these services:</p>\n<ul class=\"mb-3\">\n<li><strong>Obstetric and gynaecological care:</strong> Experienced specialists for antenatal visits, delivery and gynaecological consultations.</li>\n<li><strong>Foetal medicine and diagnostics:</strong> A dedicated Foetal Medicine department supported by diagnostic and radiology services.</li>\n<li><strong>Labour and childbirth preparation:</strong> Modern labour and delivery suites, plus LAMAZE childbirth and care classes.</li>\n<li><strong>Newborn and neonatal care: </strong>A Level III NICU, a Special Care Baby Unit (SCBU), breastfeeding support and a paediatric check-up after birth.</li>\n<li><strong>24×7 emergency cover:</strong> Round-the-clock emergency support within a dedicated 100-bed woman and child hospital.</li>\n</ul>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Conclusion</h2>\n<p class=\"mb-3\">Good maternity care comes down to regular monitoring, honest advice from your doctors and a hospital that's ready when you need it. Whether your pregnancy is smooth or needs extra supervision, having a coordinated team makes the whole journey feel less daunting.</p>\n<p class=\"mb-3\">At <a href=\"https://www.instagram.com/neotiabhagirathiraipur/\">Neotia Bhagirathi Woman and Child Care Centre, Raipur</a>, families get obstetric, gynaecological, foetal medicine and neonatal care under one roof. The specialists take a patient-first approach: they listen, explain and support mothers and newborns in a calm, attentive setting.</p>\n<h2 class=\"mt-4 mb-3\" style=\"color: var(--theme-color); font-weight: 700;\">Frequently Asked Questions</h2>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">1. How do I choose a maternity hospital in Raipur?</h3>\n<p class=\"mb-3\">Look for experienced obstetricians and gynaecologists, structured antenatal monitoring, modern labour and delivery suites and newborn care such as a NICU. Round-the-clock emergency cover matters too, as does a care team that communicates clearly and kindly.</p>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">2. When should antenatal check-ups begin?</h3>\n<p class=\"mb-3\">As soon as the pregnancy is confirmed, ideally within the first eight to ten weeks. Early visits set a health baseline, confirm your due date and make room for timely screening and nutritional guidance.</p>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">3. What counts as a high-risk pregnancy?</h3>\n<p class=\"mb-3\">A pregnancy may be high-risk if the mother has diabetes, hypertension or a thyroid disorder, or develops complications such as gestational diabetes or pre-eclampsia. Closer monitoring and foetal medicine assessments help manage these pregnancies safely.</p>\n<h3 class=\"mt-4 mb-2\" style=\"color: var(--theme-color); font-weight: 700; font-size: 18px;\">4. How is it decided between normal and caesarean delivery?</h3>\n<p class=\"mb-3\">Doctors weigh the mother's overall health, pelvic suitability, previous births, placental position and the baby's heart rate, size and presentation. There's no fixed rule. The safest method is decided through ongoing clinical assessment.</p>",
       "status": "published",
-      "seoTitle": "Best Maternity Hospital in Raipur | Neotia Bhagirathi Raipur",
+      "seoTitle": "Maternity Hospital in Raipur | Pregnancy & Delivery Care",
       "seoDescription": "Looking for a maternity hospital in Raipur? Explore antenatal check-ups, high-risk pregnancy care, normal delivery & Level III NICU at Neotia Bhagirathi Raipur.",
       "imageAlt": "Doctor with a new mother holding her newborn baby in a hospital maternity room"
     },
@@ -7369,9 +7526,9 @@
     "socialLinks": {
       "instagram": "https://www.instagram.com/neotiabhagirathiraipur/",
       "facebook": "https://www.facebook.com/profile.php?id=61596836771170",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/company/neotia-bhagirathi-woman-and-child-care-centre/",
       "youtube": "https://www.youtube.com/@neotiabhagirathiraipur",
-      "twitter": ""
+      "twitter": "https://x.com/BNWCCC"
     },
     "hospitalCentre": "Neotia Bhagirathi Woman and Child Care Centre, Raipur",
     "city": "Raipur, Chhattisgarh",
