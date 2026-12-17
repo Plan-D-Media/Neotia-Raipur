@@ -337,15 +337,18 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
         const live = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.json'), 'utf8'));
         const seed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.seed.json'), 'utf8'));
         const onList = spec.doctors.map(d => d.slug);
+        // Dec 2026 (doctors & social update): Dr. Parul Koumarya is published and six doctors are added,
+        // so twelve doctors are shown and only Dr. Ritu S Haripriya stays hidden
+        const hide = spec.hide.filter(s => s !== 'dr-parul-koumarya');
 
         for (const [name, db] of [['live data', live], ['the seed', seed]]) {
             const docs = db.doctors || [];
             const shown = docs.filter(d => d.status !== 'draft');
-            check(`${D} ${name} shows exactly the five on the client's list`,
-                shown.length === 5 && onList.every(s => shown.some(d => d.slug === s)),
+            check(`${D} ${name} shows exactly the twelve listed doctors`,
+                shown.length === 12 && onList.every(s => shown.some(d => d.slug === s)),
                 shown.map(d => d.slug).join(', '));
-            check(`${D} ${name} keeps the two who are not on it, hidden rather than deleted`,
-                spec.hide.every(s => docs.some(d => d.slug === s && d.status === 'draft')));
+            check(`${D} ${name} keeps the one who is not on it, hidden rather than deleted`,
+                hide.every(s => docs.some(d => d.slug === s && d.status === 'draft')));
             check(`${D} ${name} gives every listed doctor their field of expertise`,
                 spec.doctors.every(w => (docs.find(d => d.slug === w.slug) || {}).expertise === w.expertise));
             check(`${D} ${name} leaves every bio blank, as the client did`,
@@ -362,7 +365,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
             fs.existsSync(backup) && (JSON.parse(fs.readFileSync(backup, 'utf8')).doctors || []).length === 7);
 
         // the profile pages are hidden, and everything that linked to one now points somewhere real
-        for (const slug of [...onList, ...spec.hide]) {
+        for (const slug of [...onList, ...hide]) {
             const r = await fetch(BASE + '/doctor/' + slug, { redirect: 'manual' });
             const to = r.headers.get('location') || '';
             check(`${D} /doctor/${slug} 301s to the list${onList.includes(slug) ? ", to the doctor's card" : ''}`,
@@ -376,15 +379,15 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
         check(`${D} every listed doctor has a card with an anchor to land on`,
             onList.every(s => fad.includes(`id="${s}"`)));
         check(`${D} each card shows the field of expertise`,
-            (fad.match(/class="doctor-expertise"/g) || []).length === 5);
+            (fad.match(/class="doctor-expertise"/g) || []).length === 10);
         check(`${D} no hidden doctor appears on the list`,
-            spec.hide.every(s => !fad.includes(s)));
+            hide.every(s => !fad.includes(s)));
         check(`${D} a card's only action is Quick Booking`,
-            !/View Profile</.test(fad) && (fad.match(/aria-label="Quick Booking with /g) || []).length === 5);
+            !/View Profile</.test(fad) && (fad.match(/aria-label="Quick Booking with /g) || []).length === 12);
 
         const home = await get('/');
         check(`${D} the homepage cards carry Quick Booking alone`,
-            (home.match(/class="dc-card__actions"/g) || []).length === 5
+            (home.match(/class="dc-card__actions"/g) || []).length === 9
             && !/View Profile</.test(home)
             && !/href="\/doctor\//.test(home));
         // ROUND-22 HIDDEN: the footer Doctors column is commented out in partials/footer.ejs; restored,
@@ -407,13 +410,13 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
         // a hidden doctor must not leak through the speciality fallback in getDoctors()
         const ivf = await get('/ivf-and-reproductive-medicine');
         check(`${D} the IVF page, which has no doctor of its own, still lists none`,
-            !/v4-doc__name/.test(ivf) && spec.hide.every(s => !ivf.includes(s)));
+            !/v4-doc__name/.test(ivf) && hide.every(s => !ivf.includes(s)));
 
         const book = await get('/book-an-appointment');
-        check(`${D} the booking dropdowns offer only the five`,
+        check(`${D} the booking dropdowns offer the listed doctors and no hidden one`,
             onList.every(s => book.includes(s) || book.includes(
                 (live.doctors.find(d => d.slug === s) || {}).name))
-            && spec.hide.every(s => !book.includes(
+            && hide.every(s => !book.includes(
                 (live.doctors.find(d => d.slug === s) || {}).name)));
     }
 
@@ -457,11 +460,19 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 
         // A3: the client's sheet, word for word, on every doctor card
         const SHEET = [
-            ['Dr. Veronica Yuel', 'Clinical Head', '25 years', 'MBBS, MD, DNB', '344/2011', 'Gynaecology', '10 AM to 5 PM'],
-            ['Dr. Geeta Agrawal', 'Consultant', '17 years', 'MBBS, MD', '302/2005', 'Laparoscopic Surgeon', '10 AM to 5 PM'],
-            ['Dr. Aanchal Agrawal', 'Consultant', '7 years', 'MBBS, DGO', '137/2021', 'Obstetrics &amp; Gynaecology', '10 AM to 5 PM'],
-            ['Dr. Anuj Gautam', 'Consultant', '8 years', 'MBBS, MD', 'CGMC 11298/2021', 'Level 3 NICU &amp; PICU', '1 PM to 4 PM'],
-            ['Dr. Nikita Agarwal', 'Consultant', '6 years', 'MBBS, DNB, DAA', 'CGMC 7047/2016', 'Paediatrics', '10 AM to 6 PM']];
+            ['Dr. Veronica Yuel', 'Clinical Head', '25 years', 'MBBS, MD, DNB', '344/2011', 'Gynaecology', '9 AM to 5 PM'],
+            ['Dr. Geeta Agrawal', 'Consultant', '17 years', 'MBBS, MD', '302/2005', 'Laparoscopic Surgeon', '10 AM to 6 PM'],
+            ['Dr. Aanchal Agrawal', 'Consultant', '7 years', 'MBBS, DGO', '137/2021', 'Obstetrics &amp; Gynaecology', '9 AM to 5 PM'],
+            ['Dr. Anuj Gautam', 'Consultant', '8 years', 'MBBS, MD', 'CGMC 11298/2021', 'Level 3 NICU &amp; PICU', '4 PM to 6 PM'],
+            ['Dr. Nikita Agarwal', 'Consultant', '6 years', 'MBBS, DNB, DAA', 'CGMC 7047/2016', 'Paediatrics', '9 AM to 5 PM'],
+            // Dec 2026 (doctors & social update): the client's second sheet; '' where it gives no value
+            ['Dr. Parul Koumarya', 'Radiologist', '11 years', 'MBBS, DMRD, DNB, CCFRG, FMF, IMF Certified', 'CGMC 6644/2016', 'Fetal Medicine Specialist, Fetal Imaging, Obstetric Ultrasound, Women&#39;s Imaging, Diagnostic Radiology', '11 AM to 1 PM, 5 PM to 7 PM'],
+            ['Dr. Shalini Jain Agrawal', '', '23 years', 'MBBS, MD (O&amp;G), FMAS, FICOG, CIMP, ACLS, Gold Medalist', 'CGMC 2647/2009', 'Laparoscopy and Infertility Specialist, Gynae Endoscopy, Fetal Medicine', 'On Call'],
+            ['Dr. Shilpa Pawar', '', '17 years', 'MBBS, MD, Fellowship in Infertility', 'CGMC 6851/2016', 'Infertility', 'On Call'],
+            ['Dr. Devraj Singh Rathore', '', '4+ years', 'MBBS, MD, PDCC, Fellow in Interventional Paediatrics', 'CGMS 6087/2015', 'Paediatrics, Paediatric Cardiology and Paediatric Cardiac Intensive Care', '1 PM to 2 PM (Wednesday)'],
+            ['Dr. Rupesh Kumar Jain', '', '25 years', 'MBBS, MD, FIPNA, Child Specialist, Paediatric Nephrologist', 'CGMC 2494/2009', 'Paediatric Nephrology', 'On Call'],
+            ['Dr. Anamika Gupta', '', '5 years', 'MBBS, MD, CCEPC, PDCC - Critical Care, Anaesthesiology &amp; Critical Care', 'CGMC 14139/2023', '', 'As per Roster'],
+            ['Dr. Avan Suryavanshi', '', '8 years', 'MBBS, DNB, PDCC (AIIMS), FPCC in Pain &amp; Palliative Medicine', 'CGMC 14702/2024', '', 'As per Roster']];
         const RD = /<li class="rd-soft rd-doc">[\s\S]*?Quick Booking<\/a>/g;   // each card, up to its one button
         const CARD = { '/find-a-doctor': /<div class="sec001-item[\s\S]*?Quick Booking<\/a>/g, '/': /<article class="dc-card">[\s\S]*?<\/article>/g,
             '/gynaecology': RD, '/maternity-and-obstetrics': RD, '/paediatrics-and-neonatology': RD };
