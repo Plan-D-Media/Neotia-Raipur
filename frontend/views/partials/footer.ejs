@@ -23,7 +23,8 @@
                     <%# Social icons (Part G5): each renders only when siteInfo.socialLinks has a value (/admin/settings) %>
                     <% if (contact.social.length) { %>
                     <ul class="social-icons" aria-label="Follow us">
-                        <% contact.social.forEach(link => { const label = link.key === 'twitter' ? 'X (Twitter)' : link.key === 'youtube' ? 'YouTube' : link.key.charAt(0).toUpperCase() + link.key.slice(1); %><li><a href="<%= link.url %>" target="_blank" rel="noopener noreferrer" aria-label="Visit Neotia Raipur on <%= label %>"><i class="fab <%= link.icon %>" aria-hidden="true"></i></a></li><% }); %>
+                        <% contact.social.forEach(link => { const label = link.key === 'twitter' ? 'X (Twitter)' : link.key === 'youtube' ? 'YouTube' : link.key.charAt(0).toUpperCase() + link.key.slice(1);
+                           const aria = link.key === 'twitter' ? 'Neotia Bhagirathi Raipur on X' : link.key === 'linkedin' ? 'Neotia Bhagirathi Raipur on LinkedIn' : 'Visit Neotia Raipur on ' + label; %><li><a href="<%= link.url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= aria %>"><i class="fab <%= link.icon %>" aria-hidden="true"></i></a></li><% }); %>
                     </ul>
                     <% } %>
                 </div>
