@@ -972,7 +972,7 @@ app.post('/form-sub/get_doctors.php', upload.none(), (req, res) => {
     }
 
     // Round 7: the generic list offers the speciality-page doctors only (a doctor without a speciality page books from their own profile)
-    const doctors = deptName ? publicDoctors({ speciality: deptName }) : publicDoctors().filter(d => Array.isArray(d.departments) && d.departments.length);
+    const doctors = (deptName ? publicDoctors({ speciality: deptName }) : publicDoctors()).filter(d => Array.isArray(d.departments) && d.departments.length);
     let options = `<option value="">Doctor</option>`;
     doctors.forEach(doc => {
         options += `<option value='${doc.id}##${doc.name}'>${doc.name}</option>`;

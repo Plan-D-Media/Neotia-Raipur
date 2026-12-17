@@ -4,28 +4,28 @@
     {
       "slug": "dr-veronica-yuel",
       "expertise": "Gynaecology",
-      "opdTime": "10 AM to 5 PM"
+      "opdTime": "9 AM to 5 PM"
     },
     {
       "slug": "dr-geeta-agrawal",
       "expertise": "Laparoscopic Surgeon",
-      "opdTime": "10 AM to 5 PM"
+      "opdTime": "10 AM to 6 PM"
     },
     {
       "slug": "dr-aanchal-agrawal",
       "expertise": "Obstetrics & Gynaecology",
-      "opdTime": "10 AM to 5 PM"
+      "opdTime": "9 AM to 5 PM"
     },
     {
       "slug": "dr-anuj-gautam",
       "expertise": "Level 3 NICU & PICU",
-      "opdTime": "1 PM to 4 PM"
+      "opdTime": "4 PM to 6 PM"
     },
     {
       "slug": "dr-nikita-agarwal",
       "expertise": "Paediatrics",
       "experience": "6 years",
-      "opdTime": "10 AM to 6 PM"
+      "opdTime": "9 AM to 5 PM"
     }
   ],
   "hide": [

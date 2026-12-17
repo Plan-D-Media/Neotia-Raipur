@@ -151,7 +151,7 @@ function textOnly(html) {
        nothing links to it and that the redirect lands somewhere real. The profile view and its
        tests can come back together: see the commented route in backend/server.js. */
     for (const [slug, onTheList] of [['dr-veronica-yuel', true], ['dr-anuj-gautam', true],
-                                     ['dr-nikita-agarwal', true], ['dr-parul-koumarya', false],
+                                     ['dr-nikita-agarwal', true], ['dr-parul-koumarya', true],
                                      ['dr-ritu-s-haripriya', false]]) {
         const r = await fetch(BASE + '/doctor/' + slug, { redirect: 'manual' });
         const to = r.headers.get('location') || '';
@@ -166,7 +166,7 @@ function textOnly(html) {
         check('every doctor on the list has an anchor to land on',
             ['dr-veronica-yuel', 'dr-geeta-agrawal', 'dr-aanchal-agrawal', 'dr-anuj-gautam', 'dr-nikita-agarwal']
                 .every(s => fad.includes(`id="${s}"`)));
-        check('the two doctors not on the list have no card', !/dr-parul-koumarya|dr-ritu-s-haripriya/.test(fad));
+        check('the doctor not on the list has no card', !/dr-ritu-s-haripriya/.test(fad));
         check('the sitemap lists no doctor profile',
             !(await (await fetch(BASE + '/sitemap.xml')).text()).includes('/doctor/'));
         for (const p of ['/', '/find-a-doctor', '/gynaecology', '/paediatrics-and-neonatology', '/specialities']) {
