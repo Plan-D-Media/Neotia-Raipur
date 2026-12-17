@@ -510,6 +510,10 @@
                 <div id="callbackFormStatus"></div>
                 <form id="callbackForm" method="POST" action="/form-sub/enquiry_submit.php">
                     <input type="hidden" name="source" value="Find a Doctor Callback Modal">
+                    <%# Every other lead form carries this; without it the double-submit CSRF check
+                        refuses the post with 403 and the visitor is told the session expired, so
+                        the lead is never saved and no conversion can be recorded. %>
+                    <input type="hidden" name="csrf_token" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
                     <div class="mb-3">
                         <label class="form-label font-weight-bold">Your Name *</label>
                         <input type="text" class="form-control" name="name" required placeholder="Enter your full name">
@@ -622,6 +626,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 btn.disabled = false;
                 btn.innerHTML = originalText;
                 if (data.status === 'success' || data.success) {
+                    // one-time Google Ads conversion for this saved lead (partials/tracking.ejs);
+                    // the token only exists on the live site and only for a real new save
+                    if (data.conversion && window.nbrConversion) window.nbrConversion(data.conversion);
                     statusDiv.innerHTML = '<div class="alert alert-success d-flex align-items-center mb-3"><i class="fas fa-check-circle me-2 fs-5"></i><div><strong>Thank You!</strong> Callback request submitted. Our team will contact you shortly.</div></div>';
                     callbackForm.reset();
                     setTimeout(function() {

@@ -562,7 +562,7 @@ app.use((req, res, next) => {
     res.locals.tel = telHref;
     // Public domain for canonical / og:url. Empty = relative links only (Raipur domain not final yet)
     res.locals.siteUrl = (process.env.SITE_URL || res.locals.siteInfo.siteUrl || '').replace(/\/+$/, '');
-    // Google tag / Meta Pixel (partials/tracking-head.ejs): live site only (see trackingEnabledFor)
+    // Google tag, Analytics, Search Console, Meta Pixel (partials/tracking.ejs): live site only (see trackingEnabledFor)
     res.locals.trackingEnabled = trackingEnabledFor(req);
     // Public reCAPTCHA v3 site key for the forms (public by design, but tied to a domain)
     res.locals.recaptchaSiteKey = process.env.RECAPTCHA_SITE_KEY || '';
@@ -1018,14 +1018,26 @@ function idemKey(body) {
     const k = String((body && body.nbr_key) || '').trim();
     return /^[A-Za-z0-9._:-]{8,100}$/.test(k) ? k : 'srv-' + crypto.randomUUID();
 }
-// Tracking codes run only on the live site: production, not preview / Vercel, and only for requests
-// to the SITE_URL host (never localhost or the onrender.com address), never on admin pages.
+// Tracking codes run only on the live site: the request's host must be the SITE_URL host, so
+// localhost, the Vercel preview and the onrender.com address never reach the ad accounts, and
+// never on admin pages or in preview mode.
+//
+// NODE_ENV is deliberately NOT part of this test. It used to be, and that is what switched every
+// tag off after the Render deploy: the live instance runs without NODE_ENV=production (no HSTS
+// header, and ?v= assets answer "no-cache" instead of "immutable"), so IS_PRODUCTION was false and
+// the partial rendered nothing on every page. The host is what actually identifies the live site.
 const TRACKING_HOST = (() => {
     try { return process.env.SITE_URL ? new URL(process.env.SITE_URL).hostname.toLowerCase() : ''; } catch (e) { return ''; }
 })();
+// req.hostname prefers the proxy's X-Forwarded-Host (only when "trust proxy" is on); the Host
+// header is checked too, so a proxy that forwards one and not the other still matches.
+function requestHosts(req) {
+    return [req.hostname, String(req.get('host') || '').split(':')[0]]
+        .map(h => String(h || '').toLowerCase().replace(/\.$/, ''));
+}
 function trackingEnabledFor(req) {
-    return IS_PRODUCTION && !PREVIEW_MODE && !process.env.VERCEL && !!TRACKING_HOST &&
-        String(req.hostname || '').toLowerCase() === TRACKING_HOST && !req.path.startsWith('/admin');
+    return !PREVIEW_MODE && !process.env.VERCEL && !!TRACKING_HOST &&
+        requestHosts(req).includes(TRACKING_HOST) && !req.path.startsWith('/admin');
 }
 // One-time Google Ads conversion flag: set in the session when a form that ends on a thank-you page
 // has saved its lead, cleared by the first view of that thank-you page (10-minute limit). The session
@@ -1045,6 +1057,16 @@ function takeConversion(req, page) {
     if (flag.page !== page || !flag.id || !(now - flag.at < CONVERSION_WINDOW_MS) || usedConversions.has(flag.id)) return false;
     usedConversions.set(flag.id, now);
     return true;
+}
+
+// Forms that confirm in place (no thank-you page): the success JSON carries a one-time token and
+// the browser fires the same Google Ads conversion once for it (lead-client.js -> nbrConversion).
+// Minted only for a real new save on the live site: a validation error, a duplicate (the offline
+// queue retrying the same idempotency key) and every non-live host get nothing. The token is just
+// an id — no lead data goes to Google or Meta.
+function conversionField(res, result) {
+    return (res.locals.trackingEnabled && result && result.ok && !result.duplicate)
+        ? { conversion: crypto.randomBytes(9).toString('hex') } : {};
 }
 
 // The visitor-facing failure line (only when not even a fallback copy could be made)
@@ -1162,13 +1184,13 @@ app.post('/form-sub/booking_band_submit.php', upload.none(), security.formProtec
     if (!result.ok) {
         return res.json({ rettype: 'error', status: 'error', retmessage: result.message || pleaseCallMessage() });
     }
-    res.json({
+    res.json(Object.assign({
         rettype: 'success',
         status: 'success',
         success: true,
         retmessage: 'Thank you. We will call you to confirm your appointment.',
         leadId: result.leadId
-    });
+    }, conversionField(res, result))); // the band confirms in place: the conversion fires here
 });
 
 // Modal Doctor Appointment Submit (AJAX from appointment-popup on the doctor page)
@@ -1192,14 +1214,14 @@ app.post('/form-sub/appointment_submit.php', upload.none(), security.formProtect
     if (!result.ok) {
         return res.json({ rettype: 'error', status: 'error', retmessage: result.message || pleaseCallMessage() });
     }
-    res.json({
+    res.json(Object.assign({
         rettype: 'success',
         status: 'success',
         success: true,
         retmessage: 'Appointment booked successfully',
         appointmentId: result.leadId,
         leadId: result.leadId
-    });
+    }, conversionField(res, result))); // the popup confirms in place: the conversion fires here
 });
 
 // Callback & Contact Form Submission (AJAX & Form POST).
@@ -1232,16 +1254,19 @@ const handleEnquirySubmission = async (req, res) => {
     }
     // Only the forms that end on /thank-you-for-enquiry: the callback modal (it sends no "source";
     // the contact page and the Find a Doctor modal do, and confirm in place) and no-JS posts.
-    if (!wantsJson || !body.source) markConversion(req, 'enquiry');
+    const confirmsInPlace = wantsJson && !!body.source;
+    if (!confirmsInPlace) markConversion(req, 'enquiry');
     if (wantsJson) {
-        return res.json({
+        // Exactly one of the two paths records the conversion: the thank-you page or, for the
+        // forms that confirm in place, the one-time token in this response.
+        return res.json(Object.assign({
             rettype: 'success',
             status: 'success',
             success: true,
             retmessage: 'Callback request registered successfully',
             enquiryId: result.leadId,
             leadId: result.leadId
-        });
+        }, confirmsInPlace ? conversionField(res, result) : {}));
     }
     res.redirect('/thank-you-for-enquiry');
 };

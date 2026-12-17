@@ -60,6 +60,9 @@
             submit.disabled = false;
             submit.textContent = original;
             if (json && (json.rettype === 'success' || json.success)) {
+                // one-time Google Ads conversion for this saved lead; nbrConversion ignores a
+                // token it has already fired, so the NBRLead path above cannot double count
+                if (json.conversion && window.nbrConversion) window.nbrConversion(json.conversion);
                 say(json.retmessage || 'Thank you. We will call you to confirm your appointment.', false);
                 form.reset();
             } else {
