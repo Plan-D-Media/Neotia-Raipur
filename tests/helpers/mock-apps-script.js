@@ -4,7 +4,7 @@
  * timestamp, the 302-redirect answer, duplicate skipping, formula-injection prefixing —
  * so the whole delivery pipeline can be tested without ever calling real Google.
  *
- * Round 8: it also enforces the sheet's 21-column layout the way the real script does — it maps
+ * Round 8: it also enforces the sheet's 22-column layout the way the real script does — it maps
  * the incoming row onto HEADERS, blanks the six staff columns, and records any header the website
  * sent that the sheet does not have (state.unknownColumns). A test can therefore catch a row
  * builder that drifts from the script's header row.
@@ -23,9 +23,10 @@ const crypto = require('crypto');
 const HEADERS = [
     'Timestamp (IST)', 'Lead ID', 'Priority', 'Name', 'Phone', 'Concern', 'Duration',
     'Preferred Doctor', 'Form Location', 'GCLID', 'FBCLID', 'Landing Page', 'Referrer',
-    'Device', 'Status', 'Called?', 'Outcome', 'Notes', 'Reminder 1', 'Reminder 2', 'Reminder 3'
+    'Device', 'Status', 'Preferred Booking Date',
+    'Called?', 'Outcome', 'Notes', 'Reminder 1', 'Reminder 2', 'Reminder 3'
 ];
-const WEBSITE_COLUMNS = 15; // Timestamp (IST) … Status; the rest belong to the staff
+const WEBSITE_COLUMNS = 16; // Timestamp (IST) … Preferred Booking Date; the rest belong to the staff
 
 function start({ port = 0, secret = 'test-apps-script-secret' } = {}) {
     const state = freshState();
@@ -34,7 +35,7 @@ function start({ port = 0, secret = 'test-apps-script-secret' } = {}) {
     function freshState() {
         return {
             rows: [],            // appended sheet rows (objects, keyed by header)
-            rowValues: [],       // the same rows as ordered 21-cell arrays, as the sheet stores them
+            rowValues: [],       // the same rows as ordered 22-cell arrays, as the sheet stores them
             unknownColumns: [],  // headers the website sent that the sheet does not have
             emailLog: [],        // lead ids emailed
             alerts: [],

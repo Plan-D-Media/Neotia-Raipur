@@ -25,7 +25,7 @@ const path = require('path');
 const SUITES = [
     // isolation runs first: if a test could reach a live Apps Script, nothing else should start
     { name: 'isolation', file: 'test_delivery_isolation.js', what: 'no test can call a live Apps Script / CRM / email' },
-    { name: 'sheet', file: 'test_sheet_layout.js', what: 'the 21-column Google Sheet layout and the Referrer labels' },
+    { name: 'sheet', file: 'test_sheet_layout.js', what: 'the 22-column Google Sheet layout, the Preferred Booking Date and the Referrer labels' },
     { name: 'routes', file: 'test_routes.js', what: 'every public route, the redirects, the enquiry endpoint' },
     { name: 'admin', file: 'test_admin.js', what: 'the admin CMS' },
     { name: 'cms', file: 'test_cms_pages.js', what: 'the page manager' },

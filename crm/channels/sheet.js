@@ -39,17 +39,42 @@ function doctorLabel(value) {
     return v;
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
 /**
- * The 21 columns of the sheet, in order. The website fills columns 1-15
- * (Timestamp (IST) … Status); Called?, Outcome, Notes and Reminder 1-3 belong to the staff and
- * are sent blank (the script never writes into them on an existing row — it only ever appends).
+ * The preferred booking date as "05 Dec 2026", or '' when there is none.
+ * Delivery re-reads the lead from PostgreSQL, where node-postgres turns the `date` column into a
+ * Date at LOCAL midnight, so it is read by its local parts (toISOString would give the day before
+ * in IST). The DB-down fallback path passes the form's 'YYYY-MM-DD' string instead.
+ */
+function bookingDate(value) {
+    if (!value) return '';
+    let y, m, d;
+    if (value instanceof Date) {
+        if (isNaN(value)) return '';
+        y = value.getFullYear(); m = value.getMonth(); d = value.getDate();
+    } else {
+        const x = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!x) return '';
+        y = +x[1]; m = +x[2] - 1; d = +x[3];
+    }
+    if (!MONTHS[m]) return '';
+    return `${String(d).padStart(2, '0')} ${MONTHS[m]} ${y}`;
+}
+
+/**
+ * The 22 columns of the sheet, in order. The website fills columns 1-16
+ * (Timestamp (IST) … Preferred Booking Date); Called?, Outcome, Notes and Reminder 1-3 belong to
+ * the staff and are sent blank (the script never writes into them on an existing row — it only
+ * ever appends).
  */
 const SHEET_HEADERS = [
     'Timestamp (IST)', 'Lead ID', 'Priority', 'Name', 'Phone', 'Concern', 'Duration',
     'Preferred Doctor', 'Form Location', 'GCLID', 'FBCLID', 'Landing Page', 'Referrer',
-    'Device', 'Status', 'Called?', 'Outcome', 'Notes', 'Reminder 1', 'Reminder 2', 'Reminder 3'
+    'Device', 'Status', 'Preferred Booking Date',
+    'Called?', 'Outcome', 'Notes', 'Reminder 1', 'Reminder 2', 'Reminder 3'
 ];
-const WEBSITE_COLUMNS = 15; // Timestamp (IST) … Status
+const WEBSITE_COLUMNS = 16; // Timestamp (IST) … Preferred Booking Date
 
 function buildRow(lead) {
     return {
@@ -68,7 +93,8 @@ function buildRow(lead) {
         // Round 8: a plain-English source label, not the raw referring URL
         'Referrer': referrerLabel.labelFor(lead),
         'Device': cap(lead.device),
-        'Status': 'New'
+        'Status': 'New',
+        'Preferred Booking Date': bookingDate(lead.appointment_date)
     };
 }
 
@@ -79,7 +105,7 @@ async function attempt(lead) {
 }
 
 module.exports = {
-    attempt, buildRow, istTimestamp, prettyPhone, doctorLabel,
+    attempt, buildRow, istTimestamp, prettyPhone, doctorLabel, bookingDate,
     SHEET_HEADERS, WEBSITE_COLUMNS,
     isConfigured: appsScript.isConfigured
 };

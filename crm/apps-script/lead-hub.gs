@@ -19,27 +19,40 @@
 
 var MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
 
-// The exact header row, in exactly this order. Columns 1-15 are written by the website;
+// The exact header row, in exactly this order. Columns 1-16 are written by the website;
 // Called?, Outcome, Notes and the Reminders belong to the staff and are never touched.
+// Rows are written BY POSITION (appendRow of HEADERS in this order), never by matching the
+// sheet's own header text.
 //
 // Round 8: 21 columns, down from 26. Source, Medium, Campaign, Term / Ad and Content were removed
 // from the sheet — "Referrer" now carries a plain-English label ("Google Ads", "Google – organic",
 // "Facebook / Instagram", "ChatGPT", "Direct", or the referring site's domain) that the website
 // builds. Every one of those fields is still stored in the database and shown in the admin.
 //
-//   A  Timestamp (IST)   H  Preferred Doctor   O  Status        <- dropdown
-//   B  Lead ID           I  Form Location      P  Called?       <- dropdown
-//   C  Priority          J  GCLID              Q  Outcome       <- dropdown
-//   D  Name              K  FBCLID             R  Notes
-//   E  Phone             L  Landing Page       S  Reminder 1    <- date
-//   F  Concern           M  Referrer           T  Reminder 2    <- date
-//   G  Duration          N  Device             U  Reminder 3    <- date
+// Dec 2026: 22 columns. "Preferred Booking Date" (the booking forms' preferred date, "05 Dec 2026",
+// blank when the form has none) is column P, the last website column; the staff columns moved
+// one to the right.
+//
+//   A  Timestamp (IST)   H  Preferred Doctor   O  Status
+//   B  Lead ID           I  Form Location      P  Preferred Booking Date
+//   C  Priority          J  GCLID              Q  Called?       <- dropdown
+//   D  Name              K  FBCLID             R  Outcome       <- dropdown
+//   E  Phone             L  Landing Page       S  Notes
+//   F  Concern           M  Referrer           T  Reminder 1    <- date
+//   G  Duration          N  Device             U  Reminder 2    <- date
+//                                              V  Reminder 3    <- date
+//
+// The LIVE main lead sheet differs from this list in its labels only: a title banner in row 1,
+// headers in row 2, column O labelled "Notes" (it receives the Status value "New"), and its own
+// ten staff columns from Q onwards. Writing is by position, so the labels do not matter — but
+// NEVER run setupSheet() on the live sheet (see reports/apps-script-setup.md).
 var HEADERS = [
   'Timestamp (IST)', 'Lead ID', 'Priority', 'Name', 'Phone', 'Concern', 'Duration',
   'Preferred Doctor', 'Form Location', 'GCLID', 'FBCLID', 'Landing Page', 'Referrer',
-  'Device', 'Status', 'Called?', 'Outcome', 'Notes', 'Reminder 1', 'Reminder 2', 'Reminder 3'
+  'Device', 'Status', 'Preferred Booking Date',
+  'Called?', 'Outcome', 'Notes', 'Reminder 1', 'Reminder 2', 'Reminder 3'
 ];
-var WEBSITE_COLUMNS = 15; // Timestamp (IST) … Status
+var WEBSITE_COLUMNS = 16; // Timestamp (IST) … Preferred Booking Date
 
 var STATUS_OPTIONS = ['New', 'Contacted', 'Appointment Booked', 'Not Reachable', 'Not Interested', 'Duplicate', 'Spam'];
 var CALLED_OPTIONS = ['Yes', 'No'];
@@ -211,6 +224,7 @@ function emailRows(d) {
     ['Concern', d.concern],
     ['How long', d.duration],
     ['Preferred doctor', d.preferredDoctor],
+    ['Preferred date', d.preferredDate],
     ['Submitted', d.submitted],
     ['Form', d.form],
     ['Source / Medium', d.sourceMedium],
@@ -366,7 +380,9 @@ function actionAlert(d) {
 
 // ---------------------------------------------------------------------------
 // setupSheet() — run by hand on the sheet. Never overwrites lead data: if the header row
-// differs from the expected 21 columns it stops and reports, changing nothing.
+// differs from the expected 22 columns it stops and reports, changing nothing.
+// It is for a fresh copy of the standard layout only: NEVER run it on the live main lead sheet
+// (banner in row 1, its own staff columns), see reports/apps-script-setup.md.
 //
 // Round 8: the columns moved (Status was T, it is now O; the reminders were X-Z, they are now
 // S-U). Dropdowns, date validation and conditional formatting all remember the cells they were
