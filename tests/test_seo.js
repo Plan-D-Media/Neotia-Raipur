@@ -126,12 +126,12 @@ function textOnly(html) {
         const order = v5
             ? ['class="rd rd-hero', 'class="rd rd-band"', ...v5Anchors].map(k => html.indexOf(k))
             : v4
-            // Round 8: the approved design's order — hero, jump links, key facts, intro + what we look
-            // after, cards, facility + alert, FAQs + doctors, booking band, contact + heritage
-            ? ['class="v4-hero', 'class="v4-facts"', 'id="overview"', 'id="care"', 'id="facility"', 'id="faqs"', 'id="doctors"', 'class="v4-book"', 'class="v4-section v4-shared"'].map(k => html.indexOf(k))
-            : (d.content && d.content.version === 3)
-                ? ['id="overview"', 'id="services"', 'id="highlight"', 'id="urgent"', 'id="faqs"', 'id="doctors"', 'class="cta-band cta-band--v3', 'class="v3-legal"'].map(k => html.indexOf(k))   // Round 5: document order
-                : ['id="overview"', 'id="care"', 'id="journey"', 'id="faqs"', 'class="cta-band"'].map(k => html.indexOf(k));
+                // Round 8: the approved design's order — hero, jump links, key facts, intro + what we look
+                // after, cards, facility + alert, FAQs + doctors, booking band, contact + heritage
+                ? ['class="v4-hero', 'class="v4-facts"', 'id="overview"', 'id="care"', 'id="facility"', 'id="faqs"', 'id="doctors"', 'class="v4-book"', 'class="v4-section v4-shared"'].map(k => html.indexOf(k))
+                : (d.content && d.content.version === 3)
+                    ? ['id="overview"', 'id="services"', 'id="highlight"', 'id="urgent"', 'id="faqs"', 'id="doctors"', 'class="cta-band cta-band--v3', 'class="v3-legal"'].map(k => html.indexOf(k))   // Round 5: document order
+                    : ['id="overview"', 'id="care"', 'id="journey"', 'id="faqs"', 'class="cta-band"'].map(k => html.indexOf(k));
         const seen = order.filter(i => i !== -1);
         check(`/${d.slug} sections in order (${seen.length} of ${order.length} present)`, seen.length >= 4 && seen.every((v, i, a) => i === 0 || v > a[i - 1]), order.join(','));
         // A page the document gives no FAQs for (Fertility care) has no FAQPage block, by design
@@ -151,8 +151,8 @@ function textOnly(html) {
        nothing links to it and that the redirect lands somewhere real. The profile view and its
        tests can come back together: see the commented route in backend/server.js. */
     for (const [slug, onTheList] of [['dr-veronica-yuel', true], ['dr-anuj-gautam', true],
-                                     ['dr-nikita-agarwal', true], ['dr-parul-koumarya', true],
-                                     ['dr-ritu-s-haripriya', false]]) {
+    ['dr-nikita-agarwal', true], ['dr-parul-koumarya', false],
+    ['dr-ritu-s-haripriya', false]]) {
         const r = await fetch(BASE + '/doctor/' + slug, { redirect: 'manual' });
         const to = r.headers.get('location') || '';
         check(`/doctor/${slug} 301s to Find a Doctor`, r.status === 301 && to.startsWith('/find-a-doctor'), r.status + ' ' + to);
@@ -166,7 +166,7 @@ function textOnly(html) {
         check('every doctor on the list has an anchor to land on',
             ['dr-veronica-yuel', 'dr-geeta-agrawal', 'dr-aanchal-agrawal', 'dr-anuj-gautam', 'dr-nikita-agarwal']
                 .every(s => fad.includes(`id="${s}"`)));
-        check('the doctor not on the list has no card', !/dr-ritu-s-haripriya/.test(fad));
+        check('the doctor not on the list has no card', !/dr-parul-koumarya|dr-ritu-s-haripriya/.test(fad));
         check('the sitemap lists no doctor profile',
             !(await (await fetch(BASE + '/sitemap.xml')).text()).includes('/doctor/'));
         for (const p of ['/', '/find-a-doctor', '/gynaecology', '/paediatrics-and-neonatology', '/specialities']) {

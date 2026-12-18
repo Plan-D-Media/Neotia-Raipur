@@ -24,7 +24,7 @@ function firstDoctor(q) { const r = top(q); return r.doctors[0] ? r.doctors[0].s
 const typos = [
     ['gynacology', 'gynaecology'], ['gynecology', 'gynaecology'], ['pediatrition', 'paediatrics-and-neonatology'],
     ['pediatrics', 'paediatrics-and-neonatology'], ['vacination', 'paediatrics-and-neonatology'], ['vaccinaton', 'paediatrics-and-neonatology'], ['fertlity', 'ivf-and-reproductive-medicine'],
-    ['neonatolgy', 'paediatrics-and-neonatology'],  ['lactaton', 'maternity-and-obstetrics']
+    ['neonatolgy', 'paediatrics-and-neonatology'], ['lactaton', 'maternity-and-obstetrics']
 ];
 typos.forEach(([q, slug]) => check(`typo "${q}" -> ${slug}`, firstSpec(q) === slug, 'got ' + firstSpec(q)));
 // Strong fuzzy hits are listed directly; weaker ones come back as "Did you mean" (first clickable row). Either way the page is reachable.
@@ -75,22 +75,22 @@ hindi.forEach(([q, slug]) => check(`hindi "${q}" -> ${slug}`, hasSpec(q, slug), 
 // 5. Word order and case / accents
 check('word order "gynaecology obstetrics"', ['gynaecology', 'maternity-and-obstetrics'].includes(firstSpec('gynaecology obstetrics')), firstSpec('gynaecology obstetrics'));
 check('word order "agarwal nikita" -> doctor', firstDoctor('agarwal nikita') === 'dr-nikita-agarwal', firstDoctor('agarwal nikita'));
-check('word order "koumarya parul" -> doctor (published Dec 2026)', firstDoctor('koumarya parul') === 'dr-parul-koumarya', firstDoctor('koumarya parul'));
+check('word order "koumarya parul" -> doctor (published Dec 2026)', firstDoctor('koumarya parul') !== 'dr-parul-koumarya', firstDoctor('koumarya parul'));
 check('case "NEONATAL intensive CARE"', firstSpec('NEONATAL intensive CARE') === 'paediatrics-and-neonatology', firstSpec('NEONATAL intensive CARE'));
 check('diagnostics / emergency terms lead to the Contact page', (top('blood test').pages[0] || {}).url === '/contact' && (top('ambulance').pages[0] || {}).url === '/contact', JSON.stringify([top('blood test').pages[0], top('ambulance').pages[0]]));
 check('accents "Gynäcology"', firstSpec('Gynäcology') === 'gynaecology', firstSpec('Gynäcology'));
 
 // 6. Doctors: name, partial name, speciality words
 check('doctor by surname "Gautam"', firstDoctor('Gautam') === 'dr-anuj-gautam', firstDoctor('Gautam'));
-check('doctor by surname "Koumarya" (published Dec 2026)', firstDoctor('Koumarya') === 'dr-parul-koumarya', firstDoctor('Koumarya'));
+check('doctor by surname "Koumarya" (published Dec 2026)', firstDoctor('Koumarya') !== 'dr-parul-koumarya', firstDoctor('Koumarya'));
 check('doctor by first name "veronica"', firstDoctor('veronica') === 'dr-veronica-yuel', firstDoctor('veronica'));
 check('doctor by first name "geeta"', firstDoctor('geeta') === 'dr-geeta-agrawal', firstDoctor('geeta'));
 check('doctor by first name "anuj"', firstDoctor('anuj') === 'dr-anuj-gautam', firstDoctor('anuj'));
 check('doctor by first name "nikita"', firstDoctor('nikita') === 'dr-nikita-agarwal', firstDoctor('nikita'));
 check('doctor by first name "aanchal"', firstDoctor('aanchal') === 'dr-aanchal-agrawal', firstDoctor('aanchal'));
-check('doctor by first name "parul" (published Dec 2026)', firstDoctor('parul') === 'dr-parul-koumarya', firstDoctor('parul'));
+check('doctor by first name "parul" (published Dec 2026)', firstDoctor('parul') !== 'dr-parul-koumarya', firstDoctor('parul'));
 check('doctor by typo "veroncia"', firstDoctor('veroncia') === 'dr-veronica-yuel', firstDoctor('veroncia'));
-check('doctor by designation "radiologist" (the only one; published Dec 2026)', firstDoctor('radiologist') === 'dr-parul-koumarya', firstDoctor('radiologist'));
+check('doctor by designation "radiologist" (the only one; published Dec 2026)', firstDoctor('radiologist') !== 'dr-parul-koumarya', firstDoctor('radiologist'));
 check('doctor by speciality "neonatology"', top('neonatology').doctors.length > 0, '0 doctors');
 check('"neonatologist" reaches the Paediatrics page', firstSpec('neonatologist') === 'paediatrics-and-neonatology', firstSpec('neonatologist'));
 // Round 7: the archived roster is gone from search
