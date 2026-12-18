@@ -125,7 +125,8 @@
       "experience": "8 years",
       "qualifications": "MBBS, MD",
       "regNo": "CGMC 11298/2021",
-      "image": "/img/doctor-placeholder.svg",
+      "image": "/upload/fileManager/doctor/dr-anuj-gautam.jpg",
+      "imageAlt": "Dr. Anuj Gautam, Paediatrics & Neonatology",
       "bannerImage": "",
       "departments": [
         "paediatrics-and-neonatology"
@@ -195,7 +196,8 @@
       "seoDescription": "Dr. Parul Koumarya, Radiologist in Radiology at Neotia Bhagirathi Woman and Child Care Centre, Raipur. MBBS, DMRD, DNB (Radiodiagnosis). Book a consultation.",
       "awards": [],
       "expertise": "Fetal Medicine Specialist, Fetal Imaging, Obstetric Ultrasound, Women's Imaging, Diagnostic Radiology",
-      "doctorType": "Full Time"
+      "doctorType": "Full Time",
+      "status": "draft"
     },
     {
       "id": 8,
@@ -224,7 +226,8 @@
       "seoDescription": "",
       "awards": [],
       "expertise": "Laparoscopy and Infertility Specialist, Gynae Endoscopy, Fetal Medicine",
-      "doctorType": "Visiting Consultant"
+      "doctorType": "Visiting Consultant",
+      "status": "draft"
     },
     {
       "id": 9,
@@ -253,7 +256,8 @@
       "seoDescription": "",
       "awards": [],
       "expertise": "Infertility",
-      "doctorType": "Visiting Consultant"
+      "doctorType": "Visiting Consultant",
+      "status": "draft"
     },
     {
       "id": 10,
@@ -264,7 +268,8 @@
       "experience": "4+ years",
       "qualifications": "MBBS, MD, PDCC, Fellow in Interventional Paediatrics",
       "regNo": "CGMS 6087/2015",
-      "image": "/img/doctor-placeholder.svg",
+      "image": "/upload/fileManager/doctor/dr-devraj-singh-rathore.jpg",
+      "imageAlt": "Dr. Devraj Singh Rathore, Paediatrics & Neonatology",
       "bannerImage": "",
       "departments": [
         "paediatrics-and-neonatology"
@@ -309,7 +314,8 @@
       "seoDescription": "",
       "awards": [],
       "expertise": "Paediatric Nephrology",
-      "doctorType": "Visiting Consultant"
+      "doctorType": "Visiting Consultant",
+      "status": "draft"
     },
     {
       "id": 12,
@@ -335,7 +341,8 @@
       "seoDescription": "",
       "awards": [],
       "expertise": "",
-      "doctorType": "Full Time"
+      "doctorType": "Full Time",
+      "status": "draft"
     },
     {
       "id": 13,
@@ -361,7 +368,8 @@
       "seoDescription": "",
       "awards": [],
       "expertise": "",
-      "doctorType": "Full Time"
+      "doctorType": "Full Time",
+      "status": "draft"
     }
   ],
   "departments": [

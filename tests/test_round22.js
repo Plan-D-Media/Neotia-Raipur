@@ -338,16 +338,19 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
         const seed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.seed.json'), 'utf8'));
         const onList = spec.doctors.map(d => d.slug);
         // Dec 2026 (doctors & social update): Dr. Parul Koumarya is published and six doctors are added,
-        // so twelve doctors are shown and only Dr. Ritu S Haripriya stays hidden
-        const hide = spec.hide.filter(s => s !== 'dr-parul-koumarya');
+        // so twelve doctors are shown and only Dr. Ritu S Haripriya stays hidden.
+        // 18 Dec 2026: Dr. Rupesh Kumar Jain, Dr. Shalini Jain Agrawal and Dr. Shilpa Pawar are
+        // unpublished too (status "draft", records kept), so nine are shown and four are hidden
+        const hide = [...spec.hide.filter(s => s !== 'dr-parul-koumarya'),
+            'dr-rupesh-kumar-jain', 'dr-shalini-jain-agrawal', 'dr-shilpa-pawar', 'dr-avan-suryavanshi', 'dr-anamika-gupta'];
 
         for (const [name, db] of [['live data', live], ['the seed', seed]]) {
             const docs = db.doctors || [];
             const shown = docs.filter(d => d.status !== 'draft');
-            check(`${D} ${name} shows exactly the twelve listed doctors`,
-                shown.length === 12 && onList.every(s => shown.some(d => d.slug === s)),
+            check(`${D} ${name} shows exactly the nine published doctors`,
+                shown.length === 6 && onList.every(s => shown.some(d => d.slug === s)),
                 shown.map(d => d.slug).join(', '));
-            check(`${D} ${name} keeps the one who is not on it, hidden rather than deleted`,
+            check(`${D} ${name} keeps the hidden doctors, hidden rather than deleted`,
                 hide.every(s => docs.some(d => d.slug === s && d.status === 'draft')));
             check(`${D} ${name} gives every listed doctor their field of expertise`,
                 spec.doctors.every(w => (docs.find(d => d.slug === w.slug) || {}).expertise === w.expertise));
@@ -379,15 +382,15 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
         check(`${D} every listed doctor has a card with an anchor to land on`,
             onList.every(s => fad.includes(`id="${s}"`)));
         check(`${D} each card shows the field of expertise`,
-            (fad.match(/class="doctor-expertise"/g) || []).length === 10);
+            (fad.match(/class="doctor-expertise"/g) || []).length === 6);
         check(`${D} no hidden doctor appears on the list`,
             hide.every(s => !fad.includes(s)));
         check(`${D} a card's only action is Quick Booking`,
-            !/View Profile</.test(fad) && (fad.match(/aria-label="Quick Booking with /g) || []).length === 12);
+            !/View Profile</.test(fad) && (fad.match(/aria-label="Quick Booking with /g) || []).length === 6);
 
         const home = await get('/');
         check(`${D} the homepage cards carry Quick Booking alone`,
-            (home.match(/class="dc-card__actions"/g) || []).length === 9
+            (home.match(/class="dc-card__actions"/g) || []).length === 6
             && !/View Profile</.test(home)
             && !/href="\/doctor\//.test(home));
         // ROUND-22 HIDDEN: the footer Doctors column is commented out in partials/footer.ejs; restored,
@@ -395,14 +398,14 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
         const footerSrc = require('fs').readFileSync(require('path').join(__dirname, '..', 'frontend', 'views', 'partials', 'footer.ejs'), 'utf8');
         const footerDoctorsHidden = footerSrc.includes('ROUND-22 HIDDEN: footer Doctors column (restore');
         check(footerDoctorsHidden ? `${D} the footer Doctors column is hidden (no heading, no doctor links)`
-                                  : `${D} the footer Doctors column points at the list`,
+            : `${D} the footer Doctors column points at the list`,
             footerDoctorsHidden ? !/href="\/find-a-doctor#dr-/.test(home.slice(home.indexOf('<footer')))
-                                  && !home.includes('<h2 class="footer-title">Doctors</h2>')
-                                : (home.match(/href="\/find-a-doctor#dr-/g) || []).length === 5);
+                && !home.includes('<h2 class="footer-title">Doctors</h2>')
+                : (home.match(/href="\/find-a-doctor#dr-/g) || []).length === 5);
 
         for (const p of ['/', '/find-a-doctor', '/gynaecology', '/maternity-and-obstetrics',
-                         '/paediatrics-and-neonatology', '/ivf-and-reproductive-medicine',
-                         '/about', '/specialities', '/contact']) {
+            '/paediatrics-and-neonatology', '/ivf-and-reproductive-medicine',
+            '/about', '/specialities', '/contact']) {
             check(`${D} ${p} links to no doctor profile`, !(await get(p)).includes('href="/doctor/'));
         }
         check(`${D} the sitemap lists no doctor profile`, !(await get('/sitemap.xml')).includes('/doctor/'));
@@ -427,7 +430,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
     {
         const D = 'IMG';
         for (const p of ['/about', '/gynaecology', '/maternity-and-obstetrics',
-                         '/paediatrics-and-neonatology']) {
+            '/paediatrics-and-neonatology']) {
             const html = await get(p);
             const imgs = html.match(/<img\b[^>]*>/g) || [];
             const rd = imgs.filter(t => /\/img\/(redesign|[a-z-]*hero)/.test(t));
@@ -474,8 +477,10 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
             ['Dr. Anamika Gupta', '', '5 years', 'MBBS, MD, CCEPC, PDCC - Critical Care, Anaesthesiology &amp; Critical Care', 'CGMC 14139/2023', '', 'As per Roster'],
             ['Dr. Avan Suryavanshi', '', '8 years', 'MBBS, DNB, PDCC (AIIMS), FPCC in Pain &amp; Palliative Medicine', 'CGMC 14702/2024', '', 'As per Roster']];
         const RD = /<li class="rd-soft rd-doc">[\s\S]*?Quick Booking<\/a>/g;   // each card, up to its one button
-        const CARD = { '/find-a-doctor': /<div class="sec001-item[\s\S]*?Quick Booking<\/a>/g, '/': /<article class="dc-card">[\s\S]*?<\/article>/g,
-            '/gynaecology': RD, '/maternity-and-obstetrics': RD, '/paediatrics-and-neonatology': RD };
+        const CARD = {
+            '/find-a-doctor': /<div class="sec001-item[\s\S]*?Quick Booking<\/a>/g, '/': /<article class="dc-card">[\s\S]*?<\/article>/g,
+            '/gynaecology': RD, '/maternity-and-obstetrics': RD, '/paediatrics-and-neonatology': RD
+        };
         for (const [p, re] of Object.entries(CARD)) {
             const cards = (await get(p)).match(re) || [];
             check(`${D} A3 ${p} renders doctor cards`, cards.length > 0, String(cards.length));
