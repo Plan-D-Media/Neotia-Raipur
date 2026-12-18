@@ -35,6 +35,7 @@ const SUITES = [
     { name: 'pipeline', file: 'test_lead_pipeline.js', what: 'save-first delivery, retries, fallback' },
     { name: 'concurrency', file: 'test_lead_concurrency.js', what: '200 concurrent leads, no duplicates' },
     { name: 'leads-security', file: 'test_lead_security.js', what: 'CSRF, spam, lockout, no PII in logs' },
+    { name: 'admin-dates', file: 'test_admin_dates.js', what: 'the preferred date in the admin: lists, detail, dashboard, CSV ("22 Dec 2026")' },
     { name: 'search', file: 'test_search.js', what: 'search behaviour and synonyms' },
     { name: 'search:fuzzy', file: 'test_search_fuzzy.js', what: 'fuzzy-search accuracy targets' },
     { name: 'seo', file: 'test_seo.js', what: 'titles, JSON-LD, section order, content rules' },

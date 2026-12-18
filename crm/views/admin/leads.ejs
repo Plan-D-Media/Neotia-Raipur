@@ -81,6 +81,7 @@
                     <th>Name</th>
                     <th>Phone</th>
                     <th>Concern</th>
+                    <th>Preferred date</th>
                     <th>Source</th>
                     <th>Status</th>
                     <th title="Delivery: Sheet / Email / CRM">Delivery</th>
@@ -89,7 +90,7 @@
             </thead>
             <tbody>
                 <% if (!leads.length) { %>
-                <tr><td colspan="10" class="text-center text-muted py-4">No leads match these filters.</td></tr>
+                <tr><td colspan="11" class="text-center text-muted py-4">No leads match these filters.</td></tr>
                 <% } %>
                 <% leads.forEach(lead => { %>
                 <tr>
@@ -102,6 +103,7 @@
                     <td><%= lead.name %></td>
                     <td class="font-monospace small"><%= maskPhone(lead.phone_e164) %></td>
                     <td class="small" style="max-width:260px;"><%= (lead.concern || '').slice(0, 90) %></td>
+                    <td class="small text-nowrap"><%= bookingDate(lead.appointment_date) || '—' %></td>
                     <td class="small"><%= lead.source %><%= lead.medium && lead.medium !== 'none' ? ' / ' + lead.medium : '' %></td>
                     <td><span class="badge badge-status-<%= lead.status %> border"><%= lead.status %></span></td>
                     <td class="text-nowrap">

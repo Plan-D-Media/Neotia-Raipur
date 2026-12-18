@@ -21,7 +21,7 @@ const pgLeadStore = require('../crm/pipeline/lead-store');
 const deliveryWorker = require('../crm/pipeline/delivery-worker');
 const security = require('./lib/security');
 const adminAuth = require('./lib/admin-auth');
-const { istTimestamp } = require('../crm/channels/sheet');
+const { istTimestamp, bookingDate } = require('../crm/channels/sheet');
 
 // Production must be configured explicitly; development falls back with a warning.
 // Vercel sets NODE_ENV=production on every deployment, including the read-only review
@@ -1421,7 +1421,7 @@ app.get('/admin', requireAdmin, async (req, res) => {
             const shape = l => ({
                 name: l.name, phone: leadPipeline.maskPhone(l.phone_e164), status: l.status,
                 doctor_name: l.preferred_doctor, department_name: l.department,
-                appointment_date: l.appointment_date ? String(l.appointment_date).slice(0, 10) : '',
+                appointment_date: l.appointment_date || '', // formatted in dashboard.ejs with bookingDate()
                 appointment_time: l.appointment_time, message: l.concern, createdAt: l.created_at
             });
             recentAppointments = (await pgLeadStore.listLeads({ type: 'appointment', limit: 6 })).rows.map(shape);
@@ -1447,7 +1447,8 @@ app.get('/admin', requireAdmin, async (req, res) => {
         stats,
         recentAppointments,
         recentEnquiries,
-        quota
+        quota,
+        bookingDate
     });
 });
 
@@ -1456,7 +1457,7 @@ app.get('/admin', requireAdmin, async (req, res) => {
 async function renderLeadList(req, res, leadType, activeTab, pageHeading) {
     const base = {
         activeTab, pageHeading, leadType,
-        maskPhone: leadPipeline.maskPhone, fmtIST: istTimestamp,
+        maskPhone: leadPipeline.maskPhone, fmtIST: istTimestamp, bookingDate,
         filters: {
             from: req.query.from || '', to: req.query.to || '', priority: req.query.priority || '',
             source: req.query.source || '', status: req.query.status || '', search: req.query.search || ''
@@ -1523,7 +1524,8 @@ app.get('/admin/leads/export.csv', requireSuperAdmin, async (req, res) => {
         return `"${s.replace(/"/g, '""')}"`;
     };
     const csv = [cols.join(',')]
-        .concat(rows.map(r => cols.map(c => cell(c === 'created_at' ? new Date(r[c]).toISOString() : r[c])).join(',')))
+        .concat(rows.map(r => cols.map(c => cell(c === 'created_at' ? new Date(r[c]).toISOString()
+            : c === 'appointment_date' ? bookingDate(r[c]) : r[c])).join(',')))
         .join('\n');
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="neotia-leads.csv"');
@@ -1542,7 +1544,7 @@ app.get('/admin/leads/:uuid', requireAdmin, async (req, res) => {
     auditAdmin(req, 'view_lead', lead.id, {});
     renderAdmin(res, 'lead-detail', {
         activeTab: 'appointments', pageHeading: `Lead ${lead.lead_id}`,
-        lead, deliveries, fmtIST: istTimestamp
+        lead, deliveries, fmtIST: istTimestamp, bookingDate
     });
 });
 

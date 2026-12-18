@@ -26,7 +26,7 @@
                     <tr><th class="text-muted">Concern</th><td><%= lead.concern %></td></tr>
                     <% if (lead.message && lead.message !== lead.concern) { %><tr><th class="text-muted">Message</th><td><%= lead.message %></td></tr><% } %>
                     <% if (lead.preferred_doctor) { %><tr><th class="text-muted">Preferred doctor</th><td><%= lead.preferred_doctor %></td></tr><% } %>
-                    <% if (lead.appointment_date) { %><tr><th class="text-muted">Appointment date</th><td><%= String(lead.appointment_date).slice(0, 10) %> <%= lead.appointment_time || '' %></td></tr><% } %>
+                    <% if (lead.appointment_date) { %><tr><th class="text-muted">Appointment date</th><td><%= bookingDate(lead.appointment_date) %> <%= lead.appointment_time || '' %></td></tr><% } %>
                     <tr><th class="text-muted">Form</th><td><%= lead.form_location %></td></tr>
                     <tr><th class="text-muted">Source / Medium</th><td><%= lead.source %> / <%= lead.medium %></td></tr>
                     <% if (lead.campaign) { %><tr><th class="text-muted">Campaign</th><td><%= lead.campaign %> <%= lead.utm_term ? '· ' + lead.utm_term : '' %> <%= lead.utm_content ? '· ' + lead.utm_content : '' %></td></tr><% } %>
