@@ -1,5 +1,6 @@
 /*
- * Round 8: the Google Sheet layout — 21 columns, and the plain-English Referrer label.
+ * Round 8: the Google Sheet layout — 22 columns (Dec 2026: "Preferred Booking Date" added at P),
+ * and the plain-English Referrer label.
  *
  *     npm run test:sheet
  *
@@ -10,8 +11,9 @@
  *
  * Each holds its own literal copy of the header row on purpose, so changing one and not the
  * others fails here instead of in production. This suite also pins the column positions the
- * dropdowns and colours are applied to — Status O, Called? P, Outcome Q, Reminders S-U,
- * Priority C — and checks that setupSheet() clears the old rules before applying the new ones.
+ * dropdowns and colours are applied to — Status O, Preferred Booking Date P, Called? Q,
+ * Outcome R, Reminders T-V, Priority C — and checks that setupSheet() clears the old rules before
+ * applying the new ones.
  *
  * No database and no server: this runs in a second.
  */
@@ -26,10 +28,11 @@ const GS_FILE = path.join(__dirname, '..', 'crm', 'apps-script', 'lead-hub.gs');
 const EXPECTED = [
     'Timestamp (IST)', 'Lead ID', 'Priority', 'Name', 'Phone', 'Concern', 'Duration',
     'Preferred Doctor', 'Form Location', 'GCLID', 'FBCLID', 'Landing Page', 'Referrer',
-    'Device', 'Status', 'Called?', 'Outcome', 'Notes', 'Reminder 1', 'Reminder 2', 'Reminder 3'
+    'Device', 'Status', 'Preferred Booking Date',
+    'Called?', 'Outcome', 'Notes', 'Reminder 1', 'Reminder 2', 'Reminder 3'
 ];
 const REMOVED = ['Source', 'Medium', 'Campaign', 'Term / Ad', 'Content'];
-const WEBSITE_COLUMNS = 15;
+const WEBSITE_COLUMNS = 16;
 
 let pass = 0;
 const failures = [];
@@ -53,14 +56,14 @@ function gsConstants() {
 
 // ---- 1. the three copies of the header row agree -------------------------------------------
 const gs = gsConstants();
-check('the sheet has exactly 21 columns', EXPECTED.length === 21, String(EXPECTED.length));
+check('the sheet has exactly 22 columns', EXPECTED.length === 22, String(EXPECTED.length));
 check('crm/channels/sheet.js SHEET_HEADERS matches the agreed layout',
     JSON.stringify(sheet.SHEET_HEADERS) === JSON.stringify(EXPECTED), JSON.stringify(sheet.SHEET_HEADERS));
 check('crm/apps-script/lead-hub.gs HEADERS matches the agreed layout',
     JSON.stringify(gs.headers) === JSON.stringify(EXPECTED), JSON.stringify(gs.headers));
 check('tests/helpers/mock-apps-script.js HEADERS matches the agreed layout',
     JSON.stringify(mock.HEADERS) === JSON.stringify(EXPECTED), JSON.stringify(mock.HEADERS));
-check('the website writes the first 15 columns, everywhere',
+check('the website writes the first 16 columns, everywhere',
     sheet.WEBSITE_COLUMNS === WEBSITE_COLUMNS && gs.websiteColumns === WEBSITE_COLUMNS && mock.WEBSITE_COLUMNS === WEBSITE_COLUMNS,
     `sheet.js=${sheet.WEBSITE_COLUMNS} gs=${gs.websiteColumns} mock=${mock.WEBSITE_COLUMNS}`);
 
@@ -70,8 +73,9 @@ for (const col of REMOVED) {
 }
 
 // ---- 3. the column positions the script formats --------------------------------------------
-for (const [name, want] of [['Priority', 'C'], ['Status', 'O'], ['Called?', 'P'], ['Outcome', 'Q'],
-    ['Reminder 1', 'S'], ['Reminder 2', 'T'], ['Reminder 3', 'U']]) {
+for (const [name, want] of [['Priority', 'C'], ['Status', 'O'], ['Preferred Booking Date', 'P'],
+    ['Called?', 'Q'], ['Outcome', 'R'], ['Notes', 'S'],
+    ['Reminder 1', 'T'], ['Reminder 2', 'U'], ['Reminder 3', 'V']]) {
     const got = letter(EXPECTED.indexOf(name));
     check(`${name} is column ${want}`, got === want, got);
 }
@@ -108,7 +112,7 @@ const lead = {
 };
 const row = sheet.buildRow(lead);
 const keys = Object.keys(row);
-check('buildRow sends the 15 website columns, in order',
+check('buildRow sends the 16 website columns, in order',
     JSON.stringify(keys) === JSON.stringify(EXPECTED.slice(0, WEBSITE_COLUMNS)), JSON.stringify(keys));
 check('buildRow sends none of the removed columns', REMOVED.every(c => !(c in row)));
 check('buildRow sends no staff column', EXPECTED.slice(WEBSITE_COLUMNS).every(c => !(c in row)));
@@ -117,6 +121,26 @@ check('Status is New', row['Status'] === 'New');
 check('Device is capitalised', row['Device'] === 'Mobile', row['Device']);
 check('Phone is formatted', row['Phone'] === '+91 90000 00013', row['Phone']);
 check('Referrer is a label, not the raw URL', row['Referrer'] === 'Google – organic', row['Referrer']);
+check('Preferred Booking Date is blank when the lead has no date',
+    row['Preferred Booking Date'] === '', JSON.stringify(row['Preferred Booking Date']));
+check('buildRow formats the preferred date ("22 Dec 2026")',
+    sheet.buildRow({ ...lead, appointment_date: '2026-12-22' })['Preferred Booking Date'] === '22 Dec 2026');
+
+// ---- 6b. bookingDate: the form's string, the pg Date (local midnight) and blanks -----------------
+for (const [label, input, want] of [
+    ["'2026-12-22' (the form's string)", '2026-12-22', '22 Dec 2026'],
+    ['new Date(2026, 11, 22) (pg date, local midnight)', new Date(2026, 11, 22), '22 Dec 2026'],
+    ["'2026-12-05' keeps a two-digit day", '2026-12-05', '05 Dec 2026'],
+    ['new Date(2026, 0, 5)', new Date(2026, 0, 5), '05 Jan 2026'],
+    ['null', null, ''],
+    ["''", '', ''],
+    ['undefined', undefined, ''],
+    ['an invalid Date', new Date('nope'), ''],
+    ['a string that is not a date', 'tomorrow', '']
+]) {
+    const got = sheet.bookingDate(input);
+    check(`bookingDate(${label}) gives ${JSON.stringify(want)}`, got === want, JSON.stringify(got));
+}
 
 // ---- 7. the Referrer labels ------------------------------------------------------------------
 const cases = [

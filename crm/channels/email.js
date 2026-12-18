@@ -5,7 +5,7 @@
  * MailApp.getRemainingDailyQuota(), which the worker stores for the admin page.
  */
 const appsScript = require('./apps-script-client');
-const { istTimestamp, prettyPhone } = require('./sheet');
+const { istTimestamp, prettyPhone, bookingDate } = require('./sheet');
 
 const PRIORITY_BADGES = {
     'High': 'HIGH PRIORITY',
@@ -27,6 +27,7 @@ function buildEmailData(lead) {
         concern: lead.concern,
         duration: lead.duration || '',
         preferredDoctor: doctor && !/^any\s*doctor$/i.test(doctor) ? doctor : '',
+        preferredDate: bookingDate(lead.appointment_date),
         submitted: istTimestamp(lead.created_at),
         form: lead.form_location,
         sourceMedium: [lead.source, lead.medium].filter(Boolean).join(' / '),

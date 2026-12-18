@@ -25,7 +25,7 @@ const path = require('path');
 const SUITES = [
     // isolation runs first: if a test could reach a live Apps Script, nothing else should start
     { name: 'isolation', file: 'test_delivery_isolation.js', what: 'no test can call a live Apps Script / CRM / email' },
-    { name: 'sheet', file: 'test_sheet_layout.js', what: 'the 21-column Google Sheet layout and the Referrer labels' },
+    { name: 'sheet', file: 'test_sheet_layout.js', what: 'the 22-column Google Sheet layout, the Preferred Booking Date and the Referrer labels' },
     { name: 'routes', file: 'test_routes.js', what: 'every public route, the redirects, the enquiry endpoint' },
     { name: 'admin', file: 'test_admin.js', what: 'the admin CMS' },
     { name: 'cms', file: 'test_cms_pages.js', what: 'the page manager' },
@@ -35,6 +35,7 @@ const SUITES = [
     { name: 'pipeline', file: 'test_lead_pipeline.js', what: 'save-first delivery, retries, fallback' },
     { name: 'concurrency', file: 'test_lead_concurrency.js', what: '200 concurrent leads, no duplicates' },
     { name: 'leads-security', file: 'test_lead_security.js', what: 'CSRF, spam, lockout, no PII in logs' },
+    { name: 'admin-dates', file: 'test_admin_dates.js', what: 'the preferred date in the admin: lists, detail, dashboard, CSV ("22 Dec 2026")' },
     { name: 'search', file: 'test_search.js', what: 'search behaviour and synonyms' },
     { name: 'search:fuzzy', file: 'test_search_fuzzy.js', what: 'fuzzy-search accuracy targets' },
     { name: 'seo', file: 'test_seo.js', what: 'titles, JSON-LD, section order, content rules' },
