@@ -374,7 +374,7 @@
         addressLocality: 'Raipur', addressRegion: 'Chhattisgarh',
         ...((siteInfo.address.match(/\b(\d{6})\b/) || [])[1] ? { postalCode: siteInfo.address.match(/\b(\d{6})\b/)[1] } : {}),
         addressCountry: 'IN' } } : {}),
-    ...(contact.appointment ? { telephone: '+91-' + contact.appointment.replace(/^0/, '').replace(/\s+/g, '-') } : {}),
+    ...(contact.appointment ? { telephone: contact.appointmentTel } : {}),
     ...(contact.email ? { email: contact.email } : {}),
     medicalSpecialty: departments.map(d => d.name),
     ...(contact.social.length ? { sameAs: contact.social.map(s => s.url) } : {})

@@ -35,13 +35,13 @@ const PUBLIC_PAGES = ['/', '/maternity-and-obstetrics', '/gynaecology', '/paedia
     const tels = [...home.matchAll(/contact-cards__num[^"]*" translate="no" href="(tel:[^"]+)"/g)].map(m => m[1]);
     check('band tel hrefs exactly tel:+917716515000', tels.length === 4 && tels.every(t => t === 'tel:+917716515000'), tels.join(' '));
     const arias = [...home.matchAll(/contact-cards__num[^>]*aria-label="([^"]+)"/g)].map(m => m[1]);
-    check('band aria-labels are per-card', new Set(arias).size === 4 && arias.every(a => a.includes('0771 6515000')), arias.join(' | '));
+    check('band aria-labels are per-card', new Set(arias).size === 4 && arias.every(a => a.includes('0771 651 5000')), arias.join(' | '));
 
     // a card with no numbers is hidden (render the partial directly with one card emptied)
     const partial = path.join(__dirname, '..', 'frontend', 'views', 'partials', 'contact-cards.ejs');
     const cards = [
         { key: 'emergency', label: 'Emergency No.', tone: 'orange', icon: 'siren', numbers: [] },
-        { key: 'appointment', label: 'Appointment No.', tone: 'blue', icon: 'calendar-tick', numbers: [{ display: '0771 6515000', tel: '+917716515000' }] }
+        { key: 'appointment', label: 'Appointment No.', tone: 'blue', icon: 'calendar-tick', numbers: [{ display: '0771 651 5000', tel: '+917716515000' }] }
     ];
     const rendered = await ejs.renderFile(partial, { siteInfo: { contactCards: cards } });
     check('a card with no numbers is hidden', !rendered.includes('Emergency No.') && rendered.includes('Appointment No.'));
@@ -114,17 +114,19 @@ const PUBLIC_PAGES = ['/', '/maternity-and-obstetrics', '/gynaecology', '/paedia
     // 6. Banned strings on every rendered page
     for (const p of PUBLIC_PAGES) {
         const html = (await get(p)).html;
-        const bad = ['75% women staff', 'Ward No. 25', 'Sector 4'].filter(s => html.includes(s));
+        // 21 Dec 2026: the client standardised the address on Ward No. 25 … Sector 4, so the banned
+        // strings are now the old address (Mandi Gate) and the old phone format
+        const bad = ['75% women staff', 'Mandi Gate', '0771 6515000'].filter(s => html.includes(s));
         check(`${p} has no removed/old strings`, !bad.length, bad.join(', '));
     }
 
-    // 7. JSON-LD: new address and hyphenated telephone
+    // 7. JSON-LD: the standardised address and the E.164 telephone (21 Dec 2026)
     const ld = (home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [])
         .map(s => { try { return JSON.parse(s.replace(/<\/?script[^>]*>/g, '')); } catch (e) { return null; } })
         .find(o => o && o.address);
-    check('JSON-LD streetAddress is "Mandi Gate, Devendra Nagar"', ld && ld.address.streetAddress === 'Mandi Gate, Devendra Nagar', ld && JSON.stringify(ld.address));
+    check('JSON-LD streetAddress is "Ward No. 25, Devendra Nagar, Sector 4"', ld && ld.address.streetAddress === 'Ward No. 25, Devendra Nagar, Sector 4', ld && JSON.stringify(ld.address));
     check('JSON-LD locality/region/postcode/country', ld && ld.address.addressLocality === 'Raipur' && ld.address.addressRegion === 'Chhattisgarh' && ld.address.postalCode === '492001' && ld.address.addressCountry === 'IN');
-    check('JSON-LD telephone is +91-771-6515000', ld && ld.telephone === '+91-771-6515000', ld && ld.telephone);
+    check('JSON-LD telephone is +917716515000', ld && ld.telephone === '+917716515000', ld && ld.telephone);
 
     // 8. FAQ JSON-LD matches visible FAQs (or is absent) on every department page
     for (const p of ['/maternity-and-obstetrics', '/gynaecology', '/paediatrics-and-neonatology', '/ivf-and-reproductive-medicine']) {
@@ -156,7 +158,7 @@ const PUBLIC_PAGES = ['/', '/maternity-and-obstetrics', '/gynaecology', '/paedia
 
     // the new site address everywhere it shows
     const contactPage = (await get('/contact')).html;
-    const footerAddr = 'Mandi Gate, Devendra Nagar, Raipur, Chhattisgarh - 492001';
+    const footerAddr = 'Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001';
     check('footer shows the new address', home.includes(footerAddr));
     check('/contact shows the new address', contactPage.includes(footerAddr));
 

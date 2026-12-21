@@ -12,7 +12,7 @@
                             alert-style checklist panel; the phone number in the call line is a click-to-call button
     [Experience our facility placeholder, FAQs and Our doctors come from sections.ejs]
     Our doctors note        e.g. "ART Clinic Registration No.: [TBC]"           (which: 'after')
-    Book a consultation     CTA band: Call 0771 6515000 (tel:), Book online (scrolls to the hero form), address
+    Book a consultation     CTA band: Call 0771 651 5000 (tel:), Book online (scrolls to the hero form), address
     Footer                  the document's disclaimer in a small legal-note box
   "[TBC: …]" gaps render as a "To be confirmed" chip (lib/tbc.js, res.locals.tbc); never filled in.
   Styles: public/css/brand.css §11.3 (shared v2 components) and §11.4 (v3 panels, chip).
@@ -29,18 +29,18 @@
   const langAttr = isHi ? ' lang="hi" translate="no"' : '';
   const langCls = isHi ? ' notranslate' : '';
   const by = kind => (L.sections || []).find(s => s.kind === kind);
-  const phone = (typeof contact !== 'undefined' && contact && contact.appointment) ? contact.appointment : '0771 6515000';
-  const telHref = n => 'tel:' + String(n).replace(/[^0-9+]/g, '');
+  const phone = (typeof contact !== 'undefined' && contact && contact.appointment) ? contact.appointment : '0771 651 5000';
+  const telHref = n => 'tel:' + String(n).replace(/[^0-9+]/g, '').replace(/^0/, '+91');   // tel:+917716515000
   const isPreview = typeof previewMode !== 'undefined' && !!previewMode;
   let uid = typeof v3Uid !== 'undefined' ? v3Uid : 300;
 
   // every bullet: stored service icon when one fits, otherwise the plus mnemonic
   const card = it => `<li class="v2-service v3-service reveal"><span class="v2-service__icon" aria-hidden="true">${it.icon ? `<img src="${esc(it.icon)}" alt="" width="48" height="48" loading="lazy" decoding="async">` : plus}</span><p class="v2-service__title v3-service__text">${T(it.text)}</p></li>`;
   const grid = items => `<ul class="v2-services v3-services" role="list">${items.map(card).join('')}</ul>`;
-  // "Call 0771 6515000 · Book online [link] · Mandi Gate, Devendra Nagar, Raipur" -> three parts
+  // "Call 0771 651 5000 · Book online [link] · Ward No. 25, Devendra Nagar, Sector 4, Raipur, …" -> three parts
   const bookParts = text => String(text || '').split(/\s·\s/).map(s => s.replace(/\s*\[(link|लिंक)\]\s*/i, '').trim()).filter(Boolean);
   // the number in a call line becomes the click-to-call button, nothing else is reworded
-  const callLine = text => T(text).replace(/(0771\s?6515000)/, (m) => `<a class="btn btn-brand-primary v3-alert__call" href="${telHref(m)}">${m}</a>`);
+  const callLine = text => T(text).replace(/(0771\s?651\s?5000)/, (m) => `<a class="btn btn-brand-primary v3-alert__call" href="${telHref(m)}">${m}</a>`);
 %>
 <% if (side === 'before') { %>
 <% const intro = by('intro'); if (intro) { %>

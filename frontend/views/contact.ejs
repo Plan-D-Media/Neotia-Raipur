@@ -50,7 +50,7 @@
                     <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px; border-radius: 50%; background: var(--grey-bg); color: var(--brand-orange); font-size: 24px;">
                         <i class="fas fa-ambulance"></i>
                     </div>
-                    <h5 style="color: var(--brand-blue-2-tint-3); font-weight: 700;">Emergency Line</h5>
+                    <h5 class="mb-3" style="color: var(--brand-blue-2-tint-3); font-weight: 700;">Emergency Line</h5>
                     <a href="tel:<%= tel(contact.emergency[0]) %>" class="btn btn-outline-primary fw-bold mb-2" style="border-radius: 20px;">
                         <%= contact.emergency[0] %>
                     </a>
@@ -98,7 +98,7 @@
                     <% } %>
                     <% if (contact.whatsapp) { %>
                     <a href="<%= waLink %>" class="text-success fw-bold small" target="_blank" rel="noopener">
-                        <i class="fab fa-whatsapp me-1"></i> WhatsApp: <%= contact.whatsapp %>
+                        <i class="fab fa-whatsapp me-1"></i> WhatsApp: <%= contact.whatsappDisplay %>
                     </a>
                     <% } %>
                 </div>
@@ -167,6 +167,7 @@
                             brand-assets/Raipur_Department_Pages_Content.docx (Round 13) %>
                         <p class="mb-0" style="color: var(--grey-700); line-height: 1.8; font-size: 15px;">
                             <% if (contact.appointment) { %>Appointments: <a href="tel:<%= tel(contact.appointment) %>" class="fw-bold" style="color: var(--brand-blue-1); text-decoration: none;"><%= contact.appointmentDisplay %></a><br><% } %>
+                            <% if (contact.whatsapp) { %>WhatsApp: <a href="<%= waLink %>" class="fw-bold" style="color: var(--brand-blue-1); text-decoration: none;" target="_blank" rel="noopener"><%= contact.whatsappDisplay %></a><br><% } %>
                             <%# Round 14: the email reads from siteInfo (single source) now that it is set there %>
                             Email: <a href="mailto:<%= contact.email || 'connect.nbwcccrpr@neotiahealthcare.com' %>" class="fw-bold" style="color: var(--brand-blue-1); text-decoration: none; word-break: break-all;"><%= contact.email || 'connect.nbwcccrpr@neotiahealthcare.com' %></a>
                         </p>
@@ -197,7 +198,7 @@
                     })();
                     </script>
                     <% } %>
-                    <a href="https://maps.app.goo.gl/8fWvwEsag8NE1jv67" class="btn btn-brand-secondary mt-3 align-self-start" target="_blank" rel="noopener">Get Directions <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i></a>
+                    <a href="https://www.google.com/maps/place/?q=place_id:ChIJaTz8Z7fdKDoRD9j_0XwqSB8" class="btn btn-brand-secondary mt-3 align-self-start" target="_blank" rel="noopener">Get Directions <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div>

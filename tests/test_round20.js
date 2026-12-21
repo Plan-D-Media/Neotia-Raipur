@@ -144,9 +144,9 @@ const REMOVED = ['Our Vision', 'Our Purpose', 'Core Values', 'COMPETENCE',
     check('email is the Raipur email', html.includes('connect.nbwcccrpr@neotiahealthcare.com'));
     check('phone links are tel:+917716515000', html.includes('tel:+917716515000'));
     // every tel: link is the Raipur hospital number (international or local format, both pre-existing)
-    check('no other tel: number on the page', (html.match(/href="tel:([^"]+)"/g) || []).every(h => h === 'href="tel:+917716515000"' || h === 'href="tel:07716515000"'), (html.match(/href="tel:([^"]+)"/g) || []).join(' '));
+    check('no other tel: number on the page', (html.match(/href="tel:([^"]+)"/g) || []).every(h => h === 'href="tel:+917716515000"'), (html.match(/href="tel:([^"]+)"/g) || []).join(' '));
     check('WhatsApp link is wa.me/919147246111', /href="https:\/\/wa\.me\/919147246111(\?[^"]*)?"/.test(html));
-    check('address is the Raipur address', text.includes('Mandi Gate, Devendra Nagar, Raipur, Chhattisgarh - 492001'));
+    check('address is the Raipur address', text.includes('Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001'));
 
     // Round 22: this block describes the Round 20 page, which the redesign replaced.
     if (!redesigned) {
