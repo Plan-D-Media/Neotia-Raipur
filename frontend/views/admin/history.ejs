@@ -1,0 +1,209 @@
+<%#
+  Phase 1, Checkpoint B (21 Dec 2026): Content History.
+
+  Written for the SEO team and the hospital administrator, not for a developer. No version
+  numbers in the main reading line, no key names, no JSON. Every change is a sentence, every
+  time is Indian Standard Time, and restoring asks the person to type the word RESTORE.
+
+  The reassurance at the top is not decoration: appointments, enquiries and admin accounts are
+  never rolled back (RESTORE_PROTECTED in backend/lib/content-store.js), and the person about to
+  click the button is exactly the person who needs to know that.
+%>
+
+<% if (unavailable) { %>
+  <div class="alert alert-info">
+    <h5 class="alert-heading"><i class="fas fa-info-circle me-2"></i>History is not switched on</h5>
+    <p class="mb-0">
+      This site is currently saving content to a file rather than to the database, so there is no
+      history to show. Ask your developer about the content store setting.
+    </p>
+  </div>
+<% } else { %>
+
+  <% if (typeof restored === 'number' && restored) { %>
+    <div class="alert alert-success alert-dismissible fade show">
+      <i class="fas fa-check-circle me-2"></i>
+      <strong>Restored.</strong> The website content is back to how it was in the version you chose.
+      The change is live now, and it is listed at the top of this page so you can undo it the same way.
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% } %>
+
+  <% if (error) { %>
+    <div class="alert alert-danger alert-dismissible fade show">
+      <i class="fas fa-exclamation-triangle me-2"></i><%= error %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% } %>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title mb-2"><i class="fas fa-clock-rotate-left me-2 text-primary"></i>Every change to the website, saved automatically</h5>
+      <p class="text-muted mb-2">
+        Each time anyone saves in this admin — a page, a doctor, a speciality, a blog post, the
+        hospital settings — the whole website's content is kept exactly as it was at that moment.
+        Nothing here is ever deleted, so you can always put an earlier version back.
+      </p>
+      <p class="mb-0">
+        <span class="badge bg-light text-dark border">
+          <i class="fas fa-shield-halved me-1 text-success"></i>
+          Appointments, enquiries and login accounts are never rolled back
+        </span>
+        <small class="text-muted ms-2">
+          Restoring older content cannot lose an enquiry or change anyone's password.
+        </small>
+      </p>
+    </div>
+  </div>
+
+  <% if (!versions.length) { %>
+    <div class="alert alert-light border">No changes have been saved yet.</div>
+  <% } else { %>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead class="table-light">
+        <tr>
+          <th style="width: 30%">When</th>
+          <th>What changed</th>
+          <th style="width: 18%">Who</th>
+          <th style="width: 12%" class="text-end">&nbsp;</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% versions.forEach(function (v) { %>
+          <% var isLive = (v.version === live); %>
+          <tr class="<%= isLive ? 'table-success' : '' %>">
+            <td>
+              <div class="fw-semibold"><%= formatIST(v.updated_at) %></div>
+              <% var ago = relativeTime(v.updated_at); %>
+              <% if (ago) { %><small class="text-muted"><%= ago %></small><% } %>
+              <% if (isLive) { %>
+                <div><span class="badge bg-success mt-1">Live on the website now</span></div>
+              <% } %>
+            </td>
+            <td>
+              <%
+                 // summary is the plain-English description written when the change was saved.
+                 // Rows saved before this screen existed have none, so fall back to the areas.
+                 var lines = (v.summary && v.summary.length) ? v.summary : null;
+              %>
+              <% if (lines) { %>
+                <ul class="mb-0 ps-3">
+                  <% lines.forEach(function (line) { %><li><%= line %></li><% }); %>
+                </ul>
+              <% } else { %>
+                <span class="text-muted"><%= (v.changed && v.changed.length) ? v.changed.join(', ') + ' changed' : 'Saved' %></span>
+              <% } %>
+              <% if (v.note) { %>
+                <div><small class="text-muted"><i class="fas fa-tag me-1"></i><%= v.note %></small></div>
+              <% } %>
+            </td>
+            <td><%= v.updated_by || 'Admin' %></td>
+            <td class="text-end">
+              <% if (isLive) { %>
+                <span class="text-muted small">Current</span>
+              <% } else { %>
+                <button type="button" class="btn btn-sm btn-outline-primary"
+                        data-bs-toggle="modal" data-bs-target="#restoreModal"
+                        data-version="<%= v.version %>"
+                        data-when="<%= formatIST(v.updated_at) %>"
+                        data-who="<%= v.updated_by || 'Admin' %>">
+                  <i class="fas fa-rotate-left me-1"></i>Restore this version
+                </button>
+              <% } %>
+              <div class="mt-1">
+                <a href="/admin/history/<%= v.version %>.json" target="_blank"
+                   class="small text-muted text-decoration-none" title="For your developer">
+                  view details
+                </a>
+              </div>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if (pages > 1) { %>
+    <nav class="mt-3">
+      <ul class="pagination">
+        <li class="page-item <%= page <= 1 ? 'disabled' : '' %>">
+          <a class="page-link" href="/admin/history?page=<%= page - 1 %>">Newer</a>
+        </li>
+        <li class="page-item disabled"><span class="page-link">Page <%= page %> of <%= pages %></span></li>
+        <li class="page-item <%= page >= pages ? 'disabled' : '' %>">
+          <a class="page-link" href="/admin/history?page=<%= page + 1 %>">Older</a>
+        </li>
+      </ul>
+    </nav>
+  <% } %>
+
+  <p class="text-muted small mt-2"><%= total %> saved change<%= total === 1 ? '' : 's' %> in total.</p>
+
+  <%# The confirmation step. Typing the word is deliberate: this button replaces the content of
+      the entire website, and a modal with an OK button is too easy to click past. %>
+  <div class="modal fade" id="restoreModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form method="POST" id="restoreForm">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="fas fa-rotate-left me-2"></i>Restore this version?</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              This will put the website's content back to how it was on
+              <strong id="restoreWhen"></strong>, saved by <strong id="restoreWho"></strong>.
+            </p>
+            <p class="mb-3">The change goes live immediately. Everyone visiting the website will see it.</p>
+            <div class="alert alert-success py-2">
+              <i class="fas fa-shield-halved me-1"></i>
+              Your appointments, enquiries and login accounts are not affected.
+            </div>
+            <p class="mb-2">
+              Nothing is lost: today's content is kept in this list too, so you can put it back
+              the same way.
+            </p>
+            <label for="confirmBox" class="form-label fw-semibold">Type <code>RESTORE</code> to confirm</label>
+            <input type="text" class="form-control" id="confirmBox" name="confirm"
+                   autocomplete="off" placeholder="RESTORE" required>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="restoreSubmit" disabled>
+              <i class="fas fa-rotate-left me-1"></i>Restore this version
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+      var modal = document.getElementById('restoreModal');
+      if (!modal) return;
+      var form = document.getElementById('restoreForm');
+      var box = document.getElementById('confirmBox');
+      var submit = document.getElementById('restoreSubmit');
+
+      modal.addEventListener('show.bs.modal', function (event) {
+          var btn = event.relatedTarget;
+          if (!btn) return;
+          form.action = '/admin/history/restore/' + btn.getAttribute('data-version');
+          document.getElementById('restoreWhen').textContent = btn.getAttribute('data-when') || '';
+          document.getElementById('restoreWho').textContent = btn.getAttribute('data-who') || 'Admin';
+          box.value = '';
+          submit.disabled = true;
+      });
+      // The button stays dead until the word is typed, so Enter cannot submit an empty box either.
+      box.addEventListener('input', function () {
+          submit.disabled = box.value.trim().toUpperCase() !== 'RESTORE';
+      });
+      modal.addEventListener('shown.bs.modal', function () { box.focus(); });
+  })();
+  </script>
+
+  <% } %>
+<% } %>

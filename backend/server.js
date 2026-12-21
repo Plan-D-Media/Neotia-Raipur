@@ -40,6 +40,11 @@ if (missingSettings.length) {
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
 const db = require('./database');
+const contentMigrations = require('./lib/content-migrations');
+const contentStore = require('./lib/content-store');
+const contentDiff = require('./lib/content-diff');
+const contentSnapshot = require('./lib/content-snapshot');
+const instanceGuard = require('./lib/instance-guard');
 
 // Read-only review mode: on Vercel (VERCEL is set by the platform) or with PREVIEW_MODE=true
 const PREVIEW_MODE = db.isPreview();
@@ -642,6 +647,124 @@ function requireAdmin(req, res, next) {
         }
     }
     next();
+}
+
+/*
+ * Express 5 removed res.redirect('back'). Same behaviour, but same-host only: `referer` is
+ * attacker-influenceable and this is an authenticated surface, so an off-site Referer must not
+ * turn an admin action into an open redirect. (Audit finding H5.)
+ */
+function backTo(req, fallback) {
+    const ref = req.get('referer');
+    if (!ref) return fallback;
+    try {
+        const url = new URL(ref, `${req.protocol}://${req.get('host')}`);
+        return url.host === req.get('host') ? (url.pathname + url.search) : fallback;
+    } catch (e) {
+        return fallback;
+    }
+}
+
+/*
+ * H1: what the Canonical URL field is allowed to contain.
+ *
+ * Returns the cleaned value to store, or false when it is not acceptable. Three outcomes that
+ * must stay distinct, because savePage() treats them differently:
+ *   undefined -> the form did not carry the field at all; leave whatever is stored alone.
+ *   ''        -> the field was submitted empty; clear the stored value.
+ *   a string  -> store it.
+ * Collapsing the first two is how C2 gets reintroduced one field at a time: a partial post
+ * (the Publish/Unpublish toggle) would quietly blank the canonical of the page it toggles.
+ *
+ * Written out rather than using zod's .url(): both zod and `new URL()` happily accept
+ * "javascript:alert(1)" as a well-formed URL, and this value is rendered into
+ * <link rel="canonical" href="…"> on a public page. The protocol allow-list is the point.
+ */
+function canonicalUrlOrNull(value) {
+    if (value === undefined) return undefined;
+    const raw = value === null ? '' : String(value).trim();
+    if (!raw) return '';
+    if (/^\/\//.test(raw)) return false;              // protocol-relative: ambiguous, refuse it
+    if (raw.startsWith('/')) return /\s/.test(raw) ? false : raw;
+    try {
+        const url = new URL(raw);
+        if (url.protocol !== 'https:' && url.protocol !== 'http:') return false;
+        return url.toString();
+    } catch (e) {
+        return false;
+    }
+}
+
+/*
+ * Phase 1 (21 Dec 2026): make a confirmed admin save actually durable.
+ *
+ * db.save() is synchronous and queues the PostgreSQL write, so without this the browser could
+ * be redirected to "Saved" before the write committed — and a restart in that window would lose
+ * the edit, which is the very failure Phase 1 exists to remove.
+ *
+ * Every admin write route ends in res.redirect(), so rather than touch ~25 routes this wraps
+ * res.redirect for admin POSTs: flush first, redirect second. It also records who is saving and
+ * why, for the content version history, and turns a lost write race into a clear message instead
+ * of a silent overwrite (decision D2, 21 Dec 2026).
+ */
+function adminWriteGate(req, res, next) {
+    if (req.method !== 'POST') return next();
+    const user = req.session && req.session.adminUser;
+    db.setActor({
+        name: user ? user.name : 'Hospital Administrator',
+        note: adminWriteNote(req)
+    });
+
+    const redirect = res.redirect.bind(res);
+    res.redirect = (...args) => {
+        db.flush().then(
+            () => redirect(...args),
+            err => {
+                if (err && err.name === 'ContentConflict') {
+                    console.warn('[Admin] save rejected, document changed underneath:', err.message);
+                    return db.reload().catch(() => {}).then(() => res.status(409).send(
+                        '<h1 style="font:600 1.2rem system-ui;margin:2rem">This page was changed by someone else. Reload and try again.</h1>'
+                        + '<p style="font:1rem system-ui;margin:0 2rem">Your change was not saved, and theirs was not overwritten. '
+                        + 'Open the page again, make your change and save.</p>'
+                        + `<p style="font:1rem system-ui;margin:2rem"><a href="${backTo(req, '/admin')}">Back</a></p>`
+                    ));
+                }
+                console.error('[Admin] content save failed:', err && err.message);
+                return res.status(500).send(
+                    '<h1 style="font:600 1.2rem system-ui;margin:2rem">Your change could not be saved.</h1>'
+                    + '<p style="font:1rem system-ui;margin:0 2rem">Nothing was changed. Please try again; if it keeps failing, tell the development team.</p>'
+                    + `<p style="font:1rem system-ui;margin:2rem"><a href="${backTo(req, '/admin')}">Back</a></p>`
+                );
+            }
+        );
+        return res;
+    };
+    next();
+}
+
+/**
+ * A short human description of an admin write, shown in the content history.
+ *
+ * Uses originalUrl, not req.path: inside app.use('/admin', …) Express strips the mount path, so
+ * req.path is '/pages/save' rather than '/admin/pages/save'.
+ */
+function adminWriteNote(req) {
+    const p = (req.originalUrl || '').split('?')[0].replace(/^\/admin\/?/, '') || 'admin';
+    const map = {
+        'pages/save': 'Website page saved',
+        'settings': 'Hospital settings updated',
+        'doctors/save': 'Doctor saved',
+        'services/save': 'Clinical service saved',
+        'blogs/save': 'Health article saved',
+        'campaigns/save': 'Campaign saved',
+        'awards/save': 'Award saved'
+    };
+    if (map[p]) return map[p];
+    if (/^pages\/status\//.test(p)) return `Page ${req.body && req.body.status === 'draft' ? 'unpublished' : 'published'}`;
+    if (/^pages\/trash\//.test(p)) return 'Page moved to trash';
+    if (/^pages\/restore\//.test(p)) return 'Page restored from trash';
+    if (/^pages\/delete\//.test(p)) return 'Page deleted permanently';
+    return p.replace(/\/\d+$/, '').replace(/[/-]/g, ' ');
 }
 
 // Super Admin only (CSV export and other sensitive actions)
@@ -1363,6 +1486,10 @@ app.get('/form-sub/search_suggestions.php', (req, res) => {
 // ADMIN CMS ROUTES
 // ==========================================
 
+// Phase 1: every admin POST commits its content write before the browser is redirected, and
+// records who saved and why. Mounted ahead of the admin routes so it wraps all of them.
+app.use('/admin', adminWriteGate);
+
 // Login page
 app.get('/admin/login', (req, res) => {
     if (req.session && req.session.adminUser) {
@@ -1800,6 +1927,92 @@ app.post('/admin/campaigns/:id/delete', requireAdmin, (req, res) => {
 });
 
 // Global Site Settings
+/* ------------------------------------------------------------------ CONTENT HISTORY (Phase 1B)
+ * Every save writes a version row, so the team can see what changed and put any of it back.
+ * Super Admin only: a restore rewrites the whole site's content in one click.
+ */
+const HISTORY_PAGE_SIZE = 25;
+
+app.get('/admin/history', requireSuperAdmin, async (req, res) => {
+    if (!contentStore.isPostgres()) {
+        return renderAdmin(res, 'history', {
+            activeTab: 'history', pageHeading: 'Content History',
+            unavailable: true, versions: [], live: null, total: 0, page: 1, pages: 1,
+            protectedKeys: contentStore.RESTORE_PROTECTED, restored: null, error: '',
+            formatIST: contentDiff.formatIST, relativeTime: contentDiff.relativeTime
+        });
+    }
+    try {
+        const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+        const [versions, total, live] = await Promise.all([
+            contentStore.listVersions({ limit: HISTORY_PAGE_SIZE, offset: (page - 1) * HISTORY_PAGE_SIZE }),
+            contentStore.countVersions(),
+            contentStore.load()
+        ]);
+        renderAdmin(res, 'history', {
+            activeTab: 'history',
+            pageHeading: 'Content History',
+            unavailable: false,
+            formatIST: contentDiff.formatIST,
+            relativeTime: contentDiff.relativeTime,
+            versions,
+            live: live ? live.version : null,
+            total,
+            page,
+            pages: Math.max(1, Math.ceil(total / HISTORY_PAGE_SIZE)),
+            protectedKeys: contentStore.RESTORE_PROTECTED,
+            restored: req.query.restored ? parseInt(req.query.restored, 10) : null,
+            error: req.query.error || ''
+        });
+    } catch (err) {
+        console.error('[History] could not list versions:', err.message);
+        res.status(500).send('Could not load the content history: ' + err.message);
+    }
+});
+
+// The stored document for one version, for a developer checking exactly what it holds.
+app.get('/admin/history/:version.json', requireSuperAdmin, async (req, res) => {
+    if (!contentStore.isPostgres()) return res.status(404).json({ error: 'No content history in file mode.' });
+    const version = parseInt(req.params.version, 10);
+    if (!Number.isInteger(version) || version < 1) return res.status(400).json({ error: 'Bad version.' });
+    try {
+        const row = await contentStore.getVersion(version);
+        if (!row) return res.status(404).json({ error: 'No such version.' });
+        res.type('application/json').send(JSON.stringify(row.doc, null, 2));
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/admin/history/restore/:version', requireSuperAdmin, async (req, res) => {
+    if (db.isPreview()) return res.status(403).send('Preview mode is read-only.');
+    if (!contentStore.isPostgres()) return res.status(404).send('No content history in file mode.');
+    const version = parseInt(req.params.version, 10);
+    if (!Number.isInteger(version) || version < 1) return res.status(400).send('Bad version.');
+
+    // Typed confirmation from the form: a mis-click must not replace the whole site's content.
+    if (String(req.body.confirm || '').trim().toUpperCase() !== 'RESTORE') {
+        return res.redirect('/admin/history?error=' + encodeURIComponent('Type RESTORE in the box to confirm.'));
+    }
+
+    try {
+        const user = req.session.adminUser;
+        const result = await contentStore.restoreVersion(version, {
+            by: (user && (user.name || user.username)) || 'admin'
+        });
+        db.reload ? await db.reload() : null;
+        console.log(`[History] ${(user && user.username) || 'admin'} restored version ${version} as version ${result.version}`);
+        res.redirect('/admin/history?restored=' + version);
+    } catch (err) {
+        if (err.name === 'ContentConflict') {
+            return res.redirect('/admin/history?error=' + encodeURIComponent(
+                'This page was changed by someone else. Reload and try again.'));
+        }
+        console.error('[History] restore failed:', err.message);
+        res.redirect('/admin/history?error=' + encodeURIComponent(err.message));
+    }
+});
+
 app.get('/admin/settings', requireAdmin, (req, res) => {
     renderAdmin(res, 'settings', {
         activeTab: 'settings',
@@ -1953,6 +2166,19 @@ app.post('/admin/pages/save', requireAdmin, pageUpload.single('heroUpload'), asy
         catch (e) { console.error('[Upload] image optimisation failed (original kept):', e.message); }
     }
 
+    // H1: the canonical field used to be <input type="url"> holding a path like /experience,
+    // which browser validation refused to submit, so no Website Page could be saved at all.
+    // It is a text input now, so the server is where a bad value has to be caught.
+    const canonical = canonicalUrlOrNull(body.canonicalUrl);
+    if (canonical === false) {
+        return res.status(400).send(
+            '<h1 style="font:600 1.2rem system-ui;margin:2rem">That canonical URL is not valid.</h1>'
+            + '<p style="font:1rem system-ui;margin:0 2rem">Use a path that starts with "/" (for example <code>/experience</code>), '
+            + 'a full https:// address, or leave it empty. Your other changes were not saved.</p>'
+            + `<p style="font:1rem system-ui;margin:2rem"><a href="${backTo(req, '/admin/pages')}">Back to the page</a></p>`
+        );
+    }
+
     const saved = db.savePage({
         id: body.id,
         title: body.title,
@@ -1971,7 +2197,7 @@ app.post('/admin/pages/save', requireAdmin, pageUpload.single('heroUpload'), asy
         altText: body.altText,
         seoTitle: body.seoTitle,
         metaDescription: body.metaDescription,
-        canonicalUrl: body.canonicalUrl,
+        canonicalUrl: canonical,
         indexing: body.indexing,
         lastModifiedBy: req.session.adminUser ? req.session.adminUser.name : 'Hospital Administrator',
         changeNote: body.changeNote || (body.id ? 'Updated via page editor' : 'New page created')
@@ -1984,16 +2210,39 @@ app.post('/admin/pages/save', requireAdmin, pageUpload.single('heroUpload'), asy
     }
 });
 
+/*
+ * 4b. Publish / Unpublish from the Website Pages list.
+ *
+ * C2 (21 Dec 2026): the toggle used to post {id, status} to /admin/pages/save, whose handler
+ * then rebuilt every other field as `undefined` and wiped the page's entire SEO record. It gets
+ * its own route that touches `status` and nothing else. savePage() now ignores undefined keys
+ * too, so both halves of the fix are independent.
+ */
+app.post('/admin/pages/status/:id', requireAdmin, (req, res) => {
+    const wanted = req.body.status === 'draft' ? 'draft' : 'published';
+    const page = db.getPageById(req.params.id);
+    if (!page) return res.status(404).send('No such page.');
+    db.savePage({
+        id: page.id,
+        status: wanted,
+        lastModifiedBy: req.session.adminUser ? req.session.adminUser.name : 'Hospital Administrator',
+        changeNote: wanted === 'draft' ? 'Unpublished from the pages list' : 'Published from the pages list'
+    });
+    res.redirect(backTo(req, '/admin/pages'));
+});
+
 // 5. Soft-Trash Page
 app.post('/admin/pages/trash/:id', requireAdmin, (req, res) => {
     db.trashPage(req.params.id);
-    res.redirect('back');
+    // H5: Express 5 removed res.redirect('back'), which sent the browser to a literal /back and
+    // showed the 404 page after an action that had actually succeeded.
+    res.redirect(backTo(req, '/admin/pages'));
 });
 
 // 6. Restore Page from Trash
 app.post('/admin/pages/restore/:id', requireAdmin, (req, res) => {
     db.restorePage(req.params.id);
-    res.redirect('back');
+    res.redirect(backTo(req, '/admin/pages'));
 });
 
 // 7. Delete Permanently
@@ -2185,8 +2434,17 @@ if (!PREVIEW_MODE && leadDb.isConfigured()) {
         .catch(e => console.error('[LeadPipeline] immediate delivery failed (worker will retry):', e.message));
 }
 
-// Start the server locally. On Vercel the platform imports the exported app instead.
-if (!process.env.VERCEL) {
+/*
+ * Start the server locally. On Vercel the platform imports the exported app instead.
+ *
+ * Phase 1: the content document is loaded (and pending content migrations applied) BEFORE the
+ * listener opens, so no request can be served against an unloaded document. If the content
+ * store is unreachable or unmigrated this exits non-zero rather than starting and serving the
+ * seed as though it were live content: Render then keeps the previous deploy running, which is
+ * the safe outcome. Serving substituted content without saying so is the failure Phase 1 exists
+ * to end, so failing closed here is deliberate.
+ */
+function startListening() {
     const server = app.listen(PORT, () => {
         console.log(`Neotia Bhagirathi Hospital Server running live at: http://localhost:${PORT}`);
         warnAboutTbc();
@@ -2195,6 +2453,10 @@ if (!process.env.VERCEL) {
         if (!PREVIEW_MODE && leadDb.isConfigured()) {
             deliveryWorker.start();
             console.log('[Round 6] Lead backend: PostgreSQL configured, delivery worker scheduled every minute.');
+            // Phase 1C: say out loud if a second instance is running — with the content held in
+            // memory, two instances serve different content and fight over every save.
+            instanceGuard.start();
+            contentSnapshot.start();
         } else if (!PREVIEW_MODE) {
             console.warn('[Round 6] DATABASE_URL is not set: forms run in preview behaviour (logged, not stored).');
         }
@@ -2204,13 +2466,40 @@ if (!process.env.VERCEL) {
     const shutdown = signal => {
         console.log(`[Shutdown] ${signal} received, closing…`);
         deliveryWorker.stop();
-        server.close(() => {
-            leadDb.close().catch(() => {}).finally(() => process.exit(0));
-        });
+        contentSnapshot.stop();
+        server.close(() => { /* stop accepting new connections */ });
+
+        /*
+         * Clean up on the signal itself, not in server.close()'s callback: that callback waits
+         * for every open connection to drain, which with keep-alive can take longer than the
+         * process is given, and then none of this runs. Order matters — the content flush and the
+         * heartbeat delete both need a live connection, so the pool closes last.
+         */
+        db.flush()
+            .catch(e => console.error('[Shutdown] final content flush failed:', e.message))
+            .then(() => instanceGuard.stop().catch(() => {}))
+            .then(() => leadDb.close().catch(() => {}))
+            .finally(() => process.exit(0));
+
         setTimeout(() => process.exit(0), 5000).unref();
     };
     process.on('SIGINT', () => shutdown('SIGINT'));
     process.on('SIGTERM', () => shutdown('SIGTERM'));
+}
+
+if (!process.env.VERCEL) {
+    db.load()
+        .then(() => contentMigrations.runPending({ db }))
+        .then(applied => {
+            if (applied && applied.length) {
+                console.log(`[Content] applied ${applied.length} content migration(s): ${applied.join(', ')}`);
+            }
+            startListening();
+        })
+        .catch(err => {
+            console.error('[Database] content load failed, not starting:', err.message);
+            process.exit(1);
+        });
 }
 
 module.exports = app;

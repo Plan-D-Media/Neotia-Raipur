@@ -1,9 +1,21 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const contentStore = require('./lib/content-store');
 
-// data/database.json is the live store (git-ignored). On a fresh clone it doesn't exist yet,
-// so it is created from data/database.seed.json: site content only, no leads and no accounts.
+// data/database.json is the live store for the FILE store (git-ignored). On a fresh clone it
+// doesn't exist yet, so it is created from data/database.seed.json: site content only, no
+// leads and no accounts.
+//
+// Phase 1 (21 Dec 2026): when a database is configured the live store is PostgreSQL instead
+// (backend/lib/content-store.js), because the Render container's filesystem does not survive
+// a restart or redeploy and every CMS edit was being discarded (audit finding C1). The
+// in-memory document and all ~47 synchronous readers below are unchanged: only where it is
+// loaded from and saved to moved. See reports/cms-phase1-plan.md.
+//
+// In the PostgreSQL store, data/database.seed.json is BOOTSTRAP ONLY — read on the very first
+// boot against an empty content.documents table and never again. Developer content changes
+// reach production through tools/content-migrations/, not by editing the seed.
 const DB_FILE = path.join(__dirname, '..', 'data', 'database.json');
 const SEED_FILE = path.join(__dirname, '..', 'data', 'database.seed.json');
 
@@ -70,6 +82,11 @@ class Database {
     console.log(`[Database] Created admin account "${username}" from environment settings.`);
   }
 
+  /** 'postgres' or 'file'. Preview mode is read-only and always serves the seed from memory. */
+  storeMode() {
+    return PREVIEW_MODE ? 'file' : contentStore.mode();
+  }
+
   init() {
     if (PREVIEW_MODE) {
       const seed = fs.existsSync(SEED_FILE) ? JSON.parse(fs.readFileSync(SEED_FILE, 'utf8')) : {};
@@ -78,6 +95,13 @@ class Database {
       this.initPages();
       this.initCategories();
       console.log('[Database] Preview mode: content loaded from data/database.seed.json; nothing will be saved.');
+      return;
+    }
+    // PostgreSQL store: the document is fetched by the asynchronous load() below, which
+    // server.js awaits before app.listen(), so nothing can read this.data until it is filled.
+    // Deliberately no file read and no file write here — Phase 1 adds no disk dependency.
+    if (contentStore.isPostgres()) {
+      this.loaded = false;
       return;
     }
     if (fs.existsSync(DB_FILE)) {
@@ -121,12 +145,128 @@ class Database {
     return this.version || 0;
   }
 
-  save() {
+  /**
+   * Load the content document from PostgreSQL. Awaited ONCE at boot, before app.listen().
+   * A no-op for the file store and in preview mode, where init() has already filled memory.
+   *
+   * Fails closed: if the store is unreachable or unmigrated this throws and server.js exits,
+   * rather than quietly serving the seed as though it were live content — serving substituted
+   * content without saying so is the exact failure Phase 1 exists to end.
+   */
+  async load() {
+    if (this.storeMode() !== 'postgres') {
+      console.log(`[Database] Content store: file (${PREVIEW_MODE ? 'preview mode, read-only' : 'data/database.json'}).`);
+      this.loaded = true;
+      return;
+    }
+    if (!(await contentStore.tablesExist())) {
+      throw new Error('content schema is missing: run `npm run db:migrate` (crm/db/migrations/003_content_store.sql) before starting with the PostgreSQL content store');
+    }
+
+    const current = await contentStore.load();
+    if (current) {
+      this.data = current.doc;
+      this.dbVersion = current.version;
+      console.log(`[Database] Content store: PostgreSQL (loaded version ${this.dbVersion}).`);
+    } else {
+      // First boot against an empty table: promote the seed into the database, once, loudly.
+      const seed = fs.existsSync(SEED_FILE) ? JSON.parse(fs.readFileSync(SEED_FILE, 'utf8')) : {};
+      this.data = { ...this.data, ...seed, appointments: [], enquiries: [], admins: [] };
+      const { version } = await contentStore.insertInitial(this.data, {
+        by: 'bootstrap', note: 'initial seed from data/database.seed.json'
+      });
+      this.dbVersion = version;
+      console.warn('[Database] Content store: PostgreSQL had no document; seeded version 1 from data/database.seed.json.');
+    }
+
+    // Same post-load normalisation the file path does, then persist it if it changed anything.
+    const before = JSON.stringify(this.data);
+    this.ensureAdmin();
+    this.initPages();
+    this.initCategories();
+    this.loaded = true;
+    if (JSON.stringify(this.data) !== before) {
+      this.save({ by: 'bootstrap', note: 'account and defaults check at start-up' });
+      await this.flush();
+    }
+  }
+
+  /**
+   * Record who is making the next save and why. Called once by the admin write helper in
+   * server.js, read and cleared by the flush. Safe without a queue because Node runs one
+   * request's handler at a time and flush() is serialised: a save is always attributed to the
+   * actor set by the handler that caused it.
+   */
+  setActor({ name, note } = {}) {
+    this.actor = { name: name || '', note: note || '' };
+  }
+
+  /**
+   * Persist the in-memory document.
+   *
+   * Synchronous on purpose: all 35 internal callers in this file, and every admin route, call
+   * db.save() without awaiting. For the file store it writes the file as before. For the
+   * PostgreSQL store it queues a write onto a serialised chain and returns; callers that need
+   * the write to have committed — every admin route, before it redirects — await db.flush().
+   */
+  save(meta = null) {
     this.version = (this.version || 0) + 1;
     if (PREVIEW_MODE) return;
-    const dir = path.dirname(DB_FILE);
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(DB_FILE, JSON.stringify(this.data, null, 2), 'utf8');
+
+    if (this.storeMode() === 'file') {
+      const dir = path.dirname(DB_FILE);
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(DB_FILE, JSON.stringify(this.data, null, 2), 'utf8');
+      return;
+    }
+
+    const actor = meta || this.actor || {};
+    const by = actor.name || actor.by || 'Hospital Administrator';
+    const note = actor.note || '';
+    this.actor = null;
+    // Snapshot now: the queued write must store the document as it was at this save, not as a
+    // later mutation leaves it.
+    const snapshot = JSON.parse(JSON.stringify(this.data));
+
+    this.pending = Promise.resolve(this.pending)
+      .catch(() => {})
+      .then(async () => {
+        if (!this.dbVersion) {
+          const { version } = await contentStore.insertInitial(snapshot, { by, note });
+          this.dbVersion = version;
+          return;
+        }
+        const { version } = await contentStore.write(snapshot, {
+          expectVersion: this.dbVersion, by, note
+        });
+        this.dbVersion = version;
+      });
+    this.lastWrite = this.pending;
+    return this.pending;
+  }
+
+  /**
+   * Resolves when every queued write has committed, and rethrows a write that failed so the
+   * route can tell the user rather than showing "Saved" over a lost edit.
+   */
+  async flush() {
+    const inFlight = this.lastWrite;
+    if (!inFlight) return;
+    try {
+      await inFlight;
+    } finally {
+      if (this.lastWrite === inFlight) this.lastWrite = null;
+    }
+  }
+
+  /** Re-read the document from the store, discarding in-memory state. Used after a conflict. */
+  async reload() {
+    if (this.storeMode() !== 'postgres') return;
+    const current = await contentStore.load();
+    if (!current) return;
+    this.data = current.doc;
+    this.dbVersion = current.version;
+    this.version = (this.version || 0) + 1;   // make the search index rebuild
   }
 
   // --- Auth ---
@@ -723,10 +863,23 @@ class Database {
         });
         if (page.revisions.length > 20) page.revisions = page.revisions.slice(0, 20);
 
-        // Update fields
+        // Update fields.
+        //
+        // C2 (21 Dec 2026): only keys the caller actually supplied may overwrite stored values.
+        // A partial post — the Publish/Unpublish toggle used to send just {id, status} — leaves
+        // the other keys `undefined`, and an explicit `undefined` WINS in an object spread, so
+        // `{...page, ...pageData}` was wiping seoTitle, metaDescription, canonicalUrl, indexing,
+        // title, slug and content off the page. Stripping `undefined` makes every partial save
+        // safe, now and for any future caller.
+        //
+        // '' is deliberately kept: clearing a field in the editor must still clear it. Only
+        // "the form did not mention this field at all" is ignored.
+        const given = Object.fromEntries(
+          Object.entries(pageData).filter(([, v]) => v !== undefined)
+        );
         this.data.pages[idx] = {
           ...page,
-          ...pageData,
+          ...given,
           id: page.id, // Preserve integer ID
           url: (page.id == 1 || page.slug === 'homepage' || pageData.url === '/') ? '/' : (pageData.url || page.url || `/${page.slug}`),
           isSystem: page.isSystem !== undefined ? page.isSystem : false,

@@ -37,13 +37,72 @@ function testDb() {
     return require('../../crm/db/client');
 }
 
-async function migrateAndWipeTestDb() {
+async function migrateAndWipeTestDb({ seedContent = true } = {}) {
     const { migrate } = require('../../crm/db/migrate');
     await migrate(testDbUrl(), { log: () => {} });
     const db = testDb();
     await db.query('TRUNCATE leads.leads CASCADE');
     await db.query('TRUNCATE leads.lead_id_days, leads.rate_limits, leads.audit_log, leads.worker_state');
+    // Phase 1: site content lives in PostgreSQL too, so every suite starts from known content
+    // in the same way it starts from an empty lead table.
+    await db.query('TRUNCATE content.documents, content.document_versions, content.content_migrations, content.instances');
+    if (seedContent) await seedContentDocument(db);
     return db;
+}
+
+/**
+ * Put data/database.seed.json into the test database as version 1, exactly as a first boot
+ * would. Leads and accounts are left empty: leads live in the leads schema, and the account is
+ * recreated from the environment by ensureAdmin() when the server starts.
+ */
+async function seedContentDocument(db) {
+    const seed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.seed.json'), 'utf8'));
+    const doc = { ...seed, appointments: [], enquiries: [], admins: [] };
+    await db.query(
+        `INSERT INTO content.documents (key, doc, version, updated_by) VALUES ('site', $1, 1, 'test-harness')
+         ON CONFLICT (key) DO UPDATE SET doc = EXCLUDED.doc, version = 1, updated_by = 'test-harness'`,
+        [doc]);
+    // Content keys only, exactly as backend/lib/content-store.js writes them: a version row must
+    // never carry appointments, enquiries or admins (Checkpoint C, item 5). The harness has to
+    // obey the same rule, or the suite that checks every row finds its own seed row breaking it.
+    const { appointments, enquiries, admins, ...contentKeys } = doc;
+    await db.query(
+        `INSERT INTO content.document_versions (key, version, doc, updated_by, note)
+         VALUES ('site', 1, $1, 'test-harness', 'seeded by the test harness')
+         ON CONFLICT (key, version) DO NOTHING`,
+        [contentKeys]);
+    return doc;
+}
+
+/** The live content document in the test database, or null. */
+async function readContentDocument(db) {
+    const { rows } = await db.query(`SELECT doc, version FROM content.documents WHERE key = 'site'`);
+    return rows.length ? { doc: rows[0].doc, version: Number(rows[0].version) } : null;
+}
+
+/**
+ * Log in to an admin instance and return a fetch that carries the session cookie.
+ * Uses ADMIN_USERNAME / ADMIN_PASSWORD from .env, which the spawned server also uses; the
+ * values are never printed.
+ */
+async function adminSession(base) {
+    const username = process.env.ADMIN_USERNAME || 'admin';
+    const password = process.env.ADMIN_PASSWORD;
+    if (!password) throw new Error('ADMIN_PASSWORD is not set in .env');
+    const res = await fetch(base + '/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ username, password }).toString(),
+        redirect: 'manual'
+    });
+    const cookie = (res.headers.getSetCookie ? res.headers.getSetCookie() : [res.headers.get('set-cookie')])
+        .filter(Boolean).map(c => c.split(';')[0]).join('; ');
+    if (!cookie) throw new Error('admin login did not set a session cookie (status ' + res.status + ')');
+    return (url, opts = {}) => fetch(url.startsWith('http') ? url : base + url, {
+        ...opts,
+        redirect: opts.redirect || 'manual',
+        headers: { ...(opts.headers || {}), Cookie: cookie }
+    });
 }
 
 /**
@@ -135,5 +194,6 @@ function makeChecker() {
 
 module.exports = {
     backupJsonDb, restoreJsonDb, testDb, testDbUrl, migrateAndWipeTestDb,
+    seedContentDocument, readContentDocument, adminSession,
     startServer, makeDeliveriesDue, triggerDeliver, makeChecker
 };
