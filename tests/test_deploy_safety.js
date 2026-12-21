@@ -23,6 +23,24 @@ const ROOT = path.join(__dirname, '..');
 const PORT = 3225;
 const { check, summary } = makeChecker();
 
+/*
+ * Wait for a line to appear in a server's output.
+ *
+ * startServer().ready resolves as soon as the port answers, but instanceGuard.start() is fired
+ * from inside the app.listen callback without being awaited — so its "[Instance] …" line can
+ * arrive a moment after the server is already serving. Reading logs() immediately made this
+ * assertion fail about two runs in three on a warm database, for no reason connected to what it
+ * is testing. Waiting for the line is what the test always meant.
+ */
+async function waitForLog(server, pattern, ms = 10000) {
+    const deadline = Date.now() + ms;
+    while (Date.now() < deadline) {
+        if (pattern.test(server.logs())) return true;
+        await new Promise(r => setTimeout(r, 100));
+    }
+    return false;
+}
+
 /**
  * Run what an npm script runs, and report only its exit code, never its output.
  *
@@ -163,6 +181,7 @@ function exitCodeOf(script, env = {}) {
 
         const first = startServer({ port: PORT });
         await first.ready;
+        await waitForLog(first, /\[Instance\]/);
         check('one instance says so plainly',
             /single instance/.test(first.logs()),
             (first.logs().match(/\[Instance\][^\n]*/) || [''])[0]);
@@ -171,6 +190,7 @@ function exitCodeOf(script, env = {}) {
         // A second process against the same database is exactly the Render scaling mistake.
         const second = startServer({ port: PORT + 1 });
         await second.ready;
+        await waitForLog(second, /WARNING: \d+ instances|\[Instance\] single/);
         check('A SECOND INSTANCE IS DETECTED AND WARNED ABOUT',
             /WARNING: 2 instances of this app appear to be running/.test(second.logs()),
             (second.logs().match(/WARNING:[^\n]*/) || [''])[0]);

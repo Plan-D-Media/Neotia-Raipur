@@ -1,6 +1,26 @@
-<%- include('partials/header', { 
+<%#
+  Phase 3 (21 Dec 2026): the article's own SEO and sharing fields, all editable at
+  /admin/blogs now (audit finding H7). The title and description chains are UNCHANGED —
+  seoTitle then headline, seoDescription then excerpt then headline — so an article with none
+  of the new fields filled in renders exactly the head it rendered before.
+%>
+<%
+  const blogImage = blog.image
+      ? (/^https?:/i.test(blog.image) ? blog.image : (blog.image.startsWith('/') ? blog.image : '/' + blog.image))
+      : '';
+%>
+<%- include('partials/header', {
     title: blog.seoTitle || (blog.title + ' | Neotia Bhagirathi Hospital Blog'),
-    description: blog.seoDescription || blog.excerpt || blog.title
+    description: blog.seoDescription || blog.excerpt || blog.title,
+    canonicalPath: blog.canonicalUrl || '',
+    robots: (typeof robotsMeta === 'function') ? robotsMeta(blog.indexing) : '',
+    ogTitle: blog.ogTitle || '',
+    ogDescription: blog.ogDescription || '',
+    ogImage: blog.ogImage || '',
+    // With no sharing image of its own, the article shares its own featured image.
+    pageImage: blogImage,
+    pageImageAlt: blog.imageAlt || blog.title,
+    ogType: 'article'
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Health Articles', url: '/blog' }, { name: blog.title }], ldOnly: true }) %>
 
@@ -31,9 +51,9 @@
         <div class="row">
             <div class="col-lg-8">
                 <article class="pe-lg-4">
-                    <% if (blog.image) { %>
+                    <% if (blogImage) { %>
                         <div class="mb-4 rounded-4 overflow-hidden shadow-sm" style="max-height: 420px;">
-                            <img src="<%= blog.image.startsWith('http') ? blog.image : (blog.image.startsWith('/') ? blog.image : '/' + blog.image) %>" alt="<%= blog.imageAlt || blog.title %>" class="w-100 h-100" style="object-fit: cover; max-height: 420px;" onerror="this.src='/img/about-img.png'">
+                            <img src="<%= blogImage %>" alt="<%= blog.imageAlt || blog.title %>" class="w-100 h-100" style="object-fit: cover; max-height: 420px;" onerror="this.src='/img/about-img.png'">
                         </div>
                     <% } %>
 
@@ -88,6 +108,26 @@
         </div>
     </div>
 </section>
+
+<%#
+  Phase 3: BlogPosting structured data, built from the same fields the editor's panels write --
+  so the headline a search engine reads is the meta title the SEO team typed, not a second copy
+  of it kept somewhere else. datePublished comes from the article's own display date
+  (`20<sup>th</sup> February, 2026`), parsed strictly: see isoDate() in backend/lib/seo-fields.js.
+  The hospital is both author and publisher, because that is who writes these.
+%>
+<% const posting = (typeof blogPosting === 'function') ? blogPosting({
+    blog: blog,
+    origin: typeof origin !== 'undefined' ? origin : '',
+    siteName: (typeof siteInfo !== 'undefined' && siteInfo && siteInfo.hospitalName) || 'Neotia Bhagirathi Woman and Child Care Centre',
+    logo: '/img/neotia-raipur-logo.svg',
+    headline: blog.seoTitle || blog.title,
+    description: blog.seoDescription || blog.excerpt || '',
+    image: blog.ogImage || blogImage
+}) : null; %>
+<% if (posting) { %>
+<script type="application/ld+json"><%- ld(posting) %></script>
+<% } %>
 
 <%- include('partials/modals') %>
 <%- include('partials/footer') %>

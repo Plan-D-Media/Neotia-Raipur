@@ -1,0 +1,263 @@
+<%#
+  "SEO & Meta Tags" — the one panel, used by every content editor.
+  Phase 3, 21 December 2026. Model built by backend/lib/seo-fields.js panels().
+
+  It renders only the controls the content type actually has (seo.names.<key> is null for the
+  rest), so no field is ever shown against a stored key that nothing reads — which is exactly
+  what went wrong with the old service form (audit finding H4).
+
+  Behaviour (counters, the slug warning, the Google preview) is in /js/admin-seo-panel.js,
+  attached by the data-seo-panel attribute. With JavaScript off every field still saves.
+
+  Expects: seo (from panels().seo). Every value is escaped on output.
+%>
+<div class="card border-0 shadow-sm p-4 mb-4" data-seo-panel
+     style="border-radius: 12px;">
+    <h5 class="fw-bold mb-1 text-dark">
+        <i class="fas fa-magnifying-glass text-primary me-2"></i> SEO &amp; Meta Tags
+    </h5>
+    <p class="text-muted small mb-4">
+        This is what Google and social networks show about this page. Leave a box empty and the
+        site keeps using whatever it uses today &mdash; nothing here changes the page itself.
+    </p>
+
+    <% if (seo.note) { %>
+    <div class="alert alert-info d-flex gap-2 small py-2" role="note">
+        <i class="fas fa-circle-info mt-1"></i><span><%= seo.note %></span>
+    </div>
+    <% } %>
+
+    <%# ---- Meta title ---- %>
+    <div class="mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label fw-bold mb-0" for="seo-title">Meta title</label>
+            <small class="text-muted"><span data-seo-count="title">0</span> characters
+                &middot; ideal <%= seo.limits.title.ideal[0] %>&ndash;<%= seo.limits.title.ideal[1] %></small>
+        </div>
+        <input type="text" class="form-control" id="seo-title"
+               name="<%= seo.inputs.title %>"
+               maxlength="<%= seo.limits.title.max %>"
+               value="<%= seo.values.title %>"
+               data-seo-field="title"
+               placeholder="e.g. Maternity Hospital in Raipur | Neotia Bhagirathi">
+        <small class="text-muted d-block">
+            The blue clickable line in a Google result. Put the most important words first and
+            finish with the hospital name. Around <%= seo.limits.title.ideal[0] %>&ndash;<%= seo.limits.title.ideal[1] %>
+            characters shows in full; longer still works, Google just trims what it displays.
+        </small>
+        <div class="small text-warning-emphasis mt-1 d-none" data-seo-warn="title"></div>
+    </div>
+
+    <%# ---- Meta description ---- %>
+    <div class="mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label fw-bold mb-0" for="seo-description">Meta description</label>
+            <small class="text-muted"><span data-seo-count="description">0</span> characters
+                &middot; ideal <%= seo.limits.description.ideal[0] %>&ndash;<%= seo.limits.description.ideal[1] %></small>
+        </div>
+        <textarea class="form-control" id="seo-description" rows="3"
+                  name="<%= seo.inputs.description %>"
+                  maxlength="<%= seo.limits.description.max %>"
+                  data-seo-field="description"
+                  placeholder="One or two sentences a parent would read before deciding to click."><%= seo.values.description %></textarea>
+        <small class="text-muted d-block">
+            The grey summary under the title in a Google result. Write it for a person, not a
+            search engine: say what the page offers and why it is worth opening.
+        </small>
+        <div class="small text-warning-emphasis mt-1 d-none" data-seo-warn="description"></div>
+    </div>
+
+    <%# ---- Slug ----
+        The slug input itself belongs to the form that includes this panel (every editor already
+        has one), so the panel does not render a second one. It mirrors it read-only here, with
+        the warning, so the whole URL story is visible in one place. %>
+    <div class="mb-3">
+        <label class="form-label fw-bold" for="seo-slug-mirror">URL slug</label>
+        <div class="input-group">
+            <span class="input-group-text small text-muted"><%= (seo.siteUrl || '') + seo.urlPrefix %></span>
+            <input type="text" class="form-control" id="seo-slug-mirror"
+                   value="<%= seo.slug %>"
+                   data-seo-slug-mirror
+                   data-seo-slug-original="<%= seo.slug %>"
+                   data-seo-published="<%= seo.published ? '1' : '0' %>"
+                   readonly aria-readonly="true">
+        </div>
+        <small class="text-muted d-block">
+            The address of this page. It is edited in the <strong>URL Slug</strong> box above and
+            shown here so you can see the whole web address while you write the title.
+        </small>
+        <% if (seo.published) { %>
+        <div class="alert alert-warning small mt-2 mb-0 py-2 d-none" data-seo-slug-warning role="alert">
+            <i class="fas fa-triangle-exclamation me-1"></i>
+            <strong>You are changing the address of a page that is already live.</strong>
+            Anyone who saved or shared the old address, and Google's record of it, will land on
+            a &ldquo;page not found&rdquo;. Ask the tech team to add a redirect from the old
+            address before you save.
+        </div>
+        <% } %>
+    </div>
+
+    <%# ---- Canonical ---- %>
+    <% if (seo.names.canonical) { %>
+    <div class="mb-3">
+        <label class="form-label fw-bold" for="seo-canonical">Canonical URL</label>
+        <input type="text" class="form-control" id="seo-canonical"
+               name="<%= seo.inputs.canonical %>"
+               maxlength="<%= seo.limits.url.max %>"
+               pattern="^(/[^\s]*|https?://[^\s]+)?$"
+               title="A path starting with / (for example /experience), a full https:// address, or empty."
+               value="<%= seo.values.canonical %>"
+               data-seo-field="canonical"
+               placeholder="<%= seo.urlPrefix %>">
+        <small class="text-muted d-block">
+            Leave this empty almost always. Fill it in only when the same content is reachable at
+            two addresses and you want Google to count one of them as the real one. Use a path
+            such as <code><%= seo.urlPrefix %></code> or a full <code>https://</code> address.
+        </small>
+    </div>
+    <% } %>
+
+    <%# ---- Indexing ---- %>
+    <% if (seo.names.indexing) { %>
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <label class="form-label fw-bold" for="seo-robots-index">Show this page in search results</label>
+            <select class="form-select" id="seo-robots-index" name="robotsIndex" data-seo-field="robotsIndex">
+                <option value="index" <%= seo.indexing.index === 'index' ? 'selected' : '' %>>Yes &mdash; index it (normal)</option>
+                <option value="noindex" <%= seo.indexing.index === 'noindex' ? 'selected' : '' %>>No &mdash; keep it out of Google</option>
+            </select>
+            <small class="text-muted d-block">
+                &ldquo;No&rdquo; hides the page from Google without unpublishing it. Use it for
+                thank-you pages and anything you do not want found by search.
+            </small>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label fw-bold" for="seo-robots-follow">Follow the links on this page</label>
+            <select class="form-select" id="seo-robots-follow" name="robotsFollow" data-seo-field="robotsFollow">
+                <option value="follow" <%= seo.indexing.follow === 'follow' ? 'selected' : '' %>>Yes &mdash; follow them (normal)</option>
+                <option value="nofollow" <%= seo.indexing.follow === 'nofollow' ? 'selected' : '' %>>No &mdash; do not follow them</option>
+            </select>
+            <small class="text-muted d-block">
+                Almost always &ldquo;Yes&rdquo;. &ldquo;No&rdquo; tells Google to ignore every
+                link on this page, which also stops it reaching the pages you link to.
+            </small>
+        </div>
+    </div>
+    <% } %>
+
+    <%# ---- Google preview ---- %>
+    <div class="mb-4">
+        <label class="form-label fw-bold">How this looks in a Google result</label>
+        <div class="p-3 rounded-3 border bg-white" style="max-width: 600px;">
+            <div class="small text-muted text-truncate" style="font-size: 12px;">
+                <%= seo.siteUrl || 'yoursite.com' %><span data-seo-preview="url"><%= seo.publicPath || (seo.urlPrefix + seo.slug) %></span>
+            </div>
+            <div class="text-primary fw-bold text-truncate" style="font-size: 18px; line-height: 1.3;"
+                 data-seo-preview="title"><%= seo.values.title || 'Your meta title appears here' %></div>
+            <div class="text-muted" style="font-size: 13px; line-height: 1.5;"
+                 data-seo-preview="description"><%= seo.values.description || 'Your meta description appears here. It updates as you type.' %></div>
+        </div>
+        <small class="text-muted d-block mt-1">
+            A guide, not a promise &mdash; Google sometimes writes its own summary.
+        </small>
+    </div>
+
+    <%# ---- Social sharing ---- %>
+    <hr class="my-4">
+    <h6 class="fw-bold mb-1 text-dark"><i class="fas fa-share-nodes text-primary me-2"></i> Social sharing</h6>
+    <p class="text-muted small mb-3">
+        What WhatsApp, Facebook and LinkedIn show when someone shares this page. Leave all three
+        empty and they use the meta title, the meta description and the page&rsquo;s own image
+        &mdash; which is usually right. Fill them in only when you want something different.
+    </p>
+
+    <% if (seo.names.ogTitle) { %>
+    <div class="mb-3">
+        <label class="form-label fw-bold" for="seo-ogtitle">Sharing title</label>
+        <input type="text" class="form-control" id="seo-ogtitle"
+               name="<%= seo.inputs.ogTitle %>" maxlength="<%= seo.limits.title.max %>"
+               value="<%= seo.values.ogTitle %>" data-seo-field="ogTitle"
+               placeholder="Empty = use the meta title above">
+        <small class="text-muted d-block">Empty means it uses the meta title above.</small>
+    </div>
+    <% } %>
+
+    <% if (seo.names.ogDescription) { %>
+    <div class="mb-3">
+        <label class="form-label fw-bold" for="seo-ogdesc">Sharing description</label>
+        <textarea class="form-control" id="seo-ogdesc" rows="2"
+                  name="<%= seo.inputs.ogDescription %>" maxlength="<%= seo.limits.description.max %>"
+                  data-seo-field="ogDescription"
+                  placeholder="Empty = use the meta description above"><%= seo.values.ogDescription %></textarea>
+        <small class="text-muted d-block">Empty means it uses the meta description above.</small>
+    </div>
+    <% } %>
+
+    <% if (seo.names.ogImage) { %>
+    <div class="mb-3">
+        <label class="form-label fw-bold" for="seo-ogimage">Sharing image</label>
+        <div class="row g-3 align-items-start">
+            <div class="col-md-8">
+                <input type="text" class="form-control" id="seo-ogimage"
+                       name="<%= seo.inputs.ogImage %>" maxlength="<%= seo.limits.url.max %>"
+                       value="<%= seo.values.ogImage %>" data-seo-field="ogImage"
+                       data-seo-preview-target="seo-ogimage-preview"
+                       placeholder="Empty = use this page's own image">
+                <small class="text-muted d-block">
+                    Empty means it uses this page&rsquo;s own image. A sharing image looks best at
+                    1200 &times; 630 pixels &mdash; anything much narrower gets cropped on Facebook.
+                </small>
+                <div class="alert alert-light border small mt-2 mb-0 py-2">
+                    <i class="fas fa-circle-info me-1"></i>
+                    Image upload is coming soon. Ask the tech team to add new images.
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="border rounded-3 bg-light overflow-hidden d-flex align-items-center justify-content-center"
+                     style="height: 92px;">
+                    <img id="seo-ogimage-preview" alt="" class="w-100 h-100"
+                         style="object-fit: cover;<%= seo.values.ogImage ? '' : 'display:none;' %>"
+                         <% if (seo.values.ogImage) { %>src="<%= seo.values.ogImage %>"<% } %>>
+                    <span class="text-muted small px-2 text-center" data-seo-preview-empty="seo-ogimage-preview"
+                          <% if (seo.values.ogImage) { %>style="display:none;"<% } %>>No sharing image set</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <% } %>
+
+    <%# ---- Hindi ---- %>
+    <% if (seo.hindi) { %>
+    <hr class="my-4">
+    <h6 class="fw-bold mb-1 text-dark"><i class="fas fa-language text-primary me-2"></i> Hindi title and description</h6>
+    <p class="text-muted small mb-3">
+        Used when a visitor reads this page in Hindi (<code>?lang=hi</code>). Leave them empty and
+        the Hindi page keeps the English title and description it shows today.
+        <% if (seo.hindiNote) { %><br><%= seo.hindiNote %><% } %>
+    </p>
+    <% if (seo.names.titleHi) { %>
+    <div class="mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label fw-bold mb-0" for="seo-title-hi">Hindi meta title</label>
+            <small class="text-muted"><span data-seo-count="titleHi">0</span> characters</small>
+        </div>
+        <input type="text" class="form-control" id="seo-title-hi" lang="hi"
+               name="<%= seo.inputs.titleHi %>" maxlength="<%= seo.limits.title.max %>"
+               value="<%= seo.values.titleHi %>" data-seo-field="titleHi">
+        <small class="text-muted d-block">Write it in Hindi. Do not translate it with a tool &mdash; use the wording the client supplied.</small>
+    </div>
+    <% } %>
+    <% if (seo.names.descriptionHi) { %>
+    <div class="mb-0">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label fw-bold mb-0" for="seo-desc-hi">Hindi meta description</label>
+            <small class="text-muted"><span data-seo-count="descriptionHi">0</span> characters</small>
+        </div>
+        <textarea class="form-control" id="seo-desc-hi" rows="3" lang="hi"
+                  name="<%= seo.inputs.descriptionHi %>" maxlength="<%= seo.limits.description.max %>"
+                  data-seo-field="descriptionHi"><%= seo.values.descriptionHi %></textarea>
+        <small class="text-muted d-block">Write it in Hindi. Do not translate it with a tool &mdash; use the wording the client supplied.</small>
+    </div>
+    <% } %>
+    <% } %>
+</div>

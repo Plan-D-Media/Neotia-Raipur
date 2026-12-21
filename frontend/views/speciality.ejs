@@ -27,14 +27,39 @@
   const v5Set = (v5 && v5Base && typeof heroVariants === 'function')
       ? heroVariants(v5Base, [376, 520, 768, 1024, 1040], 'avif', Number(v5Hero.width) || 0) : '';
   const v5Sizes = '(max-width: 640px) calc(100vw - 40px), (max-width: 991px) min(calc(100vw - 48px), 520px), 488px';
-  const pageTitle = (pageHi && department.seoTitleHi) || department.seoTitle || (department.name + ' in Raipur | Neotia Bhagirathi');
+  /*
+    Phase 3 (21 Dec 2026): the Hindi title and description apply whenever the page is read in
+    Hindi, whatever its content version.
+
+    They used to depend on `pageHi`, which also requires content.version === 3 and a content.hi
+    block — and all four live pages are version 4 or 5, so seoTitleHi / seoDescriptionHi could
+    never take effect on any page a visitor can reach. Now that /admin/services can edit them,
+    leaving them wired to version 3 only would have put a third inert field on that form, which
+    is the whole of finding H4.
+
+    No department in the document carries a Hindi SEO value today, so this changes nothing that
+    is rendered until somebody fills one in.
+  */
+  const hiSeo = currentLang === 'hi';
+  const pageTitle = (hiSeo && department.seoTitleHi) || department.seoTitle || (department.name + ' in Raipur | Neotia Bhagirathi');
   const heroPreloadSet = (v4 && department.heroImage && typeof heroSrcset === 'function')
       ? heroSrcset(department.heroImage, department.heroImageWidth || 620, 'avif') : '';
-  const pageDescription =(pageHi && department.seoDescriptionHi) || department.seoDescription || department.metaDescription || (department.name + ' at Neotia Bhagirathi Woman and Child Care Centre, Raipur. Book an appointment.');
+  const pageDescription =(hiSeo && department.seoDescriptionHi) || department.seoDescription || department.metaDescription || (department.name + ' at Neotia Bhagirathi Woman and Child Care Centre, Raipur. Book an appointment.');
+  // The picture this page actually shows, so a share card carries it. Which field holds it
+  // depends on the layout — the same split the CMS hero panel maps (lib/seo-fields heroMapFor).
+  const sharePhoto = v5 ? (v5Hero.image || '') : (department.heroImage || '');
+  const sharePhotoAlt = v5 ? (v5Hero.alt || '') : (department.heroImageAlt || '');
 %>
 <%- include('partials/header', {
     title: pageTitle,
     description: pageDescription,
+    canonicalPath: department.canonicalUrl || '',
+    robots: (typeof robotsMeta === 'function') ? robotsMeta(department.indexing) : '',
+    ogTitle: department.ogTitle || '',
+    ogDescription: department.ogDescription || '',
+    ogImage: department.ogImage || '',
+    pageImage: sharePhoto,
+    pageImageAlt: sharePhotoAlt,
     bodyClass: v5 ? 'speciality-page speciality-page--v5' : (v4 ? 'speciality-page speciality-page--v4' : 'speciality-page'),
     // Round 16: the v4 hero image is the LCP on these pages — start it with the HTML.
     // Round 21 fix: preload the AVIF srcset (type-gated, so only AVIF-capable browsers fetch it

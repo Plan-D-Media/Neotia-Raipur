@@ -109,17 +109,15 @@
                                 <small class="text-muted">Primary name displayed in menus, page head, and administrative inventory.</small>
                             </div>
 
-                            <!-- Main H1 Heading -->
-                            <div class="mb-3">
-                                <label class="form-label fw-bold text-dark">Main Section Heading (H1)</label>
-                                <input type="text" name="heading" id="pageHeadingInput" class="form-control" placeholder="e.g. Centre of Excellence in Paediatric Cardiac Sciences" value="<%= isEdit ? (page.heading || '') : '' %>">
-                                <small class="text-muted">The prominent headline displayed at the top of the main content area.</small>
-                            </div>
-
-                            <!-- Subheading / Tagline -->
-                            <div class="mb-3">
-                                <label class="form-label fw-bold text-dark">Subheading / Clinical Tagline</label>
-                                <input type="text" name="subheading" class="form-control" placeholder="e.g. 24/7 Advanced Paediatric Interventions &amp; Foetal Cardiology Care" value="<%= isEdit ? (page.subheading || '') : '' %>">
+                            <%# Phase 3: the H1 and the subheading are the hero's own words -- they
+                                render inside the blue hero band at the top of the page -- so they now
+                                live in the Hero Banner & Media tab with the hero picture, rather than
+                                being repeated in two places. %>
+                            <div class="alert alert-light border small py-2" role="note">
+                                <i class="fas fa-circle-info text-primary me-1"></i>
+                                The <strong>page heading (H1)</strong> and <strong>subheading</strong> are
+                                now in the <strong>Hero Banner &amp; Media</strong> tab, next to the hero
+                                picture they sit on.
                             </div>
 
                             <!-- Main Body Content / Paragraphs -->
@@ -168,27 +166,21 @@
                                     <small class="text-muted d-block mt-1">Recommended aspect ratio: 16:9 or 21:9 banner format.</small>
                                 </div>
                                 <div class="col-md-6">
-                                    <!-- Hero Image URL -->
+                                    <%# Website Pages are the one content type that can already upload
+                                        an image (Phase 2 keeps it that way). The upload wins over the
+                                        path typed into the panel below. %>
                                     <div class="mb-3">
-                                        <label class="form-label small fw-bold">Image URL / Path</label>
-                                        <input type="text" name="heroImage" id="heroImageInput" class="form-control form-control-sm" value="<%= isEdit ? (page.heroImage || '') : '' %>" placeholder="/img/hero-cardiac.png" oninput="document.getElementById('heroPreviewImg').src = this.value;">
-                                    </div>
-
-                                    <!-- Upload Replacement Image File -->
-                                    <div class="mb-3">
-                                        <label class="form-label small fw-bold">Upload New Image File</label>
-                                        <input type="file" name="heroUpload" class="form-control form-control-sm" accept="image/*" onchange="previewUploadedImage(this)">
-                                        <small class="text-muted">Uploads replace image safely without modifying other pages.</small>
-                                    </div>
-
-                                    <!-- Alt Text -->
-                                    <div class="mb-3">
-                                        <label class="form-label small fw-bold">Image Alt Text (SEO &amp; Accessibility) <span class="text-danger">*</span></label>
-                                        <input type="text" name="altText" id="altTextInput" class="form-control form-control-sm" placeholder="e.g. Doctor consulting young child patient at Neotia Hospital" value="<%= isEdit ? (page.altText || '') : '' %>" oninput="updateSeoPreview()">
-                                        <small class="text-muted">Descriptive alt text improves image search indexability.</small>
+                                        <label class="form-label small fw-bold" for="heroUploadInput">Upload a new picture from your computer</label>
+                                        <input type="file" name="heroUpload" id="heroUploadInput" class="form-control form-control-sm" accept="image/*" onchange="previewUploadedImage(this)">
+                                        <small class="text-muted d-block">
+                                            Choosing a file here replaces the picture for this page only, and
+                                            it is used instead of whatever path is in the box below.
+                                        </small>
                                     </div>
                                 </div>
                             </div>
+
+                            <%- include('partials/hero-panel', { hero: panels.hero }) %>
 
                             <!-- Thumbnail Image for Page Listings -->
                             <hr class="my-4">
@@ -213,70 +205,14 @@
 
                     <!-- Tab 3: SEO & Metadata Optimization -->
                     <div class="tab-pane fade" id="tab-seo" role="tabpanel">
-                        <div class="card border-0 shadow-sm p-4 mb-4" style="border-radius: 12px;">
-                            <h5 class="fw-bold mb-3 text-dark"><i class="fas fa-search text-primary me-2"></i> Search Engine Optimization (SEO)</h5>
-                            
-                            <!-- SEO Meta Title -->
-                            <div class="mb-3">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <label class="form-label fw-bold mb-0">SEO Meta Title <span class="text-danger">*</span></label>
-                                    <small class="text-muted"><span id="titleCount">0</span> / 60 characters</small>
-                                </div>
-                                <input type="text" name="seoTitle" id="seoTitleInput" class="form-control" placeholder="e.g. Paediatrics in Raipur | Neotia Bhagirathi Hospital" value="<%= isEdit ? (page.seoTitle || '') : '' %>" oninput="updateSeoPreview()">
-                                <small class="text-muted">The title tag that appears in Google search engine result snippets.</small>
-                            </div>
-
-                            <!-- Meta Description -->
-                            <div class="mb-3">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <label class="form-label fw-bold mb-0">Meta Description <span class="text-danger">*</span></label>
-                                    <small class="text-muted"><span id="descCount">0</span> / 160 characters</small>
-                                </div>
-                                <textarea name="metaDescription" id="seoDescInput" rows="3" class="form-control" placeholder="Brief summary of the page for search engines and social cards (120-160 characters)..." oninput="updateSeoPreview()"><%= isEdit ? (page.metaDescription || '') : '' %></textarea>
-                                <small class="text-muted">Compelling description to encourage clicks from search engine visitors.</small>
-                            </div>
-
-                            <!-- Canonical URL -->
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Canonical URL</label>
-                                <%# H1 (21 Dec 2026): this was type="url", which browsers refuse to submit when the
-                                    value is a path like /experience — and every stored value is a path, so the whole
-                                    Website Page form could never be saved, including the homepage title and
-                                    description. It is a text input with a pattern now; the server validates it too
-                                    (canonicalUrlOrNull in backend/server.js), because a pattern is only a hint. %>
-                                <input type="text" name="canonicalUrl" id="canonicalInput" class="form-control"
-                                       pattern="^(/[^\s]*|https?://[^\s]+)?$"
-                                       title="A path starting with / (for example /experience), a full https:// address, or empty."
-                                       placeholder="/page-slug (the site domain is added from Settings)" value="<%= isEdit ? (page.canonicalUrl || '') : '' %>" oninput="updateSeoPreview()">
-                                <small class="text-muted">Canonical URL avoids duplicate content indexing penalties. Use a path such as <code>/experience</code>, a full <code>https://</code> address, or leave it empty.</small>
-                            </div>
-
-                            <!-- Robots Indexing -->
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label class="form-label fw-bold">Robots Meta Tag</label>
-                                    <select name="indexing" id="indexingSelect" class="form-select" onchange="updateSeoPreview()">
-                                        <option value="index, follow" <%= isEdit && page.indexing === 'index, follow' ? 'selected' : '' %>>index, follow (Standard Public Page)</option>
-                                        <option value="noindex, follow" <%= isEdit && page.indexing === 'noindex, follow' ? 'selected' : '' %>>noindex, follow (Hidden from Search)</option>
-                                        <option value="noindex, nofollow" <%= isEdit && page.indexing === 'noindex, nofollow' ? 'selected' : '' %>>noindex, nofollow (Private / Confirmation)</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="form-label fw-bold">Search Snippet Preview</label>
-                                    <div class="p-3 bg-light rounded-3 border">
-                                        <div id="snippetTitle" class="text-primary text-truncate fw-bold" style="font-size: 15px;">
-                                            <%= isEdit && page.seoTitle ? page.seoTitle : 'Page Title Preview' %>
-                                        </div>
-                                        <div id="snippetUrl" class="text-success small text-truncate" style="font-size: 11px;">
-                                            <%= siteInfo.siteUrl || '' %><%= isEdit ? page.url : '/page' %>
-                                        </div>
-                                        <div id="snippetDesc" class="text-muted small text-truncate" style="font-size: 12px;">
-                                            <%= isEdit && page.metaDescription ? page.metaDescription : 'Meta description preview will appear here...' %>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <%#
+                          Phase 3: this tab used to carry its own meta title, meta description,
+                          canonical and robots fields. They are the same four fields the shared
+                          panel offers, bound to the same record keys, so the panel replaces them
+                          rather than sitting beside them. Every stored value still shows here, and
+                          the panel adds the sharing fields and the Google preview.
+                        %>
+                        <%- include('partials/seo-panel', { seo: panels.seo }) %>
                     </div>
 
                     <!-- Tab 4: Revision History -->
@@ -423,8 +359,10 @@
         if (input.files && input.files[0]) {
             var reader = new FileReader();
             reader.onload = function(e) {
-                document.getElementById('heroPreviewImg').src = e.target.result;
-                document.getElementById('thumbPreviewImg').src = e.target.result;
+                var hero = document.getElementById('heroPreviewImg');
+                var thumb = document.getElementById('thumbPreviewImg');
+                if (hero) hero.src = e.target.result;
+                if (thumb) thumb.src = e.target.result;
             };
             reader.readAsDataURL(input.files[0]);
         }
@@ -464,22 +402,25 @@
         alert('Added category: ' + val);
     }
 
-    // Live SEO preview & validation checklist
+    /*
+     * The SEO checklist on the right of this editor. Phase 3 moved the fields it reads into the
+     * shared panels, so it reads them by their panel names now (the counters and the Google
+     * preview come from the panel's own script, admin-seo-panel.js, and are not duplicated here).
+     * Every lookup is guarded: a checklist item whose field is not on the form is simply skipped,
+     * instead of throwing and leaving the whole editor's scripts dead.
+     */
+    function fieldValue(name) {
+        var el = document.querySelector('[name="' + name + '"]');
+        return el ? String(el.value || '').trim() : '';
+    }
+
     function updateSeoPreview() {
-        var title = document.getElementById('seoTitleInput').value.trim() || document.getElementById('pageTitleInput').value.trim();
-        var desc = document.getElementById('seoDescInput').value.trim();
-        var alt = document.getElementById('altTextInput').value.trim();
-        var canonical = document.getElementById('canonicalInput').value.trim();
-        var heading = document.getElementById('pageHeadingInput').value.trim();
-        var indexing = document.getElementById('indexingSelect').value;
-
-        // Counters
-        document.getElementById('titleCount').textContent = title.length;
-        document.getElementById('descCount').textContent = desc.length;
-
-        // Snippet preview
-        document.getElementById('snippetTitle').textContent = title || 'Page Title Preview';
-        document.getElementById('snippetDesc').textContent = desc || 'Meta description preview will appear here...';
+        var title = fieldValue('seo_title') || fieldValue('title');
+        var desc = fieldValue('seo_description');
+        var alt = fieldValue('hero_alt');
+        var canonical = fieldValue('seo_canonical');
+        var heading = fieldValue('hero_heading');
+        var indexing = fieldValue('robotsIndex') || 'index';
 
         var passCount = 0;
 
@@ -523,8 +464,9 @@
             passCheck('Canonical', false, 'Needs valid URL');
         }
 
-        // 6. Indexing check
-        if (indexing.includes('index')) {
+        // 6. Indexing check. 'noindex'.includes('index') is true, so this item read "Complete"
+        //    on exactly the pages that are hidden from Google.
+        if (indexing === 'index') {
             passCheck('Indexing', true);
             passCount++;
         } else {
@@ -533,6 +475,7 @@
 
         // Overall badge
         var badge = document.getElementById('overallSeoBadge');
+        if (!badge) return;
         if (passCount >= 5) {
             badge.className = 'badge badge-seo-complete';
             badge.textContent = 'Complete (' + passCount + '/6)';
@@ -548,6 +491,7 @@
     function passCheck(item, isPass, note) {
         var icon = document.getElementById('chkIcon' + item);
         var status = document.getElementById('chkStatus' + item);
+        if (!icon || !status) return;
         if (isPass) {
             icon.className = 'fas fa-circle-check text-success me-2';
             status.className = 'badge bg-success-subtle text-success';
@@ -561,11 +505,15 @@
 
     function restoreRevision(rev) {
         if (!confirm('Load this revision from ' + new Date(rev.timestamp).toLocaleString() + '? (You can inspect it before saving)')) return;
-        if (rev.title) document.getElementById('pageTitleInput').value = rev.title;
-        if (rev.heading) document.getElementById('pageHeadingInput').value = rev.heading;
-        if (rev.content) document.getElementById('pageBodyContent').value = rev.content;
-        if (rev.seoTitle) document.getElementById('seoTitleInput').value = rev.seoTitle;
-        if (rev.metaDescription) document.getElementById('seoDescInput').value = rev.metaDescription;
+        var put = function (selector, value) {
+            var el = document.querySelector(selector);
+            if (el && value) el.value = value;
+        };
+        put('#pageTitleInput', rev.title);
+        put('[name="hero_heading"]', rev.heading);
+        put('#pageBodyContent', rev.content);
+        put('[name="seo_title"]', rev.seoTitle);
+        put('[name="seo_description"]', rev.metaDescription);
         updateSeoPreview();
         alert('Revision loaded into editor fields. Click "Publish / Update Page" to save.');
     }
@@ -575,12 +523,25 @@
         document.getElementById('pageTitleInput').addEventListener('input', function() {
             var slug = this.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
             document.getElementById('slugInput').value = slug;
-            document.getElementById('canonicalInput').value = '/' + slug;
+            var canonical = document.querySelector('[name="seo_canonical"]');
+            if (canonical) canonical.value = '/' + slug;
         });
     <% } %>
 
     // Initialize on page load
     document.addEventListener('DOMContentLoaded', function() {
+        ['seo_title', 'seo_description', 'seo_canonical', 'hero_alt', 'hero_heading', 'robotsIndex', 'title']
+            .forEach(function (name) {
+                var el = document.querySelector('[name="' + name + '"]');
+                if (el) el.addEventListener('input', updateSeoPreview);
+                if (el && el.tagName === 'SELECT') el.addEventListener('change', updateSeoPreview);
+            });
+        // The panel also mirrors the hero path into the big preview image above it.
+        var path = document.querySelector('[name="hero_image"]');
+        var preview = document.getElementById('heroPreviewImg');
+        if (path && preview) {
+            path.addEventListener('input', function () { preview.src = this.value || '/img/about-img.png'; });
+        }
         updateSeoPreview();
     });
 </script>

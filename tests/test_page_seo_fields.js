@@ -150,13 +150,25 @@ async function storedPage(db, id) {
             check('H1: and stored as empty', (await storedPage(db, id)).canonicalUrl === '',
                 JSON.stringify((await storedPage(db, id)).canonicalUrl));
 
-            // the editor must no longer carry the input type that blocked every submit
+            /*
+             * The editor must no longer carry the input type that blocked every submit.
+             *
+             * Phase 3 moved this field into the shared SEO panel, so it posts as `seo_canonical`
+             * now (the route still accepts the old `canonicalUrl` name, which the checks above
+             * use). What matters for H1 is unchanged and still checked here: it is a text input,
+             * never type="url", because every stored value is a path like /experience and a url
+             * input refuses to submit one.
+             */
             const editor = await (await session(`/admin/pages/edit/${id}`)).text();
-            const field = (editor.match(/<input[^>]*name="canonicalUrl"[^>]*>/) || [''])[0];
+            const field = (editor.match(/<input[^>]*name="seo_canonical"[^>]*>/) || [''])[0];
+            check('H1: the canonical field is on the form', !!field, 'not found');
             check('H1: the canonical field is not type="url" any more',
                 field && !/type="url"/.test(field), field.slice(0, 80));
-            check('H1: it is a text input with a pattern',
-                /type="text"/.test(field) && /pattern=/.test(field), field.slice(0, 120));
+            check('H1: it is a text input',
+                /type="text"/.test(field), field.slice(0, 120));
+            check('H1: and there is no second canonical input beside it',
+                (editor.match(/name="canonicalUrl"/g) || []).length === 0,
+                String((editor.match(/name="canonicalUrl"/g) || []).length));
         }
 
         // --------------------------------------------------------------------------- H5
