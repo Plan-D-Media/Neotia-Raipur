@@ -21,6 +21,7 @@
     "test:search:fuzzy": "node tests/test_search_fuzzy.js",
     "test:seo": "node tests/test_seo.js",
     "test:round22": "node tests/test_round22.js",
+    "test:gtm-dec21": "node tests/test_gtm_homepage_dec21.js",
     "test:tbc": "node tests/test_tbc.js",
     "db:migrate": "node crm/db/migrate.js",
     "db:import-leads": "node crm/db/import-leads.js",

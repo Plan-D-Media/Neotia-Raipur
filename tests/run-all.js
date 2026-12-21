@@ -47,6 +47,7 @@ const SUITES = [
     { name: 'address-dec21', file: 'test_address_dec21.js', what: 'Standardised address and phone (21 Dec): exact values, no old address or phone format anywhere' },
     { name: 'round22', file: 'test_round22.js', what: 'Approved redesign (content version 5): copy, order, ARIA, images, form backend' },
     { name: 'cache', file: 'test_cache.js', what: 'Asset cache: dev recomputes ?v= + no-cache, production immutable' },
+    { name: 'gtm-dec21', file: 'test_gtm_homepage_dec21.js', what: 'Exactly two GTM containers (GTM-TZ3VGLNS paid, GTM-K2MQDSR9 SEO) on every public page, never on /admin; Ads conversion + Meta Pixel intact; exact homepage title and description' },
     {
         name: 'tbc', file: 'test_tbc.js', what: '[TBC] gaps render as chips; production must not ship with any',
         expectedToFail: true,
