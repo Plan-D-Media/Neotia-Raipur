@@ -1,6 +1,19 @@
-<%- include('partials/header', { 
+<%#
+  Phase 3: the article list shares the newest article's picture, so a shared /blog link is not a
+  bare card. Title and description chains are unchanged (the managed pages[] row, else these
+  defaults).
+%>
+<%
+  const newest = (blogs || [])[0];
+  const listImage = newest && newest.image
+      ? (/^https?:/i.test(newest.image) ? newest.image : (newest.image.startsWith('/') ? newest.image : '/' + newest.image))
+      : '';
+%>
+<%- include('partials/header', {
     title: (typeof page !== 'undefined' && page && page.seoTitle) ? page.seoTitle : 'Hospital Blog & Health Insights | Neotia Bhagirathi Raipur',
-    description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Read the latest healthcare guides, paediatric articles, newborn care tips, and medical insights from our specialist doctors.'
+    description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Read the latest healthcare guides, paediatric articles, newborn care tips, and medical insights from our specialist doctors.',
+    pageImage: listImage,
+    pageImageAlt: (newest && (newest.imageAlt || newest.title)) || ''
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Health Articles' }], ldOnly: true }) %>
 

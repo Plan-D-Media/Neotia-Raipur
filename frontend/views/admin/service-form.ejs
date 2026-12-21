@@ -3,41 +3,133 @@
         <div class="table-card p-4 p-md-5">
             <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
                 <h5 class="mb-0 fw-bold"><%= isEdit ? 'Edit Clinical Service' : 'Add New Clinical Service' %></h5>
-                <a href="/admin/services" class="btn btn-sm btn-outline-secondary">
-                    <i class="fas fa-arrow-left me-1"></i> Back to Services
-                </a>
+                <div class="d-flex gap-2">
+                    <% if (isEdit && department.slug && department.status !== 'draft') { %>
+                    <a href="/<%= department.slug %>" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-arrow-up-right-from-square me-1"></i> View live page
+                    </a>
+                    <% } %>
+                    <a href="/admin/services" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i> Back to Services
+                    </a>
+                </div>
             </div>
+
+            <% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+            <div class="alert alert-danger" role="alert">
+                <strong><i class="fas fa-circle-exclamation me-1"></i> This speciality was not saved.</strong>
+                <ul class="mb-0 mt-2 small">
+                    <% errors.forEach(function (message) { %><li><%= message %></li><% }); %>
+                </ul>
+            </div>
+            <% } %>
+
+            <%#
+              Phase 3, finding H4: say out loud which of these boxes actually show on the live
+              page. Three of the fields on this form have always been collected and then ignored
+              by the four redesigned pages, with nothing to tell the person typing into them.
+            %>
+            <% if (isEdit && typeof layout !== 'undefined' && layout) { %>
+            <div class="alert alert-info small" role="note">
+                <strong><i class="fas fa-circle-info me-1"></i> What is live on this page</strong>
+                <div class="mt-2">
+                    <strong>Shows on the page:</strong> <%= layout.live.join(', ') %>.
+                </div>
+                <% if (layout.inert && layout.inert.length) { %>
+                <div class="mt-1">
+                    <strong>Stored but not shown on this page:</strong> <%= layout.inert.join(', ') %>.
+                    These are kept because other parts of the site and the SEO record use them, but
+                    editing them will not change this page.
+                </div>
+                <% } %>
+            </div>
+            <% } %>
 
             <form action="<%= isEdit ? '/admin/services/' + department.id + '/edit' : '/admin/services/new' %>" method="POST">
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
-                        <label class="form-label font-weight-bold small">Department Name <span class="text-danger">*</span></label>
-                        <input type="text" name="name" class="form-control" value="<%= department.name || '' %>" placeholder="e.g. Paediatric Cardiac Science" required>
+                        <label class="form-label font-weight-bold small" for="svc-name">Department Name <span class="text-danger">*</span></label>
+                        <input type="text" name="name" id="svc-name" class="form-control" value="<%= department.name || '' %>" placeholder="e.g. Paediatric Cardiac Science" required>
+                        <small class="text-muted">The speciality's name, as it appears in the menu, the footer and the booking form.</small>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label font-weight-bold small">URL Slug <span class="text-danger">*</span></label>
-                        <input type="text" name="slug" class="form-control" value="<%= department.slug || '' %>" placeholder="e.g. paediatric-cardiac-science" required>
+                        <label class="form-label font-weight-bold small" for="svc-slug">URL Slug <span class="text-danger">*</span></label>
+                        <input type="text" name="slug" id="svc-slug" class="form-control" value="<%= department.slug || '' %>" placeholder="e.g. paediatric-cardiac-science" required>
+                        <small class="text-muted">The page's web address, in lowercase with hyphens instead of spaces.</small>
                     </div>
                 </div>
 
+                <%#
+                  Gap 5 (21 Dec 2026): a speciality had no publish switch at all, so a new one was
+                  live on the site, the menus, the booking form and the sitemap from the moment it
+                  was created. `status: "draft"` is the hide switch the site already honours
+                  (visibleDepartments() in backend/server.js); it just had no field.
+                %>
                 <div class="mb-3">
-                    <label class="form-label font-weight-bold small">Icon Path or URL</label>
-                    <input type="text" name="icon" class="form-control" value="<%= department.icon || '' %>" placeholder="e.g. /img/cardio.png or /upload/fileManager/icon/...">
+                    <label class="form-label font-weight-bold small" for="svc-status">Published on live site</label>
+                    <select name="status" id="svc-status" class="form-select">
+                        <option value="published" <%= (isEdit && department.status !== 'draft') ? 'selected' : '' %>>Yes &mdash; live on the public site</option>
+                        <option value="draft" <%= (!isEdit || department.status === 'draft') ? 'selected' : '' %>>No &mdash; hidden while it is being written</option>
+                    </select>
+                    <small class="text-muted">
+                        <strong>A new speciality starts hidden.</strong> While it is hidden it is not on
+                        the site at all: its address answers &ldquo;page not found&rdquo;, and it is absent
+                        from the menus, the speciality list, the footer, the booking and appointment
+                        dropdowns, Find a Doctor, the site search and the sitemap. Switch it to
+                        <em>Yes</em> when the page is ready.
+                    </small>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label font-weight-bold small">Meta Description / Summary</label>
-                    <textarea name="metaDescription" class="form-control" rows="2" placeholder="Brief 1-2 sentence description for search engines and cards..."><%= department.metaDescription || '' %></textarea>
+                    <label class="form-label font-weight-bold small" for="svc-icon">Listing icon (path or URL)</label>
+                    <input type="text" name="icon" id="svc-icon" class="form-control" value="<%= department.icon || '' %>" placeholder="e.g. /img/cardio.png or /upload/fileManager/icon/...">
+                    <small class="text-muted">
+                        A small symbol used on the &ldquo;Find the right care&rdquo; cards on the homepage,
+                        and only when no menu icon is set. It is not the hero picture &mdash; that is in
+                        Hero Banner &amp; Media below.
+                    </small>
+                </div>
+
+                <%# H4: this was labelled "Meta Description / Summary", which is why people edited
+                    it expecting the search description to change. On all four live speciality pages
+                    it loses to seoDescription, which the SEO panel below now edits. %>
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold small" for="svc-card-summary">Card summary</label>
+                    <textarea name="metaDescription" id="svc-card-summary" class="form-control" rows="2" placeholder="One or two sentences for listing cards..."><%= department.metaDescription || '' %></textarea>
+                    <small class="text-muted">
+                        A short line used on listing cards. <strong>This is not the search description.</strong>
+                        The description Google shows is <em>Meta description</em> in SEO &amp; Meta Tags below;
+                        this one is only a last resort if that is left empty.
+                    </small>
                 </div>
 
                 <div class="mb-4">
-                    <label class="form-label font-weight-bold small">Overview Content (HTML or Text)</label>
-                    <textarea name="overview" class="form-control" rows="6" placeholder="Detailed department overview and clinical capabilities..."><%= department.overview || '' %></textarea>
+                    <label class="form-label font-weight-bold small" for="svc-overview">
+                        Overview content
+                        <% if (typeof contentVersion !== 'undefined' && contentVersion >= 4) { %>
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis border">older layout only</span>
+                        <% } %>
+                    </label>
+                    <textarea name="overview" id="svc-overview" class="form-control" rows="6" placeholder="Detailed department overview and clinical capabilities..."><%= department.overview || '' %></textarea>
+                    <small class="text-muted">
+                        <% if (typeof contentVersion !== 'undefined' && contentVersion >= 4) { %>
+                        <strong>This page does not show this text.</strong> It uses the designed layout,
+                        whose copy is the client's own document and is changed by the tech team. The text
+                        here is kept as a record and would be used if the page ever went back to the
+                        older layout.
+                        <% } else { %>
+                        The main body text of this page. Plain text or HTML.
+                        <% } %>
+                    </small>
                 </div>
 
                 <%# FAQs and testimonials: rows are renumbered on submit so their order here is the order saved %>
                 <% const rowFaqs = department.faqs || []; const rowTestimonials = department.testimonials || []; %>
                 <div class="mb-4" data-rows="faqs">
+                    <%# M9: the marker that says "this post carries the FAQ section". Without it a
+                        save that does not include these rows replaced the stored FAQs with an
+                        empty list, with no confirmation and no revision to recover from. %>
+                    <input type="hidden" name="faqsSubmitted" value="1">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <label class="form-label font-weight-bold small mb-0">FAQs</label>
                         <button type="button" class="btn btn-sm btn-outline-primary" data-row-add><i class="fas fa-plus me-1"></i> Add FAQ</button>
@@ -61,6 +153,7 @@
                 </div>
 
                 <div class="mb-4" data-rows="testimonials">
+                    <input type="hidden" name="testimonialsSubmitted" value="1">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <label class="form-label font-weight-bold small mb-0">Testimonials</label>
                         <button type="button" class="btn btn-sm btn-outline-primary" data-row-add><i class="fas fa-plus me-1"></i> Add testimonial</button>
@@ -85,6 +178,12 @@
                         </div>
                     </template>
                 </div>
+
+                <%# ---- The two shared panels. Field mapping: backend/lib/seo-fields.js.
+                     For a speciality the hero mapping depends on the page's content version —
+                     version 5 writes content.hero.*, version 4 writes heroImage*. ---- %>
+                <%- include('partials/hero-panel', { hero: hero }) %>
+                <%- include('partials/seo-panel', { seo: seo }) %>
 
                 <div class="d-flex justify-content-end gap-2">
                     <a href="/admin/services" class="btn btn-secondary">Cancel</a>

@@ -8,6 +8,16 @@
                 </a>
             </div>
 
+            <% if (typeof errors !== 'undefined' && errors.length) { %>
+            <div class="alert alert-danger" role="alert">
+                <strong>This doctor was not saved.</strong> Nothing has changed. Please fix the
+                following and press Save again &mdash; what you typed is still on this page.
+                <ul class="mb-0 mt-2">
+                    <% errors.forEach(err => { %><li><%= err %></li><% }); %>
+                </ul>
+            </div>
+            <% } %>
+
             <form action="<%= isEdit ? '/admin/doctors/' + doctor.id + '/edit' : '/admin/doctors/new' %>" method="POST">
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
@@ -60,16 +70,18 @@
                     <input type="text" name="qualifications" class="form-control" value="<%= doctor.qualifications || '' %>" placeholder="e.g. MBBS, MD (Paediatrics), FNB (Paediatric Cardiology)">
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label font-weight-bold small">Doctor Photo URL or Path</label>
-                    <input type="text" name="image" class="form-control" value="<%= doctor.image || '' %>" placeholder="e.g. /img/doctor-placeholder.svg, /upload/... or https://...">
-                    <small class="text-muted">You can specify a local static path (starting with <code>/img/</code> or <code>/upload/</code>) or an image URL.</small>
-                </div>
-
                 <div class="mb-4">
                     <label class="form-label font-weight-bold small">Overview / Biography (HTML or Text)</label>
                     <textarea name="overview" class="form-control" rows="6" placeholder="Doctor career summary, achievements, and clinical focus..."><%= doctor.overview || '' %></textarea>
                 </div>
+
+                <%#
+                  Phase 3: the two shared panels. The photo and its alt text used to be a single
+                  loose field here with no alt at all (finding H2), and the SEO fields the doctor
+                  templates already read could not be edited from the CMS at all.
+                %>
+                <%- include('partials/hero-panel', { hero: panels.hero }) %>
+                <%- include('partials/seo-panel', { seo: panels.seo }) %>
 
                 <div class="d-flex justify-content-end gap-2">
                     <a href="/admin/doctors" class="btn btn-secondary">Cancel</a>

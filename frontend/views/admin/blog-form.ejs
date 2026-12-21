@@ -3,50 +3,73 @@
         <div class="table-card p-4 p-md-5">
             <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
                 <h5 class="mb-0 fw-bold"><%= isEdit ? 'Edit Health Article' : 'Write New Health Article' %></h5>
-                <a href="/admin/blogs" class="btn btn-sm btn-outline-secondary">
-                    <i class="fas fa-arrow-left me-1"></i> Back to Articles
-                </a>
+                <div class="d-flex gap-2">
+                    <% if (isEdit && blog.slug && blog.status !== 'draft') { %>
+                    <a href="/blog-details/<%= blog.slug %>" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-arrow-up-right-from-square me-1"></i> View live article
+                    </a>
+                    <% } %>
+                    <a href="/admin/blogs" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i> Back to Articles
+                    </a>
+                </div>
             </div>
+
+            <%# Phase 3: anything the server refused is listed here, with the values still in the
+                boxes, so nothing typed is lost to a validation error. %>
+            <% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+            <div class="alert alert-danger" role="alert">
+                <strong><i class="fas fa-circle-exclamation me-1"></i> This article was not saved.</strong>
+                <ul class="mb-0 mt-2 small">
+                    <% errors.forEach(function (message) { %><li><%= message %></li><% }); %>
+                </ul>
+            </div>
+            <% } %>
 
             <form action="<%= isEdit ? '/admin/blogs/' + blog.id + '/edit' : '/admin/blogs/new' %>" method="POST">
                 <div class="mb-3">
-                    <label class="form-label font-weight-bold small">Article Title <span class="text-danger">*</span></label>
-                    <input type="text" name="title" class="form-control" value="<%= blog.title || '' %>" placeholder="e.g. Signs of Paediatric Gastroenterology Parents Should Never Ignore" required>
+                    <label class="form-label font-weight-bold small" for="blog-title">Article Title <span class="text-danger">*</span></label>
+                    <input type="text" name="title" id="blog-title" class="form-control" value="<%= blog.title || '' %>" placeholder="e.g. Signs of Paediatric Gastroenterology Parents Should Never Ignore" required>
+                    <small class="text-muted">The headline readers see at the top of the article and on the article cards.</small>
                 </div>
 
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
-                        <label class="form-label font-weight-bold small">URL Slug <span class="text-danger">*</span></label>
-                        <input type="text" name="slug" class="form-control" value="<%= blog.slug || '' %>" placeholder="e.g. signs-parents-should-never-ignore" required>
+                        <label class="form-label font-weight-bold small" for="blog-slug">URL Slug <span class="text-danger">*</span></label>
+                        <input type="text" name="slug" id="blog-slug" class="form-control" value="<%= blog.slug || '' %>" placeholder="e.g. signs-parents-should-never-ignore" required>
+                        <small class="text-muted">The article's web address, in lowercase with hyphens instead of spaces.</small>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label font-weight-bold small">Published Date</label>
-                        <input type="text" name="date" class="form-control" value="<%= blog.date || 'December 2025' %>" placeholder="e.g. December 2025">
+                        <label class="form-label font-weight-bold small" for="blog-date">Published Date</label>
+                        <input type="text" name="date" id="blog-date" class="form-control" value="<%= blog.date || 'December 2025' %>" placeholder="e.g. December 2025">
+                        <small class="text-muted">Shown under the headline. Free text, e.g. &ldquo;December 2026&rdquo;.</small>
                     </div>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label font-weight-bold small">Status</label>
-                    <select name="status" class="form-select">
+                    <label class="form-label font-weight-bold small" for="blog-status">Status</label>
+                    <select name="status" id="blog-status" class="form-select">
                         <option value="published" <%= blog.status !== 'draft' ? 'selected' : '' %>>Published</option>
                         <option value="draft" <%= blog.status === 'draft' ? 'selected' : '' %>>Draft (hidden from the site)</option>
                     </select>
+                    <small class="text-muted">A draft is not on the site at all: its address answers &ldquo;page not found&rdquo; and it leaves every list.</small>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label font-weight-bold small">Featured Image URL or Path</label>
-                    <input type="text" name="image" class="form-control" value="<%= blog.image || '' %>" placeholder="e.g. /upload/fileManager/... or /img/about-img.png">
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label font-weight-bold small">Short Summary / Excerpt</label>
-                    <textarea name="excerpt" class="form-control" rows="2" placeholder="Brief 1-2 sentence preview for cards and meta description..."><%= blog.excerpt || '' %></textarea>
+                    <label class="form-label font-weight-bold small" for="blog-excerpt">Short Summary / Excerpt</label>
+                    <textarea name="excerpt" id="blog-excerpt" class="form-control" rows="2" placeholder="Brief 1-2 sentence preview for cards..."><%= blog.excerpt || '' %></textarea>
+                    <small class="text-muted">The preview shown on the article cards. Also used as the search description if you leave the meta description empty.</small>
                 </div>
 
                 <div class="mb-4">
-                    <label class="form-label font-weight-bold small">Full Article Content (HTML or Markdown)</label>
-                    <textarea name="content" class="form-control" rows="8" placeholder="Complete article text..."><%= blog.content || '' %></textarea>
+                    <label class="form-label font-weight-bold small" for="blog-content">Full Article Content (HTML or Markdown)</label>
+                    <textarea name="content" id="blog-content" class="form-control" rows="8" placeholder="Complete article text..."><%= blog.content || '' %></textarea>
+                    <small class="text-muted">The body of the article.</small>
                 </div>
+
+                <%# ---- The two shared panels. Field mapping: backend/lib/seo-fields.js ---- %>
+                <%- include('partials/hero-panel', { hero: hero }) %>
+                <%- include('partials/seo-panel', { seo: seo }) %>
 
                 <div class="d-flex justify-content-end gap-2">
                     <a href="/admin/blogs" class="btn btn-secondary">Cancel</a>

@@ -1,0 +1,186 @@
+<%#
+  "Hero Banner & Media" — the one panel, used by every content editor.
+  Phase 3, 21 December 2026. Model built by backend/lib/seo-fields.js panels().
+
+  Which stored field each box writes to depends on the content type, and for a speciality on its
+  content version as well (v5 -> content.hero.*, v4 -> heroImage*). heroMapFor() in
+  backend/lib/seo-fields.js decides; this file only renders what it is given, so the mapping
+  cannot drift between the four forms.
+
+  Image upload is Phase 2 work. Until then these boxes take a path or a URL and show a live
+  preview, with the note the brief asks for.
+
+  Expects: hero (from panels().hero). Every value is escaped on output.
+%>
+<%
+  const L = hero.labels || {};
+  const imageLabel = L.image || 'Hero image (desktop)';
+  const altLabel = L.alt || 'Image alt text';
+%>
+<div class="card border-0 shadow-sm p-4 mb-4" data-hero-panel style="border-radius: 12px;">
+    <h5 class="fw-bold mb-1 text-dark">
+        <i class="fas fa-image text-primary me-2"></i> Hero Banner &amp; Media
+    </h5>
+    <p class="text-muted small mb-4">
+        The main picture for this <%= L.noun || 'page' %>, and the words that sit with it. Leave a
+        box empty and the page keeps the picture it shows today.
+    </p>
+
+    <% if (hero.note) { %>
+    <div class="alert alert-info d-flex gap-2 small py-2" role="note">
+        <i class="fas fa-circle-info mt-1"></i><span><%= hero.note %></span>
+    </div>
+    <% } %>
+
+    <div class="alert alert-light border d-flex gap-2 small py-2" role="note">
+        <i class="fas fa-cloud-arrow-up mt-1"></i>
+        <span><strong>Image upload is coming soon.</strong> Ask the tech team to add new images.
+        For now, paste the path of an image that is already on the site (it starts with
+        <code>/img/</code> or <code>/upload/</code>) or a full <code>https://</code> address.</span>
+    </div>
+
+    <%# ---- Desktop image ---- %>
+    <% if (hero.names.image) { %>
+    <div class="row g-3 mb-3 align-items-start">
+        <div class="col-md-8">
+            <label class="form-label fw-bold" for="hero-image"><%= imageLabel %></label>
+            <input type="text" class="form-control" id="hero-image"
+                   name="<%= hero.inputs.image %>" maxlength="<%= hero.limits.url.max %>"
+                   value="<%= hero.values.image %>"
+                   data-hero-image-original="<%= hero.values.image %>"
+                   data-seo-preview-target="hero-image-preview"
+                   placeholder="e.g. /img/maternity-hero.webp">
+            <small class="text-muted d-block">
+                <%= L.imageHelp || 'The large picture at the top of the page. Use a wide, landscape photo — tall photos get cut off.' %>
+            </small>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded-3 bg-light overflow-hidden d-flex align-items-center justify-content-center"
+                 style="height: 110px;">
+                <img id="hero-image-preview" alt="" class="w-100 h-100"
+                     style="object-fit: cover;<%= hero.values.image ? '' : 'display:none;' %>"
+                     <% if (hero.values.image) { %>src="<%= hero.values.image %>"<% } %>>
+                <span class="text-muted small px-2 text-center" data-seo-preview-empty="hero-image-preview"
+                      <% if (hero.values.image) { %>style="display:none;"<% } %>>No image set</span>
+            </div>
+        </div>
+    </div>
+    <% } %>
+
+    <%# ---- Mobile image ---- %>
+    <% if (hero.names.imageMobile) { %>
+    <div class="row g-3 mb-3 align-items-start">
+        <div class="col-md-8">
+            <label class="form-label fw-bold" for="hero-image-mobile">Mobile hero image <span class="text-muted fw-normal">(optional)</span></label>
+            <input type="text" class="form-control" id="hero-image-mobile"
+                   name="<%= hero.inputs.imageMobile %>" maxlength="<%= hero.limits.url.max %>"
+                   value="<%= hero.values.imageMobile %>"
+                   data-seo-preview-target="hero-image-mobile-preview"
+                   placeholder="Empty = use the desktop image on phones too">
+            <small class="text-muted d-block">
+                Only needed when the wide photo loses its subject on a narrow phone screen. Leave
+                it empty and phones show the desktop image, exactly as they do today.
+            </small>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded-3 bg-light overflow-hidden d-flex align-items-center justify-content-center"
+                 style="height: 110px;">
+                <img id="hero-image-mobile-preview" alt="" class="w-100 h-100"
+                     style="object-fit: cover;<%= hero.values.imageMobile ? '' : 'display:none;' %>"
+                     <% if (hero.values.imageMobile) { %>src="<%= hero.values.imageMobile %>"<% } %>>
+                <span class="text-muted small px-2 text-center" data-seo-preview-empty="hero-image-mobile-preview"
+                      <% if (hero.values.imageMobile) { %>style="display:none;"<% } %>>Using the desktop image</span>
+            </div>
+        </div>
+    </div>
+    <% } %>
+
+    <%# ---- Alt text: required whenever an image is set (checked again on the server) ---- %>
+    <% if (hero.names.alt) { %>
+    <div class="mb-3">
+        <label class="form-label fw-bold" for="hero-alt">
+            <%= altLabel %>
+            <span class="text-danger" data-hero-alt-required <% if (!hero.values.image) { %>style="display:none;"<% } %>>*</span>
+        </label>
+        <input type="text" class="form-control" id="hero-alt"
+               name="<%= hero.inputs.alt %>" maxlength="<%= hero.limits.alt.max %>"
+               value="<%= hero.values.alt %>" data-hero-alt
+               data-hero-alt-original="<%= hero.values.alt %>"
+               placeholder="e.g. Mother holding her newborn baby close">
+        <small class="text-muted d-block">
+            Describe what is in the picture, in a short sentence, for someone who cannot see it
+            &mdash; a blind visitor&rsquo;s screen reader reads this out, and Google uses it to
+            understand the image. Required whenever an image is set. Do not write
+            &ldquo;image of&rdquo; or stuff it with keywords.
+        </small>
+        <div class="small text-danger mt-1 d-none" data-hero-alt-warning>
+            An image is set, so this needs alt text before you can save.
+        </div>
+        <%# A gap that was already in the document. Flagged every time this record is opened,
+            but it does not block the save — see readPanels() in backend/lib/seo-fields.js for
+            why making it block would stop the CMS being usable at all. %>
+        <% if (hero.altMissing) { %>
+        <div class="alert alert-warning small mt-2 mb-0 py-2" data-hero-alt-missing role="alert">
+            <i class="fas fa-triangle-exclamation me-1"></i>
+            <strong>This picture has no alt text yet.</strong>
+            You can still save without it, but please write one line describing the picture &mdash;
+            a visitor using a screen reader hears this instead of seeing the image.
+        </div>
+        <% } %>
+    </div>
+    <% } %>
+
+    <%# ---- Explicit dimensions, so the browser reserves the right space ---- %>
+    <% if (hero.names.width || hero.names.height) { %>
+    <div class="row g-3 mb-3">
+        <% if (hero.names.width) { %>
+        <div class="col-md-3">
+            <label class="form-label fw-bold" for="hero-width">Image width (pixels)</label>
+            <input type="text" inputmode="numeric" class="form-control" id="hero-width"
+                   name="<%= hero.inputs.width %>" value="<%= hero.values.width %>" placeholder="e.g. 1200">
+        </div>
+        <% } %>
+        <% if (hero.names.height) { %>
+        <div class="col-md-3">
+            <label class="form-label fw-bold" for="hero-height">Image height (pixels)</label>
+            <input type="text" inputmode="numeric" class="form-control" id="hero-height"
+                   name="<%= hero.inputs.height %>" value="<%= hero.values.height %>" placeholder="e.g. 630">
+        </div>
+        <% } %>
+        <div class="col-md-6 d-flex align-items-end">
+            <small class="text-muted">
+                The real size of the picture file. Filling these in stops the page jumping about
+                while the image loads. If you do not know them, leave them empty.
+            </small>
+        </div>
+    </div>
+    <% } %>
+
+    <%# ---- Hero words ---- %>
+    <% if (hero.names.heading || hero.names.subheading) { %>
+    <hr class="my-4">
+    <h6 class="fw-bold mb-3 text-dark"><i class="fas fa-heading text-primary me-2"></i> Hero words</h6>
+    <% if (hero.names.heading) { %>
+    <div class="mb-3">
+        <label class="form-label fw-bold" for="hero-heading"><%= L.heading || 'Hero heading' %></label>
+        <input type="text" class="form-control" id="hero-heading"
+               name="<%= hero.inputs.heading %>" maxlength="<%= hero.limits.heading.max %>"
+               value="<%= hero.values.heading %>">
+        <small class="text-muted d-block">
+            <%= L.headingHelp || 'The big line of text at the top of the page. Keep it short and say what the page is about.' %>
+        </small>
+    </div>
+    <% } %>
+    <% if (hero.names.subheading) { %>
+    <div class="mb-0">
+        <label class="form-label fw-bold" for="hero-subheading"><%= L.subheading || 'Hero subheading' %></label>
+        <input type="text" class="form-control" id="hero-subheading"
+               name="<%= hero.inputs.subheading %>" maxlength="<%= hero.limits.heading.max %>"
+               value="<%= hero.values.subheading %>">
+        <small class="text-muted d-block">
+            <%= L.subheadingHelp || 'The smaller line under the heading. One sentence is plenty.' %>
+        </small>
+    </div>
+    <% } %>
+    <% } %>
+</div>

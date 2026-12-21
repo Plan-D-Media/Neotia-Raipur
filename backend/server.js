@@ -14,6 +14,9 @@ const searchLog = require('./lib/search/log');
 const doctorProfile = require('./lib/doctor-profile');
 const awardImages = require('./lib/award-images');
 const restoredContent = require('./lib/restored-content');
+// Phase 3: the one place that decides which stored field each "SEO & Meta Tags" / "Hero Banner
+// & Media" control writes to, per content type, and the public head-tag fallback chain.
+const seoFields = require('./lib/seo-fields');
 // Round 6: lead backend — PostgreSQL first, then Sheet + email via the Apps Script hub
 const leadDb = require('../crm/db/client');
 const leadPipeline = require('../crm/pipeline/lead-pipeline');
@@ -386,6 +389,29 @@ function testimonialsFromForm(body) {
         .filter(t => t.text);
 }
 
+/*
+ * M9 (fixed 21 Dec 2026): a save that does not carry the FAQ section must leave the stored FAQs
+ * alone.
+ *
+ * faqsFromForm / testimonialsFromForm always return an array, and the route assigned it
+ * unconditionally — so any post that did not include those rows silently replaced the stored
+ * list with []. There is no confirmation step and departments keep no revisions, so a
+ * department's whole FAQ set could vanish with nothing to recover it from. A partial post is
+ * not hypothetical: it is what every future narrow route, script or integration sends, and it
+ * is exactly how finding C2 destroyed page SEO.
+ *
+ * The editor renders a hidden marker inside each row group, so a post from the real form always
+ * carries it. Deliberately removing every row in the browser still works: the marker is there,
+ * the rows are not, and the empty list is saved.
+ *
+ * `undefined` means "the form did not mention this", and saveDepartment ignores undefined keys.
+ */
+function rowsFromForm(body, group, build) {
+    const submitted = body[group + 'Submitted'] === '1' || body[group + 'Submitted'] === 'true';
+    if (!submitted && !(group in body)) return undefined;
+    return build(body);
+}
+
 // Setup upload parser
 const upload = multer();
 
@@ -584,6 +610,24 @@ app.use((req, res, next) => {
     res.locals.robots = '';
     // Absolute origin for JSON-LD urls (SITE_URL, siteInfo.siteUrl, else this request's host)
     res.locals.origin = siteOrigin(req);
+    // Phase 3 (finding H9): the Open Graph / Twitter fallback chain, for partials/header.ejs.
+    // Defaults only — a view that has a record of its own passes ogTitle / ogDescription /
+    // ogImage / pageImage into the header include and those win. With nothing passed, every tag
+    // falls back to the title and description the page already rendered, so adding the block
+    // changed no existing value.
+    res.locals.resolveHead = seoFields.resolveHead;
+    // Phase 3 (finding M5): BlogPosting structured data for health articles, from the same fields.
+    res.locals.blogPosting = seoFields.blogPosting;
+    // A robots tag is emitted only when it restricts something — see robotsMeta().
+    res.locals.robotsMeta = seoFields.robotsMeta;
+    res.locals.ogImageDefault = '/img/og-default.jpg';
+    res.locals.ogTitle = '';
+    res.locals.ogDescription = '';
+    res.locals.ogImage = '';
+    res.locals.ogImageAlt = '';
+    res.locals.ogType = 'website';
+    res.locals.pageImage = '';
+    res.locals.pageImageAlt = '';
     // WebP twin of a large image, if tools/round2/make-webp.py produced one (Part I5)
     res.locals.webpFor = webpFor;
     res.locals.avifFor = avifFor;
@@ -601,6 +645,19 @@ app.use((req, res, next) => {
         if (managedPage.seoTitle) res.locals.title = managedPage.seoTitle;
         if (managedPage.metaDescription) res.locals.description = managedPage.metaDescription;
         if (managedPage.indexing && /noindex/i.test(managedPage.indexing)) res.locals.robots = managedPage.indexing;
+
+        /*
+         * Phase 3: the sharing fields and the hero picture of a Website Page.
+         *
+         * Everything here falls back: with none of these filled in, resolveHead() gives the page
+         * the <title> and meta description it already rendered and the default sharing image, so
+         * the head of every existing page is what it was plus the new tags.
+         */
+        if (managedPage.ogTitle) res.locals.ogTitle = managedPage.ogTitle;
+        if (managedPage.ogDescription) res.locals.ogDescription = managedPage.ogDescription;
+        if (managedPage.ogImage) res.locals.ogImage = managedPage.ogImage;
+        if (managedPage.heroImage) res.locals.pageImage = managedPage.heroImage;
+        if (managedPage.altText) res.locals.pageImageAlt = managedPage.altText;
 
         // If page is draft or trashed and requested publicly, enforce 404 unless admin preview
         if (!req.path.startsWith('/admin') && !req.path.startsWith('/form-sub')) {
@@ -679,21 +736,12 @@ function backTo(req, fallback) {
  * Written out rather than using zod's .url(): both zod and `new URL()` happily accept
  * "javascript:alert(1)" as a well-formed URL, and this value is rendered into
  * <link rel="canonical" href="…"> on a public page. The protocol allow-list is the point.
+ *
+ * Phase 3 moved the implementation to backend/lib/seo-fields.js so the canonical field on all
+ * four forms is checked by the same code. This alias keeps the page-editor call site reading
+ * the way it did.
  */
-function canonicalUrlOrNull(value) {
-    if (value === undefined) return undefined;
-    const raw = value === null ? '' : String(value).trim();
-    if (!raw) return '';
-    if (/^\/\//.test(raw)) return false;              // protocol-relative: ambiguous, refuse it
-    if (raw.startsWith('/')) return /\s/.test(raw) ? false : raw;
-    try {
-        const url = new URL(raw);
-        if (url.protocol !== 'https:' && url.protocol !== 'http:') return false;
-        return url.toString();
-    } catch (e) {
-        return false;
-    }
-}
+const canonicalUrlOrNull = seoFields.canonicalValue;
 
 /*
  * Phase 1 (21 Dec 2026): make a confirmed admin save actually durable.
@@ -1719,35 +1767,87 @@ function doctorBodyWithPublish(req) {
     return body;
 }
 
-app.get('/admin/doctors/new', requireAdmin, (req, res) => {
+/*
+ * Phase 3: the doctor editor gets the same two panels as every other content type.
+ *
+ * Finding H2: the form collected 11 of the 20 fields a doctor record holds, so seoTitle,
+ * seoDescription and imageAlt -- all three already read by the templates -- could only be
+ * changed by a developer. The panels close that, and nothing here creates a public doctor URL:
+ * there is no public /doctors/:slug route, and these fields are stored for the day there is one.
+ */
+const DOCTOR_LABELS = {
+    image: 'Profile photo',
+    imageMobile: 'Alternative profile photo',
+    alt: 'Photo alt text'
+};
+
+function doctorPanels(doctor) {
+    return seoFields.panels('doctor', doctor || {}, {
+        labels: DOCTOR_LABELS,
+        siteUrl: (process.env.SITE_URL || db.getSiteInfo().siteUrl || '').replace(/\/+$/, ''),
+        urlPrefix: '/doctors/',
+        published: false,          // there is no public doctor page to break a link to, yet
+        heroNote: 'This is the photo used on the doctor cards across the site.',
+        seoNote: 'Individual doctor pages are switched off at the moment, so nothing in this '
+            + 'panel appears on the site today. Filling it in now means it is ready the day they '
+            + 'are switched on.'
+    });
+}
+
+function doctorFromForm(req, stored) {
+    const { patch, errors } = seoFields.readPanels('doctor', req.body, stored || {}, DOCTOR_LABELS);
+    const body = doctorBodyWithPublish(req);
+    for (const key of Object.keys(body)) {
+        if (/^(seo|hero)_/.test(key) || key === 'robotsIndex' || key === 'robotsFollow') delete body[key];
+    }
+    return { data: { ...body, ...patch }, errors };
+}
+
+function renderDoctorForm(res, req, { doctor, isEdit, heading, errors }) {
     renderAdmin(res, 'doctor-form', {
         activeTab: 'doctors',
-        pageHeading: 'Add New Doctor',
-        isEdit: false,
-        doctor: {},
+        pageHeading: heading,
+        isEdit,
+        doctor,
+        errors: errors || [],
+        panels: doctorPanels(doctor),
         canPublishToggle: adminAuth.isSuperAdmin(req.session.adminUser)
     });
+}
+
+app.get('/admin/doctors/new', requireAdmin, (req, res) => {
+    renderDoctorForm(res, req, { doctor: {}, isEdit: false, heading: 'Add New Doctor' });
 });
 
 app.post('/admin/doctors/new', requireAdmin, (req, res) => {
-    db.saveDoctor(doctorBodyWithPublish(req));
+    const { data, errors } = doctorFromForm(req, {});
+    if (errors.length) {
+        return renderDoctorForm(res, req, {
+            doctor: { ...data }, isEdit: false, heading: 'Add New Doctor', errors
+        });
+    }
+    db.saveDoctor(data);
     res.redirect('/admin/doctors');
 });
 
 app.get('/admin/doctors/:id/edit', requireAdmin, (req, res) => {
     const doctor = db.getDoctorById(req.params.id);
     if (!doctor) return res.redirect('/admin/doctors');
-    renderAdmin(res, 'doctor-form', {
-        activeTab: 'doctors',
-        pageHeading: 'Edit Doctor: ' + doctor.name,
-        isEdit: true,
-        doctor,
-        canPublishToggle: adminAuth.isSuperAdmin(req.session.adminUser)
-    });
+    renderDoctorForm(res, req, { doctor, isEdit: true, heading: 'Edit Doctor: ' + doctor.name });
 });
 
 app.post('/admin/doctors/:id/edit', requireAdmin, (req, res) => {
-    db.saveDoctor({ ...doctorBodyWithPublish(req), id: req.params.id });
+    const stored = db.getDoctorById(req.params.id);
+    if (!stored) return res.redirect('/admin/doctors');
+    const { data, errors } = doctorFromForm(req, stored);
+    if (errors.length) {
+        // Keep what they typed on screen; change nothing in the document.
+        return renderDoctorForm(res, req, {
+            doctor: { ...stored, ...data }, isEdit: true,
+            heading: 'Edit Doctor: ' + stored.name, errors
+        });
+    }
+    db.saveDoctor({ ...data, id: req.params.id });
     res.redirect('/admin/doctors');
 });
 
@@ -1766,33 +1866,168 @@ app.get('/admin/services', requireAdmin, (req, res) => {
     });
 });
 
-app.get('/admin/services/new', requireAdmin, (req, res) => {
+/*
+ * Phase 3 (findings H3 and H4): Clinical Services get the shared panels.
+ *
+ * H3: the content type the business is built on had no SEO field and no hero field at all.
+ * H4: the three fields the form DID offer — metaDescription, overview, icon — are inert on all
+ *     four live speciality pages, so an editor changed them, saved, saw nothing happen, and had
+ *     no way to find out why. They are kept (they hold the client's words and the cards do use
+ *     them) but they are now labelled for what they actually are, and the form says out loud
+ *     which layout the page in front of you uses.
+ *
+ * The hero mapping is version-dependent and is the one thing here that could damage a live
+ * page: version 5 keeps its picture in content.hero.*, version 4 in heroImage*. heroMapFor() in
+ * backend/lib/seo-fields.js decides, and tests/test_seo_panels.js pins it down per page.
+ */
+const SERVICE_LABELS = {
+    noun: 'speciality page',
+    image: 'Hero image (desktop)',
+    alt: 'Hero image alt text',
+    heading: 'Page heading (H1)',
+    headingHelp: 'The big heading at the top of the page, and the name search engines read as this '
+        + 'page\'s subject. Keep it close to the department name.'
+};
+
+/** A plain-English account of which layout this department renders, and what that means. */
+function serviceLayoutNote(dept) {
+    const version = Number(dept && dept.content && dept.content.version) || 0;
+    if (version === 5) {
+        return {
+            heroNote: 'This page uses the approved redesign. Its picture is kept with the page\'s '
+                + 'redesign content, and the box below edits exactly that picture — the one you see '
+                + 'on the live page.',
+            seoNote: 'These are the title and description this page shows in Google right now.',
+            live: ['the hero picture and its alt text', 'the page heading', 'the FAQs',
+                'the testimonials', 'everything in SEO & Meta Tags'],
+            inert: ['Card summary', 'Overview', 'Icon']
+        };
+    }
+    if (version === 4) {
+        return {
+            heroNote: 'This page uses the version-4 layout. Its picture is kept on the department '
+                + 'record, and the box below edits exactly that picture — the one you see on the live page.',
+            seoNote: 'These are the title and description this page shows in Google right now.',
+            live: ['the hero picture and its alt text', 'the page heading', 'the FAQs',
+                'the testimonials', 'everything in SEO & Meta Tags'],
+            inert: ['Card summary', 'Overview', 'Icon']
+        };
+    }
+    return {
+        heroNote: 'This department has no redesigned content, so it uses the older layout. The '
+            + 'picture below appears at the top of that layout.',
+        seoNote: 'These are the title and description this page shows in Google.',
+        live: ['the Overview text', 'the hero picture and its alt text', 'the FAQs',
+            'the testimonials', 'everything in SEO & Meta Tags'],
+        inert: ['Card summary (used on listing cards only)']
+    };
+}
+
+function servicePanels(dept) {
+    const note = serviceLayoutNote(dept);
+    return seoFields.panels('department', dept, {
+        siteUrl: (process.env.SITE_URL || db.getSiteInfo().siteUrl || '').replace(/\/+$/, ''),
+        urlPrefix: '/',
+        publicPath: dept.slug ? '/' + dept.slug : '',
+        published: !!(dept.id && dept.status !== 'draft'),
+        labels: SERVICE_LABELS,
+        seoNote: note.seoNote,
+        heroNote: note.heroNote,
+        hindiNote: 'The four redesigned speciality pages are written in English; filling these in '
+            + 'gives the Hindi version of this page its own title and description in Google.'
+    });
+}
+
+/*
+ * Read a service form.
+ *
+ * faqs / testimonials keep their existing behaviour exactly (see finding M9, which is a known
+ * open issue and not this phase's to change): they are replaced only when the form carried
+ * those row groups at all, which it always does from the real editor.
+ */
+function serviceFromForm(req, stored) {
+    const { patch, errors } = seoFields.readPanels('department', req.body, stored || {}, SERVICE_LABELS);
+    const body = { ...req.body };
+    for (const key of Object.keys(body)) {
+        if (/^(seo|hero)_/.test(key) || key === 'robotsIndex' || key === 'robotsFollow'
+            || /Submitted$/.test(key)) delete body[key];
+    }
+
+    const data = { ...body, ...patch };
+
+    // M9: only touch these when the form actually sent that section. The key is left out
+    // altogether rather than set to undefined, because saveDepartment() spreads the patch over
+    // the stored record and an explicit undefined would win and blank the list anyway.
+    const faqs = rowsFromForm(req.body, 'faqs', faqsFromForm);
+    const testimonials = rowsFromForm(req.body, 'testimonials', testimonialsFromForm);
+    if (faqs !== undefined) data.faqs = faqs;
+    if (testimonials !== undefined) data.testimonials = testimonials;
+
+    /*
+     * Gap 5: a speciality is hidden until somebody publishes it.
+     *
+     * `status: "draft"` is the site's hide switch (visibleDepartments() in this file filters on
+     * it) and it had no field, so a new speciality went live on the public site, the menus, the
+     * booking form and the sitemap the moment it was created — half-written. A new one now
+     * starts hidden; an edit keeps whatever the form says, and a post that does not mention
+     * status leaves the stored value alone.
+     */
+    if ('status' in req.body) {
+        data.status = req.body.status === 'draft' ? 'draft' : 'published';
+    } else if (!stored || !stored.id) {
+        data.status = 'draft';
+    } else {
+        delete data.status;
+    }
+
+    return { data, errors };
+}
+
+function renderServiceForm(res, { dept, isEdit, heading, errors = [] }) {
+    const panels = servicePanels(dept);
     renderAdmin(res, 'service-form', {
         activeTab: 'services',
-        pageHeading: 'Add Clinical Service',
-        isEdit: false,
-        department: {}
+        pageHeading: heading,
+        isEdit,
+        department: dept,
+        seo: panels.seo,
+        hero: panels.hero,
+        layout: serviceLayoutNote(dept),
+        contentVersion: Number(dept && dept.content && dept.content.version) || 0,
+        errors
     });
+}
+
+app.get('/admin/services/new', requireAdmin, (req, res) => {
+    renderServiceForm(res, { dept: {}, isEdit: false, heading: 'Add Clinical Service' });
 });
 
 app.post('/admin/services/new', requireAdmin, (req, res) => {
-    db.saveDepartment({ ...req.body, faqs: faqsFromForm(req.body), testimonials: testimonialsFromForm(req.body) });
+    const { data, errors } = serviceFromForm(req, {});
+    if (errors.length) {
+        return renderServiceForm(res, { dept: data, isEdit: false, heading: 'Add Clinical Service', errors });
+    }
+    db.saveDepartment(data);
     res.redirect('/admin/services');
 });
 
 app.get('/admin/services/:id/edit', requireAdmin, (req, res) => {
     const dept = db.getDepartments().find(d => d.id == req.params.id);
     if (!dept) return res.redirect('/admin/services');
-    renderAdmin(res, 'service-form', {
-        activeTab: 'services',
-        pageHeading: 'Edit Service: ' + dept.name,
-        isEdit: true,
-        department: dept
-    });
+    renderServiceForm(res, { dept, isEdit: true, heading: 'Edit Service: ' + dept.name });
 });
 
 app.post('/admin/services/:id/edit', requireAdmin, (req, res) => {
-    db.saveDepartment({ ...req.body, id: req.params.id, faqs: faqsFromForm(req.body), testimonials: testimonialsFromForm(req.body) });
+    const stored = db.getDepartments().find(d => d.id == req.params.id);
+    if (!stored) return res.redirect('/admin/services');
+    const { data, errors } = serviceFromForm(req, stored);
+    if (errors.length) {
+        return renderServiceForm(res, {
+            dept: { ...stored, ...data, id: stored.id },
+            isEdit: true, heading: 'Edit Service: ' + stored.name, errors
+        });
+    }
+    db.saveDepartment({ ...data, id: req.params.id });
     res.redirect('/admin/services');
 });
 
@@ -1811,33 +2046,103 @@ app.get('/admin/blogs', requireAdmin, (req, res) => {
     });
 });
 
+/*
+ * Phase 3 (finding H7): Health Articles get the shared "Hero Banner & Media" and
+ * "SEO & Meta Tags" panels.
+ *
+ * blog-detail.ejs has always read seoTitle, seoDescription and imageAlt — the form simply had
+ * no field for any of them, so every article the client wrote shipped with no title tag of its
+ * own and an alt that silently fell back to the headline. The three live posts only have those
+ * values because a script wrote them.
+ *
+ * The panels are built from the stored record, so every existing value shows up in them.
+ */
+const BLOG_LABELS = {
+    noun: 'article',
+    image: 'Featured image',
+    alt: 'Featured image alt text',
+    imageHelp: 'The picture at the top of the article and on its card in the article list. '
+        + 'Use a wide, landscape photo — it is shown in a 420px-tall band and tall photos get cut off.'
+};
+
+function blogPanels(blog) {
+    return seoFields.panels('blog', blog, {
+        siteUrl: (process.env.SITE_URL || db.getSiteInfo().siteUrl || '').replace(/\/+$/, ''),
+        urlPrefix: '/blog-details/',
+        publicPath: blog.slug ? '/blog-details/' + blog.slug : '',
+        published: !!(blog.id && blog.status !== 'draft'),
+        labels: BLOG_LABELS,
+        seoNote: 'This article\'s own title and description. Leave them empty and the site keeps '
+            + 'doing what it does today: the headline plus "| Neotia Bhagirathi Hospital Blog" for '
+            + 'the title, and the short summary for the description.'
+    });
+}
+
+/** Read both panels off a blog form, keeping the typed values when something is refused. */
+function blogFromForm(req, stored) {
+    const { patch, errors } = seoFields.readPanels('blog', req.body, stored || {}, BLOG_LABELS);
+    const body = { ...req.body };
+    // Strip the panels' own control names: only the mapped patch may reach the document.
+    for (const key of Object.keys(body)) {
+        if (/^(seo|hero)_/.test(key) || key === 'robotsIndex' || key === 'robotsFollow') delete body[key];
+    }
+    return { data: { ...body, ...patch }, errors };
+}
+
 app.get('/admin/blogs/new', requireAdmin, (req, res) => {
+    const panels = blogPanels({});
     renderAdmin(res, 'blog-form', {
         activeTab: 'blogs',
         pageHeading: 'Write New Health Article',
         isEdit: false,
-        blog: {}
+        blog: {},
+        seo: panels.seo,
+        hero: panels.hero,
+        errors: []
     });
 });
 
 app.post('/admin/blogs/new', requireAdmin, (req, res) => {
-    db.saveBlog(req.body);
+    const { data, errors } = blogFromForm(req, {});
+    if (errors.length) {
+        const panels = blogPanels(data);
+        return renderAdmin(res, 'blog-form', {
+            activeTab: 'blogs', pageHeading: 'Write New Health Article',
+            isEdit: false, blog: data, seo: panels.seo, hero: panels.hero, errors
+        });
+    }
+    db.saveBlog(data);
     res.redirect('/admin/blogs');
 });
 
 app.get('/admin/blogs/:id/edit', requireAdmin, (req, res) => {
     const blog = db.getBlogs({ includeDrafts: true }).find(b => b.id == req.params.id);
     if (!blog) return res.redirect('/admin/blogs');
+    const panels = blogPanels(blog);
     renderAdmin(res, 'blog-form', {
         activeTab: 'blogs',
         pageHeading: 'Edit Article: ' + blog.title,
         isEdit: true,
-        blog
+        blog,
+        seo: panels.seo,
+        hero: panels.hero,
+        errors: []
     });
 });
 
 app.post('/admin/blogs/:id/edit', requireAdmin, (req, res) => {
-    db.saveBlog({ id: req.params.id, ...req.body });
+    const stored = db.getBlogs({ includeDrafts: true }).find(b => b.id == req.params.id);
+    if (!stored) return res.redirect('/admin/blogs');
+    const { data, errors } = blogFromForm(req, stored);
+    if (errors.length) {
+        const merged = { ...stored, ...data, id: stored.id };
+        const panels = blogPanels(merged);
+        return renderAdmin(res, 'blog-form', {
+            activeTab: 'blogs', pageHeading: 'Edit Article: ' + stored.title,
+            isEdit: true, blog: merged, seo: panels.seo, hero: panels.hero, errors
+        });
+    }
+    db.saveBlog({ id: req.params.id, ...data });
     res.redirect('/admin/blogs');
 });
 
@@ -2112,28 +2417,63 @@ app.get('/admin/pages', requireAdmin, (req, res) => {
 });
 
 // 2. New Page Form
-app.get('/admin/pages/new', requireAdmin, (req, res) => {
+/*
+ * Phase 3: Website Pages move onto the two shared panels.
+ *
+ * This editor already had a meta title, meta description, canonical and robots field of its own,
+ * and a hero image and alt text. They are the same fields the panel offers, bound to the same
+ * record keys, so the panel REPLACES them -- the brief's "no duplicate fields for the same
+ * thing". Every stored value still appears, in the same tab, and the sharing fields, the
+ * character counters and the Google preview come with it.
+ *
+ * The route still accepts the old field names (seoTitle, metaDescription, canonicalUrl,
+ * indexing, heroImage, altText, heading, subheading). The publish/unpublish toggle on the list
+ * posts a narrow body, and so does anything written against this endpoint before today.
+ */
+const PAGE_LABELS = {
+    image: 'Hero image',
+    imageMobile: 'Mobile hero image',
+    alt: 'Hero image alt text',
+    heading: 'Page heading (H1)',
+    subheading: 'Subheading'
+};
+
+function pagePanels(page) {
+    return seoFields.panels('page', page || {}, {
+        labels: PAGE_LABELS,
+        siteUrl: (process.env.SITE_URL || db.getSiteInfo().siteUrl || '').replace(/\/+$/, ''),
+        urlPrefix: '/',
+        published: !!(page && page.status !== 'draft' && page.id),
+        publicPath: (page && page.url) || '',
+        heroNote: 'The picture in the coloured band at the top of the page, with the heading and '
+            + 'subheading that sit on it. To put a new picture here, use "Upload a new picture '
+            + 'from your computer" just above -- an upload is used instead of the path below.',
+        seoNote: ''
+    });
+}
+
+function renderPageEditor(res, req, { page, isEdit, heading, errors }) {
     renderAdmin(res, 'page-editor', {
         activeTab: 'pages',
-        pageHeading: 'Create New Website Page',
-        isEdit: false,
-        page: {},
-        categories: db.getCategories()
+        pageHeading: heading,
+        isEdit,
+        page,
+        errors: errors || [],
+        panels: pagePanels(page),
+        categories: db.getCategories(),
+        query: req.query
     });
+}
+
+app.get('/admin/pages/new', requireAdmin, (req, res) => {
+    renderPageEditor(res, req, { page: {}, isEdit: false, heading: 'Create New Website Page' });
 });
 
 // 3. Edit Page Form
 app.get('/admin/pages/edit/:id', requireAdmin, (req, res) => {
     const page = db.getPageById(req.params.id);
     if (!page) return res.redirect('/admin/pages');
-    renderAdmin(res, 'page-editor', {
-        activeTab: 'pages',
-        pageHeading: 'Edit Page: ' + page.title,
-        isEdit: true,
-        page,
-        categories: db.getCategories(),
-        query: req.query
-    });
+    renderPageEditor(res, req, { page, isEdit: true, heading: 'Edit Page: ' + page.title });
 });
 
 // Round 16: every CMS image upload is optimised in place — capped at 1920px wide,
@@ -2166,18 +2506,37 @@ app.post('/admin/pages/save', requireAdmin, pageUpload.single('heroUpload'), asy
         catch (e) { console.error('[Upload] image optimisation failed (original kept):', e.message); }
     }
 
+    const stored = body.id ? (db.getPageById(body.id) || {}) : {};
+
     // H1: the canonical field used to be <input type="url"> holding a path like /experience,
     // which browser validation refused to submit, so no Website Page could be saved at all.
     // It is a text input now, so the server is where a bad value has to be caught.
     const canonical = canonicalUrlOrNull(body.canonicalUrl);
-    if (canonical === false) {
-        return res.status(400).send(
-            '<h1 style="font:600 1.2rem system-ui;margin:2rem">That canonical URL is not valid.</h1>'
-            + '<p style="font:1rem system-ui;margin:0 2rem">Use a path that starts with "/" (for example <code>/experience</code>), '
-            + 'a full https:// address, or leave it empty. Your other changes were not saved.</p>'
-            + `<p style="font:1rem system-ui;margin:2rem"><a href="${backTo(req, '/admin/pages')}">Back to the page</a></p>`
-        );
+    const panel = seoFields.readPanels('page', body, stored, PAGE_LABELS);
+    if (canonical === false) panel.errors.unshift(PAGE_LABELS.canonical || 'Canonical URL is not valid. '
+        + 'Use a path that starts with "/" (for example /experience), a full https:// address, or leave it empty.');
+
+    if (panel.errors.length) {
+        /*
+         * Nothing is written. 400 is kept because that is the status this endpoint has always
+         * answered a bad canonical with (tests/test_page_seo_fields.js pins it), but the body is
+         * the editor itself now, with the errors at the top and everything the person typed still
+         * in the boxes -- rather than a bare HTML page that threw the work away.
+         */
+        res.status(400);
+        return renderPageEditor(res, req, {
+            page: { ...stored, ...body, ...panel.patch, id: body.id },
+            isEdit: !!body.id,
+            heading: body.id
+                ? 'Edit Page: ' + (stored.title || body.title || '')
+                : 'Create New Website Page',
+            errors: panel.errors
+        });
     }
+
+    // The picture that ends up on the page: an upload beats a typed path, from either field set.
+    const finalHero = req.file ? heroImageUrl
+        : (panel.patch.heroImage !== undefined ? panel.patch.heroImage : heroImageUrl);
 
     const saved = db.savePage({
         id: body.id,
@@ -2187,8 +2546,8 @@ app.post('/admin/pages/save', requireAdmin, pageUpload.single('heroUpload'), asy
         category: body.category,
         type: body.type,
         status: body.status || 'published',
-        thumbnail: body.thumbnail || heroImageUrl,
-        heroImage: heroImageUrl,
+        // An empty thumbnail has always fallen back to the hero picture; it still does.
+        thumbnail: body.thumbnail || finalHero,
         heading: body.heading,
         subheading: body.subheading,
         content: body.content,
@@ -2199,6 +2558,11 @@ app.post('/admin/pages/save', requireAdmin, pageUpload.single('heroUpload'), asy
         metaDescription: body.metaDescription,
         canonicalUrl: canonical,
         indexing: body.indexing,
+        // The panel's values go on last, so a form that carries the panel wins over the old field
+        // names, and a narrow post that carries neither still changes nothing (savePage drops
+        // undefined -- finding C2).
+        ...panel.patch,
+        heroImage: finalHero,
         lastModifiedBy: req.session.adminUser ? req.session.adminUser.name : 'Hospital Administrator',
         changeNote: body.changeNote || (body.id ? 'Updated via page editor' : 'New page created')
     });

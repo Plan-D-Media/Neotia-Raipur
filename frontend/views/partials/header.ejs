@@ -4,16 +4,76 @@
 <%- include('tracking', { slot: 'head-top' }) %>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><%= typeof title !== 'undefined' ? title : 'Paediatric & Child Hospital in Raipur | Neotia Bhagirathi' %></title>
+<%
+    // Phase 3 (21 Dec 2026): the page's title and description are resolved once here, exactly as
+    // they always were, and then reused by the Open Graph / Twitter block below, so a share card
+    // can never drift away from the <title> a page actually renders.
+    const headTitle = (typeof title !== 'undefined') ? title : 'Paediatric & Child Hospital in Raipur | Neotia Bhagirathi';
+    const headDescription = (typeof description !== 'undefined') ? description : 'Looking for a pediatric or child hospital in Raipur? Neotia Bhagirathi provides expert pediatricians advanced child care & compassionate treatment in Raipur.';
+%>
+    <title><%= headTitle %></title>
     <% if (typeof previewMode !== 'undefined' && previewMode) { %><meta name="robots" content="noindex, nofollow"><% } else if (typeof robots !== 'undefined' && robots) { %><meta name="robots" content="<%= robots %>"><% } %>
     <script>document.documentElement.classList.add('js');</script>
-    <meta name="description" content="<%= typeof description !== 'undefined' ? description : 'Looking for a pediatric or child hospital in Raipur? Neotia Bhagirathi provides expert pediatricians advanced child care & compassionate treatment in Raipur.' %>" />
+    <meta name="description" content="<%= headDescription %>" />
     <meta name="keywords" content="woman and child care centre Raipur, paediatrics Raipur, obstetrics and gynaecology Raipur" />
-    
-    <%# Canonical / og:url only once the Raipur domain is set (siteInfo.siteUrl or the SITE_URL env var) %>
+
+    <%# Canonical only once the Raipur domain is set (siteInfo.siteUrl or the SITE_URL env var).
+        A canonical pointing at the wrong domain actively tells Google "the real page is
+        elsewhere", so this stays gated. og:url does not carry that risk and moved into the
+        Open Graph block below, where it is built from `origin` and so is present everywhere. %>
+    <%# Phase 3: canonicalPath lets a view with a record of its own (an article, a speciality)
+        supply its stored canonical. Unset, the chain is exactly what it was: the managed page's
+        canonicalUrl, else this path. %>
     <% if (typeof siteUrl !== 'undefined' && siteUrl) { %>
-    <link rel="canonical" href="<%= siteUrl %><%= (typeof page !== 'undefined' && page && page.canonicalUrl) ? page.canonicalUrl : currentPath %>">
-    <meta property="og:url" content="<%= siteUrl %><%= currentPath %>">
+    <link rel="canonical" href="<%= siteUrl %><%= (typeof canonicalPath !== 'undefined' && canonicalPath) ? canonicalPath : ((typeof page !== 'undefined' && page && page.canonicalUrl) ? page.canonicalUrl : currentPath) %>">
+    <% } %>
+
+    <%#
+      Open Graph + Twitter (audit finding H9, 21 Dec 2026).
+
+      Before this, the only social tag on the whole site was og:url, so every share of every page
+      — including paid social landing on the speciality pages — rendered as a bare link with no
+      title, no summary and no image.
+
+      Every value falls back, so a record with none of the new CMS fields filled in still shares
+      with the title and description that page already rendered:
+          og:title       <- ogTitle local       || the <title> above
+          og:description <- ogDescription local || the meta description above
+          og:image       <- ogImage local       || the page's own hero/featured image
+                                                || /img/og-default.jpg
+      The chain itself lives in backend/lib/seo-fields.js resolveHead() so it is testable and the
+      same everywhere; res.locals.resolveHead exposes it to the views.
+    %>
+    <% const og = (typeof resolveHead === 'function') ? resolveHead({
+        title: headTitle,
+        description: headDescription,
+        ogTitle: typeof ogTitle !== 'undefined' ? ogTitle : '',
+        ogDescription: typeof ogDescription !== 'undefined' ? ogDescription : '',
+        ogImage: typeof ogImage !== 'undefined' ? ogImage : '',
+        ogImageAlt: typeof ogImageAlt !== 'undefined' ? ogImageAlt : '',
+        heroImage: typeof pageImage !== 'undefined' ? pageImage : '',
+        heroImageAlt: typeof pageImageAlt !== 'undefined' ? pageImageAlt : '',
+        ogType: typeof ogType !== 'undefined' ? ogType : 'website',
+        origin: typeof origin !== 'undefined' ? origin : '',
+        path: typeof currentPath !== 'undefined' ? currentPath : '/',
+        siteName: (typeof siteInfo !== 'undefined' && siteInfo && siteInfo.hospitalName) || 'Neotia Bhagirathi Woman and Child Care Centre',
+        defaultImage: typeof ogImageDefault !== 'undefined' ? ogImageDefault : '/img/og-default.jpg'
+    }) : null; %>
+    <% if (og) { %>
+    <meta property="og:type" content="<%= og.ogType %>">
+    <meta property="og:site_name" content="<%= og.ogSiteName %>">
+    <meta property="og:locale" content="<%= (typeof currentLang !== 'undefined' && currentLang === 'hi') ? 'hi_IN' : 'en_IN' %>">
+    <% if (og.ogUrl) { %><meta property="og:url" content="<%= og.ogUrl %>"><% } %>
+    <meta property="og:title" content="<%= og.ogTitle %>">
+    <meta property="og:description" content="<%= og.ogDescription %>">
+    <% if (og.ogImage) { %>
+    <meta property="og:image" content="<%= og.ogImage %>">
+    <meta property="og:image:alt" content="<%= og.ogImageAlt %>">
+    <% } %>
+    <meta name="twitter:card" content="<%= og.twitterCard %>">
+    <meta name="twitter:title" content="<%= og.twitterTitle %>">
+    <meta name="twitter:description" content="<%= og.twitterDescription %>">
+    <% if (og.twitterImage) { %><meta name="twitter:image" content="<%= og.twitterImage %>"><% } %>
     <% } %>
     <script>window.NEOTIA_CONFIG = { recaptchaSiteKey: <%- JSON.stringify(typeof recaptchaSiteKey !== 'undefined' ? recaptchaSiteKey : '') %>, appointmentNumber: <%- JSON.stringify((typeof contact !== 'undefined' && contact.appointmentDisplay) || '0771 651 5000') %> };</script>
     <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
