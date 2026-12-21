@@ -2,15 +2,27 @@
     Tracking and verification codes — the ONE place every ID lives. Included three times by
     partials/header.ejs, once per position the codes have to sit in, and nowhere else:
 
-      slot 'head-top'   immediately after <head>  Google tag (GTM-TZ3VGLNS), Analytics container
-                                                  (GTM-NZLLXM8H), Search Console verification,
-                                                  and the Google Ads conversion on thank-you pages
+      slot 'head-top'   immediately after <head>  the two GTM containers (GTM-TZ3VGLNS for paid
+                                                  campaigns, GTM-K2MQDSR9 for SEO), the shared
+                                                  dataLayer / gtag() block, Search Console
+                                                  verification, and the Google Ads conversion on
+                                                  thank-you pages
       slot 'head-end'   right above </head>       Meta Pixel (40714137618201136)
-      slot 'body-top'   first thing in <body>     the Pixel's <noscript> image (an <img> is not
-                                                  valid inside <head>, so only this part moves)
+      slot 'body-top'   first thing in <body>     both containers' <noscript> iframes and the
+                                                  Pixel's <noscript> image (neither an <iframe>
+                                                  nor an <img> is valid inside <head>, so only
+                                                  these parts move)
 
-    Both GTM containers share one dataLayer: window.dataLayer and gtag() are defined once, and
-    gtag('js', …) is called once, so nothing is counted twice.
+    Both containers use Google's own snippet, so each pushes the gtm.start / gtm.js event it needs
+    for its "All Pages" trigger and its Page View timing, and each has its ns.html <noscript>
+    fallback. They share one dataLayer: the snippet only ever does `w[l] = w[l] || []`, so the
+    second extends the queue the first created instead of replacing it.
+
+    The block above them defines window.dataLayer and gtag() and calls gtag('js', …) once. Keep
+    it: the Google Ads conversion below and js/conversion.js both call gtag(), and conversion.js
+    silently does nothing when gtag is not a function.
+
+    GTM-NZLLXM8H, the old SEO container, was removed on 21 Dec 2026 — GTM-K2MQDSR9 replaces it.
 
     trackingEnabled (backend/server.js, trackingEnabledFor) is true only for requests to the
     SITE_URL host, outside preview mode and off Vercel, and never on /admin — so localhost, the
@@ -24,13 +36,23 @@
 <% var trackingSlot = (typeof slot !== 'undefined' && slot) ? slot : 'head-top'; %>
 <% if (typeof trackingEnabled !== 'undefined' && trackingEnabled) { %>
 <% if (trackingSlot === 'head-top') { %>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TZ3VGLNS"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZLLXM8H"></script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TZ3VGLNS');</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K2MQDSR9');</script>
+<!-- End Google Tag Manager -->
 <% if (typeof adsConversion !== 'undefined' && adsConversion) { %>
 <script>
   gtag('event', 'conversion', {
@@ -62,6 +84,16 @@ fbq('track', 'PageView');
 </script>
 <!-- End Meta Pixel Code -->
 <% } else if (trackingSlot === 'body-top') { %>
+<%# Both containers' no-JS fallback, in the same order as the head: an <iframe> is not valid
+    inside <head>, so this is the only part of the snippet that lives here. The Pixel's
+    <noscript> image follows, unchanged; <noscript> elements carry no script, so their order
+    among themselves has no effect. %>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TZ3VGLNS"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K2MQDSR9"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <!-- Meta Pixel Code (noscript) -->
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=40714137618201136&ev=PageView&noscript=1"
