@@ -176,7 +176,7 @@ Class names below are the ones used in the approved designs. Keep them or map th
   - Step 1: Patient Name, Mobile, then "Next →" (primary, 150px, right-aligned).
   - Step 2: Speciality (select, current page's speciality first), Doctor (select: Select Doctor, Any Doctor, then this page's doctors), Preferred date, then "← Back" (outline) and "Submit Request" (primary).
   - Inputs: 46px tall, 1px `--border`, radius 12px, 15px text. Focus ring 2px `--blue-1`.
-- Below the card: "Prefer to talk? **Call 0771 6515000**" (15px; link 700 `--blue-hero`). The IVF page also has "or **WhatsApp us**".
+- Below the card: "Prefer to talk? **Call 0771 651 5000**" (15px; link 700 `--blue-hero`). The IVF page also has "or **WhatsApp us**".
 
 **Right column (hero art, `position: relative; min-height: 560px`):** decorative blocks are positioned absolutely at desktop.
 - Orange block: left 0, top 299, 261×250, `rgba(247,147,29,.16)`, radius 6px.
@@ -198,7 +198,7 @@ White, 1px `#EEEEEE` top border, padding 60px 0 20px. Grid `5fr 3fr 2fr 2fr` (2 
 - **Columns 2–4:** Specialities, Doctors, Quick Links. Headings are 16px 700 `--blue-hero` and links are 13px `--blue-2`.
 - **Bottom line:** centred 13px "© Neotia Bhagirathi 2026. All Rights Reserved. Disclaimer | Privacy & Policies", above a 1px `--border` top rule.
 
-> **Open item:** the brochure address (Ward No. 25, Devendra Nagar, Sector 4, Raipur 492001) differs from the current footer (Mandi Gate, Devendra Nagar, Raipur 492001). Confirm with the client and use one address everywhere.
+> **Resolved (21 Dec 2026):** the client standardised the address as "Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001", used everywhere.
 
 ### 3.6 Eyebrow + heading stack
 
@@ -243,7 +243,7 @@ Grid `360px 1fr` (300px ≤1199px, stacked ≤991px).
 - **Hover:** row `--sky-hover`, chevron circle white and nudged 3px right.
 - **Open:** row `--beige-hover` with `--beige-border`, title `--blue-2`, chevron circle `--orange` with a white icon rotated 90°.
 - **Revealed action** (fades up):
-  - Medical warning signs (Maternity, Paediatrics): "Call Emergency 0771 6515000" as `.btn-b` with a phone icon, `href="tel:07716515000"`.
+  - Medical warning signs (Maternity, Paediatrics): "Call Emergency 0771 651 5000" as `.btn-b` with a phone icon, `href="tel:+917716515000"`.
   - Non-urgent lists (IVF "When should you consider", Gynaecology "When to see"): a primary booking button linking to the hero form.
 - One row open at a time. Clicking the open row closes it. The first row is open on load. Use `aria-expanded`.
 

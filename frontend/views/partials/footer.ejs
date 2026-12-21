@@ -14,7 +14,7 @@
                     <p><%= siteInfo.address %></p>
                     <p>
                         <% if (contact.emergency.length) { %><strong>Emergency:</strong> <% contact.emergency.forEach((number, i) => { %><%= i ? ' / ' : '' %><a href="tel:<%= tel(number) %>"><%= number %></a><% }); %><br><% } %>
-                        <%# Round 17 follow-up: the client confirmed 0771 6515000 for every hospital
+                        <%# Round 17 follow-up: the client confirmed one number (now 0771 651 5000) for every hospital
                             line, so the footer phone reads siteInfo.appointmentNumber (E.164 link).
                             Both rows fall back to "To be confirmed" only if a value is ever blanked. %>
                         <strong>Phone:</strong> <% if (contact.appointment) { %><a href="tel:+91<%= contact.appointment.replace(/\D/g, '').replace(/^0/, '') %>" class="notranslate" translate="no"><%= contact.appointmentDisplay %></a><% } else { %>To be confirmed<% } %><br>

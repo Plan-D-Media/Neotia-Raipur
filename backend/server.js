@@ -349,17 +349,21 @@ function contactInfo(site = {}) {
         appointment,
         appointmentDisplay: clean(site.appointmentNumberDisplay) || appointment,
         // The same number as a tel: value, in full international form so it dials from anywhere:
-        // the Indian landline 0771 6515000 becomes +917716515000, which is how siteInfo.contactCards
+        // the Indian landline 0771 651 5000 becomes +917716515000, which is how siteInfo.contactCards
         // already store it. Used by the Round 22 speciality pages.
         appointmentTel: telValue(clean(site.appointmentNumberDisplay) || appointment),
         opd: clean(site.opdEnquiriesNumber),
         diagnostics: clean(site.diagnosticsNumber),
         whatsapp: clean(site.whatsappNumber).replace(/[^0-9]/g, ''),
+        // the number as it is written in siteInfo ("+91 91472 46111"), for text on screen; the link uses `whatsapp`
+        whatsappDisplay: clean(site.whatsappNumber),
         email: clean(site.email),
         social: ['instagram', 'facebook', 'linkedin', 'youtube', 'twitter'].filter(k => clean(social[k])).map(k => ({ key: k, url: clean(social[k]), icon: k === 'twitter' ? 'fa-x-twitter' : 'fa-' + k }))
     };
 }
-const telHref = number => String(number || '').replace(/[^0-9+]/g, '');
+// The tel() helper every template uses. Dec 2026: full international form (0771 651 5000 ->
+// +917716515000), so every tel: link on the site is the same tel:+917716515000.
+const telHref = number => telValue(number);
 
 // FAQs / testimonials posted by the service form. Blank rows are dropped; qs can hand back an object once indexes get large.
 function postedRows(value) {
@@ -1071,7 +1075,7 @@ function conversionField(res, result) {
 
 // The visitor-facing failure line (only when not even a fallback copy could be made)
 function pleaseCallMessage() {
-    const number = contactInfo(db.getSiteInfo()).appointmentDisplay || '0771 6515000';
+    const number = contactInfo(db.getSiteInfo()).appointmentDisplay || '0771 651 5000';
     return `We could not register your request right now. Please call ${number}.`;
 }
 

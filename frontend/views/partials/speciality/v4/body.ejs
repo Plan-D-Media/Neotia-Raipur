@@ -24,7 +24,7 @@
   const docs = (typeof specialityDoctors !== 'undefined' && Array.isArray(specialityDoctors)) ? specialityDoctors : [];
   const faqs = (department.faqs || []).filter(f => f && f.question && f.answer);
   const phone = (contact && contact.appointmentDisplay) || '';
-  const phoneHref = phone.replace(/[^0-9+]/g, '');
+  const phoneHref = (contact && contact.appointmentTel) || phone.replace(/[^0-9+]/g, '');
   const jump = c4.jumpLinks || [];
 
   // The hero line opens the Introduction: the first sentence is the lead, the rest follows it.
@@ -34,12 +34,12 @@
   const leadText = cut > -1 ? line.slice(0, cut + 1) : line;
   const leadRest = cut > -1 ? line.slice(cut + 2) : '';
 
-  // "Appointments: 0771 6515000" / "Email: x@y" -> the number and the address become links.
+  // "Appointments: 0771 651 5000" / "Email: x@y" -> the number and the address become links.
   function linkContact(item) {
     const s = esc(item);
     const tel = s.match(/(\+?[\d][\d\s-]{6,})\s*$/);
     if (tel) {
-      const href = tel[1].replace(/[^0-9+]/g, '');
+      const href = tel[1].replace(/[^0-9+]/g, '').replace(/^0/, '+91');   // 0771 651 5000 -> +917716515000
       return s.slice(0, tel.index) + `<a href="tel:${href}" class="notranslate" translate="no">${tel[1].trim()}</a>`;
     }
     const mail = s.match(/([^\s:]+@[^\s]+)\s*$/);
@@ -322,7 +322,7 @@
                 <ul class="v4-shared__list" role="list" aria-labelledby="contactBlockTitle">
                     <%# The document's address line defers to siteInfo.address, the single
                         source (Rounds 13 and 17); any other line passes through word for word %>
-                    <% shared.contact.items.forEach(item => { const line = (item === 'Mandi Gate, Devendra Nagar, Raipur, Chhattisgarh - 492001' || item === 'Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001') ? siteInfo.address : item; %><li><%- linkContact(line) %></li><% }); %>
+                    <% shared.contact.items.forEach(item => { const line = item === 'Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001' ? siteInfo.address : item; %><li><%- linkContact(line) %></li><% }); %>
                 </ul>
             </div>
             <% } %>

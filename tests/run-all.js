@@ -44,6 +44,7 @@ const SUITES = [
     { name: 'round20', file: 'test_round20.js', what: 'About page: Guwahati content with Raipur details only' },
     { name: 'round21', file: 'test_round21.js', what: 'Design uniformity: campaigns, no dashes, cards, chips, contacts' },
     { name: 'doctors-dec18', file: 'test_doctor_update_dec18.js', what: 'Doctor update 18 Dec: three doctors hidden everywhere, two new photos load' },
+    { name: 'address-dec21', file: 'test_address_dec21.js', what: 'Standardised address and phone (21 Dec): exact values, no old address or phone format anywhere' },
     { name: 'round22', file: 'test_round22.js', what: 'Approved redesign (content version 5): copy, order, ARIA, images, form backend' },
     { name: 'cache', file: 'test_cache.js', what: 'Asset cache: dev recomputes ?v= + no-cache, production immutable' },
     {

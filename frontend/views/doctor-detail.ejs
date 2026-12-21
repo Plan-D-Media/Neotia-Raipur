@@ -128,7 +128,7 @@
         <div class="dh-form-col">
             <h2 class="dh-form-h">Quick Appointment</h2>
             <p class="dh-form-sub">Book your consultation with <%= doctor.name %> online.</p>
-            <%# Round 7 behaviour kept: the client's "Call 0771 6515000" CTA - OPD line falls back to the hospital number %>
+            <%# Round 7 behaviour kept: the client's "Call 0771 651 5000" CTA - OPD line falls back to the hospital number %>
             <% const callNumber = contact.opd || contact.appointmentDisplay || ''; const callTel = contact.opd || contact.appointment || ''; %>
             <% if (callNumber) { %>
             <div class="dh-call"><small>Call</small><a href="tel:<%= tel(callTel) %>"><i class="fas fa-phone-alt" aria-hidden="true"></i> <%= callNumber %></a></div>

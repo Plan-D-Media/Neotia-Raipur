@@ -219,10 +219,10 @@ const renderHidden = (block, locals) => ejsLib.render(block, locals, { filename:
         const h = await (await fetch(BASE + p)).text();
         check(`contacts on ${p}: Raipur email + phone + WhatsApp + address`,
             h.includes('connect.nbwcccrpr@neotiahealthcare.com')
-            && (h.includes('tel:+917716515000') || h.includes('tel:07716515000'))
-            && h.includes('0771 6515000')
+            && h.includes('tel:+917716515000')
+            && h.includes('0771 651 5000')
             && h.includes('wa.me/919147246111')
-            && h.includes('Mandi Gate, Devendra Nagar'));
+            && h.includes('Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001'));
         const hit = BANNED.find(b => h.includes(b));
         check(`contacts on ${p}: no Guwahati details`, !hit, hit);
     }
@@ -514,8 +514,8 @@ const renderHidden = (block, locals) => ejsLib.render(block, locals, { filename:
         fs.readFileSync(dbFile, 'utf8') === before.db && fs.readFileSync(seedFile, 'utf8') === before.seed);
     const si = JSON.parse(before.db).siteInfo;
     check('sync: contact details in siteInfo untouched',
-        si.email === 'connect.nbwcccrpr@neotiahealthcare.com' && si.appointmentNumber === '0771 6515000'
-        && si.whatsappNumber === '+91 9147246111' && /Mandi Gate, Devendra Nagar/.test(si.address));
+        si.email === 'connect.nbwcccrpr@neotiahealthcare.com' && si.appointmentNumber === '0771 651 5000'
+        && si.whatsappNumber === '+91 91472 46111' && si.address === 'Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001');
     check('sync: homeCampaigns carousel state (2 active of 3 slots, Mother Care first)',
         si.homeCampaigns && si.homeCampaigns.items.length === 3 && si.homeCampaigns.items.filter(c => c.active).length === 2
         && si.homeCampaigns.items[0].title === 'Care for Mothers, at Every Stage'

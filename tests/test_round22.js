@@ -218,7 +218,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
         check(`${L} call line uses siteInfo's number, in full international form`,
             /Prefer to talk\?/.test(callLine)
             && /href="tel:\+917716515000"/.test(callLine)
-            && callLine.includes('Call 0771 6515000'));
+            && callLine.includes('Call 0771 651 5000'));
 
     }
 
@@ -243,7 +243,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
             const src = fs.readFileSync(f, 'utf8');
             // strip EJS comments, where the design's wording is quoted for the reader
             const code = src.replace(/<%#[\s\S]*?%>/g, '');
-            if (/\b0771[\s-]?6515000\b|\+?91[\s-]?7716515000|\b9147246111\b/.test(code)) hard.push(path.relative(ROOT, f));
+            if (/\b0771[\s-]?651[\s-]?5000\b|\+?91[\s-]?7716515000|\b9147246111\b|\b91472 46111\b/.test(code)) hard.push(path.relative(ROOT, f));
         }
         check('no phone number is hard-coded in a version-5 partial', !hard.length, hard.join(', '));
     }
@@ -306,9 +306,9 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
             // shared data, not the design's static copy
             const cta = (h.match(/<div class="rd-cta-top">[\s\S]*?<\/div>\s*<div class="rd-cta-bot"/) || [''])[0];
             check(`${A} the closing number is siteInfo's, as a dialable tel: value`,
-                /href="tel:\+917716515000"/.test(cta) && cta.includes('0771 6515000'));
+                /href="tel:\+917716515000"/.test(cta) && cta.includes('0771 651 5000'));
             check(`${A} no telephone number is written into the About partial`,
-                !/\b0771[\s-]?6515000\b|\+?91[\s-]?7716515000/.test(
+                !/\b0771[\s-]?651[\s-]?5000\b|\+?91[\s-]?7716515000/.test(
                     fs.readFileSync(path.join(ROOT, 'frontend', 'views', 'partials', 'about', 'v5', 'page.ejs'), 'utf8')
                         .replace(/<%#[\s\S]*?%>/g, '')));
             check(`${A} both booking buttons keep the site's booking hook`,

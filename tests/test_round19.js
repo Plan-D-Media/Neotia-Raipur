@@ -130,9 +130,9 @@ const COPIED = [
     //    component; on this page the numbers show in the hero, booking band,
     //    contact block and footer — all from siteInfo, unchanged)
     check('email is the Raipur email', html.includes('connect.nbwcccrpr@neotiahealthcare.com'));
-    check('phone links are tel:+917716515000 / 0771 6515000', html.includes('tel:+917716515000') && text.includes('0771 6515000'));
+    check('phone links are tel:+917716515000 / 0771 651 5000', html.includes('tel:+917716515000') && text.includes('0771 651 5000'));
     check('WhatsApp link is wa.me/919147246111', /href="https:\/\/wa\.me\/919147246111(\?[^"]*)?"/.test(html));
-    check('address is the Raipur address', text.includes('Mandi Gate, Devendra Nagar, Raipur, Chhattisgarh - 492001'));
+    check('address is the Raipur address', text.includes('Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001'));
     check('phone numbers carry translate="no"', /class="v4-hero__tel notranslate" translate="no"/.test(html));
 
     // 5. The page keeps its unchanged layout components

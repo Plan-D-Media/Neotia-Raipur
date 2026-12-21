@@ -28,7 +28,7 @@
   const heroAvifSet = (heroImg && typeof heroSrcset === 'function') ? heroSrcset(heroImg, heroW, 'avif') : '';
   const heroWebpSet = (heroImg && typeof heroSrcset === 'function') ? heroSrcset(heroImg, heroW, 'webp') : '';
   const phone = (contact && contact.appointmentDisplay) || '';
-  const phoneHref = phone.replace(/[^0-9+]/g, '');
+  const phoneHref = (contact && contact.appointmentTel) || phone.replace(/[^0-9+]/g, '');
 %>
 <section class="v4-hero<%= heroImg ? '' : ' v4-hero--no-image' %>" id="specialityHero">
     <div class="container">

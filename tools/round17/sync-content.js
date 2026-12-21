@@ -20,9 +20,9 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 
 const MARK = 'Raipur brochures, December deck (Round 17)';
-const ADDRESS = 'Mandi Gate, Devendra Nagar, Raipur, Chhattisgarh - 492001';
-const OLD_ADDRESS = 'Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001';
-const MAP_URL = 'https://www.google.com/maps?q=Neotia+Bhagirathi+Woman+and+Child+Care+Centre%2C+Mandi+Gate%2C+Devendra+Nagar%2C+Raipur%2C+Chhattisgarh+492001&output=embed';
+const ADDRESS = 'Ward No. 25, Devendra Nagar, Sector 4, Raipur, Chhattisgarh 492001';
+const OLD_ADDRESS = 'Mandi Gate, Devendra Nagar, Raipur, Chhattisgarh - 492001';
+const MAP_URL = 'https://www.google.com/maps?q=Neotia+Bhagirathi+Woman+and+Child+Care+Centre+Raipur&output=embed';
 
 const p = t => ({ type: 'para', text: t });
 const li = t => ({ type: 'list', text: t });
@@ -200,10 +200,10 @@ const CONTENT = {
 };
 
 const CONTACT_CARDS = [
-    { key: 'emergency', label: 'Emergency No.', tone: 'orange', icon: 'siren', numbers: [{ display: '0771 6515000', tel: '+917716515000' }] },
-    { key: 'appointment', label: 'Appointment No.', tone: 'blue', icon: 'calendar-tick', numbers: [{ display: '0771 6515000', tel: '+917716515000' }] },
-    { key: 'opd', label: 'OPD No.', tone: 'orange', icon: 'clipboard', numbers: [{ display: '0771 6515000', tel: '+917716515000' }] },
-    { key: 'diagnostic', label: 'Diagnostic No.', tone: 'blue', icon: 'monitor', numbers: [{ display: '0771 6515000', tel: '+917716515000' }] }
+    { key: 'emergency', label: 'Emergency No.', tone: 'orange', icon: 'siren', numbers: [{ display: '0771 651 5000', tel: '+917716515000' }] },
+    { key: 'appointment', label: 'Appointment No.', tone: 'blue', icon: 'calendar-tick', numbers: [{ display: '0771 651 5000', tel: '+917716515000' }] },
+    { key: 'opd', label: 'OPD No.', tone: 'orange', icon: 'clipboard', numbers: [{ display: '0771 651 5000', tel: '+917716515000' }] },
+    { key: 'diagnostic', label: 'Diagnostic No.', tone: 'blue', icon: 'monitor', numbers: [{ display: '0771 651 5000', tel: '+917716515000' }] }
 ];
 
 function apply(file) {
@@ -250,9 +250,9 @@ function apply(file) {
     db.siteInfo.contactCards = CONTACT_CARDS;
     // Round 17 follow-up: one confirmed number for every hospital line (client), so the
     // emergency / OPD / diagnostics slots carry it too and nothing renders "To be confirmed".
-    db.siteInfo.emergencyNumbers = ['0771 6515000'];
-    db.siteInfo.opdEnquiriesNumber = '0771 6515000';
-    db.siteInfo.diagnosticsNumber = '0771 6515000';
+    db.siteInfo.emergencyNumbers = ['0771 651 5000'];
+    db.siteInfo.opdEnquiriesNumber = '0771 651 5000';
+    db.siteInfo.diagnosticsNumber = '0771 651 5000';
     // hideFacts removed again on re-runs of older data
     for (const slug of Object.keys(CONTENT)) {
         const d = db.departments.find(x => x.slug === slug);
