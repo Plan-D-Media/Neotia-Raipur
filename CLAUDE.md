@@ -56,12 +56,48 @@ Express uses two view roots: `frontend/views` and `crm/views`.
 | Run tests | `npm test` or `npm run test:<name>` with the server running (see `package.json`) |
 | Check images referenced on pages exist | `npm run check:assets` (server running) |
 
+## Where site content lives (Phase 1, 21 Dec 2026)
+
+**With a database configured, the live content is PostgreSQL, not `data/database.json`.** Render's filesystem does not survive a restart or redeploy, so every CMS edit used to be discarded (audit finding `C1`, `reports/cms-audit-dec21.md`). `backend/lib/content-store.js` keeps the document in `content.documents`; `backend/database.js` loads it once at boot (`db.load()`, awaited before `app.listen()`) and writes it on `save()`. The in-memory document and all ~47 synchronous readers are unchanged — only where it is loaded from and saved to moved. Plan: `reports/cms-phase1-plan.md`.
+
+| Situation | Store |
+|---|---|
+| `DATABASE_URL` set | PostgreSQL. A fresh boot that finds no document seeds it from `data/database.seed.json` once, loudly. |
+| `DATABASE_URL` unset | `data/database.json`, exactly as before, so a fresh clone still runs with `npm start` and nothing else. |
+| `CONTENT_STORE=file` | Forces the file store even with a database. The rollback switch: no deploy needed. |
+| `PREVIEW_MODE=true` / Vercel | Seed in memory, read-only, as before. |
+
+If the content store is unreachable or unmigrated the server **exits instead of starting** — serving the seed as though it were live content is the failure this replaced. Every save writes a row to `content.document_versions` (who, when, note, which top-level keys changed).
+
+**`data/database.seed.json` is bootstrap only in production.** It is read on the very first boot against an empty table and never again, so editing it and deploying no longer changes the live site. Keep it current for local development, fresh environments and the test suites.
+
+**To change production content as a developer, write a content migration** in `tools/content-migrations/` — see its `README.md`. Each one changes only the fields it names, runs exactly once (ledger `content.content_migrations`), and commits its document write, version row and ledger entry in one transaction. Never assign a whole array or object: `dept.seoTitle = '…'` yes, `doc.departments = [...]` never. `npm run content:migrate` applies pending ones; the server also does it at boot, before it accepts requests.
+
+**Content History (`/admin/history`, Super Admin only).** Every save is listed in plain English ("Page \"Homepage\": SEO title changed"), with times in IST, and any version can be put back with one click plus a typed `RESTORE` confirmation. The wording and the IST formatting come from `backend/lib/content-diff.js`; the summary is computed at write time and stored in `content.document_versions.summary` (migration `004`), because describing a save needs the version before it and rendering that on demand would mean loading ~21 documents per page view. **A restore never rolls back `appointments`, `enquiries` or `admins`** (`RESTORE_PROTECTED` in `content-store.js`): those are real submissions and the password hash, so the document is rebuilt — content from the chosen version, those three always from the live document. Restoring writes a NEW version, so history only ever moves forward and a restore can itself be undone.
+
+| Command | What it does |
+|---|---|
+| `npm run db:migrate` | SQL migrations, including `crm/db/migrations/003_content_store.sql` and `004_document_version_summary.sql` |
+| `npm run content:seed` | load the seed into an empty `content.documents` (`--force` to replace) |
+| `npm run content:migrate` | apply pending content migrations (`-- --dry` to list them) |
+| `npm run --silent content:export > backup.json` | the live document as JSON (`--silent`, or npm's banner corrupts the file) |
+| `npm run content:snapshot` | write tonight's snapshot now (`-- --list` to list them) |
+| `npm run check:post-deploy` | the post-deploy checks (`-- --url https://…` to include the live site) |
+
+**Deploy.** Runbook: `reports/cms-deploy-runbook.md`. The Render **Pre-Deploy command must be `npm run db:migrate && npm run content:migrate`**; both exit non-zero on failure, so a broken migration aborts the deploy and the previous build keeps serving. The server also applies pending content migrations at boot and exits rather than starting if one fails.
+
+**The Render service must stay at 1 instance, with autoscaling off.** The content document is loaded once at boot and held in memory, so two instances serve different content and reject each other's saves as conflicts. Nothing in the code can enforce it; each instance heartbeats into `content.instances` and a boot that sees another prints a `WARNING: N instances…` block (`backend/lib/instance-guard.js`).
+
+**History rows and snapshots hold content keys only.** `contentOnly()` in `content-store.js` strips `appointments`, `enquiries` and `admins` — the same three keys a restore refuses to roll back — so no password hash or patient detail is copied into history or a backup. Migration `005` cleaned the rows written before this. Nightly snapshot at 02:30 IST into `SNAPSHOT_DIR` (default `data/snapshots/`, git-ignored, newest `SNAPSHOT_KEEP`=14): `backend/lib/content-snapshot.js`.
+
 ## Data and files that must not be committed
 
-- `data/database.json` Live data (real appointments, enquiries, admin account). Git-ignored. A fresh clone creates it from `data/database.seed.json` on first start.
+- `data/database.json` Live data for the FILE store only (real appointments, enquiries, admin account). Git-ignored. A fresh clone creates it from `data/database.seed.json` on first start. Not used when `DATABASE_URL` is set.
+- `data/content-migrations.json` The file store's content-migration ledger. Git-ignored.
+- `data/snapshots/` Nightly content snapshots. Content keys only, but still a full copy of the site content. Git-ignored.
 - `.env` Secrets. Git-ignored.
 - `frontend/public/upload/pages/` Images uploaded through the admin page editor. Git-ignored.
-- Update `data/database.seed.json` when site content should ship with the repo, and keep `appointments`, `enquiries` and `admins` empty in it.
+- Update `data/database.seed.json` when site content should ship with the repo, and keep `appointments`, `enquiries` and `admins` empty in it. Remember it is bootstrap only in production (above).
 
 ## Folders that are not the live site
 
@@ -75,4 +111,6 @@ Express uses two view roots: `frontend/views` and `crm/views`.
 - Preview mode (`PREVIEW_MODE=true`, always on Vercel) is read-only: `backend/database.js` loads the seed into memory and never saves, forms are logged not stored, admin POSTs are refused in `backend/server.js`. Any new write path must respect `db.isPreview()`.
 
 - Scripts in `tools/`, `tests/` and `crm/db/` build paths with `path.join(__dirname, '..', ...)` so they run from any directory. Keep it that way.
-- Tests hit `localhost:3000` (set `PORT=3001` to test another instance), and `test:booking`, `test:leads` and `test:cms` write records to `data/database.json`. Copy it first if it must stay clean.
+- Tests hit `localhost:3000` (set `PORT=3001` to test another instance). `test:booking`, `test:leads` and `test:cms` write records — to the PostgreSQL content document when `DATABASE_URL` is set, otherwise to `data/database.json`. Take a copy first if it must stay clean (`npm run --silent content:export > backup.json`).
+- A test that needs the content store to look unmigrated must **rename** the schema (`ALTER SCHEMA content RENAME TO …`), never drop it: the migration runner only replays files the ledger does not list, so a rebuild silently omits every later `ALTER` (see `tests/test_content_store.js` section 6).
+- The suites that spawn their own server use `TEST_DATABASE_URL`, and `migrateAndWipeTestDb()` seeds `content.documents` from the seed file so every one starts from known content. A suite that deliberately breaks `DATABASE_URL` must also pass `CONTENT_STORE: 'file'`, or the child will refuse to boot (see `tests/test_lead_pipeline.js` section 6).

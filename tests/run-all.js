@@ -24,6 +24,12 @@ const path = require('path');
 
 const SUITES = [
     // isolation runs first: if a test could reach a live Apps Script, nothing else should start
+    { name: 'content', file: 'test_content_store.js', what: 'Content store: a CMS edit survives a restart; file fallback; CONTENT_STORE=file; concurrency; fails closed' },
+    { name: 'content-migrations', file: 'test_content_migrations.js', what: 'Content migrations: applied once, field-level, a deploy never overwrites a CMS edit' },
+    { name: 'page-seo', file: 'test_page_seo_fields.js', what: 'The three blocking bugs stay fixed: C2 SEO wipe, H1 canonical input, H5 redirect(back)' },
+    { name: 'history', file: 'test_content_history.js', what: 'Content history and restore at /admin/history: plain-English changes, IST times, a restore never rolls back enquiries or logins' },
+    { name: 'snapshot', file: 'test_content_snapshot.js', what: 'Nightly snapshots, and the rule that no history row or snapshot holds appointments, enquiries, admin accounts or a password hash' },
+    { name: 'deploy', file: 'test_deploy_safety.js', what: 'Deploy safety: the seed runs once and never again, a failed migration stops the deploy, a second instance is detected' },
     { name: 'isolation', file: 'test_delivery_isolation.js', what: 'no test can call a live Apps Script / CRM / email' },
     { name: 'sheet', file: 'test_sheet_layout.js', what: 'the 22-column Google Sheet layout, the Preferred Booking Date and the Referrer labels' },
     { name: 'routes', file: 'test_routes.js', what: 'every public route, the redirects, the enquiry endpoint' },

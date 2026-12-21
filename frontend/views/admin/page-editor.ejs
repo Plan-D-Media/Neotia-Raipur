@@ -239,8 +239,16 @@
                             <!-- Canonical URL -->
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Canonical URL</label>
-                                <input type="url" name="canonicalUrl" id="canonicalInput" class="form-control" placeholder="/page-slug (the site domain is added from Settings)" value="<%= isEdit ? (page.canonicalUrl || '') : '' %>" oninput="updateSeoPreview()">
-                                <small class="text-muted">Canonical URL avoids duplicate content indexing penalties.</small>
+                                <%# H1 (21 Dec 2026): this was type="url", which browsers refuse to submit when the
+                                    value is a path like /experience — and every stored value is a path, so the whole
+                                    Website Page form could never be saved, including the homepage title and
+                                    description. It is a text input with a pattern now; the server validates it too
+                                    (canonicalUrlOrNull in backend/server.js), because a pattern is only a hint. %>
+                                <input type="text" name="canonicalUrl" id="canonicalInput" class="form-control"
+                                       pattern="^(/[^\s]*|https?://[^\s]+)?$"
+                                       title="A path starting with / (for example /experience), a full https:// address, or empty."
+                                       placeholder="/page-slug (the site domain is added from Settings)" value="<%= isEdit ? (page.canonicalUrl || '') : '' %>" oninput="updateSeoPreview()">
+                                <small class="text-muted">Canonical URL avoids duplicate content indexing penalties. Use a path such as <code>/experience</code>, a full <code>https://</code> address, or leave it empty.</small>
                             </div>
 
                             <!-- Robots Indexing -->

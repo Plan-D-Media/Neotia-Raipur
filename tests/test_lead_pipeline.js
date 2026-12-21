@@ -127,9 +127,18 @@ async function main() {
         check('dead row delivered after retry-now + fix', revived.status === 'delivered', revived.status);
 
         // ---------- 6. database down -> fallback tab, then idempotent import -----------------
+        // CONTENT_STORE=file because this scenario is "the LEAD database is unreachable", not
+        // "the content store is unreachable". Since Phase 1 the site content also lives in
+        // PostgreSQL and the server deliberately refuses to boot when it cannot load the content
+        // document (rather than silently serving the seed), so without this the child would exit
+        // instead of exercising the fallback this section is about. On Render a bad DATABASE_URL
+        // really should stop the deploy; here the two concerns are separated on purpose.
         const deadDbServer = harness.startServer({
             port: PORT + 1, appsScriptUrl: hub.url, appsScriptSecret: hub.secret,
-            extraEnv: { DATABASE_URL: 'postgres://nobody@localhost:59999/nowhere' }
+            extraEnv: {
+                DATABASE_URL: 'postgres://nobody@localhost:59999/nowhere',
+                CONTENT_STORE: 'file'
+            }
         });
         await deadDbServer.ready;
         const client2 = createClient(deadDbServer.base);

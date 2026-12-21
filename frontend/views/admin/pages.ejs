@@ -422,16 +422,14 @@
 
                                         <!-- 6. Toggle Draft / Publish Action -->
                                         <% if (page.status === 'published') { %>
-                                            <form method="POST" action="/admin/pages/save" class="d-inline">
-                                                <input type="hidden" name="id" value="<%= page.id %>">
+                                            <form method="POST" action="/admin/pages/status/<%= page.id %>" class="d-inline">
                                                 <input type="hidden" name="status" value="draft">
                                                 <button type="submit" class="btn btn-outline-warning text-dark" title="Unpublish / Save as Draft">
                                                     <i class="fas fa-pause-circle"></i>
                                                 </button>
                                             </form>
                                         <% } else if (page.status === 'draft') { %>
-                                            <form method="POST" action="/admin/pages/save" class="d-inline">
-                                                <input type="hidden" name="id" value="<%= page.id %>">
+                                            <form method="POST" action="/admin/pages/status/<%= page.id %>" class="d-inline">
                                                 <input type="hidden" name="status" value="published">
                                                 <button type="submit" class="btn btn-outline-success" title="Publish Live">
                                                     <i class="fas fa-check-circle"></i>
