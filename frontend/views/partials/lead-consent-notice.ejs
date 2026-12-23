@@ -1,0 +1,27 @@
+<%#
+  The one-line notice under the "Next" button of a 2-step appointment form.
+
+  Dec 2026: step 1 of those forms saves the patient's name and mobile when Next is pressed, so
+  collection now happens at that step rather than at the final submit. Whether to say so on screen
+  is the hospital's decision, and it SHIPS OFF: by default nothing renders here and the capture is
+  silent, matching newtown.neotiahospital.com.
+
+  Turn it on at /admin/settings -> "Appointment forms: partial lead capture", where the English and
+  Hindi wording are editable. The switch controls only what the visitor sees; the consent RECORD
+  stored with every lead already says which of the two situations applied
+  (crm/pipeline/lead-pipeline.js, CONSENT_PARTIAL / CONSENT_PARTIAL_NOTICE).
+
+  Included by: partials/booking-form.ejs, partials/speciality-booking.ejs, partials/modals.ejs,
+  partials/appointment-popup.ejs and the legacy inline forms — i.e. under every "Next" button.
+  Renders nothing at all unless the switch is on AND the wording for the current language is set.
+%>
+<%
+  const lc = (siteInfo && siteInfo.leadCapture) || {};
+  const noticeOn = lc.consentNoticeEnabled === true;
+  const noticeText = String((currentLang === 'hi' ? lc.consentNoticeHi : lc.consentNoticeEn) || '').trim();
+%>
+<% if (noticeOn && noticeText) { %>
+<p class="lead-consent-notice" data-lead-consent><%= noticeText %>
+    <a href="/privacy-and-policies">Privacy &amp; Policies</a>
+</p>
+<% } %>

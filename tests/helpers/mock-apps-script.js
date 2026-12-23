@@ -11,9 +11,11 @@
  *
  * Failure injection (per channel) via POST /__config:
  *   { fail: { sheet: 'http500' | 'reset' | 'badjson' | 'quota' | 'flaky' | null, email: …, fallback: … },
+ *   (a 'sheet' failure mode covers action=sheet-update as well — it is the same channel),
  *     emailQuota: <number> }
  *   'flaky' fails the FIRST attempt for each distinct lead id, then succeeds (retry testing).
- * Inspect state: GET /__state. Reset: POST /__reset.
+ * Inspect state: GET /__state. Reset: POST /__reset. Edit a cell as the staff would:
+ *   POST /__set-cell { index, column, value }.
  */
 const http = require('http');
 const crypto = require('crypto');
@@ -36,6 +38,7 @@ function start({ port = 0, secret = 'test-apps-script-secret' } = {}) {
         return {
             rows: [],            // appended sheet rows (objects, keyed by header)
             rowValues: [],       // the same rows as ordered 22-cell arrays, as the sheet stores them
+            updates: [],         // { leadId, written } per sheet-update that changed something
             unknownColumns: [],  // headers the website sent that the sheet does not have
             emailLog: [],        // lead ids emailed
             alerts: [],
@@ -113,6 +116,17 @@ function start({ port = 0, secret = 'test-apps-script-secret' } = {}) {
             res.writeHead(200);
             return res.end('ok');
         }
+        // Stand in for a person typing in the sheet: a test uses this to set a cell the way the
+        // care team would, so it can prove a later delivery does not overwrite their work.
+        if (url.pathname === '/__set-cell' && req.method === 'POST') {
+            const { index, column, value } = JSON.parse(body || '{}');
+            const i = HEADERS.indexOf(String(column));
+            if (!state.rows[index] || i < 0) { res.writeHead(400); return res.end('no such row or column'); }
+            state.rows[index][HEADERS[i]] = String(value);
+            state.rowValues[index][i] = String(value);
+            res.writeHead(200);
+            return res.end('ok');
+        }
         if (url.pathname === '/__reset' && req.method === 'POST') {
             Object.assign(state, freshState());
             res.writeHead(200);
@@ -167,6 +181,51 @@ function start({ port = 0, secret = 'test-apps-script-secret' } = {}) {
                 state.rows.push(row);
                 state.rowValues.push(values);
                 return answer(res, { ok: true, row: state.rows.length + 1 });
+            }
+            case 'sheet-update': {
+                // Mirrors actionSheetUpdate in crm/apps-script/lead-hub.gs: write only the named
+                // columns, apply the conditional rules, never touch a staff column, and append the
+                // whole row when the lead has none.
+                const leadId = String(data.leadId || '');
+                if (maybeFail('sheet', leadId, res)) return;
+                const sent = data.row || {};
+                const idx = state.rows.findIndex(r => r['Lead ID'] === leadId);
+                if (idx === -1) {
+                    const row = {};
+                    const values = HEADERS.map((h, i) => {
+                        const v = i >= WEBSITE_COLUMNS ? '' : sanitizeCell(sent[h] !== undefined ? sent[h] : '');
+                        row[h] = v;
+                        return v;
+                    });
+                    state.rows.push(row);
+                    state.rowValues.push(values);
+                    return answer(res, { ok: true, appended: true, row: state.rows.length + 1 });
+                }
+
+                const row = state.rows[idx];
+                const values = state.rowValues[idx];
+                const written = [];
+                for (const name of (data.columns || [])) {
+                    const i = HEADERS.indexOf(String(name));
+                    if (i < 0 || i >= WEBSITE_COLUMNS || sent[name] === undefined) continue;
+                    const next = sanitizeCell(sent[name]);
+                    if (String(values[i]) === next) continue;
+                    values[i] = next;
+                    row[HEADERS[i]] = next;
+                    written.push(name);
+                }
+                for (const rule of (data.rules || [])) {
+                    const i = HEADERS.indexOf(String(rule && rule.column));
+                    if (i < 0 || i >= WEBSITE_COLUMNS) continue;
+                    if (String(values[i]) !== String(rule.expect)) continue;
+                    const next = sanitizeCell(rule.value);
+                    if (String(values[i]) === next) continue;
+                    values[i] = next;
+                    row[HEADERS[i]] = next;
+                    written.push(rule.column);
+                }
+                state.updates.push({ leadId, written });
+                return answer(res, { ok: true, row: idx + 2, written });
             }
             case 'email': {
                 const leadId = String(data.leadId || '');

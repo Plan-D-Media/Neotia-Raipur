@@ -453,7 +453,7 @@ Intestinal Failure and Nutritional Support</div>
                                 <input type="text" class="form-control" placeholder="Patient Name" name="fname" id="fname" required="">
                             </div>
                             <div class="col-lg-6">
-                                <input type="text" class="form-control" placeholder="Mobile" inputmode="numeric" pattern="[0-9]*" name="mobile" id="mobile" required="">
+                                <input type="text" class="form-control" placeholder="Mobile" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" name="mobile" id="mobile" required="">
                             </div>
                         </div>
                         <div class="row mt-3">
@@ -461,7 +461,9 @@ Intestinal Failure and Nutritional Support</div>
 
                                 <input type="hidden" name="hlink" value="/paediatric-dentistry">
                                 <input type="hidden" name="ip" value="116.193.136.40">
-                                <input name="step" type="hidden" value="1">
+                                <%- include('partials/lead-consent-notice') %>
+                                    <input name="step" type="hidden" value="1">
+                                    <input name="form_label" type="hidden" value="booking">
                                 <input name="getanappointment" type="hidden" value="1">
                                 <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
 

@@ -36,6 +36,35 @@ const CONSENT = {
     text: 'Form submitted voluntarily on the website requesting contact from Neotia Bhagirathi Woman and Child Care Centre, Raipur. No explicit consent checkbox was shown at the time of submission.'
 };
 
+/*
+ * Dec 2026 (partial lead capture): a 2-step form saves the name and mobile when the visitor
+ * presses "Next", before the booking is finished. The consent record has to describe what was
+ * actually on screen at that moment, so a partial lead gets its own text and version instead of
+ * the one above, which describes a completed submission.
+ *
+ * Two versions, because the notice under "Next" is a switch in Hospital Settings and ships OFF:
+ *   partial-silent-1  no notice was shown (the shipped default, matching newtown.neotiahospital.com)
+ *   partial-notice-1  the hospital has turned the notice on, and it was visible under the button
+ * The notice wording itself is editable at /admin/settings; the stored text records which of the
+ * two situations applied, not the editable sentence.
+ */
+const CONSENT_PARTIAL = {
+    version: 'partial-silent-1',
+    text: 'Name and mobile entered at step 1 of the appointment form on the website and saved when ' +
+        'the visitor pressed "Next", so that Neotia Bhagirathi Woman and Child Care Centre, Raipur ' +
+        'can contact them about this request. No consent checkbox and no notice were shown at that step.'
+};
+const CONSENT_PARTIAL_NOTICE = {
+    version: 'partial-notice-1',
+    text: 'Name and mobile entered at step 1 of the appointment form on the website and saved when ' +
+        'the visitor pressed "Next", under a visible notice stating that they are saved at that step ' +
+        'and used only to contact the visitor about this request. No consent checkbox was shown.'
+};
+
+function partialConsent(noticeShown) {
+    return noticeShown ? CONSENT_PARTIAL_NOTICE : CONSENT_PARTIAL;
+}
+
 /** SHA-256 of ip + secret pepper; the raw IP is never stored or logged. */
 function hashIp(ip) {
     const pepper = env('IP_HASH_PEPPER');
@@ -55,6 +84,9 @@ function crmEnabled() {
 
 /** Build the complete lead row from validated fields + request metadata. */
 function buildLead(type, data, meta) {
+    const partial = meta.stage === 'partial';
+    const consent = partial ? partialConsent(meta.consentNoticeShown) : CONSENT;
+    const now = new Date().toISOString();
     const touches = attribution.parseTouches(meta.attribution);
     const sm = attribution.deriveSourceMedium(touches.last, meta.ownHost);
     const lt = touches.last, ft = touches.first;
@@ -85,15 +117,20 @@ function buildLead(type, data, meta) {
         first_touch: ft,
         last_touch: lt,
         device: attribution.deviceFromUserAgent(meta.userAgent),
-        consent_text: CONSENT.text,
-        consent_version: CONSENT.version,
-        consent_at: new Date().toISOString(),
+        consent_text: consent.text,
+        consent_version: consent.version,
+        consent_at: now,
         ip_hash: hashIp(meta.ip),
         user_agent: String(meta.userAgent || '').slice(0, 400),
         idempotency_key: data.idempotency_key,
         spam_reasons: (meta.spamReasons || []).join('; ').slice(0, 300),
         status: 'New',
-        imported_from: ''
+        imported_from: '',
+        // Dec 2026: a 2-step form's step 1 saves the lead as 'partial'; everything else is a
+        // finished submission and is complete the moment it is stored.
+        stage: partial ? 'partial' : 'complete',
+        partial_at: partial ? now : null,
+        completed_at: partial ? null : now
     };
     lead.priority = priority.priorityFor(lead, meta.spamReasons || []);
     return lead;
@@ -130,6 +167,171 @@ async function submitLead(type, fields, meta = {}) {
         warn(`database unreachable (${e.message.slice(0, 120)}); trying the fallback path`);
         return fallbackSubmit(lead);
     }
+}
+
+// --- partial lead capture (step 1 / step 2 of the 2-step forms) ------------------------------
+
+/**
+ * Step 1 of a 2-step form: save the name and mobile as a PARTIAL lead and hand back the token
+ * that step 2 will use to complete this very lead.
+ *
+ * Pressing "Next" a second time with the same idempotency key returns the ORIGINAL lead and its
+ * original token — it never creates a second lead and never rotates a token the open tab is
+ * already holding.
+ *
+ * Returns:
+ *   { ok:true, leadId, token, duplicate? }    saved (or already saved) in PostgreSQL
+ *   { ok:true, leadId:'PREVIEW', preview:true, token } preview / no DB — nothing stored
+ *   { ok:false, message }                     validation failed (a bad mobile stops step 1)
+ */
+async function submitPartialLead(type, fields, meta = {}) {
+    const checked = validate.validateLead(type, fields);
+    if (!checked.ok) return { ok: false, message: checked.message };
+    const lead = buildLead(type, checked.data, { ...meta, stage: 'partial' });
+
+    if (meta.preview || !db.isConfigured()) {
+        log(`preview: partial ${type} lead not stored | ${maskPhone(lead.phone_e164)} | ${lead.form_location}`);
+        // a token-shaped value so the browser's step-2 path behaves identically in preview
+        return { ok: true, leadId: 'PREVIEW', preview: true, token: store.mintCompletionToken().raw };
+    }
+
+    const token = store.mintCompletionToken();
+    lead.completion_token_hash = token.hash;
+    lead.completion_token_expires_at = token.expiresAt;
+
+    try {
+        const { lead: saved, created } = await store.createLead(lead, { crmEnabled: crmEnabled() });
+        log(`${created ? 'partial stored' : 'partial duplicate (idempotent)'} ${saved.lead_id} | ${type} | ${lead.priority} | ${maskPhone(saved.phone_e164)} | ${lead.form_location}`);
+        if (created && typeof module.exports.onLeadStored === 'function') {
+            setImmediate(() => module.exports.onLeadStored(saved.id));
+        }
+        // A repeat of the same key did not store our token, so the tab must keep using the one it
+        // already has. It is returned only when this call actually minted it.
+        return { ok: true, leadId: saved.lead_id, token: created ? token.raw : '', duplicate: !created };
+    } catch (e) {
+        warn(`database unreachable at step 1 (${e.message.slice(0, 120)}); trying the fallback path`);
+        const fb = await fallbackSubmit(lead);
+        // No database means no row to complete later: step 2 will create its own lead, which the
+        // fallback import then reconciles. The tab gets no token rather than a useless one.
+        return fb.ok ? { ...fb, token: '' } : fb;
+    }
+}
+
+/**
+ * Step 2 of a 2-step form: fill the partial lead this browser created at step 1.
+ *
+ * Resolution order — token, then the step-1 idempotency key, then a new lead.
+ * The phone number is NEVER used to find a lead: two people can share a mobile (a parent booking
+ * for two children, a family or clinic phone), so matching on it could attach one patient's
+ * appointment details to another patient's record.
+ *
+ * Returns the same shape as submitLead, plus:
+ *   { ok:true, leadId, completed:true }               the step-1 lead was filled in
+ *   { ok:true, leadId, completed:false, relinked:true } no usable link: a new, complete lead
+ */
+async function completeLead(type, fields, meta = {}) {
+    if (meta.preview || !db.isConfigured()) {
+        log(`preview: ${type} completion not stored | ${maskPhone(fields.phone)} | ${fields.form_location}`);
+        return { ok: true, leadId: 'PREVIEW', preview: true, completed: true };
+    }
+
+    /*
+     * Find the step-1 lead BEFORE validating.
+     *
+     * The step-2 forms have no name or mobile field of their own — the visitor typed those at
+     * step 1 — so validating the raw step-2 body would reject every completion with "Please enter
+     * the name". What has to be valid is the FINISHED lead: step 2's own fields, over step 1's
+     * name and mobile. So the lead is resolved first and its values fill the gaps.
+     *
+     * The idempotency key is used as it arrives from the route, which already restricted it to
+     * [A-Za-z0-9._:-]{8,100} (idemKey in backend/server.js); findPartialByIdempotencyKey passes it
+     * as a bound parameter either way.
+     */
+    let existing = null;
+    try {
+        existing = await store.findPartialByToken(meta.leadToken) ||
+            await store.findPartialByIdempotencyKey(fields.idempotency_key);
+    } catch (e) {
+        warn(`could not look up the step-1 lead (${e.message.slice(0, 120)}); completing as a new lead`);
+    }
+
+    const withStep1 = existing
+        ? { ...fields, name: fields.name || existing.name, phone: fields.phone || existing.phone_e164 }
+        : fields;
+    const checked = validate.validateLead(type, withStep1);
+    if (!checked.ok) {
+        // No link and nothing to identify the visitor by: the only honest answer is to ask them to
+        // start again, not to complain about a field this screen does not show.
+        if (!existing && meta.expectLink === true && !String(fields.name || '').trim()) {
+            return { ok: false, message: 'Your booking took too long to finish. Please start again from your details.' };
+        }
+        return { ok: false, message: checked.message };
+    }
+
+    if (existing) {
+        const patch = buildCompletionPatch(existing, checked.data);
+        try {
+            const { lead, completed } = await store.completePartialLead(existing.id, patch, { crmEnabled: crmEnabled() });
+            if (completed) {
+                log(`completed ${lead.lead_id} | ${type} | ${lead.priority} | ${maskPhone(lead.phone_e164)} | ${minutesSince(lead.partial_at)} after step 1`);
+                if (typeof module.exports.onLeadCompleted === 'function') {
+                    setImmediate(() => module.exports.onLeadCompleted(lead.id));
+                }
+                return { ok: true, leadId: lead.lead_id, completed: true };
+            }
+            // The row was no longer partial (a replayed token, or two tabs racing). Nothing was
+            // written to it; fall through and store this submission as its own lead.
+            warn(`step-2 link pointed at a lead that is no longer partial; storing a new lead instead`);
+        } catch (e) {
+            warn(`completion failed (${e.message.slice(0, 120)}); storing a new lead instead`);
+        }
+    }
+
+    // No usable link. The submission becomes a new, complete lead.
+    //
+    // It is labelled "(step 2, link expired)" only when a step-1 lead was genuinely expected —
+    // the 2-step route always expects one, and a single-step endpoint only when the browser sent
+    // a token. A plain one-step submission is an ordinary lead and keeps its ordinary label.
+    const expectedLink = meta.expectLink === true || !!meta.leadToken;
+    const relinked = expectedLink
+        ? { ...fields, form_location: `${fields.form_location || ''} (step 2, link expired)`.trim() }
+        : fields;
+    const result = await submitLead(type, relinked, meta);
+    return result.ok ? { ...result, completed: false, relinked: expectedLink } : result;
+}
+
+/** The step-2 fields, plus the priority the finished lead now deserves. */
+function buildCompletionPatch(existing, data) {
+    const merged = {
+        lead_type: existing.lead_type,
+        department: data.department || existing.department,
+        message: data.message || existing.message,
+        concern: [data.department || existing.department, data.message || existing.message].filter(Boolean).join(' — '),
+        appointment_date: data.appointment_date || null,
+        medium: existing.medium
+    };
+    return {
+        email: data.email || '',
+        department: data.department || '',
+        preferred_doctor: data.preferred_doctor || '',
+        appointment_time: data.appointment_time || '',
+        message: data.message || '',
+        concern: merged.concern,
+        appointment_date: data.appointment_date || null,
+        // An appointment date arriving at step 2 is exactly what makes a lead High. A lead already
+        // flagged as possible spam keeps that label: its spam_reasons are still on the record.
+        priority: priority.priorityFor(merged, existing.spam_reasons ? [existing.spam_reasons] : [])
+    };
+}
+
+function minutesSince(at) {
+    if (!at) return 'unknown time';
+    const mins = Math.round((Date.now() - new Date(at).getTime()) / 60000);
+    if (mins < 1) return 'under a minute';
+    if (mins < 60) return `${mins} minute${mins === 1 ? '' : 's'}`;
+    const hours = Math.round(mins / 60);
+    if (hours < 48) return `${hours} hour${hours === 1 ? '' : 's'}`;
+    return `${Math.round(hours / 24)} days`;
 }
 
 /**
@@ -173,4 +375,9 @@ async function fallbackSubmit(lead) {
     return { ok: false, message: 'We could not register your request. Please call us.' };
 }
 
-module.exports = { submitLead, buildLead, hashIp, maskPhone, crmEnabled, CONSENT, onLeadStored: null };
+module.exports = {
+    submitLead, submitPartialLead, completeLead, buildLead, buildCompletionPatch,
+    hashIp, maskPhone, crmEnabled,
+    CONSENT, CONSENT_PARTIAL, CONSENT_PARTIAL_NOTICE, partialConsent,
+    onLeadStored: null, onLeadCompleted: null
+};

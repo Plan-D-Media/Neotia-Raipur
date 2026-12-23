@@ -41,6 +41,7 @@
     "db:import-leads": "node crm/db/import-leads.js",
     "db:purge-leads": "node crm/db/purge-leads.js",
     "test:pipeline": "node tests/test_lead_pipeline.js",
+    "test:partial": "node tests/test_partial_leads.js",
     "test:concurrency": "node tests/test_lead_concurrency.js",
     "test:leads-security": "node tests/test_lead_security.js",
     "screenshots": "python tools/checks/screenshots.py"

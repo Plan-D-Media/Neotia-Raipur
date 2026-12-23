@@ -1156,6 +1156,21 @@ app.post('/form-sub/get_doctors.php', upload.none(), (req, res) => {
     res.send(options);
 });
 
+// Dec 2026: a current CSRF token for a tab that has been open a long time.
+//
+// Partial lead capture lets step 2 of a booking form be submitted hours or days after step 1,
+// from a tab that was never reloaded, so the token rendered into that page may be older than the
+// cookie it has to match. public/js/lead-client.js calls this immediately before every lead post
+// and sends what it gets back in X-NBR-CSRF.
+//
+// Safe because it only hands a same-origin script the visitor's own cookie value: csrfSeed() has
+// already set or kept the cookie, no CORS headers are sent so a cross-site page cannot read the
+// reply, the response carries no personal data, and nothing on the server changes.
+app.get('/api/form-token', (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ csrf: res.locals.csrfToken });
+});
+
 // ---- Round 6 lead endpoint helpers -----------------------------------------------------------
 // Every lead goes: validate -> PostgreSQL (one transaction, idempotent) -> respond -> deliver
 // (sheet, email via the Apps Script hub; CRM off). lib/lead-pipeline.js is the single flow.
@@ -1192,6 +1207,69 @@ function formLocationLabel(label, pagePath) {
 function idemKey(body) {
     const k = String((body && body.nbr_key) || '').trim();
     return /^[A-Za-z0-9._:-]{8,100}$/.test(k) ? k : 'srv-' + crypto.randomUUID();
+}
+
+// ---- Dec 2026: partial lead capture helpers ---------------------------------------------------
+//
+// Step 1 of a 2-step form saves the name and mobile as a partial lead. These helpers are the
+// switches and the input handling around it; the flow itself is crm/pipeline/lead-pipeline.js.
+
+// The kill switch. Unset (the normal case) means the feature is ON; PARTIAL_LEADS=false reverts
+// step 1 to the pre-December session stash with no redeploy and no database change.
+const PARTIAL_LEADS_ENABLED = (process.env.PARTIAL_LEADS || '').trim().toLowerCase() !== 'false';
+
+// The step-2 token, as minted by step 1: 43 url-safe base64 characters and nothing else.
+// Anything of another shape is treated as absent, so step 2 falls back to the idempotency key
+// and then to a new lead — it never becomes part of a query.
+function leadTokenOf(body) {
+    const t = String((body && body.nbr_lead_token) || '').trim();
+    return /^[A-Za-z0-9_-]{43}$/.test(t) ? t : '';
+}
+
+// The form a step-1 post came from, as a label for the Sheet and the admin. Chosen from a fixed
+// list, never taken from the request as free text: form_location is shown to staff and written
+// into a spreadsheet cell.
+const FORM_LABELS = {
+    booking: 'Booking form',
+    speciality: 'Booking form',
+    doctor: 'Doctor appointment form',
+    popup: 'Appointment pop-up'
+};
+function formLabelOf(value) {
+    return FORM_LABELS[String(value || '').trim().toLowerCase()] || 'Booking form';
+}
+
+// The pre-December behaviour of step 1, kept for PARTIAL_LEADS=false.
+function stashFromBody(body) {
+    return {
+        fname: body.fname || body.name || '',
+        mobile: body.mobile || body.phone || '',
+        department_id: body.department_id || body.department || '',
+        doctor_id: body.doctor_id || body.consultant || '',
+        appointment_date: body.appointment_date || body.preffered_date || '',
+        appointment_time: body.appointment_time || ''
+    };
+}
+
+// The two Hospital Settings switches, both shipped OFF (reports/partial-lead-plan.md, Decisions
+// 4 and 7). Off means the site behaves exactly as newtown.neotiahospital.com does: the capture is
+// silent, with no notice under the button and no extra analytics event.
+function leadCaptureSettings() {
+    const s = (db.getSiteInfo() || {}).leadCapture || {};
+    return {
+        consentNoticeEnabled: s.consentNoticeEnabled === true,
+        consentNoticeEn: String(s.consentNoticeEn || '').trim(),
+        consentNoticeHi: String(s.consentNoticeHi || '').trim(),
+        partialDataLayerEvent: s.partialDataLayerEvent === true
+    };
+}
+function consentNoticeOn() {
+    const s = leadCaptureSettings();
+    // a switch that is on but has had its wording emptied shows nothing, and is recorded as nothing
+    return s.consentNoticeEnabled && !!s.consentNoticeEn;
+}
+function partialEventOn() {
+    return leadCaptureSettings().partialDataLayerEvent;
 }
 // Tracking codes run only on the live site: the request's host must be the SITE_URL host, so
 // localhost, the Vercel preview and the onrender.com address never reach the ad accounts, and
@@ -1250,33 +1328,87 @@ function pleaseCallMessage() {
     return `We could not register your request right now. Please call ${number}.`;
 }
 
-// Multi-step Appointment Booking (AJAX): step 1 is a session stash, step 2 creates the lead
+// Multi-step Appointment Booking (AJAX).
+//
+// Dec 2026 — partial lead capture: step 1 SAVES the lead (name + mobile) as stage='partial' and
+// hands back a one-time token; step 2 fills that same lead in and marks it complete. The button
+// still says "Next" and the visitor still moves straight to step 2.
+//
+// What changed, and what deliberately did not:
+//   - Step 1 used to be a session stash and nothing more. The lead row is now the stash, so step 2
+//     no longer needs the session — which is what lets it succeed days later in a tab left open.
+//     req.session.tempAppointment is still READ for one release, for tabs that were already open
+//     across the deploy, and is no longer written.
+//   - The Google Ads conversion and the Meta Pixel Lead event still fire on COMPLETION ONLY.
+//     markConversion() is in the step-2 branch and nowhere else.
+//   - PARTIAL_LEADS=false reverts step 1 to the old session stash with no redeploy.
 app.post('/form-sub/book_appointment_submit_step.php', upload.none(), security.formGate(), async (req, res) => {
     const body = req.body;
-    const isStep1 = body.step === '1' || (body.fname && !body.consultant && !body.email) || (body.department_id && !body.name && !body.phone);
+    /*
+     * Which step is this?
+     *
+     * An explicit `step` field decides it, and every form of ours sends one. The guesswork below
+     * is only for a post that carries none — an older cached page, or a form we have not reached.
+     * Trusting the guess first was a real bug: a step 2 that sends `department_id` and no name
+     * (the pop-up, whose name field is at step 1 since Dec 2026) looked exactly like an old-style
+     * step 1, so the booking was stored as a partial lead and the visitor was told to enter a name
+     * the screen does not show.
+     */
+    const declaredStep = String(body.step || '').trim();
+    const isStep1 = declaredStep === '1' ||
+        (declaredStep !== '2' && ((body.fname && !body.consultant && !body.email) ||
+            (body.department_id && !body.name && !body.phone)));
+    const page = pagePathOf(req, body.hlink);
 
     if (isStep1) {
-        req.session.tempAppointment = {
-            fname: body.fname || body.name || '',
-            mobile: body.mobile || body.phone || '',
-            department_id: body.department_id || body.department || '',
-            doctor_id: body.doctor_id || body.consultant || '',
-            appointment_date: body.appointment_date || body.preffered_date || '',
-            appointment_time: body.appointment_time || ''
-        };
-        return res.json({ rettype: 'success', retmessage: 'Step 1 saved successfully' });
+        // Kill switch: behave exactly as before this feature (stash, create nothing).
+        if (!PARTIAL_LEADS_ENABLED) {
+            req.session.tempAppointment = stashFromBody(body);
+            return res.json({ rettype: 'success', retmessage: 'Step 1 saved successfully' });
+        }
+
+        const spam = await security.spamSignals(req, { partial: true });
+        if (spam.block) return res.status(429).json({ rettype: 'error', status: 'error', retmessage: 'Too many requests. Please call us instead.' });
+
+        const result = await leadPipeline.submitPartialLead('appointment', {
+            name: body.fname || body.name || '',
+            phone: body.mobile || body.phone || '',
+            email: '',
+            department: splitHash(body.department || body.department_id || ''),
+            preferred_doctor: splitHash(body.consultant || body.doctor_id || ''),
+            appointment_date: '',
+            appointment_time: '',
+            message: '',
+            form_location: formLocationLabel(formLabelOf(body.form_label), page),
+            page_path: page,
+            idempotency_key: idemKey(body)
+        }, { ...leadMeta(req, spam.reasons), consentNoticeShown: consentNoticeOn() });
+
+        if (!result.ok) {
+            // A bad mobile stops the visitor at step 1 instead of being discovered at step 2.
+            return res.json({ rettype: 'error', status: 'error', retmessage: result.message || pleaseCallMessage() });
+        }
+        // No conversion is recorded here, and no conversion token is minted: pressing Next is
+        // not a conversion.
+        return res.json({
+            rettype: 'success',
+            retmessage: 'Step 1 saved successfully',
+            leadId: result.leadId,
+            leadToken: result.token || '',
+            // the browser pushes dataLayer 'lead_partial' only when the hospital has turned it on
+            partialEvent: partialEventOn()
+        });
     }
 
-    // Step 2: the actual lead
-    const spam = await security.spamSignals(req);
+    // Step 2: complete the partial lead this browser created, or store a new one.
+    const spam = await security.spamSignals(req, { completion: true });
     if (spam.block) return res.status(429).json({ rettype: 'error', status: 'error', retmessage: 'Too many requests. Please call us instead.' });
 
     const temp = req.session.tempAppointment || {};
     const deptName = splitHash(body.department || body.department_id || temp.department_id || '');
     const docName = splitHash(body.consultant || body.doctor_id || temp.doctor_id || '');
-    const page = pagePathOf(req, body.hlink);
 
-    const result = await leadPipeline.submitLead('appointment', {
+    const fields = {
         name: body.fname || temp.fname || body.name || '',
         phone: body.mobile || temp.mobile || body.phone || '',
         email: body.email || '',
@@ -1285,10 +1417,16 @@ app.post('/form-sub/book_appointment_submit_step.php', upload.none(), security.f
         appointment_date: body.preffered_date || body.appointment_date || temp.appointment_date || '',
         appointment_time: body.appointment_time || temp.appointment_time || '',
         message: body.query || '',
-        form_location: formLocationLabel('Booking form', page),
+        form_location: formLocationLabel(formLabelOf(body.form_label), page),
         page_path: page,
         idempotency_key: idemKey(body)
-    }, leadMeta(req, spam.reasons));
+    };
+    // step 2 of this route always follows a step 1, so a lead to complete is genuinely expected
+    const meta = { ...leadMeta(req, spam.reasons), leadToken: leadTokenOf(body), expectLink: true };
+
+    const result = PARTIAL_LEADS_ENABLED
+        ? await leadPipeline.completeLead('appointment', fields, meta)
+        : await leadPipeline.submitLead('appointment', fields, meta);
 
     if (!result.ok) {
         return res.json({ rettype: 'error', status: 'error', retmessage: result.message || pleaseCallMessage() });
@@ -1368,11 +1506,19 @@ app.post('/form-sub/booking_band_submit.php', upload.none(), security.formProtec
     }, conversionField(res, result))); // the band confirms in place: the conversion fires here
 });
 
-// Modal Doctor Appointment Submit (AJAX from appointment-popup on the doctor page)
+// Modal Doctor Appointment Submit (AJAX from appointment-popup on the doctor page).
+//
+// Dec 2026: that pop-up's "Next" now saves a partial lead, so this endpoint COMPLETES it when the
+// browser sends the step-1 token. Without a token — a one-step post from a legacy page, or a test
+// — completeLead() finds nothing to link and stores an ordinary new lead, exactly as before.
 app.post('/form-sub/appointment_submit.php', upload.none(), security.formProtection(), async (req, res) => {
     const body = req.body || {};
     const page = pagePathOf(req, body.hlink);
-    const result = await leadPipeline.submitLead('appointment', {
+    const leadToken = leadTokenOf(body);
+    const submit = (PARTIAL_LEADS_ENABLED && leadToken)
+        ? (t, f, m) => leadPipeline.completeLead(t, f, { ...m, leadToken })
+        : leadPipeline.submitLead;
+    const result = await submit('appointment', {
         name: body.fname || body.name || '',
         phone: body.mobile || body.phone || '',
         email: body.email || '',
@@ -1586,6 +1732,9 @@ app.get('/admin/logout', (req, res) => {
 app.get('/admin', requireAdmin, async (req, res) => {
     let stats = {
         totalAppointments: 0, newAppointments: 0, totalEnquiries: 0, newEnquiries: 0,
+        // Dec 2026: of those, how many are unfinished 2-step forms waiting for a call.
+        // 0 on the file store, which has no stage.
+        partialAppointments: 0,
         totalDoctors: db.getDoctors({ includeHidden: true }).length,
         totalDepartments: db.getDepartments().length
     };
@@ -1595,6 +1744,7 @@ app.get('/admin', requireAdmin, async (req, res) => {
             const counts = await pgLeadStore.countLeads();
             stats.totalAppointments = counts.appointment.total;
             stats.newAppointments = counts.appointment.new;
+            stats.partialAppointments = counts.appointment.partial;
             stats.totalEnquiries = counts.callback.total + counts.enquiry.total;
             stats.newEnquiries = counts.callback.new + counts.enquiry.new;
             const shape = l => ({
@@ -1639,7 +1789,8 @@ async function renderLeadList(req, res, leadType, activeTab, pageHeading) {
         maskPhone: leadPipeline.maskPhone, fmtIST: istTimestamp, bookingDate,
         filters: {
             from: req.query.from || '', to: req.query.to || '', priority: req.query.priority || '',
-            source: req.query.source || '', status: req.query.status || '', search: req.query.search || ''
+            source: req.query.source || '', status: req.query.status || '', search: req.query.search || '',
+            stage: req.query.stage === 'partial' || req.query.stage === 'complete' ? req.query.stage : ''
         },
         sources: [], leads: [], total: 0, page: 1, limit: 20, quota: null,
         pgReady: leadDb.isConfigured()
@@ -1651,6 +1802,7 @@ async function renderLeadList(req, res, leadType, activeTab, pageHeading) {
             priority: base.filters.priority || undefined,
             source: base.filters.source || undefined,
             status: base.filters.status || undefined,
+            stage: base.filters.stage || undefined,
             dateFrom: base.filters.from || undefined,
             dateTo: base.filters.to || undefined,
             search: base.filters.search || undefined,
@@ -1689,12 +1841,16 @@ app.get('/admin/leads/export.csv', requireSuperAdmin, async (req, res) => {
     if (!leadDb.isConfigured()) return res.status(503).send('Lead database not configured');
     const { rows } = await pgLeadStore.listLeads({
         type: req.query.type || undefined, priority: req.query.priority || undefined,
-        status: req.query.status || undefined, dateFrom: req.query.from || undefined,
+        status: req.query.status || undefined, stage: req.query.stage || undefined,
+        dateFrom: req.query.from || undefined,
         dateTo: req.query.to || undefined, search: req.query.search || undefined,
         page: 1, limit: 100
     });
     auditAdmin(req, 'export_csv', null, { type: req.query.type || 'all', rows: rows.length });
-    const cols = ['lead_id', 'lead_type', 'created_at', 'priority', 'status', 'name', 'phone_e164', 'email',
+    // Dec 2026: 'form_completed' and 'completed_at' say whether the 2-step form was finished.
+    // The raw 'partial'/'complete' value is not exported — the hospital reads Yes/No.
+    const cols = ['lead_id', 'lead_type', 'created_at', 'priority', 'status', 'form_completed', 'completed_at',
+        'name', 'phone_e164', 'email',
         'concern', 'preferred_doctor', 'appointment_date', 'form_location', 'source', 'medium', 'campaign',
         'landing_page', 'device'];
     const cell = v => {
@@ -1702,9 +1858,15 @@ app.get('/admin/leads/export.csv', requireSuperAdmin, async (req, res) => {
         if (/^[=+\-@]/.test(s)) s = "'" + s;
         return `"${s.replace(/"/g, '""')}"`;
     };
+    const csvValue = (r, c) => {
+        if (c === 'form_completed') return r.stage === 'partial' ? 'No' : 'Yes';
+        if (c === 'created_at') return new Date(r.created_at).toISOString();
+        if (c === 'completed_at') return r.completed_at ? new Date(r.completed_at).toISOString() : '';
+        if (c === 'appointment_date') return bookingDate(r[c]);
+        return r[c];
+    };
     const csv = [cols.join(',')]
-        .concat(rows.map(r => cols.map(c => cell(c === 'created_at' ? new Date(r[c]).toISOString()
-            : c === 'appointment_date' ? bookingDate(r[c]) : r[c])).join(',')))
+        .concat(rows.map(r => cols.map(c => cell(csvValue(r, c))).join(',')))
         .join('\n');
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="neotia-leads.csv"');
@@ -2349,8 +2511,23 @@ app.post('/admin/settings', requireAdmin, (req, res) => {
             }))
         }
     };
+    // Dec 2026: the two partial-lead-capture switches, both shipped OFF. A POST that carries none
+    // of these fields leaves leadCapture exactly as stored (the same rule as the campaigns above),
+    // so another admin screen or an older form can never silently switch them.
+    const hasLeadCaptureFields = Object.keys(body).some(k => /^leadCapture_/.test(k));
+    const prevLeadCapture = db.getSiteInfo().leadCapture || {};
+    const leadCapturePatch = !hasLeadCaptureFields ? {} : {
+        leadCapture: {
+            ...prevLeadCapture,
+            consentNoticeEnabled: body.leadCapture_consentNoticeEnabled === 'on' || body.leadCapture_consentNoticeEnabled === 'true',
+            consentNoticeEn: String(body.leadCapture_consentNoticeEn || '').trim().slice(0, 400),
+            consentNoticeHi: String(body.leadCapture_consentNoticeHi || '').trim().slice(0, 400),
+            partialDataLayerEvent: body.leadCapture_partialDataLayerEvent === 'on' || body.leadCapture_partialDataLayerEvent === 'true'
+        }
+    };
     db.updateSiteInfo({
         ...campaignPatch,
+        ...leadCapturePatch,
         hospitalName: body.hospitalName,
         email: body.email,
         address: body.address,
@@ -2794,8 +2971,12 @@ app.use((err, req, res, next) => {
 // Round 6: deliveries are attempted straight after the response is sent; the cron worker
 // (every minute) is the retry safety net. Never in preview mode.
 if (!PREVIEW_MODE && leadDb.isConfigured()) {
-    leadPipeline.onLeadStored = uuid => deliveryWorker.runOnce({ leadUuid: uuid, limit: 5 })
+    const deliverNow = uuid => deliveryWorker.runOnce({ leadUuid: uuid, limit: 5 })
         .catch(e => console.error('[LeadPipeline] immediate delivery failed (worker will retry):', e.message));
+    leadPipeline.onLeadStored = deliverNow;
+    // Dec 2026: a completed partial has new delivery work too (the sheet row to update, the
+    // notification to release). Same immediate attempt, same cron worker as the safety net.
+    leadPipeline.onLeadCompleted = deliverNow;
 }
 
 /*

@@ -9,6 +9,10 @@
                 <span class="text-muted small text-uppercase fw-bold">Appointments</span>
                 <h3 class="mb-0 fw-bold" style="color: var(--brand-blue-2-tint-3);"><%= stats.totalAppointments %></h3>
                 <small class="text-success"><%= stats.newAppointments %> pending review</small>
+                <% if (stats.partialAppointments) { %>
+                <%# Dec 2026: unfinished 2-step forms — a name and a mobile the team can still call %>
+                <br><a class="small text-warning-emphasis text-decoration-none" href="/admin/appointments?stage=partial"><%= stats.partialAppointments %> form<%= stats.partialAppointments === 1 ? '' : 's' %> not completed</a>
+                <% } %>
             </div>
         </div>
     </div>

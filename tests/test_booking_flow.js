@@ -41,34 +41,52 @@ async function main() {
         const client = createClient(server.base);
         await client.visit('/book-an-appointment');
 
-        // ---------- 1. two-step booking: step 1 stashes, step 2 creates the lead ----------
+        // ---------- 1. two-step booking: step 1 SAVES the lead, step 2 completes it ----------
+        //
+        // Dec 2026: step 1 is the patient's name and mobile on every 2-step form (the site-wide
+        // pop-up was reordered to match the rest), and pressing "Next" stores them as a partial
+        // lead instead of stashing them in the session. Step 2 then fills that same row.
+        // What this section guarantees is unchanged: one booking is ONE lead carrying both
+        // steps' fields. Depth on the partial stage itself lives in tests/test_partial_leads.js.
+        const kStep = `${RUN}-twostep`;
         const step1 = await client.post('/form-sub/book_appointment_submit_step.php', {
             step: '1',
+            fname: 'TEST Two Step Booking',
+            mobile: '9000000001',
+            nbr_key: kStep, nbr_tts: '9000'
+        });
+        check('step 1 saves the patient details and returns a lead id',
+            step1.status === 200 && step1.json && step1.json.rettype === 'success' &&
+            /^NBR-\d{8}-\d{4}$/.test(step1.json.leadId || ''),
+            JSON.stringify(step1.json));
+
+        const step2 = await client.post('/form-sub/book_appointment_submit_step.php', {
+            step: '2',
+            nbr_key: kStep, nbr_lead_token: step1.json && step1.json.leadToken,
             department_id: '1##Gynaecology',
             doctor_id: '1##Dr. Veronica Yuel',
             appointment_date: '2026-12-22',
-            appointment_time: 'Morning (9:00 AM - 1:00 PM)'
-        });
-        check('step 1 saved to the session', step1.status === 200 && step1.json && step1.json.rettype === 'success', JSON.stringify(step1.json));
-
-        const kStep = `${RUN}-twostep`;
-        const step2 = await client.post('/form-sub/book_appointment_submit_step.php', {
-            name: 'TEST Two Step Booking',
-            phone: '9000000001',
+            appointment_time: 'Morning (9:00 AM - 1:00 PM)',
             email: 'test.twostep@example.com',
             query: 'Routine checkup',
-            nbr_key: kStep, nbr_tts: '9000'
+            nbr_tts: '9000'
         });
-        check('step 2 returns success with a lead id',
-            step2.status === 200 && step2.json && step2.json.rettype === 'success' && /^NBR-\d{8}-\d{4}$/.test(step2.json.leadId),
+        check('step 2 returns success with the SAME lead id',
+            step2.status === 200 && step2.json && step2.json.rettype === 'success' &&
+            step2.json.leadId === step1.json.leadId,
             JSON.stringify(step2.json));
 
         const stepLead = await leadByKey(kStep);
-        check('two-step lead stored with the step-1 department, doctor and time',
+        check('two-step lead stored with the step-1 name and mobile and the step-2 department, doctor and time',
             !!stepLead && stepLead.lead_type === 'appointment' && stepLead.department === 'Gynaecology' &&
             stepLead.preferred_doctor === 'Dr. Veronica Yuel' && stepLead.appointment_time === 'Morning (9:00 AM - 1:00 PM)' &&
             stepLead.phone === '+919000000001',
             JSON.stringify(stepLead));
+
+        const twoStepRows = await db.query(
+            `SELECT count(*)::int AS n FROM leads.leads WHERE idempotency_key = $1`, [kStep]);
+        check('a two-step booking is one lead, not two', twoStepRows.rows[0].n === 1,
+            JSON.stringify(twoStepRows.rows[0]));
 
         // ---------- 2. single-step booking ----------
         const kSingle = `${RUN}-single`;

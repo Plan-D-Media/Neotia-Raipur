@@ -49,6 +49,15 @@
             </select>
         </div>
         <div class="col-md-2">
+            <%# Dec 2026: partial = the visitor pressed Next but never finished the form %>
+            <label class="form-label small text-muted mb-1">Form</label>
+            <select name="stage" class="form-select form-select-sm">
+                <option value="">All</option>
+                <option value="partial"<%= filters.stage === 'partial' ? ' selected' : '' %>>Not completed</option>
+                <option value="complete"<%= filters.stage === 'complete' ? ' selected' : '' %>>Completed</option>
+            </select>
+        </div>
+        <div class="col-md-2">
             <label class="form-label small text-muted mb-1">Name / phone / Lead ID</label>
             <div class="input-group input-group-sm">
                 <input type="text" name="search" value="<%= filters.search || '' %>" class="form-control" placeholder="Search…">
@@ -63,7 +72,7 @@
     <div class="d-flex gap-2">
         <a class="btn btn-sm btn-outline-secondary" href="/admin/leads/dead"><i class="fas fa-triangle-exclamation me-1"></i>Delivery issues</a>
         <% if (adminUser && adminUser.isSuperAdmin) { %>
-        <a class="btn btn-sm btn-outline-primary" href="/admin/leads/export.csv?type=<%= leadType %>&from=<%= filters.from || '' %>&to=<%= filters.to || '' %>&priority=<%= encodeURIComponent(filters.priority || '') %>&status=<%= encodeURIComponent(filters.status || '') %>&search=<%= encodeURIComponent(filters.search || '') %>">
+        <a class="btn btn-sm btn-outline-primary" href="/admin/leads/export.csv?type=<%= leadType %>&from=<%= filters.from || '' %>&to=<%= filters.to || '' %>&priority=<%= encodeURIComponent(filters.priority || '') %>&status=<%= encodeURIComponent(filters.status || '') %>&stage=<%= filters.stage || '' %>&search=<%= encodeURIComponent(filters.search || '') %>">
             <i class="fas fa-file-csv me-1"></i>Export CSV
         </a>
         <% } %>
@@ -95,7 +104,14 @@
                 <% leads.forEach(lead => { %>
                 <tr>
                     <td class="small text-nowrap"><%= fmtIST(lead.created_at) %></td>
-                    <td class="small font-monospace"><a href="/admin/leads/<%= lead.id %>"><%= lead.lead_id %></a></td>
+                    <td class="small font-monospace">
+                        <a href="/admin/leads/<%= lead.id %>"><%= lead.lead_id %></a>
+                        <% if (lead.stage === 'partial') { %>
+                        <%# The patient gave a name and a mobile at step 1 and never finished.
+                            Worth calling: they are a real enquiry, just an incomplete one. %>
+                        <span class="badge bg-warning text-dark ms-1" title="The patient entered their name and mobile but never finished the form. Worth a call.">Partial</span>
+                        <% } %>
+                    </td>
                     <td>
                         <% const pCls = lead.priority === 'High' ? 'danger' : lead.priority === 'Low' ? 'secondary' : /spam/i.test(lead.priority) ? 'warning text-dark' : 'success'; %>
                         <span class="badge bg-<%= pCls %>"><%= lead.priority %></span>
@@ -108,6 +124,8 @@
                     <td><span class="badge badge-status-<%= lead.status %> border"><%= lead.status %></span></td>
                     <td class="text-nowrap">
                         <% ['sheet', 'email', 'crm'].forEach(ch => {
+                            // listLeads aggregates by channel: a channel's worst state is shown, so a
+                            // finished booking whose sheet UPDATE is still waiting does not read as done.
                             const d = (lead.deliveries || {})[ch] || {};
                             const icon = ch === 'sheet' ? 'table' : ch === 'email' ? 'envelope' : 'plug';
                             const cls = d.status === 'delivered' ? 'text-success' : d.status === 'dead' ? 'text-danger'
@@ -130,7 +148,7 @@
     <ul class="pagination pagination-sm">
         <% for (let p = 1; p <= pages; p++) { %>
         <li class="page-item <%= p === page ? 'active' : '' %>">
-            <a class="page-link" href="?page=<%= p %>&from=<%= filters.from || '' %>&to=<%= filters.to || '' %>&priority=<%= encodeURIComponent(filters.priority || '') %>&source=<%= encodeURIComponent(filters.source || '') %>&status=<%= encodeURIComponent(filters.status || '') %>&search=<%= encodeURIComponent(filters.search || '') %>"><%= p %></a>
+            <a class="page-link" href="?page=<%= p %>&from=<%= filters.from || '' %>&to=<%= filters.to || '' %>&priority=<%= encodeURIComponent(filters.priority || '') %>&source=<%= encodeURIComponent(filters.source || '') %>&status=<%= encodeURIComponent(filters.status || '') %>&stage=<%= filters.stage || '' %>&search=<%= encodeURIComponent(filters.search || '') %>"><%= p %></a>
         </li>
         <% } %>
     </ul>

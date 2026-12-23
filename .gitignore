@@ -84,3 +84,8 @@ brand-assets/doctors/Edit photos/
 # Phase 1 (21 Dec 2026): nightly content snapshots. Content keys only (no appointments,
 # enquiries or admin accounts), but still a full copy of the site content: not for the repo.
 data/snapshots/
+
+# The FILE store's content-migration ledger (CLAUDE.md: must not be committed). Written whenever
+# the site runs without DATABASE_URL, or with CONTENT_STORE=file; the PostgreSQL store keeps the
+# same ledger in content.content_migrations instead.
+data/content-migrations.json

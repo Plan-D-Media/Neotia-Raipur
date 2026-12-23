@@ -42,6 +42,7 @@ const SUITES = [
     { name: 'booking', file: 'test_booking_flow.js', what: 'the booking forms end to end' },
     { name: 'leads', file: 'test_lead_flow.js', what: 'lead capture into PostgreSQL' },
     { name: 'pipeline', file: 'test_lead_pipeline.js', what: 'save-first delivery, retries, fallback' },
+    { name: 'partial', file: 'test_partial_leads.js', what: 'Partial lead capture: step 1 saves the lead, step 2 completes it days later and updates its Sheet row, one email per lead, tokens, no duplicates, no conversion on Next' },
     { name: 'concurrency', file: 'test_lead_concurrency.js', what: '200 concurrent leads, no duplicates' },
     { name: 'leads-security', file: 'test_lead_security.js', what: 'CSRF, spam, lockout, no PII in logs' },
     { name: 'admin-dates', file: 'test_admin_dates.js', what: 'the preferred date in the admin: lists, detail, dashboard, CSV ("22 Dec 2026")' },

@@ -19,6 +19,11 @@
     var COOKIE = 'nbr_attr';
     var QUEUE_KEY = 'nbr_pending_leads';
     var THIRTY_DAYS = 30 * 24 * 60 * 60;
+    // Dec 2026 (partial lead capture): the step-2 token lives in sessionStorage, which is
+    // per-tab and is cleared when the tab closes — exactly the "same open tab" this feature is
+    // for, and nothing left behind on a shared or family computer. localStorage would leak it
+    // across tabs and outlive the visit.
+    var TOKEN_KEY = 'nbr_lead_token';
 
     // --- small helpers -------------------------------------------------------
 
@@ -34,6 +39,21 @@
     function uuid() {
         if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
         return 'k-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+    }
+
+    /*
+     * An Indian mobile number, by the same rule the server uses (crm/pipeline/validate.js,
+     * toE164): ten digits starting 6-9, optionally written with a leading 0, 91 or +91.
+     *
+     * This matters more than it used to. Step 1 of a booking form now SAVES the number, so a
+     * wrong one is worth catching in the browser — the visitor is held on step 1 with a readable
+     * message instead of finding out later. The server check is still the real one.
+     */
+    function validMobile(value) {
+        var digits = String(value == null ? '' : value).replace(/[^0-9]/g, '');
+        if (digits.length === 11 && digits.charAt(0) === '0') digits = digits.slice(1);
+        if (digits.length === 12 && digits.slice(0, 2) === '91') digits = digits.slice(2);
+        return /^[6-9]\d{9}$/.test(digits);
     }
 
     // --- attribution ---------------------------------------------------------
@@ -96,12 +116,37 @@
         return input;
     }
 
+    // --- the step-2 token (partial lead capture) ------------------------------
+
+    function storedToken() {
+        try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
+    }
+    function storeToken(token) {
+        try {
+            if (token) sessionStorage.setItem(TOKEN_KEY, token);
+            else sessionStorage.removeItem(TOKEN_KEY);
+        } catch (e) { /* storage blocked: the hidden fields below still carry it */ }
+    }
+    /** Put the token on every lead form on the page, so whichever one runs step 2 carries it. */
+    function spreadToken(token) {
+        storeToken(token);
+        document.querySelectorAll(LEAD_FORM_SELECTOR).forEach(function (form) {
+            ensureHidden(form, 'nbr_lead_token', token || '');
+        });
+    }
+
     function prepareForms() {
         var loadedAt = Date.now();
+        var token = storedToken();
         document.querySelectorAll(LEAD_FORM_SELECTOR).forEach(function (form) {
-            if (form.dataset.nbrPrepared) return;
+            // a form that was prepared before step 1 ran still needs the token it produced
+            if (form.dataset.nbrPrepared) {
+                if (token) ensureHidden(form, 'nbr_lead_token', token);
+                return;
+            }
             form.dataset.nbrPrepared = '1';
             ensureHidden(form, 'nbr_key', uuid());
+            ensureHidden(form, 'nbr_lead_token', token);
             var tts = ensureHidden(form, 'nbr_tts', '0');
             form.addEventListener('submit', function () {
                 tts.value = String(Date.now() - loadedAt);
@@ -170,9 +215,25 @@
 
     // --- transport -------------------------------------------------------------
 
-    function csrfHeader() {
-        var token = getCookie('nbr_csrf');
-        return token ? { 'X-NBR-CSRF': token } : {};
+    /*
+     * A current CSRF token, fetched immediately before posting.
+     *
+     * With partial lead capture, step 2 can be submitted hours or days after step 1 from a tab
+     * that was never reloaded, so the token rendered into the page may no longer match the
+     * cookie. /api/form-token hands back the cookie's current value (and refreshes the cookie if
+     * it had lapsed). The double-submit check itself is unchanged: the server still requires the
+     * cookie and the header to match. If the request fails we fall back to the cookie we can read,
+     * which is what every post did before.
+     */
+    function freshCsrf() {
+        return fetch('/api/form-token', {
+            headers: { 'Accept': 'application/json' },
+            cache: 'no-store',
+            credentials: 'same-origin'
+        })
+            .then(function (res) { return res.json(); })
+            .then(function (json) { return (json && json.csrf) || getCookie('nbr_csrf'); })
+            .catch(function () { return getCookie('nbr_csrf'); });
     }
 
     function postFields(url, fields) {
@@ -180,14 +241,18 @@
         Object.keys(fields).forEach(function (k) {
             if (k !== 'nbr_tries') body.append(k, fields[k]);
         });
-        return fetch(url, {
-            method: 'POST',
-            headers: Object.assign({
+        return freshCsrf().then(function (csrf) {
+            var headers = {
                 'Content-Type': 'application/x-www-form-urlencoded',
                 'Accept': 'application/json'
-            }, csrfHeader()),
-            body: body.toString(),
-            cache: 'no-cache'
+            };
+            if (csrf) headers['X-NBR-CSRF'] = csrf;
+            return fetch(url, {
+                method: 'POST',
+                headers: headers,
+                body: body.toString(),
+                cache: 'no-cache'
+            });
         }).then(function (res) { return res.json(); });
     }
 
@@ -214,8 +279,33 @@
     function send(url, formData, formEl) {
         var fields = fieldsFrom(formData instanceof FormData ? formData : new FormData(formEl));
         if (!fields.nbr_key) fields.nbr_key = keyOf(formEl);
+        // step 2 always carries the token step 1 produced, even if its own form was built later
+        if (!fields.nbr_lead_token && fields.step !== '1') {
+            var held = storedToken();
+            if (held) fields.nbr_lead_token = held;
+        }
+        var isStep1 = fields.step === '1';
         return postFields(url, fields).then(function (json) {
             dequeue(fields.nbr_key);
+            var ok = json && (json.rettype === 'success' || json.success);
+            if (isStep1 && ok) {
+                // The lead is saved. Keep the token this tab must send back at step 2 — a repeat
+                // of step 1 returns no token (the lead already exists), so the one we hold stands.
+                if (json.leadToken) spreadToken(json.leadToken);
+                // Optional GTM signal, ON only when the hospital has turned it on in settings.
+                // Fired on the server's confirmation, never on the click, and it carries no name,
+                // no mobile, no email and no lead id.
+                if (json.partialEvent) {
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({
+                        event: 'lead_partial',
+                        lead_stage: 'partial',
+                        form_location: String(fields.hlink || location.pathname).slice(0, 200)
+                    });
+                }
+            }
+            // A finished booking: this tab's token is spent, so the next one starts clean.
+            if (!isStep1 && ok) spreadToken('');
             // Forms that confirm in place: the server sends a one-time conversion token with a
             // confirmed save, and the tracking partial fires the Google Ads conversion for it
             // once (partials/tracking.ejs). Forms that end on a thank-you page get no token --
@@ -247,5 +337,10 @@
     document.addEventListener('shown.bs.modal', prepareForms, true);
     setInterval(prepareForms, 4000); // belt and braces for late-rendered forms
 
-    window.NBRLead = { send: send, replayQueue: replayQueue, _queue: readQueue };
+    window.NBRLead = {
+        send: send, replayQueue: replayQueue, _queue: readQueue,
+        validMobile: validMobile, MOBILE_MESSAGE: 'Please enter a valid 10-digit mobile number.',
+        // partial lead capture: the step-2 token this tab is holding
+        leadToken: storedToken, setLeadToken: spreadToken
+    };
 })();

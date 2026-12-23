@@ -43,14 +43,16 @@
                 </div>
                 <div class="bk-field">
                     <label for="mobile">Mobile</label>
-                    <input type="tel" class="form-control" name="mobile" id="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required>
+                    <input type="tel" class="form-control" name="mobile" id="mobile" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" required>
                 </div>
             </div>
             <input type="hidden" name="hlink" value="<%= hlink %>">
             <input type="hidden" name="step" value="1">
+            <input type="hidden" name="form_label" value="<%= variant === 'card' && hlink.indexOf('/doctor/') === 0 ? 'doctor' : 'booking' %>">
             <input type="hidden" name="getanappointment" value="1">
             <input type="hidden" name="recaptcha_response" id="recaptchaResponse" value="">
             <input type="hidden" name="csrf_token" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+            <%- include('lead-consent-notice') %>
             <div class="bk-actions bk-actions--end">
                 <button type="submit" id="appointsubmitTriger" class="btn btn-brand-primary bk-submit">Next →</button>
             </div>
@@ -92,7 +94,9 @@
                 <% } %>
             </div>
             <input type="hidden" name="hospital_center" value="<%= siteInfo.hospitalCentre %>">
+            <input type="hidden" name="hlink" value="<%= hlink %>">
             <input type="hidden" name="step" value="2">
+            <input type="hidden" name="form_label" value="<%= variant === 'card' && hlink.indexOf('/doctor/') === 0 ? 'doctor' : 'booking' %>">
             <input type="hidden" name="getanappointment" value="1">
             <input type="hidden" name="csrf_token" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
             <div class="bk-actions">

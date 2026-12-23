@@ -5085,3 +5085,31 @@ section.ddc-sec {
         margin-bottom: 12px;
     }
 }
+
+/* ---------------------------------------------------------------------------
+   Partial lead capture (Dec 2026): the optional one-line notice under the
+   "Next" button of a 2-step appointment form.
+
+   It renders only when the hospital turns it on at /admin/settings, so these
+   rules usually match nothing. Left-aligned and sized of its own accord, so it
+   reads the same wherever it sits — including inside the right-aligned button
+   rows of the older speciality pages.
+   Partial: frontend/views/partials/lead-consent-notice.ejs
+--------------------------------------------------------------------------- */
+.lead-consent-notice {
+    margin: 10px 0 0;
+    text-align: left;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-2);
+}
+
+.lead-consent-notice a {
+    color: var(--text-2);
+    text-decoration: underline;
+}
+
+.lead-consent-notice a:hover,
+.lead-consent-notice a:focus {
+    color: var(--brand-blue-1);
+}

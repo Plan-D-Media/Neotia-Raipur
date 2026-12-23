@@ -5,11 +5,20 @@
  * - claimDueDeliveries(): FOR UPDATE SKIP LOCKED, so two workers never process the same row.
  * - Lead ids NBR-YYYYMMDD-0001: per-IST-day counter incremented by an atomic upsert.
  */
+const crypto = require('crypto');
 const db = require('../db/client');
 const testGuard = require('../channels/test-guard');
 
 const BACKOFF_SECONDS = [60, 120, 300, 900, 3600, 21600]; // 1m 2m 5m 15m 1h 6h, then every 6h
 const MAX_ATTEMPTS = 10;
+
+// Dec 2026 (partial leads): how long the step-2 token stays usable. A tab left open for longer
+// than this completes as a NEW lead rather than silently attaching to a stale one.
+const TOKEN_DAYS = 30;
+
+// How long a partial lead's email and CRM push wait for the visitor to finish step 2.
+// One notification per lead: at completion, or after this grace if the form is still unfinished.
+const GRACE_MINUTES = 30;
 
 // --- lead creation --------------------------------------------------------
 
@@ -30,8 +39,40 @@ const LEAD_COLUMNS = [
     'source', 'medium', 'campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid',
     'landing_page', 'referrer', 'first_touch', 'last_touch', 'device',
     'consent_text', 'consent_version', 'consent_at',
-    'ip_hash', 'user_agent', 'idempotency_key', 'priority', 'spam_reasons', 'status', 'imported_from'
+    'ip_hash', 'user_agent', 'idempotency_key', 'priority', 'spam_reasons', 'status', 'imported_from',
+    // Dec 2026: partial lead capture
+    'stage', 'partial_at', 'completed_at', 'completion_token_hash', 'completion_token_expires_at'
 ];
+
+// Columns that are a real NULL when the caller has no value, instead of the '' every text
+// column defaults to. A date or timestamptz cannot take ''.
+const NULLABLE_COLUMNS = new Set([
+    'appointment_date', 'consent_at', 'partial_at', 'completed_at', 'completion_token_expires_at'
+]);
+
+// Fields step 2 is allowed to fill on an existing partial lead. name and phone_e164 are
+// deliberately NOT here: a step-2 post must never be able to re-point a saved lead at a
+// different person. status and notes are not here either — they belong to the staff.
+const COMPLETABLE_TEXT = ['email', 'department', 'preferred_doctor', 'appointment_time', 'message', 'concern'];
+
+/**
+ * A fresh step-2 token: 256 bits of randomness. The caller hands `raw` to the browser exactly
+ * once and stores only `hash`, so the database never holds a usable token.
+ */
+function mintCompletionToken() {
+    const raw = crypto.randomBytes(32).toString('base64url'); // 43 url-safe characters
+    return {
+        raw,
+        hash: hashToken(raw),
+        expiresAt: new Date(Date.now() + TOKEN_DAYS * 24 * 60 * 60 * 1000).toISOString()
+    };
+}
+
+function hashToken(raw) {
+    const value = String(raw || '');
+    if (!value) return '';
+    return crypto.createHash('sha256').update(value).digest('hex');
+}
 
 /**
  * Insert a lead and its delivery rows in one transaction.
@@ -50,7 +91,10 @@ async function createLead(input, { crmEnabled = false, skipDeliveries = false } 
         const vals = [lead_id, ...LEAD_COLUMNS.map(c => {
             const v = input[c];
             if (c === 'first_touch' || c === 'last_touch') return JSON.stringify(v || {});
-            return v === undefined || v === null ? (c === 'appointment_date' || c === 'consent_at' ? null : '') : v;
+            // stage is CHECKed: anything that is not an explicit 'partial' is a complete lead
+            if (c === 'stage') return v === 'partial' ? 'partial' : 'complete';
+            if (NULLABLE_COLUMNS.has(c)) return v === undefined || v === null || v === '' ? null : v;
+            return v === undefined || v === null ? '' : v;
         })];
         if (input.created_at) vals.push(input.created_at);
         const placeholders = cols.map((_, i) => `$${i + 1}`).join(', ');
@@ -74,11 +118,138 @@ async function createLead(input, { crmEnabled = false, skipDeliveries = false } 
         const crmHeld = !testGuard.isDeliveryAllowed(process.env.CRM_URL);
         const normal = skipDeliveries ? 'skipped' : sheetHeld ? 'held' : 'pending';
         const crmStatus = crmEnabled && !skipDeliveries ? (crmHeld ? 'held' : 'pending') : 'skipped';
+        /*
+         * Dec 2026 — when the lead is still partial, the channels do not all go at once.
+         *
+         * The Sheet row goes immediately: it is the care team's worklist, and a name and mobile
+         * they can ring is the whole point of saving step 1. The row is updated in place when the
+         * booking is finished (kind='update' below).
+         *
+         * The email and the CRM push wait GRACE_MINUTES. Most visitors finish step 2 within a
+         * minute, and completing pulls them forward (completePartialLead), so in the normal case
+         * the hospital gets ONE email, with the full booking in it. If the visitor never comes
+         * back, the same single email goes out after the grace with what we do have.
+         */
+        const graced = lead.stage === 'partial' && !skipDeliveries;
+        const graceSql = graced ? `now() + make_interval(mins => ${GRACE_MINUTES})` : 'now()';
         await client.query(`
-            INSERT INTO leads.lead_deliveries (lead_uuid, channel, status)
-            VALUES ($1, 'sheet', $2), ($1, 'email', $2), ($1, 'crm', $3)
-            ON CONFLICT (lead_uuid, channel) DO NOTHING`, [lead.id, normal, crmStatus]);
+            INSERT INTO leads.lead_deliveries (lead_uuid, channel, kind, status, next_retry_at)
+            VALUES ($1, 'sheet', 'create', $2, now()),
+                   ($1, 'email', 'create', $2, ${graceSql}),
+                   ($1, 'crm',   'create', $3, ${graceSql})
+            ON CONFLICT (lead_uuid, channel, kind) DO NOTHING`, [lead.id, normal, crmStatus]);
         return { lead, created: true };
+    });
+}
+
+// --- completing a partial lead (step 2 of a 2-step form) -------------------
+
+/**
+ * The partial lead a step-2 token belongs to, or null.
+ * Only a live token on a still-partial lead resolves: an expired token, a completed lead and a
+ * token that has already been spent all return null, and the caller then creates a new lead.
+ */
+async function findPartialByToken(rawToken) {
+    const hash = hashToken(rawToken);
+    if (!hash) return null;
+    const { rows } = await db.query(`
+        SELECT * FROM leads.leads
+         WHERE completion_token_hash = $1
+           AND stage = 'partial'
+           AND completion_token_expires_at > now()`, [hash]);
+    return rows[0] || null;
+}
+
+/**
+ * Fallback link when the token is missing or expired: the step-1 idempotency key. It is the same
+ * browser and the same form instance (the key is minted when the form loads and both steps carry
+ * it), so this is exactly the link step 2 has always used — but it only ever resolves a lead that
+ * is still partial and still inside the token window.
+ */
+async function findPartialByIdempotencyKey(key) {
+    const k = String(key || '').trim();
+    if (!k) return null;
+    const { rows } = await db.query(`
+        SELECT * FROM leads.leads
+         WHERE idempotency_key = $1
+           AND stage = 'partial'
+           AND created_at > now() - make_interval(days => $2)`, [k, TOKEN_DAYS]);
+    return rows[0] || null;
+}
+
+/**
+ * Fill a partial lead with its step-2 details and mark it complete.
+ *
+ * A field-level fill, never a row replacement: a blank incoming value keeps what is already
+ * stored, and only the columns in COMPLETABLE_TEXT (plus appointment_date and priority) can be
+ * written at all. `WHERE stage = 'partial'` is what makes a replayed or stolen token inert — the
+ * second use updates nothing and returns { completed: false }, and the caller then creates a new
+ * lead instead of touching this one.
+ *
+ * Returns { lead, completed }. completed=false means nothing was written.
+ */
+async function completePartialLead(leadUuid, patch = {}, { crmEnabled = false } = {}) {
+    return db.tx(async client => {
+        const sets = [];
+        const params = [leadUuid];
+        COMPLETABLE_TEXT.forEach(col => {
+            params.push(patch[col] === undefined || patch[col] === null ? '' : String(patch[col]));
+            sets.push(`${col} = CASE WHEN $${params.length} <> '' THEN $${params.length} ELSE ${col} END`);
+        });
+        params.push(patch.appointment_date || null);
+        sets.push(`appointment_date = COALESCE($${params.length}::date, appointment_date)`);
+        params.push(patch.priority || null);
+        sets.push(`priority = COALESCE($${params.length}, priority)`);
+
+        const { rows } = await client.query(`
+            UPDATE leads.leads SET ${sets.join(', ')},
+                stage = 'complete',
+                completed_at = now(),
+                completion_token_hash = '',            -- single use: spent on completion
+                completion_token_expires_at = NULL
+             WHERE id = $1 AND stage = 'partial'
+             RETURNING *`, params);
+        if (!rows.length) {
+            const current = await client.query('SELECT * FROM leads.leads WHERE id = $1', [leadUuid]);
+            return { lead: current.rows[0] || null, completed: false };
+        }
+        const lead = rows[0];
+
+        /*
+         * The Sheet row for this lead already exists (or is on its way), so the finished booking
+         * is an UPDATE of that row, not a second one. The row goes in whatever state a fresh
+         * delivery would: 'held' where this environment has not opted into real delivery, so a
+         * test or a developer's machine never reaches Google.
+         *
+         * claimDueDeliveries will not touch it until the matching 'create' has stopped being
+         * pending, so the update can never overtake the append that makes the row.
+         */
+        const sheetHeld = !testGuard.isDeliveryAllowed(process.env.APPS_SCRIPT_URL);
+        await client.query(`
+            INSERT INTO leads.lead_deliveries (lead_uuid, channel, kind, status, next_retry_at)
+            VALUES ($1, 'sheet', 'update', $2, now())
+            ON CONFLICT (lead_uuid, channel, kind)
+            DO UPDATE SET status = CASE WHEN leads.lead_deliveries.status = 'delivered'
+                                        THEN $2 ELSE leads.lead_deliveries.status END,
+                          attempts = CASE WHEN leads.lead_deliveries.status = 'delivered'
+                                          THEN 0 ELSE leads.lead_deliveries.attempts END,
+                          next_retry_at = now(), updated_at = now()`,
+            [lead.id, sheetHeld ? 'held' : 'pending']);
+
+        /*
+         * Bring the waiting notifications forward: the visitor finished inside the grace, so the
+         * one email for this lead goes now and carries the whole booking.
+         *
+         * Only a row that is still waiting is moved. If the grace had already elapsed and the
+         * email went out, it is 'delivered' and stays that way — one email per lead, as agreed.
+         * The hospital still sees the finished booking, because the Sheet row is updated above.
+         */
+        await client.query(`
+            UPDATE leads.lead_deliveries SET next_retry_at = now(), updated_at = now()
+             WHERE lead_uuid = $1 AND kind = 'create' AND channel IN ('email', 'crm')
+               AND status = 'pending' AND next_retry_at > now()`, [lead.id]);
+
+        return { lead, completed: true };
     });
 }
 
@@ -95,7 +266,10 @@ async function getLeadByLeadId(leadId) {
 }
 
 async function getDeliveries(leadUuid) {
-    const { rows } = await db.query('SELECT * FROM leads.lead_deliveries WHERE lead_uuid = $1 ORDER BY channel', [leadUuid]);
+    // 'create' before 'update' within a channel, so the lead detail reads in the order things happen
+    const { rows } = await db.query(
+        `SELECT * FROM leads.lead_deliveries WHERE lead_uuid = $1 ORDER BY channel, (kind = 'update')`,
+        [leadUuid]);
     return rows;
 }
 
@@ -112,6 +286,9 @@ async function listLeads(filter = {}) {
     if (filter.priority) add('priority = ?', filter.priority);
     if (filter.source) add('source = ?', filter.source);
     if (filter.status) add('status = ?', filter.status);
+    // Dec 2026: 'partial' = the 2-step form was never finished; 'complete' = a finished booking.
+    // Anything else is ignored, so a hand-typed query string cannot reach the SQL.
+    if (filter.stage === 'partial' || filter.stage === 'complete') add('stage = ?', filter.stage);
     if (filter.dateFrom) add(`created_at >= (?::date::timestamp AT TIME ZONE 'Asia/Kolkata')`, filter.dateFrom);
     if (filter.dateTo) add(`created_at < ((?::date + 1)::timestamp AT TIME ZONE 'Asia/Kolkata')`, filter.dateTo);
     if (filter.search) {
@@ -125,10 +302,31 @@ async function listLeads(filter = {}) {
     const page = Math.max(parseInt(filter.page, 10) || 1, 1);
 
     const totalRes = await db.query(`SELECT count(*)::int AS n FROM leads.leads ${whereSql}`, params);
+    /*
+     * One entry per CHANNEL for the admin's Delivery column, not one per delivery row.
+     *
+     * Since Dec 2026 a channel can hold two rows — the append and, for a finished 2-step booking,
+     * the update — so grouping by channel first is required: json_object_agg over the rows
+     * directly would emit the same key twice and whichever came last would silently win.
+     *
+     * The channel shows its LEAST finished row, so a booking whose sheet update has not gone yet
+     * never reads as delivered. pending_update says an update is still outstanding.
+     */
     const { rows } = await db.query(`
         SELECT l.*, (
-            SELECT json_object_agg(d.channel, json_build_object('status', d.status, 'attempts', d.attempts, 'delivered_at', d.delivered_at))
-            FROM leads.lead_deliveries d WHERE d.lead_uuid = l.id
+            SELECT json_object_agg(x.channel, json_build_object(
+                       'status', x.status, 'attempts', x.attempts,
+                       'delivered_at', x.delivered_at, 'pending_update', x.pending_update))
+            FROM (
+                SELECT d.channel,
+                       (array_agg(d.status ORDER BY CASE d.status
+                            WHEN 'dead' THEN 0 WHEN 'failed' THEN 1 WHEN 'pending' THEN 2
+                            WHEN 'held' THEN 3 WHEN 'skipped' THEN 4 ELSE 5 END))[1] AS status,
+                       max(d.attempts) AS attempts,
+                       max(d.delivered_at) AS delivered_at,
+                       bool_or(d.kind = 'update' AND d.status <> 'delivered') AS pending_update
+                FROM leads.lead_deliveries d WHERE d.lead_uuid = l.id GROUP BY d.channel
+            ) x
         ) AS deliveries
         FROM leads.leads l ${whereSql}
         ORDER BY l.created_at DESC
@@ -144,10 +342,18 @@ async function distinctSources() {
 
 async function countLeads() {
     const { rows } = await db.query(`
-        SELECT lead_type, count(*)::int AS total, count(*) FILTER (WHERE status = 'New')::int AS new
+        SELECT lead_type, count(*)::int AS total,
+               count(*) FILTER (WHERE status = 'New')::int AS new,
+               -- Dec 2026: unfinished 2-step forms. Still New, so still in the count above:
+               -- this says how many of them are a name and a mobile waiting for a call.
+               count(*) FILTER (WHERE stage = 'partial')::int AS partial
         FROM leads.leads GROUP BY lead_type`);
-    const out = { appointment: { total: 0, new: 0 }, callback: { total: 0, new: 0 }, enquiry: { total: 0, new: 0 } };
-    rows.forEach(r => { out[r.lead_type] = { total: r.total, new: r.new }; });
+    const out = {
+        appointment: { total: 0, new: 0, partial: 0 },
+        callback: { total: 0, new: 0, partial: 0 },
+        enquiry: { total: 0, new: 0, partial: 0 }
+    };
+    rows.forEach(r => { out[r.lead_type] = { total: r.total, new: r.new, partial: r.partial }; });
     return out;
 }
 
@@ -171,10 +377,27 @@ async function claimDueDeliveries(client, { limit = 25, channels = null, leadUui
     let extra = '';
     if (channels && channels.length) { params.push(channels); extra += ` AND d.channel = ANY($${params.length})`; }
     if (leadUuid) { params.push(leadUuid); extra += ` AND d.lead_uuid = $${params.length}`; }
+    /*
+     * Dec 2026 — an 'update' is never claimed while its own 'create' is still waiting.
+     *
+     * A sheet update edits the row the create appends. If the update went first the row would not
+     * exist yet; the script would then append it, and the create behind it would find a duplicate
+     * and skip — leaving the hospital a row with the finished booking but, in the worst ordering,
+     * a stale one. Holding the update until the create has left 'pending'/'failed' keeps the two
+     * in order. A create that ends 'dead' or 'held' does NOT block the update: the script appends
+     * the full row if it cannot find one, so the update repairs a lost append instead of waiting
+     * on it forever.
+     *
+     * 'create' rows sort first within the same due time, so one pass does them in the right order.
+     */
     const { rows } = await client.query(`
         SELECT d.* FROM leads.lead_deliveries d
         WHERE d.status IN ('pending', 'failed') AND d.next_retry_at <= now() ${extra}
-        ORDER BY d.next_retry_at
+          AND (d.kind = 'create' OR NOT EXISTS (
+                SELECT 1 FROM leads.lead_deliveries c
+                 WHERE c.lead_uuid = d.lead_uuid AND c.channel = d.channel
+                   AND c.kind = 'create' AND c.status IN ('pending', 'failed')))
+        ORDER BY d.next_retry_at, (d.kind = 'update')
         LIMIT $1
         FOR UPDATE SKIP LOCKED`, params);
     return rows;
@@ -209,6 +432,14 @@ async function markFailed(client, delivery, errorMessage) {
  * Round 22: a 'held' row is left alone. It was parked because the machine that took the lead had
  * not opted in to real delivery, so it is dev or test data; re-arming it would make it 'pending'
  * and a later opted-in worker would send it. Held means held.
+ */
+/**
+ * "Retry now" in the admin: re-arm this lead's deliveries on one channel.
+ *
+ * Since Dec 2026 a channel can hold two rows — the append and, for a finished 2-step booking, the
+ * update. Both are re-armed, because the person clicking wants that channel brought up to date,
+ * not one half of it. Waiting rows are pulled forward too, so a partial lead's held-back email can
+ * be sent at once. 'delivered' and 'held' are left alone exactly as before.
  */
 async function requeueDelivery(leadUuid, channel) {
     const { rows } = await db.query(`
@@ -274,9 +505,10 @@ async function getWorkerState(key) {
 }
 
 module.exports = {
-    BACKOFF_SECONDS, MAX_ATTEMPTS,
+    BACKOFF_SECONDS, MAX_ATTEMPTS, TOKEN_DAYS, GRACE_MINUTES,
     createLead, getLeadByUuid, getLeadByLeadId, getDeliveries, listLeads, distinctSources,
     countLeads, updateLeadStatus,
+    mintCompletionToken, hashToken, findPartialByToken, findPartialByIdempotencyKey, completePartialLead,
     claimDueDeliveries, markDelivered, markFailed, requeueDelivery, deadDeliveries, deliveryStats,
     audit, rateLimitHit, purgeOldRateLimits, setWorkerState, getWorkerState
 };

@@ -147,6 +147,55 @@
                 </div>
                 <% } %>
 
+                <%# Dec 2026: partial lead capture. Both switches ship OFF — the capture itself is
+                    always on, these only control what the VISITOR sees and what is pushed to GTM. %>
+                <h6 class="text-uppercase fw-bold text-primary small mb-3">Appointment forms: partial lead capture</h6>
+                <% const lcs = siteInfo.leadCapture || {}; %>
+                <p class="small text-muted mb-3">
+                    On every 2-step appointment form, the patient's name and mobile are saved as soon as they
+                    press <strong>Next</strong>, so the care team can call back even if the booking is never finished.
+                    That happens either way; the two settings below are optional extras and are both off.
+                </p>
+                <div class="border rounded p-3 mb-3">
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" name="leadCapture_consentNoticeEnabled" id="leadCapture_consentNoticeEnabled" <%= lcs.consentNoticeEnabled ? 'checked' : '' %>>
+                        <label class="form-check-label small fw-bold" for="leadCapture_consentNoticeEnabled">Show a notice under the Next button</label>
+                    </div>
+                    <p class="small text-muted mb-3">
+                        Off by default, so nothing appears on the site. Tick this to tell visitors that their name and
+                        mobile are saved at that step — worth discussing with the hospital's legal adviser, as the
+                        Digital Personal Data Protection Act expects a notice where personal details are collected.
+                        A link to <em>Privacy &amp; Policies</em> is added after the sentence automatically.
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold small" for="leadCapture_consentNoticeEn">Notice wording — English</label>
+                            <textarea name="leadCapture_consentNoticeEn" id="leadCapture_consentNoticeEn" class="form-control" rows="3" maxlength="400" placeholder="We save your name and mobile at this step so our care team can call you if you do not finish. We use them only to contact you about this request."><%= lcs.consentNoticeEn || '' %></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold small" for="leadCapture_consentNoticeHi">Notice wording — हिन्दी</label>
+                            <textarea name="leadCapture_consentNoticeHi" id="leadCapture_consentNoticeHi" class="form-control" rows="3" maxlength="400" placeholder="आपका नाम और मोबाइल नंबर इसी चरण पर सुरक्षित कर लिया जाता है, ताकि फ़ॉर्म पूरा न होने पर हमारी टीम आपसे संपर्क कर सके।"><%= lcs.consentNoticeHi || '' %></textarea>
+                        </div>
+                    </div>
+                    <p class="small text-muted mb-0 mt-2">
+                        The notice shows only when the switch is on <em>and</em> the wording for that language is filled in.
+                        Hindi visitors see the Hindi wording; everyone else sees the English one.
+                    </p>
+                </div>
+                <div class="border rounded p-3 mb-4">
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" name="leadCapture_partialDataLayerEvent" id="leadCapture_partialDataLayerEvent" <%= lcs.partialDataLayerEvent ? 'checked' : '' %>>
+                        <label class="form-check-label small fw-bold" for="leadCapture_partialDataLayerEvent">Send a "lead_partial" event to Google Tag Manager</label>
+                    </div>
+                    <p class="small text-muted mb-0">
+                        Off by default. Tick it only after the GTM manager has confirmed that no existing tag fires on a
+                        custom event — otherwise the Google Ads conversion or the Meta "Lead" event could be counted when
+                        someone merely presses Next. The event carries no name, mobile, email or lead number.
+                        <strong>The Google Ads conversion and the Meta Pixel Lead event always fire on the finished
+                        booking only, whether this is on or off.</strong>
+                    </p>
+                </div>
+
                 <div class="text-end">
                     <button type="submit" class="btn btn-primary font-weight-bold px-4 py-2">
                         Save Global Settings <i class="fas fa-save ms-1"></i>

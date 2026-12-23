@@ -7,7 +7,7 @@
  * timestamp and an HMAC-SHA256 signature of the exact payload string, computed with
  * APPS_SCRIPT_SECRET. A bad signature or a clock difference over 5 minutes is rejected.
  *
- * Actions: sheet | email | fallback | fallback-list | fallback-ack | alert | ping
+ * Actions: sheet | sheet-update | email | fallback | fallback-list | fallback-ack | alert | ping
  *
  * Script Properties (File > Project settings > Script properties):
  *   APPS_SCRIPT_SECRET  same value as APPS_SCRIPT_SECRET in the website's .env
@@ -54,7 +54,11 @@ var HEADERS = [
 ];
 var WEBSITE_COLUMNS = 16; // Timestamp (IST) … Preferred Booking Date
 
-var STATUS_OPTIONS = ['New', 'Contacted', 'Appointment Booked', 'Not Reachable', 'Not Interested', 'Duplicate', 'Spam'];
+// Dec 2026: 'New - form not completed' (en dash in the real value) marks a lead whose 2-step form
+// was never finished -- a name and a mobile waiting for a call. The website writes it into column O
+// at step 1 and puts it back to 'New' when the booking is finished. It is listed here so a sheet
+// built by setupSheet() accepts the value; the LIVE main sheet has no dropdown on that column.
+var STATUS_OPTIONS = ['New', 'New \u2013 form not completed', 'Contacted', 'Appointment Booked', 'Not Reachable', 'Not Interested', 'Duplicate', 'Spam'];
 var CALLED_OPTIONS = ['Yes', 'No'];
 var OUTCOME_OPTIONS = ['Appointment booked', 'Visit planned', 'Query answered', 'Call back later', 'Wrong number', 'Not interested', 'Referred elsewhere', 'Duplicate', 'Spam'];
 
@@ -98,6 +102,7 @@ function doPost(e) {
     switch (payload.action) {
       case 'ping': return jsonOut({ ok: true, pong: true, at: new Date().toISOString() });
       case 'sheet': return jsonOut(actionSheet(data));
+      case 'sheet-update': return jsonOut(actionSheetUpdate(data));
       case 'email': return jsonOut(actionEmail(data));
       case 'fallback': return jsonOut(actionFallback(data));
       case 'fallback-list': return jsonOut(actionFallbackList());
@@ -154,6 +159,80 @@ function findLeadRow(sheet, leadId) {
     if (String(ids[i][0]) === leadId) return i + 2;
   }
   return 0;
+}
+
+// ---------------------------------------------------------------------------
+// action=sheet-update — update the row of a lead whose 2-step booking is now finished
+// ---------------------------------------------------------------------------
+//
+// Dec 2026. The website saves the patient's name and mobile the moment "Next" is pressed, so the
+// row already exists by the time the booking is completed; this fills in what step 2 added.
+//
+//   data.leadId   the lead to find (column B)
+//   data.row      the full row, keyed by header, exactly as action=sheet sends it
+//   data.columns  ONLY these headers are written. Everything else in the row is left as it is --
+//                 the timestamp of first contact, the name and phone, the attribution columns,
+//                 and every staff column from Q onwards.
+//   data.rules    [{ column, expect, value }] -- written only while the cell still holds `expect`.
+//                 Used for Status: back to "New" only if nobody has set it themselves.
+//
+// If the lead has no row (its append died, or ran in an environment that never delivered), the
+// full row is appended instead and { appended: true } says so, so one lead is still one row.
+function actionSheetUpdate(data) {
+  var leadId = String(data.leadId || (data.row && data.row['Lead ID']) || '');
+  var row = data.row || {};
+  if (!leadId) return { ok: false, error: 'leadId missing' };
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sheet = leadsSheet();
+    ensureHeaders(sheet);
+
+    var rowNumber = findLeadRow(sheet, leadId);
+    if (!rowNumber) {
+      var fresh = HEADERS.map(function (h, i) {
+        if (i >= WEBSITE_COLUMNS) return '';
+        return sanitizeCell(row[h] !== undefined ? row[h] : '');
+      });
+      sheet.appendRow(fresh);
+      return { ok: true, appended: true, row: sheet.getLastRow() };
+    }
+
+    // Read the website's part of the row once, change the named cells, write it back once.
+    var range = sheet.getRange(rowNumber, 1, 1, WEBSITE_COLUMNS);
+    var values = range.getValues()[0];
+    var written = [];
+
+    var columns = data.columns || [];
+    for (var c = 0; c < columns.length; c++) {
+      var i = HEADERS.indexOf(String(columns[c]));
+      if (i < 0 || i >= WEBSITE_COLUMNS) continue;          // unknown or a staff column: ignore
+      if (row[columns[c]] === undefined) continue;
+      var next = sanitizeCell(row[columns[c]]);
+      if (String(values[i]) === next) continue;             // nothing to change
+      values[i] = next;
+      written.push(columns[c]);
+    }
+
+    var rules = data.rules || [];
+    for (var r = 0; r < rules.length; r++) {
+      var rule = rules[r] || {};
+      var ri = HEADERS.indexOf(String(rule.column));
+      if (ri < 0 || ri >= WEBSITE_COLUMNS) continue;
+      // only while the cell still holds exactly what we put there
+      if (String(values[ri]) !== String(rule.expect)) continue;
+      var rv = sanitizeCell(rule.value);
+      if (String(values[ri]) === rv) continue;
+      values[ri] = rv;
+      written.push(rule.column);
+    }
+
+    if (written.length) range.setValues([values]);
+    return { ok: true, row: rowNumber, written: written };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 // ---------------------------------------------------------------------------

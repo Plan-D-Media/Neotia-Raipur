@@ -71,12 +71,27 @@ function applySecurity(app, { isProduction = false } = {}) {
 
 // --- CSRF (double-submit cookie) ---------------------------------------------
 
+/*
+ * Dec 2026: the cookie lives for 30 days, not 12 hours.
+ *
+ * Partial lead capture means step 2 of a booking form may be submitted days after step 1, from a
+ * tab that was never reloaded. The cookie used to expire after 12 hours, so that submission was
+ * refused with "Your session expired" and the visitor's details were lost.
+ *
+ * Lengthening it weakens nothing. nbr_csrf is a double-submit NONCE, not a credential: its only
+ * job is to prove that the script sending the request can read a cookie for this origin, which a
+ * cross-site attacker cannot do at any age. It authenticates nobody and authorises nothing, and
+ * the admin session cookie (12 hours, SameSite=Strict) is untouched. GET /api/form-token lets a
+ * long-open tab pick up a current token just before it posts.
+ */
+const CSRF_COOKIE_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
+
 function csrfSeed() {
     return (req, res, next) => {
         let token = req.cookies && req.cookies.nbr_csrf;
         if (!token || !/^[a-f0-9]{48}$/.test(token)) {
             token = crypto.randomBytes(24).toString('hex');
-            res.cookie('nbr_csrf', token, { sameSite: 'lax', httpOnly: false, secure: req.secure, maxAge: 12 * 60 * 60 * 1000 });
+            res.cookie('nbr_csrf', token, { sameSite: 'lax', httpOnly: false, secure: req.secure, maxAge: CSRF_COOKIE_MAX_AGE });
         }
         res.locals.csrfToken = token;
         next();
@@ -112,12 +127,22 @@ function sameOrigin(req) {
 const MIN_SECONDS_TO_SUBMIT = 3;
 const SOFT_LIMIT = { windowSeconds: 600, max: 5 };   // >5 per 10 min per IP -> suspicious
 const HARD_LIMIT = { windowSeconds: 60, max: 30 };   // >=30 per minute per IP -> clear abuse, blocked
+const PARTIAL_LIMIT = { windowSeconds: 600, max: 10 }; // >10 unfinished step 1s per 10 min -> suspicious
 
 /**
  * Returns { block, reasons }. block=true only for clear abuse (logged);
  * reasons mark the lead "Check – possible spam" but it is always saved and delivered.
+ *
+ * Dec 2026 options:
+ *   completion:true  this post finishes a lead that step 1 already counted. The hard flood block
+ *                    still applies, but the SOFT per-IP counter is not incremented — a booking is
+ *                    two posts now, and counting both would have halved the real limit from about
+ *                    five bookings per ten minutes to two.
+ *   partial:true     this post is a step 1. It counts towards the soft limit as any submission
+ *                    does, and towards a separate partial counter: a flood of unfinished step 1s
+ *                    is the shape abuse of partial capture would take.
  */
-async function spamSignals(req) {
+async function spamSignals(req, { completion = false, partial = false } = {}) {
     const reasons = [];
     const body = req.body || {};
 
@@ -145,8 +170,14 @@ async function spamSignals(req) {
                 console.warn(`[Security] BLOCKED flood: ${hard} submissions this minute from one IP (hash ${ipHash.slice(0, 8)}…)`);
                 return { block: true, reasons: ['flood'] };
             }
-            const soft = await store.rateLimitHit(`submit:${ipHash}`, SOFT_LIMIT.windowSeconds);
-            if (soft > SOFT_LIMIT.max) reasons.push(`${soft} submissions in 10 min from this IP`);
+            if (!completion) {
+                const soft = await store.rateLimitHit(`submit:${ipHash}`, SOFT_LIMIT.windowSeconds);
+                if (soft > SOFT_LIMIT.max) reasons.push(`${soft} submissions in 10 min from this IP`);
+            }
+            if (partial) {
+                const partials = await store.rateLimitHit(`partial:${ipHash}`, PARTIAL_LIMIT.windowSeconds);
+                if (partials > PARTIAL_LIMIT.max) reasons.push(`${partials} unfinished forms in 10 min from this IP`);
+            }
         } catch (e) {
             // rate limiting must never lose a lead
             console.error('[Security] rate-limit check unavailable:', e.message.slice(0, 120));
@@ -256,5 +287,5 @@ function startupChecks({ isProduction, isPreview }) {
 
 module.exports = {
     applySecurity, csrfSeed, csrfOk, sameOrigin, formGate, formProtection, spamSignals,
-    loginLockedOut, recordLoginFailure, startupChecks, MAX_FORM_BYTES
+    loginLockedOut, recordLoginFailure, startupChecks, MAX_FORM_BYTES, CSRF_COOKIE_MAX_AGE
 };
