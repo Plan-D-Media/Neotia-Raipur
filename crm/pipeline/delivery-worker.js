@@ -42,7 +42,11 @@ async function attemptOne(client, delivery, lead) {
     try {
         let externalRef = '';
         if (delivery.channel === 'sheet') {
-            externalRef = await channels.sheet.attempt(lead);
+            // Dec 2026: a 'update' row edits the Sheet row a finished 2-step booking already has.
+            // claimDueDeliveries never hands one over before its 'create' has stopped waiting.
+            externalRef = delivery.kind === 'update'
+                ? await channels.sheet.attemptUpdate(lead)
+                : await channels.sheet.attempt(lead);
         } else if (delivery.channel === 'email') {
             const r = await channels.email.attempt(lead);
             externalRef = r.ref;
@@ -51,13 +55,13 @@ async function attemptOne(client, delivery, lead) {
             externalRef = await channels.crm.attempt(lead);
         }
         await store.markDelivered(client, delivery.id, externalRef);
-        log(`${lead.lead_id} -> ${delivery.channel}: delivered (${externalRef})`);
+        log(`${lead.lead_id} -> ${delivery.channel}${delivery.kind === 'update' ? ' (update)' : ''}: delivered (${externalRef})`);
         return 'delivered';
     } catch (e) {
         const status = await store.markFailed(client, delivery, e.message);
-        warn(`${lead.lead_id} -> ${delivery.channel}: attempt ${delivery.attempts + 1} failed (${e.message.slice(0, 160)}) -> ${status}`);
+        warn(`${lead.lead_id} -> ${delivery.channel}${delivery.kind === 'update' ? ' (update)' : ''}: attempt ${delivery.attempts + 1} failed (${e.message.slice(0, 160)}) -> ${status}`);
         if (status === 'dead') {
-            await sendAlert(`Delivery DEAD after ${store.MAX_ATTEMPTS} attempts: lead ${lead.lead_id}, channel ${delivery.channel}. Last error: ${e.message.slice(0, 200)}. Use "Retry now" in the admin dead-letter view once the cause is fixed.`);
+            await sendAlert(`Delivery DEAD after ${store.MAX_ATTEMPTS} attempts: lead ${lead.lead_id}, channel ${delivery.channel} (${delivery.kind}). Last error: ${e.message.slice(0, 200)}. Use "Retry now" in the admin dead-letter view once the cause is fixed.`);
         }
         return status;
     }
@@ -162,12 +166,12 @@ async function importFallback() {
                 if (item.sheetDelivered) {
                     await db.query(`UPDATE leads.lead_deliveries SET status='delivered', delivered_at=now(),
                         external_ref='fallback-direct (as ' || $2 || ')', updated_at=now()
-                        WHERE lead_uuid=$1 AND channel='sheet'`, [lead.id, String(r.lead_id || '')]);
+                        WHERE lead_uuid=$1 AND channel='sheet' AND kind='create'`, [lead.id, String(r.lead_id || '')]);
                 }
                 if (item.emailDelivered) {
                     await db.query(`UPDATE leads.lead_deliveries SET status='delivered', delivered_at=now(),
                         external_ref='fallback-direct', updated_at=now()
-                        WHERE lead_uuid=$1 AND channel='email'`, [lead.id]);
+                        WHERE lead_uuid=$1 AND channel='email' AND kind='create'`, [lead.id]);
                 }
                 imported++;
                 log(`fallback import: ${r.lead_id || '?'} -> ${lead.lead_id}`);

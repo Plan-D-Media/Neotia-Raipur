@@ -76,6 +76,21 @@ const SHEET_HEADERS = [
 ];
 const WEBSITE_COLUMNS = 16; // Timestamp (IST) … Preferred Booking Date
 
+/*
+ * What column O says.
+ *
+ * O is the staff's workflow column ("Status" in this repo's layout, labelled "Notes" on the live
+ * sheet, where it has no dropdown). A lead whose 2-step form was never finished says so in plain
+ * words, so the care team can see at a glance which rows are a name and a number waiting for a
+ * call. Finishing the booking puts it back to "New" — but only while the cell still holds this
+ * exact marker, so a status the staff have set themselves is never overwritten (see UPDATE_RULES).
+ */
+const PARTIAL_STATUS = 'New – form not completed';
+
+function statusLabel(lead) {
+    return lead && lead.stage === 'partial' ? PARTIAL_STATUS : 'New';
+}
+
 function buildRow(lead) {
     return {
         'Timestamp (IST)': istTimestamp(lead.created_at),
@@ -93,10 +108,26 @@ function buildRow(lead) {
         // Round 8: a plain-English source label, not the raw referring URL
         'Referrer': referrerLabel.labelFor(lead),
         'Device': cap(lead.device),
-        'Status': 'New',
+        'Status': statusLabel(lead),
         'Preferred Booking Date': bookingDate(lead.appointment_date)
     };
 }
+
+/*
+ * Dec 2026 — which cells a finished 2-step booking is allowed to rewrite.
+ *
+ * Only the columns a completion can actually change. Everything else in the row was settled at
+ * step 1 and must stay: the Timestamp is when the patient first reached us, the Name and Phone are
+ * never rewritten by a completion (lead-store's completePartialLead does not touch them), and the
+ * attribution columns J–N record the first touch. Leaving them out also means a staff member who
+ * corrects a typo in one of those cells does not have it undone by a later delivery.
+ *
+ * UPDATE_RULES covers Status separately: it is written only while the cell still holds the exact
+ * partial marker. If the team has already set it to Contacted, or anything else, it is left alone.
+ */
+const UPDATE_COLUMNS = ['Priority', 'Concern', 'Duration', 'Preferred Doctor', 'Preferred Booking Date'];
+
+const UPDATE_RULES = [{ column: 'Status', expect: PARTIAL_STATUS, value: 'New' }];
 
 /** Deliver one lead to the Sheet. Returns an external ref (row number) or throws to retry. */
 async function attempt(lead) {
@@ -104,8 +135,26 @@ async function attempt(lead) {
     return res.duplicate ? `row ${res.row || '?'} (already present)` : `row ${res.row || '?'}`;
 }
 
+/**
+ * Update the row of a lead whose 2-step booking has just been finished.
+ *
+ * The script writes only UPDATE_COLUMNS, applies UPDATE_RULES, and never touches the staff columns.
+ * If it cannot find the row — the append died, or was held in an environment that never delivered
+ * it — it appends the full row instead, so one lead still ends up as exactly one row.
+ */
+async function attemptUpdate(lead) {
+    const res = await appsScript.call('sheet-update', {
+        leadId: lead.lead_id,
+        row: buildRow(lead),
+        columns: UPDATE_COLUMNS,
+        rules: UPDATE_RULES
+    });
+    if (res.appended) return `row ${res.row || '?'} (appended: no row to update)`;
+    return `row ${res.row || '?'} updated (${(res.written || []).join(', ') || 'no change'})`;
+}
+
 module.exports = {
-    attempt, buildRow, istTimestamp, prettyPhone, doctorLabel, bookingDate,
-    SHEET_HEADERS, WEBSITE_COLUMNS,
+    attempt, attemptUpdate, buildRow, statusLabel, istTimestamp, prettyPhone, doctorLabel, bookingDate,
+    SHEET_HEADERS, WEBSITE_COLUMNS, UPDATE_COLUMNS, UPDATE_RULES, PARTIAL_STATUS,
     isConfigured: appsScript.isConfigured
 };

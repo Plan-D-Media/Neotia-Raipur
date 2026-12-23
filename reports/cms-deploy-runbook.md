@@ -100,7 +100,10 @@ line for each:
 4. **no history row contains appointments, enquiries, admin accounts or a password hash**;
 5. exactly one instance is heartbeating;
 6. no content migration is pending;
-7. a snapshot was taken in the last 48 hours (once the nightly schedule has run).
+7. a snapshot was taken in the last 48 hours (once the nightly schedule has run);
+8. partial lead capture (Dec 2026): migration 007 applied, both Hospital Settings switches OFF,
+   and with `--url` the partial-lead route mounted and guarded. See
+   `reports/partial-lead-deploy-runbook.md`.
 
 Then do this by hand, because it is the only check that proves the point of the whole phase:
 

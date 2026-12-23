@@ -46,12 +46,14 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="mobile" class="visually-hidden">Mobile</label>
-                                    <input type="text" class="form-control" placeholder="Mobile" inputmode="numeric" pattern="[0-9]*" name="mobile" id="mobile" autocomplete="tel" required>
+                                    <input type="text" class="form-control" placeholder="Mobile" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" name="mobile" id="mobile" autocomplete="tel" required>
                                 </div>
                             </div>
+                            <%- include('lead-consent-notice') %>
                             <div class="text-end">
                                 <input type="hidden" name="hlink" value="/<%= department.slug %>">
                                 <input name="step" type="hidden" value="1">
+                                <input name="form_label" type="hidden" value="speciality">
                                 <input name="getanappointment" type="hidden" value="1">
                                 <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
                                 <input type="hidden" name="csrf_token" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
@@ -97,6 +99,8 @@
                             <div class="d-flex justify-content-between appoint">
                                 <button type="button" id="step2-back-btn" class="submit-btn submit-btn--outline">← Back</button>
                                 <input name="step" type="hidden" value="2">
+                                <input name="form_label" type="hidden" value="speciality">
+                                <input name="hlink" type="hidden" value="/<%= department.slug %>">
                                 <input name="getanappointment" type="hidden" value="1">
                                 <input type="hidden" name="csrf_token" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
                                 <button type="submit" id="appointsubmitTriger_2" class="submit-btn">Submit Request</button>

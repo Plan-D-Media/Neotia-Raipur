@@ -11,23 +11,52 @@
         <div class="table-card p-4">
             <div class="d-flex justify-content-between align-items-start mb-3">
                 <div>
-                    <h5 class="mb-1"><%= lead.name %></h5>
+                    <h5 class="mb-1">
+                        <%= lead.name %>
+                        <% if (lead.stage === 'partial') { %>
+                        <span class="badge bg-warning text-dark align-middle ms-1">Partial</span>
+                        <% } %>
+                    </h5>
                     <span class="font-monospace small text-muted"><%= lead.lead_id %></span>
                 </div>
                 <% const pCls = lead.priority === 'High' ? 'danger' : lead.priority === 'Low' ? 'secondary' : /spam/i.test(lead.priority) ? 'warning text-dark' : 'success'; %>
                 <span class="badge bg-<%= pCls %> fs-6"><%= lead.priority %></span>
             </div>
+            <%# Dec 2026: say plainly what a partial lead is, so nobody reads the blank fields as an error %>
+            <% if (lead.stage === 'partial') { %>
+            <div class="alert alert-warning py-2 px-3 small mb-3">
+                <i class="fas fa-circle-half-stroke me-1"></i>
+                <strong>The patient did not finish the form.</strong>
+                They entered their name and mobile and went no further, so there is no speciality,
+                doctor or preferred date below. Everything here was typed by the patient — it is a
+                real enquiry worth a call.
+            </div>
+            <% } %>
             <table class="table table-sm">
                 <tbody>
                     <tr><th class="text-muted" style="width:200px;">Type</th><td><%= lead.lead_type %></td></tr>
+                    <tr>
+                        <th class="text-muted">Form</th>
+                        <td>
+                            <% if (lead.stage === 'partial') { %>
+                            <span class="text-warning-emphasis">Not completed</span> — details from step 1 only
+                            <% } else { %>
+                            Completed<%= lead.partial_at ? ' in two steps' : '' %>
+                            <% } %>
+                        </td>
+                    </tr>
                     <tr><th class="text-muted">Received (IST)</th><td><%= fmtIST(lead.created_at) %></td></tr>
+                    <% if (lead.partial_at && lead.completed_at) { %>
+                    <%# Both are only ever set on a 2-step booking: when they started and when they finished %>
+                    <tr><th class="text-muted">Completed (IST)</th><td><%= fmtIST(lead.completed_at) %></td></tr>
+                    <% } %>
                     <tr><th class="text-muted">Phone</th><td class="font-monospace"><a href="tel:<%= lead.phone_e164 %>"><%= lead.phone_e164 %></a></td></tr>
                     <% if (lead.email) { %><tr><th class="text-muted">Email</th><td><%= lead.email %></td></tr><% } %>
                     <tr><th class="text-muted">Concern</th><td><%= lead.concern %></td></tr>
                     <% if (lead.message && lead.message !== lead.concern) { %><tr><th class="text-muted">Message</th><td><%= lead.message %></td></tr><% } %>
                     <% if (lead.preferred_doctor) { %><tr><th class="text-muted">Preferred doctor</th><td><%= lead.preferred_doctor %></td></tr><% } %>
                     <% if (lead.appointment_date) { %><tr><th class="text-muted">Appointment date</th><td><%= bookingDate(lead.appointment_date) %> <%= lead.appointment_time || '' %></td></tr><% } %>
-                    <tr><th class="text-muted">Form</th><td><%= lead.form_location %></td></tr>
+                    <tr><th class="text-muted">Form location</th><td><%= lead.form_location %></td></tr>
                     <tr><th class="text-muted">Source / Medium</th><td><%= lead.source %> / <%= lead.medium %></td></tr>
                     <% if (lead.campaign) { %><tr><th class="text-muted">Campaign</th><td><%= lead.campaign %> <%= lead.utm_term ? '· ' + lead.utm_term : '' %> <%= lead.utm_content ? '· ' + lead.utm_content : '' %></td></tr><% } %>
                     <% if (lead.landing_page) { %><tr><th class="text-muted">Landing page</th><td class="small"><%= lead.landing_page %></td></tr><% } %>
@@ -64,12 +93,26 @@
 
         <div class="table-card p-4">
             <h6 class="mb-3"><i class="fas fa-truck-fast me-2"></i>Delivery</h6>
+            <%
+                // "Retry now" re-arms every waiting row of a channel at once, so the button belongs
+                // on one row only: the first row of that channel that could use it. Ordered
+                // create-then-update, that is the append when it is stuck, otherwise the update.
+                const retryable = d => d.status !== 'delivered' && d.status !== 'skipped' && d.status !== 'held';
+                const retryRow = {};
+                deliveries.forEach(d => { if (retryable(d) && !retryRow[d.channel]) retryRow[d.channel] = d.id; });
+            %>
             <table class="table table-sm align-middle">
                 <thead><tr><th>Channel</th><th>Status</th><th>Attempts</th><th></th></tr></thead>
                 <tbody>
                     <% deliveries.forEach(d => { %>
                     <tr>
-                        <td class="text-capitalize"><%= d.channel %></td>
+                        <td class="text-capitalize">
+                            <%= d.channel %>
+                            <% if (d.kind === 'update') { %>
+                            <%# the Sheet row is edited in place when a 2-step booking is finished %>
+                            <div class="small text-muted text-lowercase">row update</div>
+                            <% } %>
+                        </td>
                         <td>
                             <% const cls = d.status === 'delivered' ? 'success' : d.status === 'dead' ? 'danger' : d.status === 'failed' ? 'warning text-dark' : (d.status === 'skipped' || d.status === 'held') ? 'secondary' : 'info text-dark'; %>
                             <span class="badge bg-<%= cls %>"><%= d.status === 'held' ? 'held (dev)' : d.status %></span>
@@ -80,7 +123,7 @@
                         </td>
                         <td><%= d.attempts %></td>
                         <td>
-                            <% if (d.status !== 'delivered' && d.status !== 'skipped' && d.status !== 'held') { %>
+                            <% if (retryRow[d.channel] === d.id) { %>
                             <form method="post" action="/admin/leads/<%= lead.id %>/retry/<%= d.channel %>" class="d-inline">
                                 <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
                                 <button class="btn btn-sm btn-outline-primary" type="submit">Retry now</button>

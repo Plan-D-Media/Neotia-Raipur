@@ -140,14 +140,16 @@ h2.step_heading {
                                     <input type="text" class="form-control" placeholder="Patient Name" name="fname" id="fname" required>
                                 </div>
                                 <div class="col-lg-6 mb-3">
-                                    <input type="tel" class="form-control" placeholder="Mobile" inputmode="numeric" pattern="[0-9]*" name="mobile" id="mobile" required>
+                                    <input type="tel" class="form-control" placeholder="Mobile" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" name="mobile" id="mobile" required>
                                 </div>
                             </div>
                             <div class="row mt-2">
                                 <div class="col-12 text-end">
                                     <input type="hidden" name="hlink" value="/specialities" />
                                     <input type="hidden" name="ip" value="127.0.0.1" />
+                                    <%- include('partials/lead-consent-notice') %>
                                     <input name="step" type="hidden" value="1">
+                                    <input name="form_label" type="hidden" value="booking">
                                     <input name="getanappointment" type="hidden" value="1">
                                     <input type="hidden" name="recaptcha_response" id="recaptchaResponse" value="dummy_ok">
                                     <button type="submit" id="appointsubmitTriger" class="submit-btn">Next &rarr;</button>

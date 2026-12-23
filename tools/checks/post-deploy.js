@@ -8,6 +8,12 @@
  *   node tools/checks/post-deploy.js
  *   node tools/checks/post-deploy.js --url https://raipur.neotiahospital.com
  *
+ * Dec 2026, partial lead capture (reports/partial-lead-deploy-runbook.md): also checks that
+ * migration 007 is applied, that both Hospital Settings switches are OFF, and, with --url, that
+ * the partial-lead route is mounted and still refuses a post without a CSRF token. That probe is
+ * an empty POST with no cookie and no fields: the CSRF gate refuses it before the handler runs,
+ * so it can never create a lead. No form is ever submitted.
+ *
  * Exits non-zero if anything failed, so it can gate a deploy script.
  * Never prints a secret, a password hash, or anybody's personal data.
  */
@@ -31,6 +37,116 @@ function record(ok, name, detail = '', warnOnly = false) {
     const tag = ok ? 'PASS' : (warnOnly ? 'WARN' : 'FAIL');
     console.log(`${tag}  ${name}${detail ? '  — ' + detail : ''}`);
 }
+
+// ---- helpers -----------------------------------------------------------------------------------
+
+/** "Maternity &amp; Obstetrics" -> "Maternity & Obstetrics": the named and numeric entities EJS emits. */
+function decodeEntities(s) {
+    const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+    return String(s || '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+        if (e[0] === '#') {
+            const code = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+            return Number.isFinite(code) ? String.fromCodePoint(code) : m;
+        }
+        const v = named[e.toLowerCase()];
+        return v === undefined ? m : v;
+    });
+}
+/** Equal after trimming and collapsing runs of whitespace. */
+function sameText(a, b) {
+    const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
+    return norm(a) === norm(b);
+}
+
+/** Migration 007 applied, its columns present, the settings migration applied, both switches OFF. */
+async function partialLeadDbChecks(current) {
+    try {
+        const { rows } = await leadDb.query(
+            "SELECT 1 FROM leads.schema_migrations WHERE name = '007_partial_leads.sql'");
+        record(rows.length === 1, 'Migration 007_partial_leads.sql is applied',
+            rows.length ? '' : 'not in leads.schema_migrations — run npm run db:migrate');
+        const cols = await leadDb.query(
+            `SELECT table_name, column_name FROM information_schema.columns
+              WHERE table_schema = 'leads'
+                AND ((table_name = 'leads' AND column_name IN
+                        ('stage','partial_at','completed_at','completion_token_hash','completion_token_expires_at'))
+                  OR (table_name = 'lead_deliveries' AND column_name = 'kind'))`);
+        const uniq = await leadDb.query(
+            `SELECT 1 FROM pg_constraint
+              WHERE conrelid = 'leads.lead_deliveries'::regclass
+                AND conname = 'lead_deliveries_lead_channel_kind_key'`);
+        record(cols.rows.length === 6 && uniq.rows.length === 1,
+            'The partial-lead columns and the (lead, channel, kind) key exist',
+            `${cols.rows.length}/6 columns, key ${uniq.rows.length ? 'present' : 'MISSING'}`);
+    } catch (err) {
+        record(false, 'Migration 007_partial_leads.sql is applied', err.message);
+    }
+
+    try {
+        const done = await contentStore.appliedMigrations();
+        record(done.has('001-lead-capture-settings.js'),
+            'Content migration 001-lead-capture-settings.js is applied',
+            done.has('001-lead-capture-settings.js') ? '' : 'run npm run content:migrate');
+    } catch (err) {
+        record(false, 'Content migration 001-lead-capture-settings.js is applied', err.message);
+    }
+
+    const lc = current && current.doc && current.doc.siteInfo && current.doc.siteInfo.leadCapture;
+    if (!lc) {
+        record(false, 'The partial-lead switches are in Hospital Settings',
+            'siteInfo.leadCapture is missing — content migration 001 has not run');
+        return;
+    }
+    record(lc.consentNoticeEnabled !== true, 'The consent-notice switch is OFF (capture is silent)',
+        lc.consentNoticeEnabled === true
+            ? 'it is ON — expected OFF until the hospital decides otherwise (/admin/settings)' : '');
+    record(lc.partialDataLayerEvent !== true, 'The lead_partial dataLayer switch is OFF',
+        lc.partialDataLayerEvent === true
+            ? 'it is ON — expected OFF until the GTM triggers are checked (/admin/settings)' : '');
+}
+
+/**
+ * The partial-lead route on the live site, without submitting anything:
+ *   - GET /api/form-token answers with a token and is never cached;
+ *   - POST to the step route with no cookie, no token and no fields is refused by the CSRF gate
+ *     (403) before the handler runs, so the route is mounted and still guarded, and nothing is saved;
+ *   - no consent notice renders under Next (the switch is OFF).
+ */
+async function partialLeadSiteChecks(base) {
+    try {
+        const res = await fetch(base + '/api/form-token', { headers: { Accept: 'application/json' } });
+        const json = await res.json().catch(() => null);
+        const cache = res.headers.get('cache-control') || '';
+        record(res.ok && !!json && typeof json.csrf === 'string' && json.csrf.length > 0 && /no-store/.test(cache),
+            'GET /api/form-token answers and is not cached', `status ${res.status}, cache-control "${cache}"`);
+    } catch (err) {
+        record(false, 'GET /api/form-token answers', err.message);
+    }
+    try {
+        const res = await fetch(base + '/form-sub/book_appointment_submit_step.php', {
+            method: 'POST', redirect: 'manual',
+            headers: { Origin: new URL(base).origin, Accept: 'application/json' },
+            body: ''
+        });
+        const json = await res.json().catch(() => null);
+        record(res.status === 403 && !!json && json.rettype === 'error',
+            'The partial-lead route is mounted and refuses a post without a CSRF token',
+            `status ${res.status} (expected 403; nothing was stored)`);
+    } catch (err) {
+        record(false, 'The partial-lead route responds', err.message);
+    }
+    try {
+        const res = await fetch(base + '/book-an-appointment');
+        const page = await res.text();
+        record(res.ok && !/data-lead-consent/.test(page), 'No consent notice renders under Next',
+            res.ok ? '' : 'status ' + res.status);
+    } catch (err) {
+        record(false, 'No consent notice renders under Next', err.message);
+    }
+}
+
+module.exports = { decodeEntities, sameText };
+if (require.main !== module) return;
 
 (async () => {
     console.log('Post-deploy checks: content store\n');
@@ -122,7 +238,11 @@ function record(ok, name, detail = '', warnOnly = false) {
             true);
     }
 
-    // 9. the live site answers and serves content from the document
+    // 9. partial lead capture: the migration, and both Hospital Settings switches OFF
+    console.log('\nPartial lead capture\n');
+    await partialLeadDbChecks(current);
+
+    // 10. the live site answers and serves content from the document
     if (urlArg) {
         const base = urlArg.replace(/\/$/, '');
         try {
@@ -132,14 +252,17 @@ function record(ok, name, detail = '', warnOnly = false) {
 
             const expected = current && (current.doc.pages.find(p => p.id === 1) || {}).seoTitle;
             if (expected) {
-                const title = (html.match(/<title>([^<]*)<\/title>/i) || [])[1] || '';
-                record(title.trim() === expected.trim(),
+                // the page HTML-escapes the title ("&amp;"), the document stores it plain ("&")
+                const title = decodeEntities((html.match(/<title>([^<]*)<\/title>/i) || [])[1] || '');
+                record(sameText(title, expected),
                     'The homepage title matches the stored document',
-                    title.trim() === expected.trim() ? '' : `page says "${title.trim()}"`);
+                    sameText(title, expected) ? '' : `page says "${title.trim()}"`);
             }
             const admin = await fetch(base + '/admin', { redirect: 'manual' });
             record(admin.status === 302 || admin.status === 200, 'The admin CMS responds',
                 'status ' + admin.status);
+
+            await partialLeadSiteChecks(base);
         } catch (err) {
             record(false, 'The live site answers', err.message);
         }
@@ -156,7 +279,9 @@ function record(ok, name, detail = '', warnOnly = false) {
         console.log('\nSee reports/cms-deploy-runbook.md §4 and §5.');
     }
     await leadDb.close();
-    process.exit(failed.length ? 1 : 0);
+    // exitCode, not process.exit(): exiting while fetch sockets are still closing crashes Node on
+    // Windows (libuv assertion, exit 127) whenever --url was used
+    process.exitCode = failed.length ? 1 : 0;
 })().catch(err => {
     console.error('Post-deploy checks could not run:', err.message);
     process.exit(1);
