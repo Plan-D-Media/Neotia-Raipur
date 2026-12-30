@@ -49,10 +49,41 @@ const squash = s => decode(s).replace(/\s+/g, ' ').trim();
 // How EJS writes a stored string into markup, for comparing against the HTML itself.
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/*
+ * JSON with every object's keys sorted, for comparing two documents.
+ *
+ * PostgreSQL's jsonb does not keep the key order a document was written with, so the live content
+ * and the seed file serialise the same values in a different order and a plain JSON.stringify
+ * comparison reports a difference that is not one. Sorting the keys compares the content itself.
+ */
+const canon = v => JSON.stringify(v, (k, val) =>
+    (val && typeof val === 'object' && !Array.isArray(val))
+        ? Object.fromEntries(Object.keys(val).sort().map(key => [key, val[key]]))
+        : val);
+
 (async () => {
     console.log('--- Round 22 checks against', BASE, '---');
 
-    const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.json'), 'utf8'));
+    /*
+     * The content the running instance is actually serving.
+     *
+     * Until 30 Dec 2026 this read data/database.json, which is the FILE store. Since Phase 1
+     * (21 Dec 2026) the live content is PostgreSQL whenever DATABASE_URL is set, and that file is
+     * then a leftover that no longer changes — so every comparison below was being made against
+     * stale content, and the first content migration to touch one of these pages made the suite
+     * fail while the pages themselves were correct.
+     */
+    const db = await (async () => {
+        // the suite runs as its own process, so it has to read .env itself to see DATABASE_URL
+        require('dotenv').config({ path: path.join(ROOT, '.env') });
+        if ((process.env.DATABASE_URL || '').trim() && (process.env.CONTENT_STORE || '') !== 'file') {
+            const store = require('../backend/lib/content-store');
+            const current = await store.load();
+            if (current) return current.doc;
+            console.log('[WARNING] the content store holds no document; falling back to data/database.json');
+        }
+        return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.json'), 'utf8'));
+    })();
     const seed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'database.seed.json'), 'utf8'));
     const v5 = db.departments.filter(d => d.content && d.content.version === 5 && d.status !== 'draft');
 
@@ -67,15 +98,19 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
         // ---- the seed carries the same content, so preview and a fresh clone match ----
         const sd = seed.departments.find(d => d.slug === slug);
         check(`${L} seed carries the same version-5 content`,
-            sd && sd.content && sd.content.version === 5 && JSON.stringify(sd.content) === JSON.stringify(c));
-        check(`${L} seed carries the same FAQs`, sd && JSON.stringify(sd.faqs) === JSON.stringify(dept.faqs));
+            sd && sd.content && sd.content.version === 5 && canon(sd.content) === canon(c));
+        check(`${L} seed carries the same FAQs`, sd && canon(sd.faqs) === canon(dept.faqs));
 
         // ---- shell ----
         check(`${L} version-5 hero renders`, /class="rd rd-hero"/.test(h));
         check(`${L} loads css/redesign.css`, /\/css\/redesign\.css/.test(h));
         check(`${L} does not load the version-4 sheet`, !/speciality-v4\.css/.test(h));
         check(`${L} loads js/redesign.js with defer`, /<script src="\/js\/redesign\.js[^"]*" defer>/.test(h));
-        check(`${L} exactly one H1, the design's`, (h.match(/<h1[\s>]/g) || []).length === 1
+        // 30 Dec 2026 (client audit, point 5): the client replaced the design's H1 on three pages
+        // with a search phrase of their own, so this checks the page renders the STORED h1 — which
+        // is still exactly one H1, in the same element. APPROVED_SINCE_DESIGN below records which
+        // wording superseded which.
+        check(`${L} exactly one H1, the stored one`, (h.match(/<h1[\s>]/g) || []).length === 1
             && h.includes(`<h1 class="rd-h1">${esc(c.h1)}</h1>`));
         check(`${L} breadcrumb present with a BreadcrumbList`, /class="rd-crumb"/.test(h) && h.includes('"BreadcrumbList"'));
         check(`${L} MedicalWebPage JSON-LD present`, h.includes('"MedicalWebPage"'));
@@ -102,13 +137,29 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
         for (const f of files) { if ((await fetch(BASE + f)).status !== 200) bad.push(f); }
         check(`${L} every image variant in the srcsets is served (${files.length} files)`, !bad.length, bad.join(' '));
 
-        // ---- section order follows the stored content ----
+        /*
+         * ---- every stored section renders, below the hero and the key-facts band ----
+         *
+         * This used to require the sections to appear in the order the content object lists them.
+         * That only ever held by coincidence: the version-5 page is rendered by a hand-written
+         * template per slug (partials/speciality/v5/sections/<slug>.ejs), which fixes the order,
+         * and the stored order matched because the seed was written to match the template. Since
+         * the content moved into PostgreSQL (Phase 1), jsonb does not keep key order at all, so
+         * there is no "stored order" left to compare with. What matters, and what is checked, is
+         * that every stored section is on the page, exactly once, after the hero and the band.
+         */
         const anchors = Object.values(c)
             .filter(v => v && typeof v === 'object' && !Array.isArray(v) && v.anchor)
             .map(v => v.anchor);
-        const idx = ['class="rd rd-hero"', 'class="rd rd-band"', ...anchors.map(a => `id="${a}"`)].map(k => h.indexOf(k));
-        check(`${L} sections in the stored order (${anchors.length} anchors)`,
-            idx.every(i => i !== -1) && idx.every((v, i, a) => i === 0 || v > a[i - 1]), idx.join(','));
+        const shellIdx = ['class="rd rd-hero"', 'class="rd rd-band"'].map(k => h.indexOf(k));
+        const anchorIdx = anchors.map(a => h.indexOf(`id="${a}"`));
+        const once = anchors.every(a => (h.match(new RegExp(`id="${a}"`, 'g')) || []).length === 1);
+        check(`${L} every stored section renders once, below the hero and the band (${anchors.length} anchors)`,
+            shellIdx.every(i => i !== -1) && shellIdx[1] > shellIdx[0] && once
+            && anchorIdx.every(i => i > shellIdx[1]),
+            anchorIdx.some(i => i === -1)
+                ? 'missing: ' + anchors.filter((a, i) => anchorIdx[i] === -1).join(', ')
+                : (once ? '' : 'an anchor renders more than once'));
 
         // ---- every piece of stored copy actually reaches the page ----
         const text = squash(h.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' '));
@@ -146,7 +197,43 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
             slug: 'maternity-and-obstetrics',
             approved: 'The Department of Maternity & Obstetrics offers',
             design: 'The Department of Obstetrics & Gynaecology offers'
+        },
+        /*
+         * 30 Dec 2026 (client audit, point 9): the client asked for three claims in the maternity
+         * opening to be toned down. The words came from their own design, so the design text is no
+         * longer what the page should say, and these three rules record that — exactly as the
+         * rename above does. Content migration 006-maternity-claim-wording.js makes the change;
+         * every other sentence on the page is still compared word for word.
+         */
+        {
+            slug: 'maternity-and-obstetrics',
+            approved: 'comprehensive care for women',
+            design: 'comprehensive, world-class care for women'
+        }, {
+            slug: 'maternity-and-obstetrics',
+            approved: 'Led by qualified specialists, the department provides care for pregnancy',
+            design: 'Led by renowned specialists, the department provides expert care for pregnancy'
+        }, {
+            slug: 'maternity-and-obstetrics',
+            approved: 'a healthy lifestyle with careful monitoring for both mother and baby.',
+            design: 'a healthy lifestyle to ensure the best possible outcomes for both mother and baby.'
         }];
+        /*
+         * 30 Dec 2026 (client audit, point 5): the client replaced the H1 on three pages, which had
+         * simply named the department, with the phrase a patient searches for. It cannot go in
+         * APPROVED_SINCE_DESIGN, because the department name also appears all over the design copy
+         * ("The Department of Maternity & Obstetrics offers…") and rewriting every mention would
+         * make the rest of the comparison meaningless. So the H1 is taken out of the comparison for
+         * these three pages, and only when it is exactly the wording the client asked for — any
+         * other value still has to come from the design. The H1 itself is checked against the
+         * client's wording in tests/test_client_points_dec30.js, and it is checked here to be the
+         * single H1 the page renders. Content migration 004-speciality-titles-and-h1.js sets it.
+         */
+        const APPROVED_H1 = {
+            'maternity-and-obstetrics': 'Maternity and delivery care in Raipur',
+            gynaecology: 'Gynaecologists in Raipur',
+            'paediatrics-and-neonatology': 'Paediatricians and newborn care in Raipur'
+        };
         if (DESIGNS[slug]) {
             const dfile = path.join(ROOT, 'import', 'redesign', DESIGNS[slug]);
             if (fs.existsSync(dfile)) {
@@ -155,7 +242,10 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
                 APPROVED_SINCE_DESIGN.filter(r => r.slug === slug).forEach(r => {
                     design = design.split(squash(r.design)).join(squash(r.approved));
                 });
-                const notInDesign = strings.filter(t => !design.includes(squash(t)));
+                const ownH1 = APPROVED_H1[slug] === c.h1 ? squash(c.h1) : null;
+                const notInDesign = strings
+                    .filter(t => !(ownH1 && squash(t) === ownH1))
+                    .filter(t => !design.includes(squash(t)));
                 check(`${L} stored copy is word for word from the approved design`, !notInDesign.length, notInDesign.slice(0, 3).join(' | '));
             } else {
                 // The design exports live in import/redesign/, which is git-ignored, so a fresh clone

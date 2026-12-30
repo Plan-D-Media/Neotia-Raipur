@@ -38,7 +38,9 @@ const LEAD_COLUMNS = [
     'department', 'appointment_date', 'appointment_time', 'message', 'form_location', 'page_path',
     'source', 'medium', 'campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid',
     'landing_page', 'referrer', 'first_touch', 'last_touch', 'device',
-    'consent_text', 'consent_version', 'consent_at',
+    // 30 Dec 2026 (client audit, point 3): consent_given is true only when the visitor ticked the
+    // checkbox; consent_text then holds the exact label they read (migration 008).
+    'consent_given', 'consent_text', 'consent_version', 'consent_at',
     'ip_hash', 'user_agent', 'idempotency_key', 'priority', 'spam_reasons', 'status', 'imported_from',
     // Dec 2026: partial lead capture
     'stage', 'partial_at', 'completed_at', 'completion_token_hash', 'completion_token_expires_at'

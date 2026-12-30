@@ -1,9 +1,32 @@
+<%
+  /*
+   * 30 Dec 2026 (client audit, point 7): the three /find-a-doctor/<speciality> pages each have
+   * their own title, description and H1, supplied by the route as `listPage`. The shared
+   * /find-a-doctor page, and any other department slug, keep the text they always had.
+   */
+  const listMeta = (typeof listPage !== 'undefined' && listPage) ? listPage : null;
+  const docListTitle = listMeta ? listMeta.title
+      : (typeof page !== 'undefined' && page && page.seoTitle) ? page.seoTitle
+      : 'Find a Doctor | Specialist Doctors & Surgeons | Neotia Bhagirathi Raipur';
+  const docListDescription = listMeta ? listMeta.description
+      : (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription
+      : 'Looking for top doctors in Raipur? Find expert Pediatricians, Gynecologists & more at Neotia Bhagirathi. View profiles & book';
+  const docListH1 = listMeta ? listMeta.h1 : 'Your Health, Your Choice';
+%>
 <%- include('partials/header', { 
-    title: (typeof page !== 'undefined' && page && page.seoTitle) ? page.seoTitle : 'Find a Doctor | Specialist Doctors & Surgeons | Neotia Bhagirathi Raipur',
-    description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Looking for top doctors in Raipur? Find expert Pediatricians, Gynecologists & more at Neotia Bhagirathi. View profiles & book',
+    title: docListTitle,
+    description: docListDescription,
     bodyClass: 'doctor-list-page'
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Find a Doctor' }], ldOnly: true }) %>
+<%#
+  30 Dec 2026 (client audit, point 11): one <main> per page, holding the page's own
+  content. The header, the footer, the pop-ups and the floating buttons stay outside it,
+  which is what makes "skip to content" and a screen reader's landmark list useful.
+  It is a wrapper only: no styles hang off it, and no CSS or JS selects a direct child of
+  <body>, so it changes nothing on screen.
+%>
+<main id="main-content">
 
 <%# Round 16: the banner is this page's LCP — fetch the right variant alongside the CSS %>
 <link rel="preload" as="image" href="<%- asset('/img/doctor_girl_banner_mob.webp') %>" media="(max-width: 600px)" fetchpriority="high">
@@ -367,7 +390,7 @@
                 <div class="row justify-content-center align-items-center">
                     <div class="col-lg-12">
                         <div class="home-banner-text">
-                            <h1 class="fadeInUp animatable">Your Health, Your Choice</h1>
+                            <h1 class="fadeInUp animatable"><%= docListH1 %></h1>
                             <p class="fadeInUp animatable">Find the right doctor near you.</p>
                             <div class="banner-main-form">
                                 <form class="banner-form" id="searchform" name="searchform" method="GET" action="/find-a-doctor" role="search" data-site-search>
@@ -386,7 +409,7 @@
                                 <!-- Trending Box -->
                                 <div class="trending-box" id="trendingBox">
                                     <div class="tags" id="initial_srch_div">
-                                        <h4>Popular Specialties</h4>
+                                        <h2 class="h4">Popular Specialties</h2>
                                         <div class="tag-details">
                                             <%# Round 7: only filters that list at least one doctor (incl. Radiology, which has no speciality page) %>
                                             <% (typeof doctorFilters !== 'undefined' && doctorFilters ? doctorFilters : departments).forEach(dept => { %>
@@ -431,12 +454,12 @@
                             <div class="img-doctor">
                                 <% const docWebp = webpFor(doctor.image || ''); %>
                                 <picture><% if (docWebp) { %><source type="image/webp" srcset="<%= docWebp %>"><% } %><img src="<%= doctor.image %>" alt="<%= doctor.imageAlt || [doctor.name, (doctor.designation || '').trim(), 'Neotia Bhagirathi Raipur'].filter(Boolean).join(', ') %>" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/img/doctor-placeholder.svg';"></picture>
-                                <h4 class="doctor-name notranslate" translate="no"><%= doctor.name %></h4>
+                                <h3 class="doctor-name notranslate" translate="no"><%= doctor.name %></h3>
                             </div>
                             <div class="doctor-content">
                                 <%# Review-only doctors are served solely in preview mode; the label says so to the client %>
                                 <% if (previewMode && doctor.publishedLive === false) { %><span class="nyp-badge">Not yet published</span><% } %>
-                                <h5><%= doctor.speciality %></h5>
+                                <h4 class="doctor-speciality"><%= doctor.speciality %></h4>
                                 <%# Round 22 (A3): designation and OPD timing from the client's sheet %>
                                 <% if (doctor.designation && doctor.designation.trim()) { %>
                                     <p class="doctor-designation"><%= doctor.designation.trim() %></p>
@@ -473,7 +496,7 @@
                 <% } else { %>
                     <div class="col-12 text-center py-5">
                         <div class="alert alert-info py-4">
-                            <h4>No Doctors Found</h4>
+                            <h3 class="h4">No Doctors Found</h3>
                             <p class="mb-3">We couldn't find any doctors matching your search query.</p>
                             <a href="/find-a-doctor" class="btn btn-primary" style="background: var(--brand-blue-1); border: none;">View All Doctors</a>
                         </div>
@@ -531,12 +554,15 @@
                             <% }); %>
                         </select>
                     </div>
+                    <%- include('partials/lead-consent-notice', { consentId: 'lead-consent-find-a-doctor-callback' }) %>
                     <button type="submit" id="btnSubmitCallback" class="btn btn-primary w-100 py-2" style="background: var(--brand-orange); border: none; font-weight: 700; color: var(--brand-blue-2-tint-3);">Request Callback Now</button>
                 </form>
             </div>
         </div>
     </div>
 </div>
+
+</main>
 
 <%- include('partials/footer') %>
 

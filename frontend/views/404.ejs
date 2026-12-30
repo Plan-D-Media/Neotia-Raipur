@@ -2,13 +2,21 @@
     title: '404 - Page Not Found | Neotia Bhagirathi Hospital',
     description: 'The requested page could not be found.'
 }) %>
+<%#
+  30 Dec 2026 (client audit, point 11): one <main> per page, holding the page's own
+  content. The header, the footer, the pop-ups and the floating buttons stay outside it,
+  which is what makes "skip to content" and a screen reader's landmark list useful.
+  It is a wrapper only: no styles hang off it, and no CSS or JS selects a direct child of
+  <body>, so it changes nothing on screen.
+%>
+<main id="main-content">
 
 <section class="section-padding text-center" style="padding-top: 150px; padding-bottom: 100px; background: var(--white);">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-6">
                 <h1 style="font-size: 80px; font-weight: 700; color: var(--theme-color); margin-bottom: 10px;">404</h1>
-                <h3 style="font-weight: 700; color: var(--brand-blue-2-tint-3); margin-bottom: 15px;">Page Not Found</h3>
+                <h2 class="h3" style="font-weight: 700; color: var(--brand-blue-2-tint-3); margin-bottom: 15px;">Page Not Found</h2>
                 <p class="text-muted mb-4">The page you are looking for may have been moved, renamed, or is temporarily unavailable.</p>
                 <div class="d-flex justify-content-center gap-3">
                     <a href="/" class="btn" style="background: var(--theme-color); color: var(--white); font-weight: 700; border-radius: 25px; padding: 10px 28px;">
@@ -22,5 +30,7 @@
         </div>
     </div>
 </section>
+
+</main>
 
 <%- include('partials/footer') %>

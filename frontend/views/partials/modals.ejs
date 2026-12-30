@@ -3,7 +3,7 @@
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content" style="border-radius: 16px; overflow: hidden; border: none; box-shadow: 0 10px 40px rgba(var(--black-rgb), 0.2);">
       <div class="modal-header" style="background: var(--theme-color); color: var(--white); border-bottom: none; padding: 18px 25px;">
-        <h5 class="modal-title font-weight-bold" id="enquiryModalLabel" style="color: var(--white); font-size: 20px;">
+        <h2 class="modal-title h5 font-weight-bold" id="enquiryModalLabel" style="color: var(--white); font-size: 20px;">
           <i class="fas fa-calendar-check me-2" style="color: var(--snd-color);"></i> Book An Appointment
         </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -47,7 +47,7 @@
                 <input type="tel" name="mobile" id="pop_phone_step1" class="form-control" placeholder="10-digit Mobile Number" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" style="border-radius: 8px; padding: 10px 14px;">
               </div>
             </div>
-            <%- include('lead-consent-notice') %>
+            <%- include('lead-consent-notice', { consentId: 'lead-consent-popup' }) %>
             <div class="text-end mt-4">
               <button type="submit" id="getanappointment_pop" class="btn" style="background: var(--snd-color); color: var(--brand-blue-2-tint-3); font-weight: 700; padding: 10px 28px; border-radius: 25px; border: none;">
                 Next Step <i class="fas fa-arrow-right ms-2"></i>

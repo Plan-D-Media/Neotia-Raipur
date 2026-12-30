@@ -91,7 +91,15 @@ const esc = s => s.replace(/&/g, '&amp;');
     check('schema: streetAddress, locality, region, postcode, country as given',
         a['@type'] === 'PostalAddress' && a.streetAddress === 'Ward No. 25, Devendra Nagar, Sector 4' && a.addressLocality === 'Raipur'
         && a.addressRegion === 'Chhattisgarh' && a.postalCode === '492001' && a.addressCountry === 'IN', JSON.stringify(a));
-    check('schema: telephone "+917716515000"', ld && ld.telephone === '+917716515000', ld && ld.telephone);
+    /*
+     * 30 Dec 2026 (client audit, point 10): the client asked for the schema number in international
+     * form with separators. Same digits as the tel: links, only the grouping changed, so this reads
+     * the digits and then pins the grouping they specified.
+     */
+    check('schema: telephone is the hospital number',
+        ld && String(ld.telephone).replace(/[^0-9]/g, '') === '917716515000', ld && ld.telephone);
+    check('schema: telephone is grouped as "+91-771-651-5000"',
+        ld && ld.telephone === '+91-771-651-5000', ld && ld.telephone);
     check('schema: organisation name is the standardised name', ld && ld.name === NAME, ld && ld.name);
 
     // ---- the contact page: address block, WhatsApp, map, directions ----

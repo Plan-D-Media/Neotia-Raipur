@@ -2,6 +2,14 @@
     title: department.name + ' in Raipur | Neotia Bhagirathi',
     description: department.metaDescription || ('Expert ' + department.name + ' at Neotia Bhagirathi Woman and Child Care Centre, Raipur.')
 }) %>
+<%#
+  30 Dec 2026 (client audit, point 11): one <main> per page, holding the page's own
+  content. The header, the footer, the pop-ups and the floating buttons stay outside it,
+  which is what makes "skip to content" and a screen reader's landmark list useful.
+  It is a wrapper only: no styles hang off it, and no CSS or JS selects a direct child of
+  <body>, so it changes nothing on screen.
+%>
+<main id="main-content">
 
 <%# Speciality pages open with the H1 and the booking form; CMS pages rendered with this template keep the H1 in the banner %>
 <% const isSpeciality = !!department.id; %>
@@ -230,6 +238,8 @@
     </div>
 </section>
 <% } %>
+
+</main>
 
 <%- include('partials/modals') %>
 <%- include('partials/speciality-extras') %>

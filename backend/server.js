@@ -503,6 +503,21 @@ app.use(express.static(path.join(__dirname, '..', 'frontend', 'public'), {
         }
     }
 }));
+/*
+ * 30 Dec 2026 (client audit, point 1): /book used to 404.
+ *
+ * Two buttons on the About page pointed at it, and an external link or a bookmark may still.
+ * There is no /book route of any kind — not a page and not a form endpoint (the booking POST is
+ * /book-an-appointment) — so a permanent redirect is safe. GET and HEAD only, and the query
+ * string travels with it so ?doctor= and ?department= pre-selection still work.
+ *
+ * It sits above the renamed-speciality middleware below, which would otherwise swallow /book.
+ */
+app.get(['/book', '/book/'], (req, res) => {
+    const q = req.originalUrl.indexOf('?');
+    res.redirect(301, '/book-an-appointment' + (q === -1 ? '' : req.originalUrl.slice(q)));
+});
+
 app.use((req, res, next) => {
     const m = req.path.match(/^\/(find-a-doctor\/|book-an-appointment\/)?([a-z0-9-]+)\/?$/);
     if ((req.method === 'GET' || req.method === 'HEAD') && m && RENAMED_SPECIALITIES[m[2]]) {
@@ -592,6 +607,19 @@ app.use((req, res, next) => {
     res.locals.waLink = res.locals.contact.whatsapp
         ? 'https://wa.me/' + res.locals.contact.whatsapp + '?text=' + encodeURIComponent('Hello, I would like to book an appointment at Neotia Bhagirathi Raipur.')
         : '';
+    /*
+     * 30 Dec 2026 (client audit, point 4): what the callback form promises.
+     *
+     * It used to say the coordinator would call back "within 15 minutes", a promise the hospital
+     * cannot keep; it now names OPD hours. The client's wording has no full stop, so neither does
+     * this. UI copy, not CMS content, so it lives here beside the other shared locals rather than
+     * in the content document — one string, used by partials/callback-modal.ejs and the inline
+     * callback form on /find-a-doctor.
+     */
+    res.locals.callbackHoursLine = res.locals.currentLang === 'hi'
+        ? 'अपना विवरण दें, हमारी टीम ओपीडी समय के दौरान आपको कॉल करेगी'
+        : 'Leave your details and our team will call you back during OPD hours';
+
     // Round 8: the contact / heritage blocks and the key-facts band shared by the speciality pages
     res.locals.sharedBlocks = db.getSharedBlocks();
     res.locals.tel = telHref;
@@ -878,6 +906,36 @@ app.all('/find-a-doctor', (req, res) => {
     });
 });
 
+/*
+ * 30 Dec 2026 (client audit, point 7): the three /find-a-doctor/<speciality> pages used to render
+ * with one shared <title>, one shared meta description and one shared H1 ("Your Health, Your
+ * Choice"), so to a search engine they were three copies of the same page.
+ *
+ * Each now has its own, written by the client. The wording avoids "top", "expert" and "best" by
+ * design — the pages list the hospital's doctors, they do not rank them. The H1 and the lead-in
+ * line are separate from the <title>, so the page reads as a list of people, not a search phrase.
+ *
+ * Only these three pages are given their own wording; any other department slug still falls back
+ * to the shared page text, as before, and is not put in the sitemap.
+ */
+const DOCTOR_LIST_PAGES = {
+    'paediatrics-and-neonatology': {
+        title: 'Paediatrics Doctors in Raipur | Neotia Bhagirathi',
+        description: 'Meet the paediatricians and neonatologists at Neotia Bhagirathi Woman and Child Care Centre, Raipur, and book an appointment online.',
+        h1: 'Our paediatrics doctors in Raipur'
+    },
+    gynaecology: {
+        title: 'Gynaecology Doctors in Raipur | Neotia Bhagirathi',
+        description: 'Meet the gynaecologists at Neotia Bhagirathi Woman and Child Care Centre, Raipur, and book an appointment online.',
+        h1: 'Our gynaecology doctors in Raipur'
+    },
+    'maternity-and-obstetrics': {
+        title: 'Maternity Doctors in Raipur | Neotia Bhagirathi',
+        description: 'Meet the obstetricians who care for mothers through pregnancy and delivery at Neotia Bhagirathi Woman and Child Care Centre, Raipur, and book an appointment online.',
+        h1: 'Our maternity doctors in Raipur'
+    }
+};
+
 // 2b. Find a Doctor by Department slug
 app.get('/find-a-doctor/:deptSlug', (req, res) => {
     if (isHiddenDepartment(req.params.deptSlug)) {
@@ -896,6 +954,8 @@ app.get('/find-a-doctor/:deptSlug', (req, res) => {
         doctors,
         departments,
         doctorFilters: doctorFilters(),
+        // its own title, description and H1 where the client has written them (point 7)
+        listPage: DOCTOR_LIST_PAGES[req.params.deptSlug] || null,
         query: { speciality: dept ? dept.name : req.params.deptSlug }
     });
 });
@@ -1005,18 +1065,89 @@ app.get('/search', (req, res) => {
 });
 
 // 4e. Sitemap and robots (Part I4): public, published pages only
+/*
+ * <lastmod> dates (30 Dec 2026, client audit point 8).
+ *
+ * Every URL carries one, and it is a real date that only moves when the page's content does —
+ * never the time of the request, which is what teaches a crawler to ignore the field altogether.
+ *
+ * Where it comes from, in order:
+ *   a CMS-driven page   the content document's own updated_at (db.getContentUpdatedAt())
+ *   a blog post         the post's own date, which is what the article is dated by
+ *   a page built in code the fixed date below — the day its markup last changed
+ *
+ * STATIC_LASTMOD is edited by hand, as part of changing the page. 2026-12-30 is this audit:
+ * the Call button, the consent checkbox, the callback wording, <main>, the heading levels and
+ * the removed keywords tag touched the markup of every page through the shared partials.
+ */
+const SITEMAP_FALLBACK_DATE = '2026-12-30';
+const STATIC_LASTMOD = {
+    '/': '2026-12-30',
+    '/specialities': '2026-12-30',
+    '/find-a-doctor': '2026-12-30',
+    '/find-a-doctor/paediatrics-and-neonatology': '2026-12-30',
+    '/find-a-doctor/gynaecology': '2026-12-30',
+    '/find-a-doctor/maternity-and-obstetrics': '2026-12-30',
+    '/book-an-appointment': '2026-12-30',
+    '/about': '2026-12-30',
+    '/contact': '2026-12-30',
+    '/experience': '2026-12-30',
+    '/blog': '2026-12-30',
+    '/faq': '2026-12-30',
+    '/privacy-and-policies': '2026-12-30',
+    '/disclaimer': '2026-12-30'
+};
+
+/** A Date, a date string or nothing -> YYYY-MM-DD, or '' when it cannot be read as a date. */
+function ymdOf(value) {
+    if (!value) return '';
+    const d = value instanceof Date ? value : new Date(value);
+    return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10);
+}
+
 app.get('/sitemap.xml', (req, res) => {
     const origin = siteOrigin(req);
-    const urls = ['/', '/specialities', '/find-a-doctor', '/book-an-appointment', '/about', /* ROUND-21 HIDDEN: Events & Outreach (restore by uncommenting) '/events', ROUND-21 HIDDEN — end */ '/contact', '/experience', /* BLOGS HIDDEN: '/blog' is listed only while BLOGS_HIDDEN is false */ ...(BLOGS_HIDDEN ? [] : ['/blog']), '/faq', '/privacy-and-policies', '/disclaimer'];
-    visibleDepartments().forEach(d => urls.push('/' + d.slug));
+    // The content document's last change, for every page whose words live in the CMS.
+    const contentDate = ymdOf(db.getContentUpdatedAt()) || SITEMAP_FALLBACK_DATE;
+
+    const urls = [];
+    const add = (url, lastmod) => {
+        if (urls.some(u => u.url === url)) return; // a sitemap must never list a URL twice
+        urls.push({ url, lastmod: lastmod || contentDate });
+    };
+
+    ['/', '/specialities', '/find-a-doctor', '/book-an-appointment', '/about',
+        /* ROUND-21 HIDDEN: Events & Outreach (restore by uncommenting) '/events', ROUND-21 HIDDEN — end */
+        '/contact', '/experience',
+        /* BLOGS HIDDEN: '/blog' is listed only while BLOGS_HIDDEN is false */
+        ...(BLOGS_HIDDEN ? [] : ['/blog']),
+        '/faq', '/privacy-and-policies', '/disclaimer'
+    ].forEach(u => add(u, STATIC_LASTMOD[u]));
+
+    visibleDepartments().forEach(d => add('/' + d.slug, contentDate));
+
+    // The three doctor-list pages (point 7). They are real, indexable pages with their own title,
+    // description and H1, so they belong here; they are listed only while their department is
+    // visible, or the sitemap would point at a 404.
+    Object.keys(DOCTOR_LIST_PAGES).forEach(slug => {
+        if (visibleDepartmentBySlug(slug)) add('/find-a-doctor/' + slug, STATIC_LASTMOD['/find-a-doctor/' + slug]);
+    });
+
     /* ROUND-22 HIDDEN: doctor profile pages (restore by uncommenting) — those URLs 301 now, and a
-       sitemap must only list pages that return 200.
-    publicDoctors().forEach(d => urls.push('/doctor/' + d.slug)); */
-    if (!BLOGS_HIDDEN) db.getBlogs().forEach(b => urls.push('/blog-details/' + b.slug)); // BLOGS HIDDEN: no post URLs while hidden
-    db.getPages().filter(p => p.status === 'published' && !p.isSystem && p.url && !urls.includes(p.url)).forEach(p => urls.push(p.url));
+       sitemap must only list pages that return 200. There is no individual doctor page to list.
+    publicDoctors().forEach(d => add('/doctor/' + d.slug, contentDate)); */
+
+    // BLOGS HIDDEN: no post URLs while hidden. A post is dated by its own `date` field.
+    if (!BLOGS_HIDDEN) db.getBlogs().forEach(b => add('/blog-details/' + b.slug, ymdOf(b.date)));
+
+    db.getPages()
+        .filter(p => p.status === 'published' && !p.isSystem && p.url)
+        .forEach(p => add(p.url, contentDate));
+
     const esc = v => v.replace(/&/g, '&amp;');
     const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        urls.map(u => `  <url><loc>${esc(origin + u)}</loc></url>`).join('\n') + '\n</urlset>\n';
+        urls.map(u => `  <url><loc>${esc(origin + u.url)}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n') +
+        '\n</urlset>\n';
     res.type('application/xml').send(xml);
 });
 
@@ -1260,6 +1391,7 @@ function leadCaptureSettings() {
         consentNoticeEnabled: s.consentNoticeEnabled === true,
         consentNoticeEn: String(s.consentNoticeEn || '').trim(),
         consentNoticeHi: String(s.consentNoticeHi || '').trim(),
+        privacyUrl: String(s.privacyUrl || '').trim(),
         partialDataLayerEvent: s.partialDataLayerEvent === true
     };
 }
@@ -1267,6 +1399,40 @@ function consentNoticeOn() {
     const s = leadCaptureSettings();
     // a switch that is on but has had its wording emptied shows nothing, and is recorded as nothing
     return s.consentNoticeEnabled && !!s.consentNoticeEn;
+}
+/*
+ * 30 Dec 2026 (client audit, point 3): the consent check, server side.
+ *
+ * The checkbox is enforced in the browser too, but that is courtesy — this is the enforcement. It
+ * runs on every route that CREATES a lead, including step 1 of a 2-step form, because step 1 is
+ * where the name and mobile are saved. A step-2 post is NOT checked: it updates a lead whose
+ * consent was recorded at step 1, and re-asking there would lose what the visitor already agreed to.
+ *
+ * The wording stored with the lead is the label that was actually on screen, not a version string,
+ * so the hospital can show exactly what each patient agreed to even after the wording is edited.
+ */
+const CONSENT_REQUIRED_MESSAGE = 'Please tick the box to agree before continuing.';
+function consentFrom(body) {
+    const s = leadCaptureSettings();
+    if (!consentNoticeOn()) {
+        // switch off: nothing was shown and nothing is required — behaviour as it was before
+        return { ok: true, patch: {} };
+    }
+    const ticked = ['1', 'true', 'on', 'yes'].includes(String((body && body.nbr_consent) || '').trim().toLowerCase());
+    if (!ticked) return { ok: false, message: CONSENT_REQUIRED_MESSAGE };
+    // Hindi only when a Hindi label is set; otherwise the English one is what the visitor read
+    const label = (body && body.lang === 'hi' && s.consentNoticeHi) ? s.consentNoticeHi : s.consentNoticeEn;
+    return { ok: true, patch: { consentGiven: true, consentAt: new Date(), consentText: label } };
+}
+/** Refuses the post with 400 and the same message the checkbox shows. Returns false when it did. */
+function requireConsent(req, res) {
+    const check = consentFrom(req.body);
+    if (check.ok) {
+        req.leadConsent = check.patch;
+        return true;
+    }
+    res.status(400).json({ rettype: 'error', status: 'error', retmessage: check.message, consent: false });
+    return false;
 }
 function partialEventOn() {
     return leadCaptureSettings().partialDataLayerEvent;
@@ -1367,6 +1533,9 @@ app.post('/form-sub/book_appointment_submit_step.php', upload.none(), security.f
             return res.json({ rettype: 'success', retmessage: 'Step 1 saved successfully' });
         }
 
+        // Step 1 saves the name and mobile, so the consent check belongs here, not at step 2.
+        if (!requireConsent(req, res)) return;
+
         const spam = await security.spamSignals(req, { partial: true });
         if (spam.block) return res.status(429).json({ rettype: 'error', status: 'error', retmessage: 'Too many requests. Please call us instead.' });
 
@@ -1382,7 +1551,7 @@ app.post('/form-sub/book_appointment_submit_step.php', upload.none(), security.f
             form_location: formLocationLabel(formLabelOf(body.form_label), page),
             page_path: page,
             idempotency_key: idemKey(body)
-        }, { ...leadMeta(req, spam.reasons), consentNoticeShown: consentNoticeOn() });
+        }, { ...leadMeta(req, spam.reasons), consentNoticeShown: consentNoticeOn(), consent: req.leadConsent });
 
         if (!result.ok) {
             // A bad mobile stops the visitor at step 1 instead of being discovered at step 2.
@@ -1443,6 +1612,7 @@ app.post('/form-sub/book_appointment_submit_step.php', upload.none(), security.f
 
 // Single step appointment submit (AJAX)
 app.post('/form-sub/book_appointment_submit.php', upload.none(), security.formProtection(), async (req, res) => {
+    if (!requireConsent(req, res)) return;
     const body = req.body;
     const page = pagePathOf(req, body.hlink);
     const result = await leadPipeline.submitLead('appointment', {
@@ -1457,7 +1627,7 @@ app.post('/form-sub/book_appointment_submit.php', upload.none(), security.formPr
         form_location: formLocationLabel('Booking form', page),
         page_path: page,
         idempotency_key: idemKey(body)
-    }, leadMeta(req));
+    }, { ...leadMeta(req), consent: req.leadConsent });
 
     if (!result.ok) {
         return res.json({ rettype: 'error', status: 'error', retmessage: result.message || pleaseCallMessage() });
@@ -1477,6 +1647,7 @@ app.post('/form-sub/book_appointment_submit.php', upload.none(), security.formPr
 // Same pipeline as every other lead — CSRF and spam gate, idempotency key, attribution, priority —
 // with its own form_location so the hospital can tell it apart from the hero form.
 app.post('/form-sub/booking_band_submit.php', upload.none(), security.formProtection(), async (req, res) => {
+    if (!requireConsent(req, res)) return;
     const body = req.body || {};
     const page = pagePathOf(req, body.hlink);
     const result = await leadPipeline.submitLead('appointment', {
@@ -1492,7 +1663,7 @@ app.post('/form-sub/booking_band_submit.php', upload.none(), security.formProtec
         form_location: formLocationLabel('Booking band', page),
         page_path: page,
         idempotency_key: idemKey(body)
-    }, leadMeta(req));
+    }, { ...leadMeta(req), consent: req.leadConsent });
 
     if (!result.ok) {
         return res.json({ rettype: 'error', status: 'error', retmessage: result.message || pleaseCallMessage() });
@@ -1515,7 +1686,11 @@ app.post('/form-sub/appointment_submit.php', upload.none(), security.formProtect
     const body = req.body || {};
     const page = pagePathOf(req, body.hlink);
     const leadToken = leadTokenOf(body);
-    const submit = (PARTIAL_LEADS_ENABLED && leadToken)
+    const completing = PARTIAL_LEADS_ENABLED && !!leadToken;
+    // A completion updates a lead whose consent was recorded at step 1 — asking again there would
+    // throw that record away. Only a post that creates a lead is checked.
+    if (!completing && !requireConsent(req, res)) return;
+    const submit = completing
         ? (t, f, m) => leadPipeline.completeLead(t, f, { ...m, leadToken })
         : leadPipeline.submitLead;
     const result = await submit('appointment', {
@@ -1530,7 +1705,7 @@ app.post('/form-sub/appointment_submit.php', upload.none(), security.formProtect
         form_location: formLocationLabel('Doctor appointment form', page),
         page_path: page,
         idempotency_key: idemKey(body)
-    }, leadMeta(req));
+    }, { ...leadMeta(req), consent: req.leadConsent });
 
     if (!result.ok) {
         return res.json({ rettype: 'error', status: 'error', retmessage: result.message || pleaseCallMessage() });
@@ -1549,6 +1724,7 @@ app.post('/form-sub/appointment_submit.php', upload.none(), security.formProtect
 // Lead type: a callback-modal submission is a 'callback'; the contact form is an 'enquiry'.
 const handleEnquirySubmission = async (req, res) => {
     const body = req.body || {};
+    if (!requireConsent(req, res)) return;
     const wantsJson = req.xhr || (req.headers.accept && req.headers.accept.includes('json')) || req.path.includes('form-sub');
 
     const sourceRaw = String(body.source || (body.email ? 'Contact Us Page' : 'Callback Modal'));
@@ -1567,7 +1743,7 @@ const handleEnquirySubmission = async (req, res) => {
         form_location: formLocationLabel(isCallback ? 'Callback form' : 'Contact form', page),
         page_path: page,
         idempotency_key: idemKey(body)
-    }, leadMeta(req));
+    }, { ...leadMeta(req), consent: req.leadConsent });
 
     if (!result.ok) {
         if (wantsJson) return res.json({ rettype: 'error', status: 'error', retmessage: result.message || pleaseCallMessage() });
@@ -1599,6 +1775,10 @@ app.post('/contact', upload.none(), security.formProtection(), handleEnquirySubm
 // Fallback for direct POST /book-an-appointment (no-JS form post)
 app.post('/book-an-appointment', upload.none(), security.formProtection(), async (req, res) => {
     const body = req.body || {};
+    // This one answers with a redirect, not JSON, so it sends the visitor back to the form rather
+    // than a 400 they would never see.
+    const consent = consentFrom(body);
+    if (!consent.ok) return res.redirect('/book-an-appointment?consent=required');
     if (body.phone) {
         const result = await leadPipeline.submitLead('callback', {
             name: body.name || '',
@@ -1609,7 +1789,7 @@ app.post('/book-an-appointment', upload.none(), security.formProtection(), async
             form_location: 'Booking form – /book-an-appointment',
             page_path: '/book-an-appointment',
             idempotency_key: idemKey(body)
-        }, leadMeta(req));
+        }, { ...leadMeta(req), consent: consent.patch });
         if (result.ok) {
             markConversion(req, 'appointment');
             return res.redirect('/thank-you-for-appointment');
@@ -1852,7 +2032,10 @@ app.get('/admin/leads/export.csv', requireSuperAdmin, async (req, res) => {
     const cols = ['lead_id', 'lead_type', 'created_at', 'priority', 'status', 'form_completed', 'completed_at',
         'name', 'phone_e164', 'email',
         'concern', 'preferred_doctor', 'appointment_date', 'form_location', 'source', 'medium', 'campaign',
-        'landing_page', 'device'];
+        'landing_page', 'device',
+        // 30 Dec 2026 (client audit, point 3): whether the consent box was ticked, when, and the
+        // exact label the patient read — the wording is editable, so the label travels with the row.
+        'consent_given', 'consent_at', 'consent_text'];
     const cell = v => {
         let s = v === null || v === undefined ? '' : String(v);
         if (/^[=+\-@]/.test(s)) s = "'" + s;
@@ -1863,6 +2046,8 @@ app.get('/admin/leads/export.csv', requireSuperAdmin, async (req, res) => {
         if (c === 'created_at') return new Date(r.created_at).toISOString();
         if (c === 'completed_at') return r.completed_at ? new Date(r.completed_at).toISOString() : '';
         if (c === 'appointment_date') return bookingDate(r[c]);
+        if (c === 'consent_given') return r.consent_given ? 'Yes' : 'No';
+        if (c === 'consent_at') return r.consent_at ? new Date(r.consent_at).toISOString() : '';
         return r[c];
     };
     const csv = [cols.join(',')]
@@ -2522,6 +2707,8 @@ app.post('/admin/settings', requireAdmin, (req, res) => {
             consentNoticeEnabled: body.leadCapture_consentNoticeEnabled === 'on' || body.leadCapture_consentNoticeEnabled === 'true',
             consentNoticeEn: String(body.leadCapture_consentNoticeEn || '').trim().slice(0, 400),
             consentNoticeHi: String(body.leadCapture_consentNoticeHi || '').trim().slice(0, 400),
+            // Only a same-site path, so a saved setting can never point the consent link off-site.
+            privacyUrl: (v => /^\/[A-Za-z0-9/_\-]*$/.test(v) ? v : '')(String(body.leadCapture_privacyUrl || '').trim().slice(0, 300)),
             partialDataLayerEvent: body.leadCapture_partialDataLayerEvent === 'on' || body.leadCapture_partialDataLayerEvent === 'true'
         }
     };

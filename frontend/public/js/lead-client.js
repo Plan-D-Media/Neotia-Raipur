@@ -285,6 +285,11 @@
             if (held) fields.nbr_lead_token = held;
         }
         var isStep1 = fields.step === '1';
+        // Nothing is posted until the box is ticked — including step 1, which is where the
+        // patient's name and mobile are saved.
+        if (!consentOk(formEl)) {
+            return Promise.resolve({ rettype: 'error', status: 'error', retmessage: CONSENT_MESSAGE, consent: false });
+        }
         return postFields(url, fields).then(function (json) {
             dequeue(fields.nbr_key);
             var ok = json && (json.rettype === 'success' || json.success);
@@ -337,10 +342,53 @@
     document.addEventListener('shown.bs.modal', prepareForms, true);
     setInterval(prepareForms, 4000); // belt and braces for late-rendered forms
 
+
+    /*
+     * 30 Dec 2026 (client audit, point 3): the consent checkbox.
+     *
+     * The box only exists when the hospital has turned the setting on, so every function here is a
+     * no-op otherwise and the forms behave exactly as they did before. The server checks again
+     * (backend/server.js, requireConsent), so this is courtesy to the visitor, not the enforcement.
+     *
+     * The message is shown in the form, next to the box. Never an alert(): a dialog blocks the page.
+     */
+    var CONSENT_MESSAGE = 'Please tick the box to agree before continuing.';
+
+    /** The consent checkbox guarding this form (or the step-1 form it belongs to), if there is one. */
+    function consentBoxFor(formEl) {
+        if (!formEl) return null;
+        return formEl.querySelector('[data-consent-box]');
+    }
+
+    /** True when there is no box to tick, or it is ticked. Shows the message when it is not. */
+    function consentOk(formEl) {
+        var box = consentBoxFor(formEl);
+        if (!box) return true;
+        var wrap = box.closest('[data-lead-consent]');
+        var msg = wrap && wrap.querySelector('[data-consent-error]');
+        if (box.checked) {
+            if (msg) { msg.hidden = true; msg.textContent = ''; }
+            box.setAttribute('aria-invalid', 'false');
+            return true;
+        }
+        if (msg) { msg.textContent = CONSENT_MESSAGE; msg.hidden = false; }
+        box.setAttribute('aria-invalid', 'true');
+        try { box.focus({ preventScroll: false }); } catch (e) { box.focus(); }
+        return false;
+    }
+
+    // clear the message as soon as the visitor ticks it
+    document.addEventListener('change', function (e) {
+        var box = e.target && e.target.matches && e.target.matches('[data-consent-box]') ? e.target : null;
+        if (box && box.checked) consentOk(box.form || box.closest('form'));
+    }, true);
+
     window.NBRLead = {
         send: send, replayQueue: replayQueue, _queue: readQueue,
         validMobile: validMobile, MOBILE_MESSAGE: 'Please enter a valid 10-digit mobile number.',
         // partial lead capture: the step-2 token this tab is holding
-        leadToken: storedToken, setLeadToken: spreadToken
+        leadToken: storedToken, setLeadToken: spreadToken,
+        // consent checkbox (point 3): no box on the page means these always say "fine"
+        consentOk: consentOk, consentBoxFor: consentBoxFor, CONSENT_MESSAGE: CONSENT_MESSAGE
     };
 })();

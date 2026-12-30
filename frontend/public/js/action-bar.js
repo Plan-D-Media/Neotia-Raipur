@@ -170,22 +170,26 @@
         });
     }
 
-    // The WhatsApp button steps aside (fades out, never moves) while a form's submit
-    // button is underneath it, so it can never cover "Next" / "Submit Request" on a
-    // short phone screen; it comes back as soon as the button has scrolled past.
-    const whatsapp = document.querySelector('.whatsapp-float');
-    if (whatsapp) {
+    // The floating buttons step aside (fade out, never move) while a form's submit button is
+    // underneath them, so they can never cover "Next" / "Submit Request" on a short phone
+    // screen; they come back as soon as the button has scrolled past.
+    // 30 Dec 2026: the Call button does the same, checked on its own rectangle — it sits higher
+    // up, so a submit button can be under one and not the other.
+    const floats = [...document.querySelectorAll('.whatsapp-float')];
+    if (floats.length) {
         let queued = false;
         const yieldCheck = () => {
             queued = false;
-            const w = whatsapp.getBoundingClientRect();
+            const submits = [...document.querySelectorAll('form button[type="submit"]')]
+                .filter(btn => btn.offsetParent)
+                .map(btn => btn.getBoundingClientRect());
             const pad = 8;
-            const covers = [...document.querySelectorAll('form button[type="submit"]')].some(btn => {
-                if (!btn.offsetParent) return false;
-                const r = btn.getBoundingClientRect();
-                return r.left < w.right + pad && r.right > w.left - pad && r.top < w.bottom + pad && r.bottom > w.top - pad;
+            floats.forEach(float => {
+                const w = float.getBoundingClientRect();
+                const covers = submits.some(r =>
+                    r.left < w.right + pad && r.right > w.left - pad && r.top < w.bottom + pad && r.bottom > w.top - pad);
+                float.classList.toggle('is-yielding', covers);
             });
-            whatsapp.classList.toggle('is-yielding', covers);
         };
         const queue = () => { if (!queued) { queued = true; requestAnimationFrame(yieldCheck); } };
         window.addEventListener('scroll', queue, { passive: true });

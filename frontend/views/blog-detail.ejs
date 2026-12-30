@@ -23,6 +23,14 @@
     ogType: 'article'
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Health Articles', url: '/blog' }, { name: blog.title }], ldOnly: true }) %>
+<%#
+  30 Dec 2026 (client audit, point 11): one <main> per page, holding the page's own
+  content. The header, the footer, the pop-ups and the floating buttons stay outside it,
+  which is what makes "skip to content" and a screen reader's landmark list useful.
+  It is a wrapper only: no styles hang off it, and no CSS or JS selects a direct child of
+  <body>, so it changes nothing on screen.
+%>
+<main id="main-content">
 
 <!-- Banner -->
 <section class="banner-sec position-relative" style="background: linear-gradient(135deg, var(--brand-blue-2) 0%, var(--brand-blue-2-tint-1) 100%); padding: 120px 0 60px; color: var(--white);">
@@ -84,7 +92,7 @@
             <!-- Sidebar -->
             <div class="col-lg-4 mt-5 mt-lg-0">
                 <div class="card border-0 shadow-sm p-4 mb-4" style="border-radius: 16px; background: var(--grey-bg);">
-                    <h5 style="color: var(--theme-color); font-weight: 700; margin-bottom: 15px;">Recent Articles</h5>
+                    <h2 class="h5" style="color: var(--theme-color); font-weight: 700; margin-bottom: 15px;">Recent Articles</h2>
                     <ul class="list-unstyled mb-0">
                         <% recentBlogs.forEach(rb => { %>
                             <li class="mb-3 pb-3 border-bottom">
@@ -98,7 +106,7 @@
                 </div>
 
                 <div class="card border-0 shadow-sm p-4 text-center" style="border-radius: 16px; background: var(--brand-blue-2); color: var(--white);">
-                    <h5 class="text-white font-weight-bold mb-2">Need Expert Medical Guidance?</h5>
+                    <h2 class="h5 text-white font-weight-bold mb-2">Need Expert Medical Guidance?</h2>
                     <p class="text-white-50 small mb-4">Our paediatric and maternal care specialists are here to answer your questions.</p>
                     <a href="/book-an-appointment" class="btn w-100 font-weight-bold" style="background: var(--snd-color); color: var(--brand-blue-2-tint-3); border-radius: 25px; padding: 10px;">
                         Book Consultation
@@ -128,6 +136,8 @@
 <% if (posting) { %>
 <script type="application/ld+json"><%- ld(posting) %></script>
 <% } %>
+
+</main>
 
 <%- include('partials/modals') %>
 <%- include('partials/footer') %>

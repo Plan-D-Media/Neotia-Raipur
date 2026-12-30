@@ -3,6 +3,14 @@
     description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Find answers to common questions about appointments, OPD timings, visiting hours, emergency services, and insurance at Neotia Bhagirathi Raipur.'
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'FAQ' }], ldOnly: true }) %>
+<%#
+  30 Dec 2026 (client audit, point 11): one <main> per page, holding the page's own
+  content. The header, the footer, the pop-ups and the floating buttons stay outside it,
+  which is what makes "skip to content" and a screen reader's landmark list useful.
+  It is a wrapper only: no styles hang off it, and no CSS or JS selects a direct child of
+  <body>, so it changes nothing on screen.
+%>
+<main id="main-content">
 
 <!-- Banner -->
 <section class="banner-sec position-relative" style="background: linear-gradient(135deg, var(--brand-blue-2) 0%, var(--brand-blue-2-tint-1) 100%); padding: 120px 0 60px; color: var(--white);">
@@ -46,7 +54,7 @@
                 </div>
 
                 <div class="card border-0 shadow-sm p-4 mt-5 text-center" style="border-radius: 16px; background: var(--grey-bg);">
-                    <h5 style="color: var(--theme-color); font-weight: 700; margin-bottom: 8px;">Have a Question Not Listed Here?</h5>
+                    <h2 class="h5" style="color: var(--theme-color); font-weight: 700; margin-bottom: 8px;">Have a Question Not Listed Here?</h2>
                     <p class="text-muted small mb-3">Our team is happy to help.</p>
                     <div>
                         <% if (contact.emergency[0]) { %><a href="tel:<%= tel(contact.emergency[0]) %>" class="btn btn-primary me-2" style="border-radius: 20px; font-weight: 700;">
@@ -61,6 +69,8 @@
         </div>
     </div>
 </section>
+
+</main>
 
 <%- include('partials/modals') %>
 <%- include('partials/footer') %>

@@ -3,6 +3,14 @@
     description: 'Paediatric neurology care. Diagnosis and treatment for childhood neurological disorders, epilepsy, and neurodevelopmental conditions.',
     bodyClass: 'specalities'
 }) %>
+<%#
+  30 Dec 2026 (client audit, point 11): one <main> per page, holding the page's own
+  content. The header, the footer, the pop-ups and the floating buttons stay outside it,
+  which is what makes "skip to content" and a screen reader's landmark list useful.
+  It is a wrapper only: no styles hang off it, and no CSS or JS selects a direct child of
+  <body>, so it changes nothing on screen.
+%>
+<main id="main-content">
 
 <link rel="stylesheet" href="/css/inner_style.css">
 
@@ -459,7 +467,7 @@ Sleep Disorders</div>
 
                                 <input type="hidden" name="hlink" value="/paediatric-neurology">
                                 <input type="hidden" name="ip" value="116.193.136.40">
-                                <%- include('partials/lead-consent-notice') %>
+                                <%- include('partials/lead-consent-notice', { consentId: 'lead-consent-paediatric-neurology' }) %>
                                     <input name="step" type="hidden" value="1">
                                     <input name="form_label" type="hidden" value="booking">
                                 <input name="getanappointment" type="hidden" value="1">
@@ -607,6 +615,8 @@ Sleep Disorders</div>
 </div>
 
 <%- include('partials/speciality-extras') %>
+
+</main>
 
 <%- include('partials/footer') %>
 

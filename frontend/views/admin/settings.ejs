@@ -149,7 +149,7 @@
 
                 <%# Dec 2026: partial lead capture. Both switches ship OFF — the capture itself is
                     always on, these only control what the VISITOR sees and what is pushed to GTM. %>
-                <h6 class="text-uppercase fw-bold text-primary small mb-3">Appointment forms: partial lead capture</h6>
+                <h6 class="text-uppercase fw-bold text-primary small mb-3">Appointment forms: patient consent</h6>
                 <% const lcs = siteInfo.leadCapture || {}; %>
                 <p class="small text-muted mb-3">
                     On every 2-step appointment form, the patient's name and mobile are saved as soon as they
@@ -159,27 +159,39 @@
                 <div class="border rounded p-3 mb-3">
                     <div class="form-check form-switch mb-2">
                         <input class="form-check-input" type="checkbox" name="leadCapture_consentNoticeEnabled" id="leadCapture_consentNoticeEnabled" <%= lcs.consentNoticeEnabled ? 'checked' : '' %>>
-                        <label class="form-check-label small fw-bold" for="leadCapture_consentNoticeEnabled">Show a notice under the Next button</label>
+                        <label class="form-check-label small fw-bold" for="leadCapture_consentNoticeEnabled">Ask visitors to tick a consent box</label>
                     </div>
                     <p class="small text-muted mb-3">
-                        Off by default, so nothing appears on the site. Tick this to tell visitors that their name and
-                        mobile are saved at that step — worth discussing with the hospital's legal adviser, as the
-                        Digital Personal Data Protection Act expects a notice where personal details are collected.
-                        A link to <em>Privacy &amp; Policies</em> is added after the sentence automatically.
+                        When this is on, every form that asks for a name, mobile or medical query shows an
+                        <strong>unticked</strong> consent checkbox, and the form cannot be sent until it is ticked —
+                        including the <strong>Next</strong> button of a 2-step appointment form, because the name and
+                        mobile are saved at that step. The exact wording each patient agreed to is stored with their
+                        lead and shown on the lead's page in the admin.
+                        The Digital Personal Data Protection Act expects this where personal details are collected;
+                        the wording below is a working draft and should be confirmed with the hospital's legal adviser.
                     </p>
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label font-weight-bold small" for="leadCapture_consentNoticeEn">Notice wording — English</label>
-                            <textarea name="leadCapture_consentNoticeEn" id="leadCapture_consentNoticeEn" class="form-control" rows="3" maxlength="400" placeholder="We save your name and mobile at this step so our care team can call you if you do not finish. We use them only to contact you about this request."><%= lcs.consentNoticeEn || '' %></textarea>
+                            <label class="form-label font-weight-bold small" for="leadCapture_consentNoticeEn">Checkbox label — English</label>
+                            <textarea name="leadCapture_consentNoticeEn" id="leadCapture_consentNoticeEn" class="form-control" rows="3" maxlength="400" placeholder="I agree that Neotia Bhagirathi Woman and Child Care Centre may use my details to contact me about my enquiry, as explained in the Privacy Policy."><%= lcs.consentNoticeEn || '' %></textarea>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label font-weight-bold small" for="leadCapture_consentNoticeHi">Notice wording — हिन्दी</label>
-                            <textarea name="leadCapture_consentNoticeHi" id="leadCapture_consentNoticeHi" class="form-control" rows="3" maxlength="400" placeholder="आपका नाम और मोबाइल नंबर इसी चरण पर सुरक्षित कर लिया जाता है, ताकि फ़ॉर्म पूरा न होने पर हमारी टीम आपसे संपर्क कर सके।"><%= lcs.consentNoticeHi || '' %></textarea>
+                            <label class="form-label font-weight-bold small" for="leadCapture_consentNoticeHi">Checkbox label — हिन्दी</label>
+                            <textarea name="leadCapture_consentNoticeHi" id="leadCapture_consentNoticeHi" class="form-control" rows="3" maxlength="400" placeholder="मैं सहमत हूँ कि नियोटिया भागीरथी वुमन एंड चाइल्ड केयर सेंटर मेरी पूछताछ के संबंध में मुझसे संपर्क करने के लिए मेरे विवरण का उपयोग कर सकता है, जैसा कि गोपनीयता नीति में बताया गया है।"><%= lcs.consentNoticeHi || '' %></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label font-weight-bold small" for="leadCapture_privacyUrl">Privacy page the label links to</label>
+                            <input type="text" name="leadCapture_privacyUrl" id="leadCapture_privacyUrl" class="form-control" maxlength="300" placeholder="/privacy-and-policies" value="<%= lcs.privacyUrl || '' %>">
+                            <p class="small text-muted mb-0 mt-1">
+                                The words <em>Privacy Policy</em> inside the label (or <em>गोपनीयता नीति</em> in the Hindi one)
+                                become a link to this page, opening in a new tab. Leave it blank and the label stays plain text.
+                            </p>
                         </div>
                     </div>
                     <p class="small text-muted mb-0 mt-2">
-                        The notice shows only when the switch is on <em>and</em> the wording for that language is filled in.
-                        Hindi visitors see the Hindi wording; everyone else sees the English one.
+                        The box shows only when the switch is on <em>and</em> the English label is filled in.
+                        Hindi visitors see the Hindi label when one is set, and the English one otherwise.
+                        With the switch off, no box appears and nothing is enforced.
                     </p>
                 </div>
                 <div class="border rounded p-3 mb-4">

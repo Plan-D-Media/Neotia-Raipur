@@ -49,7 +49,7 @@
                                     <input type="text" class="form-control" placeholder="Mobile" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" name="mobile" id="mobile" autocomplete="tel" required>
                                 </div>
                             </div>
-                            <%- include('lead-consent-notice') %>
+                            <%- include('lead-consent-notice', { consentId: 'lead-consent-speciality' }) %>
                             <div class="text-end">
                                 <input type="hidden" name="hlink" value="/<%= department.slug %>">
                                 <input name="step" type="hidden" value="1">

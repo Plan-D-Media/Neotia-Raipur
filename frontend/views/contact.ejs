@@ -3,6 +3,14 @@
     description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Get in touch with Neotia Bhagirathi Woman and Child Care Centre, Raipur. Emergency numbers, OPD enquiries, and address.'
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Contact Us' }], ldOnly: true }) %>
+<%#
+  30 Dec 2026 (client audit, point 11): one <main> per page, holding the page's own
+  content. The header, the footer, the pop-ups and the floating buttons stay outside it,
+  which is what makes "skip to content" and a screen reader's landmark list useful.
+  It is a wrapper only: no styles hang off it, and no CSS or JS selects a direct child of
+  <body>, so it changes nothing on screen.
+%>
+<main id="main-content">
 
 <!-- Banner -->
 <section class="banner-sec contact-hero position-relative overflow-hidden">
@@ -50,7 +58,7 @@
                     <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px; border-radius: 50%; background: var(--grey-bg); color: var(--brand-orange); font-size: 24px;">
                         <i class="fas fa-ambulance"></i>
                     </div>
-                    <h5 class="mb-3" style="color: var(--brand-blue-2-tint-3); font-weight: 700;">Emergency Line</h5>
+                    <h2 class="h5 mb-3" style="color: var(--brand-blue-2-tint-3); font-weight: 700;">Emergency Line</h2>
                     <a href="tel:<%= tel(contact.emergency[0]) %>" class="btn btn-outline-primary fw-bold mb-2" style="border-radius: 20px;">
                         <%= contact.emergency[0] %>
                     </a>
@@ -69,7 +77,7 @@
                     <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px; border-radius: 50%; background: var(--grey-bg); color: var(--brand-blue-1); font-size: 24px;">
                         <i class="fas fa-calendar-alt"></i>
                     </div>
-                    <h5 style="color: var(--brand-blue-2-tint-3); font-weight: 700;">OPD &amp; Appointments</h5>
+                    <h2 class="h5" style="color: var(--brand-blue-2-tint-3); font-weight: 700;">OPD &amp; Appointments</h2>
                     <p class="text-muted small mb-3">Schedule specialist doctor consultations</p>
                     <% if (contact.appointment) { %>
                     <a href="tel:<%= tel(contact.appointment) %>" class="btn btn-outline-primary fw-bold mb-2" style="border-radius: 20px;">
@@ -89,7 +97,7 @@
                     <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px; border-radius: 50%; background: var(--grey-bg); color: var(--brand-orange); font-size: 24px;">
                         <i class="fas fa-envelope-open-text"></i>
                     </div>
-                    <h5 style="color: var(--brand-blue-2-tint-3); font-weight: 700;">Email &amp; Connect</h5>
+                    <h2 class="h5" style="color: var(--brand-blue-2-tint-3); font-weight: 700;">Email &amp; Connect</h2>
                     <p class="text-muted small mb-3">Patient feedback &amp; general enquiries</p>
                     <% if (contact.email) { %>
                     <a href="mailto:<%= contact.email %>" class="text-dark fw-bold d-block mb-2" style="text-decoration: none; word-break: break-all;">
@@ -148,6 +156,7 @@
                             <label class="form-label" style="font-weight: 400;">Your Message / Query <span class="text-danger">*</span></label>
                             <textarea name="message" required class="form-control" rows="4" placeholder="How can we help you?" style="border-radius: 8px; padding: 12px 16px;"></textarea>
                         </div>
+                        <%- include('partials/lead-consent-notice', { consentId: 'lead-consent-contact' }) %>
                         <button type="submit" id="contactSubmitBtn" class="btn w-100 py-3" style="background: var(--snd-color); color: var(--brand-blue-2-tint-3); font-weight: 700; border-radius: 30px; font-size: 16px; border: none;">
                             Submit Message <i class="fas fa-paper-plane ms-2"></i>
                         </button>
@@ -239,6 +248,8 @@ async function handleContactSubmit(e) {
     }
 }
 </script>
+
+</main>
 
 <%- include('partials/modals') %>
 <%- include('partials/footer') %>

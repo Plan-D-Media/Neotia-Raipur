@@ -126,7 +126,16 @@ const PUBLIC_PAGES = ['/', '/maternity-and-obstetrics', '/gynaecology', '/paedia
         .find(o => o && o.address);
     check('JSON-LD streetAddress is "Ward No. 25, Devendra Nagar, Sector 4"', ld && ld.address.streetAddress === 'Ward No. 25, Devendra Nagar, Sector 4', ld && JSON.stringify(ld.address));
     check('JSON-LD locality/region/postcode/country', ld && ld.address.addressLocality === 'Raipur' && ld.address.addressRegion === 'Chhattisgarh' && ld.address.postalCode === '492001' && ld.address.addressCountry === 'IN');
-    check('JSON-LD telephone is +917716515000', ld && ld.telephone === '+917716515000', ld && ld.telephone);
+    /*
+     * 30 Dec 2026 (client audit, point 10): the client asked for the number in international form
+     * with separators, "+91-771-651-5000". Same digits as before and as every tel: link on the
+     * site; only the grouping changed, which is why this check reads the digits rather than the
+     * string, and then pins the grouping the client specified.
+     */
+    check('JSON-LD telephone is the hospital number, +91 771 651 5000',
+        ld && String(ld.telephone).replace(/[^0-9]/g, '') === '917716515000', ld && ld.telephone);
+    check('and is written in the grouped form the client asked for',
+        ld && ld.telephone === '+91-771-651-5000', ld && ld.telephone);
 
     // 8. FAQ JSON-LD matches visible FAQs (or is absent) on every department page
     for (const p of ['/maternity-and-obstetrics', '/gynaecology', '/paediatrics-and-neonatology', '/ivf-and-reproductive-medicine']) {

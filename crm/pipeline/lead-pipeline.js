@@ -65,6 +65,16 @@ function partialConsent(noticeShown) {
     return noticeShown ? CONSENT_PARTIAL_NOTICE : CONSENT_PARTIAL;
 }
 
+/*
+ * 30 Dec 2026 (client audit, point 3): when the hospital has turned the consent checkbox on, the
+ * visitor ticks a real box and the record stops being "implicit". consent_given goes true, and
+ * consent_text becomes the LABEL THAT WAS ON SCREEN rather than one of the sentences above — the
+ * wording is editable in Hospital Settings, so storing the label per lead is the only way to show
+ * later what a particular patient agreed to. The server fills meta.consent
+ * (backend/server.js, consentFrom); the three records above still describe every other case.
+ */
+const CONSENT_CHECKBOX_VERSION = 'checkbox-1';
+
 /** SHA-256 of ip + secret pepper; the raw IP is never stored or logged. */
 function hashIp(ip) {
     const pepper = env('IP_HASH_PEPPER');
@@ -86,6 +96,7 @@ function crmEnabled() {
 function buildLead(type, data, meta) {
     const partial = meta.stage === 'partial';
     const consent = partial ? partialConsent(meta.consentNoticeShown) : CONSENT;
+    const ticked = meta.consent && meta.consent.consentGiven === true ? meta.consent : null;
     const now = new Date().toISOString();
     const touches = attribution.parseTouches(meta.attribution);
     const sm = attribution.deriveSourceMedium(touches.last, meta.ownHost);
@@ -117,9 +128,10 @@ function buildLead(type, data, meta) {
         first_touch: ft,
         last_touch: lt,
         device: attribution.deviceFromUserAgent(meta.userAgent),
-        consent_text: consent.text,
-        consent_version: consent.version,
-        consent_at: now,
+        consent_given: !!ticked,
+        consent_text: ticked ? String(ticked.consentText || '') : consent.text,
+        consent_version: ticked ? CONSENT_CHECKBOX_VERSION : consent.version,
+        consent_at: ticked && ticked.consentAt ? new Date(ticked.consentAt).toISOString() : now,
         ip_hash: hashIp(meta.ip),
         user_agent: String(meta.userAgent || '').slice(0, 400),
         idempotency_key: data.idempotency_key,

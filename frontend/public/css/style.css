@@ -121,11 +121,11 @@ header {
     max-width: 200px;
 }
 
-.about-card h4 a {
+.about-card h4 a, .about-card .about-card__title a {
     text-decoration: none;
     color: var(--brand-blue-2);
 }
-.about-card h4 {
+.about-card h4, .about-card .about-card__title {
     font-size: 17px;
     z-index: 999;
     position: relative;
@@ -1110,7 +1110,7 @@ ul.listing-apps.foetal {
     transform: scale(1.04);
 }
 
-.doctor-content h5 {
+.doctor-content h5, .doctor-content .doctor-speciality {
     color: var(--brand-blue-2-tint-3);
     font-weight: 700;
     font-size: 17.5px;
@@ -1619,7 +1619,7 @@ a.home_card_redirect:hover {
     border: transparent;
 }
 
-.about-card h4 {
+.about-card h4, .about-card .about-card__title {
     font-size: 18px;
     font-weight: 700;
     margin-bottom: 10px;
@@ -3669,7 +3669,7 @@ p.from-pera.home_button a {
     font-size: 13px;
     line-height: 18px;
 }
-.about-card h4 {
+.about-card h4, .about-card .about-card__title {
     font-size: 17px;
 }
 .about-card {
@@ -3678,7 +3678,7 @@ p.from-pera.home_button a {
 .feature-card p {
     font-size: 14px;
 }
-.doctor-content h5 {
+.doctor-content h5, .doctor-content .doctor-speciality {
     font-size: 18px;
 }
 .doctor-content a {
@@ -5112,4 +5112,80 @@ section.ddc-sec {
 .lead-consent-notice a:hover,
 .lead-consent-notice a:focus {
     color: var(--brand-blue-1);
+}
+
+/* ---------------------------------------------------------------------------
+   Consent checkbox (30 Dec 2026, client audit point 3)
+   Partial: frontend/views/partials/lead-consent-notice.ejs
+   Shown on every form that collects a name, mobile or medical query, but only
+   while the Hospital Settings switch is on.
+--------------------------------------------------------------------------- */
+.lead-consent {
+    margin: 12px 0 0;
+    text-align: left;
+}
+
+.lead-consent .form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.lead-consent .form-check-input {
+    /* a 16px box, nudged down to sit on the first line of the label */
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin: 3px 0 0;
+    cursor: pointer;
+}
+
+.lead-consent .form-check-label {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-2);
+    cursor: pointer;
+}
+
+.lead-consent .form-check-label a {
+    color: var(--brand-blue-1);
+    text-decoration: underline;
+}
+
+.lead-consent .form-check-label a:hover,
+.lead-consent .form-check-label a:focus {
+    color: var(--brand-blue-2);
+}
+
+/* The message under the box when it has not been ticked. [hidden] keeps it out
+   of the flow until lead-client.js fills it in; there is never an alert(). */
+.lead-consent__error {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ui-error);
+}
+
+.lead-consent__error[hidden] {
+    display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Callback hours line (30 Dec 2026, client audit point 4)
+   Partial: frontend/views/partials/callback-modal.ejs
+   The sentence that replaced the "within 15 minutes" promise. Bold, italic and
+   softly highlighted; font-size, family, line-height and letter-spacing are
+   inherited untouched. The own colour is deliberate: Bootstrap's .text-muted on
+   this tint measures 4.12:1, below AA, while this measures 11.7:1.
+--------------------------------------------------------------------------- */
+mark.callback-hours-note {
+    background: rgba(var(--brand-orange-tint-3-rgb), 0.28);
+    color: var(--brand-blue-2-tint-3);
+    padding: 0 0.25em;
+    border-radius: 3px;
+    /* so a line break carries the padding and radius onto the next line */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
