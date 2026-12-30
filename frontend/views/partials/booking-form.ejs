@@ -52,7 +52,7 @@
             <input type="hidden" name="getanappointment" value="1">
             <input type="hidden" name="recaptcha_response" id="recaptchaResponse" value="">
             <input type="hidden" name="csrf_token" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
-            <%- include('lead-consent-notice') %>
+            <%- include('lead-consent-notice', { consentId: 'lead-consent-booking-' + variant }) %>
             <div class="bk-actions bk-actions--end">
                 <button type="submit" id="appointsubmitTriger" class="btn btn-brand-primary bk-submit">Next →</button>
             </div>

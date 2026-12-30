@@ -1,6 +1,6 @@
 <div class="popup-appointment-wrapper p-3">
     <div class="text-center mb-3">
-        <h4 style="color: var(--brand-blue-2); font-weight: 700; margin-bottom: 4px;">Book an Appointment</h4>
+        <h2 class="h4" style="color: var(--brand-blue-2); font-weight: 700; margin-bottom: 4px;">Book an Appointment</h2>
         <p style="color: var(--grey-600); font-size: 14px; margin-bottom: 0;">with <strong><%= doctor.name %></strong> (<%= doctor.speciality %>)</p>
     </div>
 
@@ -43,7 +43,7 @@
             <input type="hidden" name="form_label" value="doctor">
             <input type="hidden" name="hlink" value="<%= currentPath %>">
             <input type="hidden" name="csrf_token" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
-            <%- include('lead-consent-notice') %>
+            <%- include('lead-consent-notice', { consentId: 'lead-consent-doctor' }) %>
             <div class="d-grid mt-4">
                 <button type="button" id="popBtnStep1" class="btn btn-primary py-2" style="background: var(--snd-color, var(--brand-orange)); border: none; font-weight: 700; border-radius: 8px; color: var(--brand-blue-2-tint-3);">
                     Next: Choose Date <i class="fa fa-arrow-right ms-1"></i>

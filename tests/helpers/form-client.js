@@ -34,10 +34,18 @@ function createClient(base) {
 
     /**
      * POST form fields the way the site's JS does (urlencoded + CSRF header + Origin).
-     * opts: { noCsrf, origin, headers, raw } — raw skips JSON parsing.
+     * opts: { noCsrf, noConsent, origin, headers, raw } — raw skips JSON parsing.
+     *
+     * 30 Dec 2026 (client audit, point 3): the forms now carry a consent checkbox, and a visitor
+     * who submits one has ticked it — the browser will not post until they do. So this stand-in
+     * ticks it too, which is what keeps every suite testing the thing it is about rather than the
+     * checkbox. A suite that is ABOUT the checkbox passes `noConsent: true` to leave it off;
+     * tests/test_client_points_dec30.js does exactly that. When the setting is off the field is
+     * simply ignored, so sending it changes nothing there.
      */
     async function post(path, fields, opts = {}) {
-        const body = new URLSearchParams(fields).toString();
+        const withConsent = opts.noConsent ? fields : { nbr_consent: '1', ...fields };
+        const body = new URLSearchParams(withConsent).toString();
         const headers = {
             'Content-Type': 'application/x-www-form-urlencoded',
             'Accept': 'application/json',

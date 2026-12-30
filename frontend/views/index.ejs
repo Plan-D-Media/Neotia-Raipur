@@ -357,6 +357,15 @@
 <% } %>
 <% ROUND-22 HIDDEN: Awards — end */ %>
 
+<%
+  /*
+   * The hospital's map URL for the schema below (point 10). It is the same link the Contact page's
+   * "Get Directions" button uses, kept here as the one place it is written, so the two can never
+   * disagree. Nothing is derived or guessed: if this ever has to change, change the Contact page
+   * and this line together.
+   */
+  const hospitalMapUrl = 'https://www.google.com/maps/place/?q=place_id:ChIJaTz8Z7fdKDoRD9j_0XwqSB8';
+%>
 <script type="application/ld+json"><%- ld({
     '@context': 'https://schema.org',
     '@type': ['MedicalOrganization', 'Hospital'],
@@ -374,12 +383,66 @@
         addressLocality: 'Raipur', addressRegion: 'Chhattisgarh',
         ...((siteInfo.address.match(/\b(\d{6})\b/) || [])[1] ? { postalCode: siteInfo.address.match(/\b(\d{6})\b/)[1] } : {}),
         addressCountry: 'IN' } } : {}),
-    ...(contact.appointment ? { telephone: contact.appointmentTel } : {}),
+    /*
+     * 30 Dec 2026 (point 10): the hospital's number in international form with separators, the
+     * shape the client specified. Same digits as every tel: link on the site
+     * (contact.appointmentTel, +917716515000) — only the grouping differs, which schema allows and
+     * which is how Google's own examples write it. Derived from the stored number rather than
+     * typed out, so it cannot drift from the one the site dials.
+     */
+    ...(contact.appointment ? { telephone: (tel => {
+        const m = String(tel).replace(/[^0-9+]/g, '').match(/^\+91(\d{3})(\d{3})(\d{4})$/);
+        return m ? `+91-${m[1]}-${m[2]}-${m[3]}` : tel;
+    })(contact.appointmentTel) } : {}),
     ...(contact.email ? { email: contact.email } : {}),
     medicalSpecialty: departments.map(d => d.name),
+    /*
+     * 30 Dec 2026 (client audit, point 10): completing this block, the site's only Hospital entry.
+     *
+     * hasMap is the Google Maps link the Contact page already publishes — a place_id URL, which is
+     * the hospital's own listing. `geo` is deliberately ABSENT: nothing on the site carries a
+     * latitude and longitude (the map embed is a place-name query and that link is a place_id),
+     * and a guessed coordinate on a hospital's schema is worse than none. Add `geo` here only once
+     * the client supplies the real pair.
+     */
+    ...(hospitalMapUrl ? { hasMap: hospitalMapUrl } : {}),
+    /*
+     * Open 24 hours, every day. The hospital runs round-the-clock emergency cover; OPD hours are a
+     * separate thing and are not claimed here. 23:59 rather than 24:00 because that is the form
+     * Google's own documentation uses for an all-day entry.
+     */
+    openingHoursSpecification: [{
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '00:00',
+        closes: '23:59'
+    }],
+    /*
+     * The doctors, built from the live list rather than written out, so a doctor set to draft in
+     * the CMS disappears from the schema on the next page view with nothing else to do. `doctors`
+     * is already the published-only list (publicDoctors() in backend/server.js).
+     *
+     * `url` points at their speciality's doctor-list page: the individual profile URLs 301 since
+     * Round 22, and schema must not link to a redirect.
+     */
+    ...(doctors.length ? { employee: doctors.map(doc => ({
+        '@type': 'Person',
+        name: doc.name,
+        jobTitle: doc.speciality || doc.designation || 'Doctor',
+        ...(doc.image ? { image: (typeof origin !== 'undefined' ? origin : '') + doc.image } : {}),
+        ...((doc.departments || [])[0] ? { url: (typeof origin !== 'undefined' ? origin : '') + '/find-a-doctor/' + doc.departments[0] } : {})
+    })) } : {}),
     ...(contact.social.length ? { sameAs: contact.social.map(s => s.url) } : {})
 }) %></script>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }], ldOnly: true }) %>
+<%#
+  30 Dec 2026 (client audit, point 11): one <main> per page, holding the page's own
+  content. The header, the footer, the pop-ups and the floating buttons stay outside it,
+  which is what makes "skip to content" and a screen reader's landmark list useful.
+  It is a wrapper only: no styles hang off it, and no CSS or JS selects a direct child of
+  <body>, so it changes nothing on screen.
+%>
+<main id="main-content">
 
 <%# Round 15: pop-up player for the care video. preload="none" and no src until it opens,
     so the 20 MB file is never requested on page load. %>
@@ -397,6 +460,8 @@
 </div>
 <script src="<%- asset('/js/video-modal.js') %>" defer></script>
 <script src="<%- asset('/js/home-specialities.js') %>" defer></script>
+
+</main>
 
 <%- include('partials/modals') %>
 <%- include('partials/footer') %>

@@ -3,6 +3,14 @@
     description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Enquiry received at Neotia Bhagirathi Hospital.'
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Callback request received' }], ldOnly: true }) %>
+<%#
+  30 Dec 2026 (client audit, point 11): one <main> per page, holding the page's own
+  content. The header, the footer, the pop-ups and the floating buttons stay outside it,
+  which is what makes "skip to content" and a screen reader's landmark list useful.
+  It is a wrapper only: no styles hang off it, and no CSS or JS selects a direct child of
+  <body>, so it changes nothing on screen.
+%>
+<main id="main-content">
 
 <section class="section-padding text-center" style="padding-top: 140px; padding-bottom: 90px; background: var(--grey-bg);">
     <div class="container">
@@ -12,9 +20,9 @@
                     <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-4" style="width: 80px; height: 80px; border-radius: 50%; background: var(--grey-bg); color: var(--ui-success); font-size: 36px;">
                         <i class="fas fa-phone-volume"></i>
                     </div>
-                    <h2 style="color: var(--theme-color); font-weight: 700; font-size: 32px; margin-bottom: 12px;">Callback Request Received!</h2>
+                    <h1 style="color: var(--theme-color); font-weight: 700; font-size: 32px; margin-bottom: 12px;">Callback Request Received!</h1>
                     <p style="color: var(--grey-700); font-size: 16px; line-height: 1.7; margin-bottom: 24px;">
-                        Thank you for contacting Neotia Bhagirathi Woman and Child Care Centre. Our patient care representative will call you back within 15 to 30 minutes to assist you.
+                        Thank you for contacting Neotia Bhagirathi Woman and Child Care Centre. Our patient care representative will call you back during OPD hours to assist you.
                     </p>
 
                     <div class="d-flex justify-content-center gap-3">
@@ -30,5 +38,7 @@
         </div>
     </div>
 </section>
+
+</main>
 
 <%- include('partials/footer') %>

@@ -43,6 +43,7 @@ const SUITES = [
     { name: 'leads', file: 'test_lead_flow.js', what: 'lead capture into PostgreSQL' },
     { name: 'pipeline', file: 'test_lead_pipeline.js', what: 'save-first delivery, retries, fallback' },
     { name: 'partial', file: 'test_partial_leads.js', what: 'Partial lead capture: step 1 saves the lead, step 2 completes it days later and updates its Sheet row, one email per lead, tokens, no duplicates, no conversion on Next' },
+    { name: 'points', file: 'test_client_points_dec30.js', what: 'Client audit 30 Dec 2026, points 1-11: the /book redirect, the Call button, the consent checkbox on and off, the callback wording, the service-page and doctor-list titles and H1s, sitemap lastmod, the Hospital JSON-LD, one main, one H1, no skipped heading levels, no meta keywords' },
     { name: 'unit-sheet', file: 'test_unit_sheet_sync.js', what: 'Unit sheet sync (mock): a lead copied while partial is refreshed when completed, A-P only, found by Lead ID, never the unit team columns' },
     { name: 'post-deploy', file: 'test_post_deploy_checks.js', what: 'Post-deploy check helpers: the homepage title is compared after decoding HTML entities (no false FAIL on &amp;)' },
     { name: 'concurrency', file: 'test_lead_concurrency.js', what: '200 concurrent leads, no duplicates' },

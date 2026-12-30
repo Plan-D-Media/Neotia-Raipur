@@ -1,3 +1,13 @@
+<%
+  /*
+   * 30 Dec 2026 (client audit, point 11): the speciality cards' heading level is set by the page,
+   * because what sits above them differs. The homepage has an H2 section heading over the tabs, so
+   * the cards are H3; /specialities has only its H1, so there they are H2. Passing it in is what
+   * keeps both pages free of a skipped level with one partial.
+   * Styling does not depend on the tag: .about-card__title carries every rule.
+   */
+  const cardLevel = (typeof cardHeadingLevel !== 'undefined' && cardHeadingLevel) ? Number(cardHeadingLevel) : 3;
+%>
 <%#
   Speciality tabs + cards, shared by the homepage and /specialities.
   Rendered from the published departments (data/database.json, already in sitemap order),
@@ -39,7 +49,7 @@
                     <a class="spl" href="/<%= dept.slug %>" aria-label="<%= dept.name %>">
                         <div class="about-card fadeInUp <%= anim %>">
                             <div class="icon mb-3"><img class="img-resposive women_child_icon" src="<%= dept.menuIcon %>" alt="<%= dept.name %>"></div>
-                            <h4><%= dept.name %></h4>
+                            <h<%= cardLevel %> class="about-card__title"><%= dept.name %></h<%= cardLevel %>>
                             <% if (dept.tagline) { %><p><%= dept.tagline %></p><% } %>
                         </div>
                     </a>

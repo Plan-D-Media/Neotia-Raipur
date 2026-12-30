@@ -92,9 +92,11 @@ function changedKeys(before, after) {
 /** The live document, or null when the table is empty (first run). */
 async function load() {
     const { rows } = await leadDb.query(
-        'SELECT doc, version FROM content.documents WHERE key = $1', [KEY]);
+        'SELECT doc, version, updated_at FROM content.documents WHERE key = $1', [KEY]);
     if (!rows.length) return null;
-    return { doc: rows[0].doc, version: Number(rows[0].version) };
+    // updated_at is the sitemap's <lastmod> (30 Dec 2026, client audit point 8): it moves only when
+    // the content actually changes, never on a restart or a redeploy.
+    return { doc: rows[0].doc, version: Number(rows[0].version), updatedAt: rows[0].updated_at };
 }
 
 /** Version 1, for a store that has no row yet. Fails if one appeared in the meantime. */

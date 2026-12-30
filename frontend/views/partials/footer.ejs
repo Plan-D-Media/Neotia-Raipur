@@ -89,7 +89,19 @@
     <%# Pages that do not embed the callback modal get it from here when the action bar asks for it %>
     <template id="callbackModalTemplate"><%- include('callback-modal') %></template>
 
-    <%# WhatsApp floating action: only when siteInfo holds the WhatsApp number %>
+    <%#
+      Floating actions, bottom-right. WhatsApp sits in the corner; since 30 Dec 2026 (client audit,
+      point 2) the Call button sits directly above it, same size, shape, shadow, breakpoints and
+      yielding behaviour. Each renders only when siteInfo holds its number.
+      Styles: the .whatsapp-float / .call-float rules in partials/header.ejs and
+      public/css/brand.css (z-index 1020, mobile lift, focus ring, .is-yielding).
+    %>
+    <% if (contact.appointmentTel) { %>
+    <a href="tel:<%= contact.appointmentTel %>" class="whatsapp-float call-float"
+       aria-label="Call Neotia Bhagirathi Raipur on <%= contact.appointmentDisplay %>">
+        <i class="fas fa-phone" aria-hidden="true"></i>
+    </a>
+    <% } %>
     <% if (contact.whatsapp) { %>
     <a href="<%= waLink %>" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
         <i class="fab fa-whatsapp"></i>

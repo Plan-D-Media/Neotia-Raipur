@@ -15,7 +15,16 @@
     <% if (typeof previewMode !== 'undefined' && previewMode) { %><meta name="robots" content="noindex, nofollow"><% } else if (typeof robots !== 'undefined' && robots) { %><meta name="robots" content="<%= robots %>"><% } %>
     <script>document.documentElement.classList.add('js');</script>
     <meta name="description" content="<%= headDescription %>" />
-    <meta name="keywords" content="woman and child care centre Raipur, paediatrics Raipur, obstetrics and gynaecology Raipur" />
+    <%#
+      30 Dec 2026 (client audit, point 11): the <meta name="keywords"> tag was removed.
+      It carried the same three phrases on all 18 pages, which is the pattern search engines
+      stopped using decades ago and now read as a sign of a stuffed page. Google ignores it,
+      Bing ignores it, and no other SEO element on the page was touched.
+      The CMS has no keywords field to retire; the keyword lists the SEO team works from stay in
+      data/seo-keywords.json, which is a working document and was never rendered.
+      It read:
+        content="woman and child care centre Raipur, paediatrics Raipur, obstetrics and gynaecology Raipur"
+    %>
 
     <%# Canonical only once the Raipur domain is set (siteInfo.siteUrl or the SITE_URL env var).
         A canonical pointing at the wrong domain actively tells Google "the real page is
@@ -147,12 +156,36 @@
       .whatsapp-float:hover {
         transform: scale(1.1);
       }
+      /* 30 Dec 2026 (client audit, point 2): the Call button, directly above WhatsApp.
+         It reuses every .whatsapp-float rule: size, shape, shadow, z-index, focus ring,
+         breakpoints and the .is-yielding fade, and changes only the colour and the offset,
+         so the two can never drift apart. 48px button + 16px gap = 64px; 40px + 12px = 52px
+         on phones. The safe-area inset is added once, here, exactly as WhatsApp does it. */
+      .call-float {
+        background-color: var(--brand-blue-1);
+        bottom: calc(24px + 64px + env(safe-area-inset-bottom, 0px));
+      }
+      .call-float:hover,
+      .call-float:focus-visible {
+        background-color: var(--brand-blue-2);
+        color: var(--white);
+      }
+      .call-float i {
+        /* the phone glyph reads larger than the WhatsApp mark at the same size */
+        font-size: 22px;
+      }
       @media (max-width: 576px) {
         .whatsapp-float {
           width: 40px;
           height: 40px;
           bottom: calc(16px + env(safe-area-inset-bottom, 0px));
           right: 16px;
+        }
+        .call-float {
+          bottom: calc(16px + 52px + env(safe-area-inset-bottom, 0px));
+        }
+        .call-float i {
+          font-size: 18px;
         }
       }
       /* Search Dropdown / Suggestion Box */

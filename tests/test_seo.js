@@ -84,8 +84,9 @@ function textOnly(html) {
         // opening line — so the claim scan does not fail them either; the report lists the words.
         // Round 22: a page rebuilt to the approved redesign (content version 5) carries copy the
         // client signed off, and tools/round22/check-content.js proves every word of it comes from
-        // that approved design. Maternity & Obstetrics opens on the client's own "comprehensive,
-        // world-class care" line. Same reason as the Round 17 allowance: these are the client's
+        // that approved design. (Maternity & Obstetrics used to open on the client's own
+        // "comprehensive, world-class care" line; the client replaced it with "complete care" on
+        // 30 Dec 2026, audit point 9.) Same reason as the Round 17 allowance: these are the client's
         // words, not a claim this build invented, and they are listed for review in
         // reports/claims-to-review.md. A claim word a page does NOT get from its design would
         // still fail check-content.js before it ever reached here.

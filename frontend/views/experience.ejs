@@ -3,6 +3,14 @@
     description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Discover patient stories, recovery journeys, and the healing environment at Neotia Bhagirathi Woman and Child Care Centre.'
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Experience' }], ldOnly: true }) %>
+<%#
+  30 Dec 2026 (client audit, point 11): one <main> per page, holding the page's own
+  content. The header, the footer, the pop-ups and the floating buttons stay outside it,
+  which is what makes "skip to content" and a screen reader's landmark list useful.
+  It is a wrapper only: no styles hang off it, and no CSS or JS selects a direct child of
+  <body>, so it changes nothing on screen.
+%>
+<main id="main-content">
 
 <!-- Banner -->
 <section class="banner-sec position-relative" style="background: linear-gradient(135deg, var(--brand-blue-2) 0%, var(--brand-blue-2-tint-1) 100%); padding: 120px 0 60px; color: var(--white);">
@@ -47,27 +55,29 @@
             <div class="col-md-4">
                 <div class="card h-100 border-0 shadow-sm p-4" style="border-radius: 16px; background: var(--grey-bg);">
                     <div class="mb-3 text-primary"><i class="fas fa-heart fa-3x" style="color: var(--theme-color);"></i></div>
-                    <h4 style="font-size: 20px; font-weight: 700; color: var(--brand-blue-2-tint-3);">Gentle Pediatric Touch</h4>
+                    <h3 style="font-size: 20px; font-weight: 700; color: var(--brand-blue-2-tint-3);">Gentle Pediatric Touch</h3>
                     <p class="text-muted small mt-2">Specialized child-friendly procedures designed to minimize distress and fear during blood tests, scans, and therapies.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="card h-100 border-0 shadow-sm p-4" style="border-radius: 16px; background: var(--grey-bg);">
                     <div class="mb-3 text-success"><i class="fas fa-user-shield fa-3x" style="color: var(--brand-blue-1);"></i></div>
-                    <h4 style="font-size: 20px; font-weight: 700; color: var(--brand-blue-2-tint-3);">Strict Safety &amp; Infection Control</h4>
+                    <h3 style="font-size: 20px; font-weight: 700; color: var(--brand-blue-2-tint-3);">Strict Safety &amp; Infection Control</h3>
                     <p class="text-muted small mt-2">Infection control protocols for the NICU, operating theatres and wards, with regular cleaning and air handling.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="card h-100 border-0 shadow-sm p-4" style="border-radius: 16px; background: var(--grey-bg);">
                     <div class="mb-3 text-warning"><i class="fas fa-users-cog fa-3x" style="color: var(--snd-color);"></i></div>
-                    <h4 style="font-size: 20px; font-weight: 700; color: var(--brand-blue-2-tint-3);">Dedicated Care Coordinator</h4>
+                    <h3 style="font-size: 20px; font-weight: 700; color: var(--brand-blue-2-tint-3);">Dedicated Care Coordinator</h3>
                     <p class="text-muted small mt-2">Single-point contact assisting families from admission through billing, insurance clearance, and post-discharge follow-up.</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+</main>
 
 <%- include('partials/modals') %>
 <%- include('partials/footer') %>

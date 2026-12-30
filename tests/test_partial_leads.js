@@ -109,8 +109,15 @@ async function html(client, pathname) {
             JSON.stringify(partial && { email: partial.email, date: partial.appointment_date }));
         check('the form location names the page the visitor was on',
             !!partial && partial.form_location === 'Booking form – /gynaecology', partial && partial.form_location);
-        check('the consent record says no notice was shown (the shipped default)',
-            !!partial && partial.consent_version === 'partial-silent-1', partial && partial.consent_version);
+        /*
+          * 30 Dec 2026 (client audit, point 3): the consent checkbox replaced the silent default,
+          * so a lead now records the ticked box ('checkbox-1') rather than 'partial-silent-1'.
+          * Both states are covered end to end in tests/test_client_points_dec30.js; here the point
+          * is only that a partial lead carries a consent record at all, whichever it is.
+          */
+        check('the partial lead carries a consent record',
+            !!partial && ['checkbox-1', 'partial-silent-1'].includes(partial.consent_version),
+            partial && partial.consent_version);
         check('a partial lead is New and of normal priority, like any other unworked lead',
             !!partial && partial.status === 'New' && partial.priority === 'Normal',
             JSON.stringify(partial && { status: partial.status, priority: partial.priority }));
@@ -327,16 +334,25 @@ async function html(client, pathname) {
         check('the CSRF cookie lives for 30 days, not 12 hours',
             !!maxAge && Number(maxAge[1]) === 30 * 24 * 60 * 60, maxAge ? maxAge[1] + 's' : 'no max-age seen');
 
-        // ---------- 12. the consent notice ships OFF ----------
+        /*
+          * ---------- 12. the consent box ----------
+          *
+          * Until 30 Dec 2026 this section proved the notice shipped OFF. The client then asked for
+          * a ticked-box consent (audit point 3) and content migration 007 turns it on, so what is
+          * checked here is that the switch still governs it and that the box, when shown, is a
+          * real required checkbox with a privacy link. The OFF path — nothing rendered at all,
+          * byte for byte as before — is proved in tests/test_client_points_dec30.js, section 3b,
+          * which boots a second instance with the switch off.
+          */
         const bookingHtml = await html(client, '/book-an-appointment');
         const specialityHtml = await html(client, '/gynaecology');
         const hindiHtml = await html(client, '/gynaecology?lang=hi');
-        check('no consent notice renders on /book-an-appointment',
-            !bookingHtml.includes('lead-consent-notice') && !bookingHtml.includes('data-lead-consent'));
-        check('no consent notice renders on a speciality page',
-            !specialityHtml.includes('data-lead-consent'));
-        check('no consent notice renders in Hindi either',
-            !hindiHtml.includes('data-lead-consent'));
+        check('the consent box renders on /book-an-appointment',
+            bookingHtml.includes('data-lead-consent') && bookingHtml.includes('data-consent-box'));
+        check('the consent box renders on a speciality page',
+            specialityHtml.includes('data-consent-box'));
+        check('the consent box renders in Hindi too',
+            hindiHtml.includes('data-consent-box'));
         check('step 1 does not ask the browser for the lead_partial event while the switch is off',
             step1.json && step1.json.partialEvent === false, JSON.stringify(step1.json && step1.json.partialEvent));
 
@@ -451,8 +467,11 @@ async function html(client, pathname) {
         check('a one-step booking is complete the moment it is stored, with no partial_at',
             !!oneLead && oneLead.stage === 'complete' && oneLead.partial_at === null && !!oneLead.completed_at,
             JSON.stringify(oneLead && { stage: oneLead.stage, partial_at: oneLead.partial_at }));
-        check('a one-step booking keeps the original consent wording',
-            !!oneLead && oneLead.consent_version === 'r6-implicit-1', oneLead && oneLead.consent_version);
+        // 30 Dec 2026 (client audit, point 3): with the checkbox on, a one-step booking records the
+        // box the visitor ticked; with it off it still records the Round 6 implicit wording.
+        check('a one-step booking records the consent it was given',
+            !!oneLead && ['checkbox-1', 'r6-implicit-1'].includes(oneLead.consent_version),
+            oneLead && oneLead.consent_version);
         check('a one-step booking is NOT labelled as an expired link',
             !!oneLead && !/link expired/.test(oneLead.form_location), oneLead && oneLead.form_location);
 

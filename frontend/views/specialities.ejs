@@ -3,6 +3,14 @@
     description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Specialities for women and children at Neotia Bhagirathi Woman and Child Care Centre, Raipur. Book an appointment today.'
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Specialities' }], ldOnly: true }) %>
+<%#
+  30 Dec 2026 (client audit, point 11): one <main> per page, holding the page's own
+  content. The header, the footer, the pop-ups and the floating buttons stay outside it,
+  which is what makes "skip to content" and a screen reader's landmark list useful.
+  It is a wrapper only: no styles hang off it, and no CSS or JS selects a direct child of
+  <body>, so it changes nothing on screen.
+%>
+<main id="main-content">
 
 <style>
 /* Step indicator & Booking Form Styles */
@@ -98,7 +106,7 @@ h2.step_heading {
 
 <!-- Content Tabs Section -->
 <section id="specalities2" class="about-tab-section section-padding position-relative">
-    <%- include('partials/speciality-tabs', { animClass: 'animated' }) %>
+    <%- include('partials/speciality-tabs', { animClass: 'animated', cardHeadingLevel: 2 }) %>
 </section>
 <!-- content tabs sec end -->
 
@@ -147,7 +155,7 @@ h2.step_heading {
                                 <div class="col-12 text-end">
                                     <input type="hidden" name="hlink" value="/specialities" />
                                     <input type="hidden" name="ip" value="127.0.0.1" />
-                                    <%- include('partials/lead-consent-notice') %>
+                                    <%- include('partials/lead-consent-notice', { consentId: 'lead-consent-specialities' }) %>
                                     <input name="step" type="hidden" value="1">
                                     <input name="form_label" type="hidden" value="booking">
                                     <input name="getanappointment" type="hidden" value="1">
@@ -240,6 +248,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 </script>
+
+</main>
 
 <%- include('partials/modals') %>
 <%- include('partials/footer') %>

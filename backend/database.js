@@ -136,6 +136,29 @@ class Database {
     this.save();
   }
 
+  /*
+   * When the site's content was last changed — the sitemap's <lastmod> for CMS-driven pages
+   * (30 Dec 2026, client audit point 8).
+   *
+   * It must be a real, stable date, never the time of the request: a sitemap whose dates move on
+   * every crawl teaches a search engine to stop trusting them. With the database it is the
+   * document row's updated_at; with the file store it is the file's own modification time; in
+   * preview mode it is the seed file's. Every one of those changes only when content changes.
+   */
+  getContentUpdatedAt() {
+    if (this.contentUpdatedAt) return new Date(this.contentUpdatedAt);
+    const file = this.isPreview() ? SEED_FILE : DB_FILE;
+    try {
+      return fs.statSync(file).mtime;
+    } catch (e) {
+      try {
+        return fs.statSync(SEED_FILE).mtime;
+      } catch (e2) {
+        return null;
+      }
+    }
+  }
+
   isPreview() {
     return PREVIEW_MODE;
   }
@@ -167,6 +190,7 @@ class Database {
     if (current) {
       this.data = current.doc;
       this.dbVersion = current.version;
+      this.contentUpdatedAt = current.updatedAt || null;
       console.log(`[Database] Content store: PostgreSQL (loaded version ${this.dbVersion}).`);
     } else {
       // First boot against an empty table: promote the seed into the database, once, loudly.
@@ -211,6 +235,8 @@ class Database {
    */
   save(meta = null) {
     this.version = (this.version || 0) + 1;
+    // 30 Dec 2026 (client audit, point 8): the sitemap's <lastmod> for CMS-driven pages.
+    this.contentUpdatedAt = new Date();
     if (PREVIEW_MODE) return;
 
     if (this.storeMode() === 'file') {

@@ -66,7 +66,21 @@
                     <tr><th class="text-muted">Device</th><td><%= lead.device %></td></tr>
                     <% if (lead.spam_reasons) { %><tr><th class="text-muted">Spam signals</th><td class="text-warning-emphasis small"><%= lead.spam_reasons %></td></tr><% } %>
                     <% if (lead.imported_from) { %><tr><th class="text-muted">Imported from</th><td><%= lead.imported_from %></td></tr><% } %>
-                    <tr><th class="text-muted">Consent</th><td class="small text-muted"><%= lead.consent_version %> · <%= lead.consent_at ? fmtIST(lead.consent_at) : '' %><br><%= lead.consent_text %></td></tr>
+                    <%# 30 Dec 2026 (point 3): a ticked checkbox is called out, because it is the
+                        difference between consent the patient gave and a record of a voluntary
+                        submission. consent_text is the exact label they read. %>
+                    <tr>
+                        <th class="text-muted">Consent</th>
+                        <td class="small text-muted">
+                            <% if (lead.consent_given) { %>
+                                <span class="badge bg-success-subtle text-success-emphasis">Checkbox ticked</span>
+                            <% } else { %>
+                                <span class="badge bg-secondary-subtle text-secondary-emphasis">No checkbox shown</span>
+                            <% } %>
+                            <%= lead.consent_version %> · <%= lead.consent_at ? fmtIST(lead.consent_at) : '' %>
+                            <br><%= lead.consent_text %>
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         </div>

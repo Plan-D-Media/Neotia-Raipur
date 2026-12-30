@@ -3,6 +3,14 @@
     description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Appointment request received at Neotia Bhagirathi Hospital.'
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Appointment request received' }], ldOnly: true }) %>
+<%#
+  30 Dec 2026 (client audit, point 11): one <main> per page, holding the page's own
+  content. The header, the footer, the pop-ups and the floating buttons stay outside it,
+  which is what makes "skip to content" and a screen reader's landmark list useful.
+  It is a wrapper only: no styles hang off it, and no CSS or JS selects a direct child of
+  <body>, so it changes nothing on screen.
+%>
+<main id="main-content">
 
 <section class="section-padding text-center" style="padding-top: 140px; padding-bottom: 90px; background: var(--grey-bg);">
     <div class="container">
@@ -12,13 +20,13 @@
                     <div class="d-inline-flex align-items-center justify-content-center mx-auto mb-4" style="width: 80px; height: 80px; border-radius: 50%; background: var(--grey-bg); color: var(--ui-success); font-size: 36px;">
                         <i class="fas fa-check-circle"></i>
                     </div>
-                    <h2 style="color: var(--theme-color); font-weight: 700; font-size: 32px; margin-bottom: 12px;">Appointment Request Received!</h2>
+                    <h1 style="color: var(--theme-color); font-weight: 700; font-size: 32px; margin-bottom: 12px;">Appointment Request Received!</h1>
                     <p style="color: var(--grey-700); font-size: 16px; line-height: 1.7; margin-bottom: 24px;">
                         Thank you for reaching out to Neotia Bhagirathi Woman and Child Care Centre, Raipur. Our OPD coordination team has received your appointment details and will call you shortly to confirm your consultation timing.
                     </p>
 
                     <div class="p-3 rounded-3 mb-4 text-start" style="background: var(--grey-bg); border: 1px solid var(--brand-blue-1);">
-                        <h6 style="color: var(--theme-color); font-weight: 700; margin-bottom: 6px;"><i class="fas fa-info-circle me-1"></i> What to expect next:</h6>
+                        <h2 class="h6" style="color: var(--theme-color); font-weight: 700; margin-bottom: 6px;"><i class="fas fa-info-circle me-1"></i> What to expect next:</h2>
                         <ul class="small text-muted mb-0 ps-3">
                             <li>Our coordinator will verify doctor availability and slot timing.</li>
                             <li>You will receive an SMS and telephone confirmation with your token number.</li>
@@ -39,5 +47,7 @@
         </div>
     </div>
 </section>
+
+</main>
 
 <%- include('partials/footer') %>

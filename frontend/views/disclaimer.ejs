@@ -3,6 +3,14 @@
     description: (typeof page !== 'undefined' && page && page.metaDescription) ? page.metaDescription : 'Medical and legal disclaimer regarding information provided on Neotia Bhagirathi Hospital website.'
 }) %>
 <%- include('partials/breadcrumb', { crumbs: [{ name: 'Home', url: '/' }, { name: 'Disclaimer' }], ldOnly: true }) %>
+<%#
+  30 Dec 2026 (client audit, point 11): one <main> per page, holding the page's own
+  content. The header, the footer, the pop-ups and the floating buttons stay outside it,
+  which is what makes "skip to content" and a screen reader's landmark list useful.
+  It is a wrapper only: no styles hang off it, and no CSS or JS selects a direct child of
+  <body>, so it changes nothing on screen.
+%>
+<main id="main-content">
 
 <section class="banner-sec position-relative" style="background: linear-gradient(135deg, var(--brand-blue-2) 0%, var(--brand-blue-2-tint-1) 100%); padding: 120px 0 60px; color: var(--white);">
     <div class="container">
@@ -15,10 +23,10 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-10" style="color: var(--brand-blue-2-tint-3); line-height: 1.8; font-size: 15px;">
-                <h3 style="color: var(--theme-color); font-weight: 700; margin-bottom: 15px;">Educational Purpose Only</h3>
+                <h2 class="h3" style="color: var(--theme-color); font-weight: 700; margin-bottom: 15px;">Educational Purpose Only</h2>
                 <p>The health articles, clinical overviews, and symptom descriptions available on this website are provided strictly for general informational and educational purposes. They do not constitute formal medical diagnoses or individualized medical treatment advice.</p>
                 
-                <h3 style="color: var(--theme-color); font-weight: 700; margin-top: 30px; margin-bottom: 15px;">Emergency Situations</h3>
+                <h2 class="h3" style="color: var(--theme-color); font-weight: 700; margin-top: 30px; margin-bottom: 15px;">Emergency Situations</h2>
                 <p>In case of acute medical emergencies, sudden high fever with convulsions, breathing difficulty, or critical symptoms in an infant or child, <% if (contact.emergency.length) { %>please immediately contact our emergency line at <strong><%= contact.emergency.join(' / ') %></strong> or go to the nearest emergency department.<% } else { %>please seek urgent medical help at the nearest emergency department.<% } %></p>
 
                 <div class="mt-4 p-4 rounded-3" style="background: var(--grey-bg); border-left: 4px solid var(--theme-color);">
@@ -28,5 +36,7 @@
         </div>
     </div>
 </section>
+
+</main>
 
 <%- include('partials/footer') %>
